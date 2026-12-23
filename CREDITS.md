@@ -23,6 +23,12 @@ The artist describes a combination of AI-assisted and manual work. The download 
 
 The attribution above applies to the animal and its derivatives. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
 
+## Comparative anatomy research
+
+[Alligator thigh comparison](docs/alligator-thigh.png) adapted from the bones, convex hull and body volume in Macaulay et al. (2023), [University of Liverpool DataCat 2164](https://doi.org/10.17638/datacat.liverpool.ac.uk/2164), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Blender rendering, hull face orientation, colours, lighting, labels and layout by this project. [Sources and measurements](docs/animal-reconstruction-tools.md).
+
+The [alligator studies](docs/alligator-v5/README.md) use the same Macaulay et al. data under CC BY 4.0. Changes include alignment, mirroring, simplification, muscle reconstruction, animation, measurements and rendering. Each review records the methods and limitations.
+
 ## Licences
 
 | Material | Licence | Credit to keep |
