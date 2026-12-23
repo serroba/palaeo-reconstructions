@@ -32,3 +32,18 @@ lips-v2: check
 .PHONY: lips-v3
 lips-v3: check
 	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/lip_motion.py -- --v3
+
+FACE = "$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/face_studio.py --
+
+.PHONY: face-studio face-review face-motion face-contacts
+face-studio: check
+	$(FACE)
+
+face-review: check
+	$(FACE) --review
+
+face-motion: check
+	$(FACE) --motion
+
+face-contacts: face-studio
+	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/face_contacts.py

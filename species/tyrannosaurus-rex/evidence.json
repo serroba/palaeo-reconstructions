@@ -16,7 +16,7 @@
       "sources": ["cullen2023"],
       "claim": "Dental wear and comparative anatomy support soft tissues covering the marginal teeth when the mouth was closed.",
       "limit": "The exact thickness, outline and motion of the lip margin remain uncertain. Open jaws may show teeth.",
-      "decision": "The v1 study tests four isolated poses. V2 compares scaly lip flexion with v1 over idle, walking and a new opening curve. V3 fits the roots to the existing artistic jaw and softens the join with a vertex mask. No new fossil evidence was used. The small-angle seal, retraction, colour and thickness are artistic choices. Review the cheek and oral clearance before release.",
+      "decision": "The v1 study tests four isolated poses. V2 compares scaly lip flexion with v1 over idle, walking and a new opening curve. V3 fits the roots to the existing artistic jaw and softens the join with a vertex mask. V4 joins the margins to the skin in Blender and tests three shapes against the same animated jaw. The dense contact regions around the inner wall need inspection. No new fossil evidence was used. The small-angle seal, retraction, colour and thickness are artistic choices. Review the cheek and oral clearance before release.",
       "state": "visual study, review pending"
     },
     {
