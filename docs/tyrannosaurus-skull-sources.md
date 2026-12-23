@@ -1,6 +1,6 @@
 # T. rex skull and mandible sources
 
-24 December 2026 · [Anatomy milestone](../ROADMAP.md#4--reconstruct-one-anatomical-region) · [Adult reference](../species/tyrannosaurus-rex/README.md) · [HistEclipse handoff](histeclipse.md)
+24 December 2026 · [Active issues](../ISSUES.md#skull-and-mandible) · [Anatomy milestone](../ROADMAP.md#4--reconstruct-one-anatomical-region) · [Adult reference](../species/tyrannosaurus-rex/README.md) · [HistEclipse handoff](histeclipse.md)
 
 **First question** — Can the upper and lower teeth pass each other while both jaw joints stay seated inside the current head? The adult’s 84 animation controls cannot answer that. Keep the lipless adult and each face study available for comparison.
 

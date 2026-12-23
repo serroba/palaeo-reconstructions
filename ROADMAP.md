@@ -2,9 +2,17 @@
 
 **First result we want** — On a phone, a reader can open the existing Hell Creek animal, compare two interpretations of its mouth at the same angle, see the evidence for the change and return to the same place and time.
 
-**Current state · 23 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The [first lip comparison](species/tyrannosaurus-rex/reviews/lips-v1/README.md) and the [v1 versus v2 motion study](species/tyrannosaurus-rex/reviews/lips-v2/README.md) are ready for visual review. The [v3 join study](species/tyrannosaurus-rex/reviews/lips-v3/README.md) led to an [integrated mouth in Blender](species/tyrannosaurus-rex/reviews/face-v4/README.md). The [reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md) reduces the visible upper band. The [lower jaw study](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower lip through the opening loop. Upper folds, gum contact and the cheek corner need further work. A production lip revision, anatomical bones, muscles and feather layers remain future work.
+**Current state · 24 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The [first lip comparison](species/tyrannosaurus-rex/reviews/lips-v1/README.md) and the [v1 versus v2 motion study](species/tyrannosaurus-rex/reviews/lips-v2/README.md) are ready for visual review. The [v3 join study](species/tyrannosaurus-rex/reviews/lips-v3/README.md) led to an [integrated mouth in Blender](species/tyrannosaurus-rex/reviews/face-v4/README.md). The [reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md) reduces the visible upper band. The [lower jaw study](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower lip through the opening loop. Upper folds, gum contact and the cheek corner need further work. A production lip revision, anatomical bones, muscles and feather layers remain future work.
 
 [Parent project](https://github.com/serroba/histeclipse) · [Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
+
+## What to do next
+
+Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work.md) to divide it. The milestones describe outcomes. Work on the skull and mouth can overlap. Begin the anatomy investigation now so it can inform the closing pose before a production lip revision. The [motion comparison](species/tyrannosaurus-rex/reviews/face-motion/README.md) is a local review. A site release still needs a tested export and a physical phone check.
+
+**First decision** — Can one documented upper skull and lower jaw articulate inside this head? Measure the current face while seeking a usable pair. Compare the teeth and both joints in motion before reshaping the exterior around the bones. If the fit fails, record the discrepancy and revisit the pivot, tooth placement or head proportions. Keep all previous interpretations available.
+
+**What carries across species** — Reuse the evidence format, Blender controls, measurement tools, matched views and export checks where they work. Establish proportions, motion limits, tissue coverage and muscle attachments from evidence for each animal. Use Tarbosaurus to test transfer to a close relative, then Psittacosaurus to expose assumptions specific to theropods.
 
 ## Sequence
 
@@ -14,7 +22,7 @@
 | 1 · Mouth | One convincing resting face, one moving comparison | 0 | 1–3 weeks |
 | 2 · First release | An attributed revision that works on a phone | 1 | 1–2 weeks |
 | 3 · Skin | Evidence map and one optional covering | 2 | 1–3 weeks |
-| 4 · Anatomy | Skull, jaw and one muscle group aligned with the exterior | 1 and usable anatomical references | 3–6 weeks |
+| 4 · Anatomy | Skull, jaw and one muscle group aligned with the exterior | Start from 0, review the fit alongside 1 with usable references | 3–6 weeks |
 | 5 · Close relative | Independently proportioned Tarbosaurus head and movement test | 2 and skull references | 2–4 weeks |
 | 6 · Different body plan | Psittacosaurus study and a second family of rigs | Review of 5 | Re-estimate after 5 |
 
@@ -32,7 +40,7 @@ These are planning ranges for one contributor working full time, with access to 
 
 ## 1 · Give the adult a credible resting mouth
 
-[Study 03](species/tyrannosaurus-rex/reviews/lips-v3/README.md) retains the original and three iterations in one opening sequence. Use frames 67, 92 and 151 for future reviews. The chin join has improved. Cheek texture, full motion and device review remain open.
+The [current viewer](species/tyrannosaurus-rex/reviews/face-motion/README.md) compares the original with V4, V5 and V6 in one opening sequence. Use frames 67, 92 and 151 for future reviews. The chin join has improved. Cheek texture, full motion and device review remain open.
 
 Study the existing head from both sides, in front and underneath. Establish a defensible closed position before shaping a thin, scaly margin. Preserve teeth and the tongue. Test a small patch or a local resculpt before committing to a new head mesh. Use the existing jaw rig and introduce corrective shapes only where motion demands them.
 

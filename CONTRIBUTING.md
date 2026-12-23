@@ -1,6 +1,6 @@
 # Working on a reconstruction
 
-[Project overview](README.md) · [Roadmap](ROADMAP.md) · [Current T. rex task](docs/first-iteration.md) · [HistEclipse integration](docs/histeclipse.md)
+[Project overview](README.md) · [Roadmap](ROADMAP.md) · [Open issues](ISSUES.md) · [Parallel work](docs/parallel-work.md) · [Mouth tasks](docs/first-iteration.md) · [HistEclipse integration](docs/histeclipse.md)
 
 ## Choose a single question
 
@@ -20,7 +20,7 @@ Start from the species notes and identify the reference revision. For T. rex the
 ### Before editing
 
 1. From the repository root, check `git status --short --branch` and run `make test`. Record the base commit with `git rev-parse HEAD`.
-2. Create a branch for the question, for example `git switch -c rex/resting-mouth`. Agree who is editing the master. Git cannot combine simultaneous sculpt edits in a binary Blender file.
+2. Use a dedicated branch for the question. For concurrent work use the [worktree procedure](docs/parallel-work.md). Agree who is editing the master. Git cannot combine simultaneous sculpt edits in a binary Blender file.
 3. Run `make blender-check study` and follow the [T. rex pose guide](species/tyrannosaurus-rex/README.md#inspect-the-jaw). Save matched baseline views before changing the master.
 4. Save a copy of the [review template](docs/review-template.md) under `species/<id>/reviews/<revision>.md`. Keep temporary renders in `build/`. Retain selected comparison views with the review if their rights permit sharing.
 
