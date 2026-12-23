@@ -17,16 +17,11 @@
 
 ## Guardrails
 
-- Change the master on a dedicated branch. Keep upstream files and the shipped reference unchanged.
+- Change the master on a dedicated branch. Keep upstream files and the web reference unchanged.
 - Study frames isolate the jaw. They intentionally omit the coordinated tongue and neck motion. Evaluate final intersections on the full animations.
 - Avoid copying illustrations or third-party geometry without recording rights. A citation supports a claim, independent of permission to reuse the underlying media.
 - Do not start feather work or a generic anatomy generator during this iteration.
 
-## Candidate review template
+## Hand off the comparison
 
-- Candidate commit, source and baseline revision
-- Question, supporting sources and remaining uncertainty
-- Matched views and any departures from the original rig
-- Motion defects, severity and proposed resolution
-- Reviewer, scope, date and decision
-- Next action and rollback path
+Copy the [review template](review-template.md) into the revision notes and complete the anatomy section first. Include the nine matched views from REX-01. For REX-06, link the `closed-mouth` claim in [the evidence file](../species/tyrannosaurus-rex/evidence.json). Keep phone results pending until an exported candidate has been tested in [HistEclipse](histeclipse.md).

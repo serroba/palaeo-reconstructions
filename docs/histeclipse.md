@@ -1,27 +1,113 @@
-# Delivering a reconstruction to HistEclipse
+# HistEclipse integration
 
-## Boundary
+[Parent repository](https://github.com/serroba/histeclipse) · [Site](https://histeclipse.limits.world/) · [Navigation principle](https://github.com/serroba/histeclipse/blob/main/docs/navigation.md#guiding-principle) · [Find stories and pictures](https://github.com/serroba/histeclipse/blob/main/docs/find-stories.md) · [T. rex master](../species/tyrannosaurus-rex/README.md)
 
-This repository owns original downloads, editable masters, evidence and review bundles. HistEclipse owns site code, responsive controls, features, content and deployment. There is no dependency on a particular checkout path. Nothing here writes to the site or publishes it.
+**The connection is a reviewed file handoff.** Palaeo Reconstructions keeps the master, original assets, interpretation history and review bundles. HistEclipse controls what readers see, where a fossil appears, the camera, accessibility, loading and publication. The browser loads static assets from HistEclipse. It has no runtime dependency on this checkout.
 
-`make package` assembles the **unchanged reference** into `build/tyrannosaurus-rex/reference-0.1.0/`. The model and poster match the files under `public/models/dinosaurs/` in the original working site. The bundle also includes a credit file, evidence and an inventory of checksums. The command does not export Blender edits. That exporter belongs to milestone 2.
+## Find the right version
 
-## First candidate contract
+As of 23 December 2026, the Hell Creek record is present in the parent’s tracked sources. The 3D viewer we tested lives in a local HistEclipse worktree based on `6cc57d8e` with uncommitted changes. That commit alone cannot reproduce the viewer. A fresh checkout or the public site may only show the fossil.
 
-- Give the candidate its own version and paths. Never change the meaning of an existing bundle. Record the source commit, modifications, attribution, biological scale status and review state.
-- Ship a self-contained GLB and a small WebP poster. Keep the default model within the proposed 10,000,000-byte ceiling. The baseline is 6,047,200 bytes. Measure GPU memory and load time independently of transfer size.
-- Support `01_Idle` and `02_Walk`. Keep run and attack out of the public controls. Test with the site’s actual texture loader, lighting and security policy.
-- Keep the existing orientation and scale for a drop-in comparison or supply a documented transform. Calibrate scale independently before any life-size view or cross-species comparison.
-- Show credit, licence link, adaptation notice and the adult comparison caveat. The find concerns two debated juveniles. Treat 69.1 Ma as a plotting convention, never a precise date for the model.
-- Review the candidate in a separate HistEclipse change. Retain the previous bundle and test switching back before publication.
+These parent links pin the recorded fossil context to [the inspected revision](https://github.com/serroba/histeclipse/tree/902efc2217daaed83dd9f368f62db7cd8033ed52).
 
-## Phone acceptance
+- [Growing up Tyrannosaurus](https://github.com/serroba/histeclipse/blob/902efc2217daaed83dd9f368f62db7cd8033ed52/src/features/dinosaurs/cretaceousFinds.ts#L184-L214) describes the two juvenile specimens and the limits of the age and location data. The 69.1 Ma point represents the stage midpoint. Carter County, Montana is an approximate locality.
+- [Fossil figure and credit](https://github.com/serroba/histeclipse/blob/902efc2217daaed83dd9f368f62db7cd8033ed52/src/features/dinosaurs/figures.ts#L148-L155) identifies the thin section of BMRP 2002.4.1. Its figure credit and licence are separate from [the adult model’s attribution](../CREDITS.md).
 
-Start at `/?ma=69.1&scale=all&layers=dinosaurs&cam=52,-79,2.4`. Record the build, phone, OS, browser, orientation, network and whether the cache was cold.
+To locate a local viewer, run this from any directory. Adjust the parent checkout path if necessary.
 
-1. Tap **Tyrannosaurus · 3D**. See the fossil, time and place before any GLB request.
-2. Open the animal. Record bytes, time to first usable frame and responsiveness while dragging. Check rotation, pinch, head detail, pause, idle and walk.
-3. When comparison is available, switch versions at a fixed camera angle. Preserve zoom, pose and playback state. Load the alternative only on request.
-4. Return to evidence at its previous scroll position, then to Earth with camera, layer and time preserved. Also try the direct exit.
-5. Repeat in landscape and portrait, with reduced motion, failed model fetch, retry, close during loading and repeated open/close cycles. Confirm cleanup and usable fallbacks.
-6. Record physical-device results separately from browser emulation. Ask for a fix if controls overlap, a claim lacks support or a new asset silently replaces a reviewed reference.
+```sh
+git -C "$HOME/projects/histeclipse" worktree list --porcelain |
+  sed -n 's/^worktree //p' |
+  while IFS= read -r tree; do
+    if test -f "$tree/src/features/dinosaurs/tyrannosaurus.ts"; then
+      printf '%s\n' "$tree"
+    fi
+  done
+```
+
+Set `HISTECLIPSE` to the matching path printed above. If there are several matches, check the model and the branch before choosing one. No matches means the listed worktrees lack this viewer entry point. Copying the GLB alone cannot create the marker or controls.
+
+```sh
+export HISTECLIPSE="/absolute/path/to/the/viewer/worktree"
+git -C "$HISTECLIPSE" rev-parse HEAD
+git -C "$HISTECLIPSE" status --short --branch
+```
+
+## Follow one tap through the parent code
+
+All paths below are relative to the HistEclipse worktree. The stable find ID is `tyrannosaurus-hell-creek-juveniles`. The globe pick adds the prefix `dinosaur:`. Our species ID `tyrannosaurus-rex` describes the model and can be associated with more than one find in future.
+
+| Reader action | Parent files | What to inspect |
+| --- | --- | --- |
+| Locate the find | `public/data/dinosaurs.json`, `src/features/dinosaurs/cretaceousFinds.ts` | Plotted age, location, evidence and specimen identity |
+| Tap **Tyrannosaurus · 3D** | `src/features/dinosaurs/marksLayer.ts`, `view.ts` in the same folder | Marker text and which card gets a reconstruction |
+| Open the fossil | `src/features/findStory.ts`, `src/ui/markerCard.ts`, `src/ui/fossilReader.ts` | Pause deep time, preserve the reading position and keep the same sheet |
+| Tap **See T. rex in 3D** | `src/features/dinosaurs/tyrannosaurus.ts` | Poster, 6 MB label, credit, asset URL, lazy load, cancellation and retry |
+| Rotate, walk or zoom | `src/features/dinosaurs/livingAnimal.ts`, `tyrannosaurus.css` in the same folder | Three.js scene, framing, clips, touch, reduced motion and cleanup |
+| Return to evidence or Earth | `src/ui/fossilReader.ts`, `src/ui/markerCard.css` | Focus, scroll offset, sheet layout, escape and close |
+| Check regression coverage | `e2e/dinosaurs.spec.ts`, `src/ui/markerCard.dom.test.ts` | Entry, retry, reduced motion, keyboard use and return journey |
+
+## Verify the current handoff
+
+Run from the Palaeo Reconstructions root after setting `HISTECLIPSE`. The following reads the parent files without changing them. Both comparisons should be silent for reference 0.1.0. A difference merits investigation before replacing anything.
+
+```sh
+make test package
+bundle="build/tyrannosaurus-rex/reference-0.1.0"
+assets="${HISTECLIPSE:?Set HISTECLIPSE to the viewer worktree}/public/models/dinosaurs"
+cmp "$bundle/tyrannosaurus.glb" "$assets/tyrannosaurus.glb"
+cmp "$bundle/tyrannosaurus.webp" "$assets/tyrannosaurus.webp"
+```
+
+The two files above are the assets used by the prototype. The generated `bundle.json` lists the viewer clips and SHA-256 digests. Keep `CREDITS.txt` and `evidence.json` with the review. The viewer currently defines its own credit and specimen caveat in TypeScript. Updating the JSON here does not update the visible wording there.
+
+### What must survive a new export
+
+- **Coordinates.** The reference GLB faces +Z and is about one unit long. The viewer rotates it −90° about Y and multiplies the display scale by six. Its head and whole-body camera targets are fixed. A change in origin, axis, jaw position or size can put the face outside the close-up. Recheck both angles and ground contact. This display transform cannot establish body length in metres.
+- **Motion.** Keep `01_Idle` and `02_Walk` or update the parent mapping and tests together. The public controls omit run and attack. Test an entire loop and the transition in both directions.
+- **Textures and cost.** Keep the GLB self-contained. The reference uses `EXT_texture_webp` and the parent’s image-element loader under `vite.csp.ts`. Test with the parent preview policy. The reference is 6,047,200 bytes. The proposed default ceiling is 10,000,000 bytes. Refresh the poster and visible size if they change.
+- **Interpretation.** Display the author, licence link, changes and scope. Keep the adult comparison distinct from the two debated juveniles. Explain which anatomical feature changed and what remains uncertain.
+
+## Preview and test
+
+Use the [parent setup instructions](https://github.com/serroba/histeclipse#development) for dependencies. From a prepared checkout, run the local production preview in one terminal.
+
+```sh
+cd "${HISTECLIPSE:?Set HISTECLIPSE first}"
+pnpm build && pnpm preview --host 127.0.0.1 --port 5254 --strictPort
+```
+
+Open [Hell Creek on this computer](http://127.0.0.1:5254/?ma=69.1&scale=all&layers=dinosaurs&cam=52,-79,2.4). If port 5254 is already serving the intended build, use that server. Run the browser tests in a second terminal with the same checkout and Playwright browsers installed.
+
+```sh
+cd "${HISTECLIPSE:?Set HISTECLIPSE first}"
+BASE_URL=http://127.0.0.1:5254/ pnpm exec playwright test e2e/dinosaurs.spec.ts --project=desktop --project=mobile
+```
+
+**Physical phone.** The loopback address above points to the device opening the URL. For a local review on trusted Wi-Fi, bind the built preview to the computer’s Wi-Fi IPv4 address for the session. On macOS, if Wi-Fi is on `en0`, use the following from the prepared parent checkout.
+
+```sh
+wifi_ip=$(ipconfig getifaddr en0) &&
+  test -n "$wifi_ip" &&
+  printf 'http://%s:5255/?ma=69.1&scale=all&layers=dinosaurs&cam=52,-79,2.4\n' "$wifi_ip" &&
+  pnpm preview --host "$wifi_ip" --port 5255 --strictPort
+```
+
+Open the printed URL on the phone. Other devices that can reach that address may also access this build, including any generated source maps. Stop the server with Ctrl+C after review. If Wi-Fi uses another interface, substitute its name. If the page fails to load, check the network, device isolation and firewall before diagnosing the model.
+
+### Acceptance on a phone
+
+1. Open **Tyrannosaurus · 3D**. Check the location, time, fossil image and credit. Opening the fossil alone should make zero GLB requests.
+2. Open the animal. Record transfer size, time to the first usable frame and interaction responsiveness. Try one-finger rotation, pinch, head detail, pause, idle and walk.
+3. Choose **Fossil evidence**. Check focus and reading position. Try **Back to globe** from the evidence and directly from the animal. Compare camera, layers and time with the starting state.
+4. Repeat in portrait and landscape. Check reduced motion, retry after a failed request, leaving during loading and several reopenings. Record device results separately from emulation.
+5. Once revision comparison exists, switch at a fixed camera angle and playback phase. Load the alternative only on request.
+
+## Deliver or roll back a candidate
+
+The edited-master exporter is planned for [milestone 2](../ROADMAP.md). Today `make package` copies the original reference. Never use that output as proof that Blender edits reached the browser.
+
+1. Give the candidate a distinct version and file paths. Record its source commit, evidence, scale, attribution, checksums and deviations in a [review record](review-template.md).
+2. In a separate parent change, add the candidate and matching poster beside the prior pair. Update the asset selection, caption, size and credits together. Retain the old pair for rollback.
+3. Record the parent commit and any local differences, then run the browser and phone checks. A candidate under review stays local until release is approved.
+4. If the candidate fails, point the parent back to the previous pair and restore that revision’s labels and credits. Rebuild, verify both served files and repeat the journey. Preserve the failed revision and reason in the review notes.

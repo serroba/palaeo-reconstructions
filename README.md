@@ -1,14 +1,22 @@
 # Palaeo Reconstructions
 
-Build evidence-led, editable reconstructions of prehistoric animals for interactive viewing. Start with one adult *Tyrannosaurus rex*. Keep the existing HistEclipse animal available for comparison as we change its anatomy, materials and motion.
+Palaeo Reconstructions is the companion project to [HistEclipse](https://github.com/serroba/histeclipse), the interactive [Earth and deep-time explorer](https://histeclipse.limits.world/). We build editable prehistoric animals and document the evidence behind their appearance. The HistEclipse prototype places them beside the fossil record on the globe.
 
-[Roadmap](ROADMAP.md) · [T. rex project](species/tyrannosaurus-rex/README.md) · [First iteration](docs/first-iteration.md) · [HistEclipse handoff](docs/histeclipse.md)
+Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Creek finds. The first revision asks how much of the teeth a scaly lip would cover at rest. The existing animal remains available as a visual reference.
+
+| I want to… | Start here |
+| --- | --- |
+| Understand the project and priorities | [Roadmap](ROADMAP.md) |
+| Open the animal and examine the jaw | [T. rex guide](species/tyrannosaurus-rex/README.md) · [First iteration](docs/first-iteration.md) |
+| Change a model or add a species | [Contributor workflow](CONTRIBUTING.md) · [Credits and provenance](CREDITS.md) |
+| Find the parent code or try the phone journey | [HistEclipse integration](docs/histeclipse.md) |
+| Review a candidate and record a decision | [Review template](docs/review-template.md) |
 
 ![Head of the reference adult Tyrannosaurus rex](species/tyrannosaurus-rex/reference/tyrannosaurus.webp)
 
 Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-rex-reference/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted for the web and rendered as a head detail. [Asset provenance and changes](CREDITS.md).
 
-## Start here
+## Run locally
 
 Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and press Space to play the idle. The file includes the original textures, a deformation rig and baked animations. The anatomical skeleton, individual muscles and revised lips are planned.
 
@@ -26,6 +34,8 @@ From the repository root, use Python 3.10+ and Make. Blender tasks were tested w
 
 For macOS without a Blender command on PATH, run `make study BLENDER=/Applications/Blender.app/Contents/MacOS/Blender`. Without Make, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
 
+The Blender tools generate disposable studies. Packaging copies the existing web reference. Editing the master and running `make package` leaves the model on the globe unchanged. The exporter for edited candidates is planned for milestone 2.
+
 ## What belongs where
 
 - **upstream/** holds the unmodified download. Preserve the original bytes and record rights before use.
@@ -35,10 +45,8 @@ For macOS without a Blender command on PATH, run `make study BLENDER=/Applicatio
 - **evidence.json** connects each interpretation to its basis, limits, decision and review state.
 - **build/** contains generated studies and review bundles. The tools never deploy to HistEclipse.
 
-## Adding a species
+## Working with HistEclipse
 
-Start a directory under `species/<genus-species>/` when there is a licensed source and a research question. Use the T. rex manifest and evidence records as examples, replacing all specimen details, filenames, hashes, dimensions, roles and clips. The current catalogue checker supports self-contained indexed triangle GLBs with embedded credits, named animations and a WebP poster. Extend its contract with tests for a different asset type.
+The repositories have separate histories. HistEclipse consumes reviewed files and owns the reader experience. This project can be used independently. The [integration guide](docs/histeclipse.md) connects the two checkouts and identifies which viewer files currently exist only in the local prototype.
 
-Keep species-specific Blender assumptions in their own scripts until a second animal needs the same behaviour. Reuse tools and evidence structure. Independently verify each animal’s proportions, joint ranges and covering.
-
-The initial files fit ordinary Git. Before adding large scans, many binary revisions or multiple contributors, choose a storage and backup strategy for the masters. Keep generated files and incidental Blender backups out of history.
+Use the [parent navigation principle](https://github.com/serroba/histeclipse/blob/main/docs/navigation.md#guiding-principle) for every handoff. A reader should be able to leave Earth, examine the animal and return to the same place and time.

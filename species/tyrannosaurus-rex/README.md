@@ -4,6 +4,12 @@
 
 [Editable master](source/adult.blend) · [Web reference](reference/tyrannosaurus.glb) · [Evidence](evidence.json) · [Asset record](manifest.json) · [First iteration](../../docs/first-iteration.md)
 
+## Where the animal appears
+
+The parent [HistEclipse fossil record](https://github.com/serroba/histeclipse/blob/902efc2217daaed83dd9f368f62db7cd8033ed52/src/features/dinosaurs/cretaceousFinds.ts#L184-L214) calls this find **Growing up Tyrannosaurus**. It concerns BMRP 2002.4.1 and BMRP 2006.4.4. The adult is a comparison across life stages. Keep its identity and the uncertainty surrounding the juveniles visible in the viewer.
+
+The reconstruction ID is `tyrannosaurus-rex`. HistEclipse links it to find `tyrannosaurus-hell-creek-juveniles` and serves `tyrannosaurus.glb`. See the [source map and phone test](../../docs/histeclipse.md) before changing names, scale or the default pose.
+
 ## Explore the master
 
 The starting file was imported from the original [AnimalAnimator.com model](https://animalanimator.com/free-3d-animated-t-rex-reference/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The packed images reach 4096 pixels. The 84-bone armature deforms the surface. Its controls are baked, and it contains no separate anatomical skeleton or muscle meshes. The source animal spans about one metre in file units. Preserve the scale until measurements are documented.

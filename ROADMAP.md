@@ -4,7 +4,7 @@
 
 **Current state · 23 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The lip revision, anatomical bones, muscles and feather layers remain future work.
 
-[Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
+[Parent project](https://github.com/serroba/histeclipse) · [Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
 
 ## Sequence
 
@@ -75,7 +75,7 @@ Use specimen SMF R 4970 as the research starting point for an animal with a diff
 
 ## Review record for every candidate
 
-Record the revision, source files, reviewer and date, anatomical question, evidence added or revised, matching before and after views, known artefacts, phone results, package size and rollback revision. Mark review as pending when no specialist has evaluated the claim. Keep rejected approaches in notes with the reason for rejection.
+Use the [review template](docs/review-template.md) to record the revision, source files, reviewer and date, anatomical question, evidence added or revised, matching before and after views, known artefacts, phone results, package size and rollback revision. Mark review as pending when no specialist has evaluated the claim. Keep rejected approaches in notes with the reason for rejection.
 
 ## Reading list
 
