@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><meta name="theme-color" content="#0c191e" /><link
+    rel="icon"
+    href="data:,"
+  /><title>American alligator · Body reconstruction</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      color: #ecf4f3;
+      margin: 0;
+      background: #0c191e;
+      font:
+        15px system-ui,
+        -apple-system,
+        sans-serif;
+      --mint: #66ddc4;
+      --sand: #f3c375;
+      --dim: #acc1c5;
+    }
+    main {
+      margin: auto;
+      max-width: 1550px;
+      padding: clamp(12px, 2.8vw, 40px);
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    header,
+    nav,
+    .bar,
+    .buttons,
+    .focus {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header,
+    nav,
+    .bar {
+      justify-content: space-between;
+    }
+    small {
+      display: block;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--mint);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font:
+        normal clamp(26px, 3.2vw, 44px)/1 Georgia,
+        serif;
+      margin: 0;
+    }
+    button,
+    a {
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      appearance: none;
+      padding: 0 13px;
+      min-height: 42px;
+      border: 1px solid #35494d;
+      background: #15252b;
+      border-radius: 10px;
+      font: 600 14px system-ui;
+      white-space: nowrap;
+    }
+    button[aria-pressed="true"] {
+      background: var(--mint);
+      color: #0e2426;
+      border-color: transparent;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--sand);
+    }
+    nav {
+      margin: 22px 0 12px;
+      flex-wrap: wrap;
+    }
+    .buttons,
+    .focus {
+      gap: 4px;
+    }
+    #stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      isolation: isolate;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    #stage:active {
+      cursor: grabbing;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+    .panel {
+      height: clamp(240px, 31vw, 465px);
+      background: #172b32;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tag {
+      position: absolute;
+      left: 13px;
+      top: 11px;
+      font-size: 14px;
+      font-weight: 650;
+      z-index: 2;
+      pointer-events: none;
+      background: #102025d6;
+      color: var(--mint);
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+    #b .tag {
+      color: var(--sand);
+      right: 13px;
+      left: auto;
+    }
+    .wipe #a {
+      grid-column: 1/-1;
+    }
+    .wipe #b {
+      position: absolute;
+      inset: 0;
+      background: none;
+    }
+    .wipe #split {
+      display: block;
+    }
+    #split {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      height: 100%;
+      width: 42px;
+      margin-left: -21px;
+      background: linear-gradient(
+        to right,
+        transparent 48%,
+        #fff9 48% 52%,
+        transparent 52%
+      );
+      cursor: ew-resize;
+      z-index: 3;
+    }
+    #split:after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      content: "‹  ›";
+      color: #0c191e;
+      background: white;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 34px;
+      width: 34px;
+      text-align: center;
+      border-radius: 100%;
+    }
+    .bar {
+      margin: 12px 0 17px;
+      gap: 10px;
+    }
+    .hint {
+      color: var(--dim);
+      font-size: 13px;
+    }
+    #zoom {
+      width: clamp(72px, 15vw, 150px);
+      accent-color: var(--mint);
+      margin: 0;
+    }
+    .focus {
+      margin-bottom: 14px;
+      overflow: auto;
+      scrollbar-width: none;
+    }
+    .focus button {
+      flex: auto;
+    }
+    article {
+      border-top: 1px solid #30454b;
+      padding: 18px 0 14px;
+    }
+    #numbers {
+      display: flex;
+      gap: 5%;
+      align-items: flex-start;
+    }
+    #numbers div {
+      flex: 1;
+      color: var(--dim);
+      font-size: 12px;
+    }
+    strong {
+      display: block;
+      font-weight: 550;
+      font-size: clamp(22px, 3vw, 31px);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    #left {
+      color: var(--mint);
+    }
+    #right {
+      color: var(--sand);
+    }
+    #delta {
+      color: white;
+    }
+    p {
+      line-height: 1.5;
+      max-width: 85ch;
+    }
+    #notes {
+      color: #deebed;
+      min-height: 1.5em;
+      margin-bottom: 0;
+    }
+    summary {
+      color: var(--dim);
+      cursor: pointer;
+      min-height: 44px;
+      padding: 12px 0;
+      font-weight: 500;
+    }
+    details {
+      border-top: 1px solid #30454b;
+      color: var(--dim);
+      font-size: 14px;
+    }
+    a {
+      color: var(--mint);
+    }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(100%);
+    }
+    #problem {
+      position: absolute;
+      z-index: 5;
+      background: #122;
+      top: 30%;
+      padding: 15px;
+    }
+    @media (max-width: 740px) and (orientation: portrait) {
+      #stage {
+        grid-template-columns: 100%;
+      }
+      .panel {
+        height: clamp(150px, 45vw, 290px);
+      }
+      .wipe .panel {
+        height: clamp(310px, 90vw, 590px);
+      }
+      .tag {
+        top: 7px;
+        left: 7px;
+        font-size: 12px;
+      }
+      #b .tag {
+        left: 7px;
+        right: auto;
+      }
+      .wipe #b .tag {
+        right: 7px;
+        left: auto;
+      }
+      nav {
+        margin-top: 15px;
+      }
+      .buttons {
+        flex: 1;
+      }
+      .buttons button {
+        flex: 1;
+        padding: 0 7px;
+        font-size: 13px;
+      }
+      .bar {
+        flex-wrap: wrap;
+      }
+      .hint {
+        font-size: 12px;
+      }
+      .focus button {
+        font-size: 13px;
+        padding: 0 7px;
+      }
+      article {
+        padding-top: 13px;
+      }
+      #numbers {
+        gap: 3%;
+      }
+      #numbers div {
+        font-size: 11px;
+      }
+      strong {
+        font-size: 21px;
+      }
+      .focus {
+        margin-bottom: 11px;
+      }
+      #notes {
+        font-size: 14px;
+      }
+      #zoom {
+        display: none;
+      }
+      .bar {
+        margin: 8px 0;
+      }
+      button {
+        min-height: 40px;
+      }
+    }
+    @media (max-height: 560px) and (orientation: landscape) {
+      main {
+        padding: 8px max(12px, env(safe-area-inset-left));
+      }
+      header {
+        display: inline-flex;
+        width: 32%;
+        height: 44px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      small,
+      .hint {
+        display: none;
+      }
+      nav {
+        display: inline-flex;
+        vertical-align: top;
+        margin: 0 0 6px;
+        width: 67%;
+      }
+      button,
+      .buttons button,
+      .focus button {
+        min-height: 38px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+      header button {
+        position: absolute;
+        right: max(12px, env(safe-area-inset-right));
+        top: 8px;
+      }
+      nav {
+        padding-right: 62px;
+        justify-content: flex-end;
+      }
+      .panel {
+        height: clamp(150px, calc(100svh - 181px), 320px);
+      }
+      .tag {
+        top: 5px;
+        left: 6px;
+        font-size: 11px;
+        padding: 4px 7px;
+      }
+      .bar {
+        float: right;
+        margin: 7px 0 0 12px;
+      }
+      .focus {
+        margin: 7px 0;
+      }
+      article {
+        padding: 8px 0;
+      }
+      #numbers div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: auto;
+      }
+      strong {
+        font-size: 16px;
+        margin: 0;
+      }
+      #notes {
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      #zoom {
+        display: none;
+      }
+    }
+    @media (max-width: 750px) and (orientation: landscape) {
+      header {
+        width: 22%;
+      }
+      h1 {
+        font-size: 16px;
+      }
+      nav {
+        width: 76%;
+      }
+      button,
+      .buttons button,
+      .focus button {
+        padding: 0 6px;
+        font-size: 11px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>Comparative anatomy &nbsp; / &nbsp; 01</small>
+        <h1>American alligator</h1>
+      </div>
+      <button id="wipe" aria-pressed="false">Wipe</button>
+    </header>
+    <nav>
+      <div class="buttons" id="layer">
+        <button data-v="shell" aria-pressed="true">Body</button
+        ><button data-v="raw">Segments</button
+        ><button data-v="bones">Bones</button>
+      </div>
+      <div class="buttons" id="angle">
+        <button data-v="top" aria-pressed="true">Top</button
+        ><button data-v="oblique">Angle</button
+        ><button data-v="side">Side</button>
+      </div>
+    </nav>
+    <div id="stage">
+      <div class="panel" id="a">
+        <div class="tag" id="name">Reconstruction</div>
+      </div>
+      <div class="panel" id="b"><div class="tag">CT reference</div></div>
+      <canvas
+        aria-label="Matched alligator models. Drag to rotate both."
+      ></canvas>
+      <div
+        id="split"
+        tabindex="0"
+        role="slider"
+        aria-label="Reveal reconstruction"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+      ></div>
+      <div id="problem">Loading the alligator…</div>
+    </div>
+    <div class="bar">
+      <span class="hint">Drag either animal to rotate both</span>
+      <div class="buttons">
+        <button id="minus" aria-label="Zoom out">−</button
+        ><input
+          id="zoom"
+          type="range"
+          min="1"
+          max="5"
+          step=".05"
+          value="1"
+          aria-label="Zoom"
+        /><button id="plus" aria-label="Zoom in">+</button
+        ><button id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="focus" id="region">
+      <button data-v="Sum" aria-pressed="true">Whole</button
+      ><button data-v="Head">Head</button><button data-v="Neck">Neck</button
+      ><button data-v="Torso">Torso</button><button data-v="Thigh">Thigh</button
+      ><button data-v="Tail">Tail</button>
+    </div>
+    <article aria-live="polite">
+      <div id="numbers">
+        <div>Estimated volume<strong id="left"></strong></div>
+        <div>CT volume<strong id="right"></strong></div>
+        <div>Difference<strong id="delta"></strong></div>
+      </div>
+      <p id="notes"></p>
+    </article>
+    <details>
+      <summary>How was this comparison made?</summary>
+      <p>
+        We used the American alligator’s skeletal envelopes and typical volume
+        ratios from six other crocodilians. MuSkeMo expanded the envelopes in
+        Blender. The smooth display joins them and bridges small wrist and digit
+        gaps. Select Segments to inspect the separate estimates. Bones shows the
+        source skeleton.
+      </p>
+      <p>
+        The gold surfaces are simplified CT-derived body segments. Both animals
+        share the same camera and scale. The archive supplied right limbs only,
+        so we mirrored them in both views. The tail bones needed a separate
+        scale and alignment. The CT animal keeps its original posture.
+      </p>
+      <p>
+        Values are sums of unsmoothed segment volumes, counting both limbs. They
+        describe estimated bulk, not the volume of the blended display or a
+        measure of overall shape accuracy. The thigh measurement is for one
+        limb. Only five donors supplied complete hand data.
+      </p>
+      <p>
+        Adapted from Macaulay et al. (2023),
+        <a href="https://datacat.liverpool.ac.uk/2164/"
+          >Liverpool DataCat 2164</a
+        >
+        and
+        <a href="https://doi.org/10.1038/s41467-023-37317-y"
+          >Nature Communications</a
+        >
+        under
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Simplified meshes, new estimates and colours.
+        <a href="comparison.png">Save the comparison image</a>.
+      </p>
+    </details>
+  </main>
+  <script id="stats" type="application/json">
+    STATS_HERE
+  </script>
+  <script src="viewer.js"></script>
+</html>
