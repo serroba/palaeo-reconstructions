@@ -6,6 +6,12 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Source licences that allow adaptation and redistribution with attribution at most.
+# CREDITS.md explains why ShareAlike, NonCommercial and NoDerivatives are excluded.
+SOURCE_LICENCES = {
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+    "https://creativecommons.org/licenses/by/4.0/",
+}
 
 
 def require(ok, message):
@@ -57,6 +63,11 @@ def check_claims(evidence):
     require(ids, "Missing evidence records")
 
 
+def check_licence(provenance):
+    require(provenance["licence"] in SOURCE_LICENCES,
+            f'Source licence not on the allow-list: {provenance["licence"]}')
+
+
 def check_model(doc, ref, provenance):
     asset = doc["asset"]
     require(asset["copyright"] == provenance["credit"], "Credit changed")
@@ -90,6 +101,7 @@ def verify(folder):
     evidence = json.loads((folder / "evidence.json").read_text())
     check_claims(evidence)
     origin, ref = meta["provenance"], meta["reference"]
+    check_licence(origin)
     checked(folder, origin["file"], origin["sha256"])
     model = checked(folder, ref["model"], ref["sha256"])
     require(len(model) <= ref["budget_bytes"], "Reference exceeds budget")

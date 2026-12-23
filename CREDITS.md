@@ -28,3 +28,5 @@ The attribution above applies to the animal and its derivatives. Research articl
 A model we have edited therefore carries two credits: the original artist's and ours. Our licence covers only what we added. It does not replace or relax the terms of the source.
 
 New source material must allow adaptation and redistribution. CC0 and CC BY sources fit this catalogue. Keep ShareAlike material as a separate asset, because anything built from it must take the same licence. Do not build on NonCommercial or NoDerivatives material. Record scans with other terms by specimen and link, without adding the files.
+
+CI enforces both halves. The [catalogue check](tools/catalogue.py) rejects a species whose source licence is not on its allow-list. [REUSE.toml](REUSE.toml) maps every file to a licence and copyright holder, and `reuse lint` fails when a file has none. `LICENSES/` holds the copies that tool reads.
