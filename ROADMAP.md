@@ -1,6 +1,8 @@
 # Roadmap · From one T. rex to a second species
 
-**First result we want** — On a phone, a reader can open the existing Hell Creek animal, compare two interpretations of its mouth at the same angle, see the evidence for the change and return to the same place and time.
+**Long-term goal** — Build a reusable workflow for reconstructing whole animals from evidence. T. rex is the first case study. The mouth gives us one way to test how well an interpretation can be revised and compared. See [existing tools, tested datasets and a proposed whole-body experiment](docs/animal-reconstruction-tools.md) before building anatomy software.
+
+**First result on the site** — On a phone, a reader can open the existing Hell Creek animal, compare two interpretations of its mouth at the same angle, see the evidence for the change and return to the same place and time.
 
 **Current state · 24 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The [first lip comparison](species/tyrannosaurus-rex/reviews/lips-v1/README.md) and the [v1 versus v2 motion study](species/tyrannosaurus-rex/reviews/lips-v2/README.md) are ready for visual review. The [v3 join study](species/tyrannosaurus-rex/reviews/lips-v3/README.md) led to an [integrated mouth in Blender](species/tyrannosaurus-rex/reviews/face-v4/README.md). The [reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md) reduces the visible upper band. The [lower jaw study](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower lip through the opening loop. Upper folds, gum contact and the cheek corner need further work. A production lip revision, anatomical bones, muscles and feather layers remain future work.
 
