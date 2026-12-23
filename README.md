@@ -14,7 +14,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 
 ![Head of the reference adult Tyrannosaurus rex](species/tyrannosaurus-rex/reference/tyrannosaurus.webp)
 
-Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-rex-reference/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted for the web and rendered as a head detail. [Asset provenance and changes](CREDITS.md). Project code and writing are under the [MIT licence](LICENSE).
+Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-rex-reference/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted for the web and rendered as a head detail. [Asset provenance and changes](CREDITS.md). Project code is under the [MIT licence](LICENSE). Our writing, evidence records and model changes are under [CC BY 4.0](LICENSE-CC-BY-4.0). [What each licence covers](CREDITS.md#licences).
 
 ## Run locally
 
