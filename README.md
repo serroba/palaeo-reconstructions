@@ -18,15 +18,19 @@ Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-
 
 ## Current experiment · Scaly lips
 
+**[Watch v1 and v2 in motion](species/tyrannosaurus-rex/reviews/lips-v2/index.html)** · [Motion notes and phone setup](species/tyrannosaurus-rex/reviews/lips-v2/README.md)
+
+Run `make lips-v2` to create `build/tyrannosaurus-rex/lips-v2.blend` with jaw-driven corrective shapes and an eight-second opening study.
+
 [Compare the current model and v1](species/tyrannosaurus-rex/reviews/lips-v1/index.html) · [Findings and matched renders](species/tyrannosaurus-rex/reviews/lips-v1/README.md)
 
 Open the comparison in a browser. It works from disk with the accompanying frames. To inspect the editable geometry, run `make lips` and open `build/tyrannosaurus-rex/lips-v1.blend`. The master and the HistEclipse model remain unchanged.
 
 ## Run locally
 
-Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and press Space to play the idle. The file includes the original textures, a deformation rig and baked animations. The anatomical skeleton, individual muscles and revised lips are planned.
+Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and press Space to play the idle. The file includes the original textures, a deformation rig and baked animations. The lip studies are separate. The anatomical skeleton and individual muscles are planned.
 
-The [first iteration](docs/first-iteration.md) is in the mouth study phase. The next step is to refine the joins and review motion. Use a branch for each revision and treat files in `build/` as disposable.
+The [first iteration](docs/first-iteration.md) is in the mouth study phase. The next step is to review the moving comparison on a physical phone and refine the cheek attachment. Use a branch for each revision and treat files in `build/` as disposable.
 
 From the repository root, use Python 3.10+ and Make. Blender tasks were tested with Blender 5.2.3, the version pinned in `.blender-version` and used by [the CI workflow](.github/workflows/ci.yml). No Python packages, network access or HistEclipse checkout are required.
 

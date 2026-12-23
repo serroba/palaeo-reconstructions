@@ -24,3 +24,7 @@ study: check
 .PHONY: lips
 lips: check
 	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/lip_study.py
+
+.PHONY: lips-v2
+lips-v2: check
+	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/lip_motion.py
