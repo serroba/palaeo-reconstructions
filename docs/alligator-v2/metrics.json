@@ -1,0 +1,186 @@
+{
+  "regions": {
+    "Sum": {
+      "ct": 4319618,
+      "v1": {
+        "mm3": 3833178,
+        "delta_pct": -11.26,
+        "dice_pct": 81.86,
+        "mean_mm": 6.779
+      },
+      "v2": {
+        "mm3": 4177874,
+        "delta_pct": -3.28,
+        "dice_pct": 85.22,
+        "mean_mm": 5.764
+      }
+    },
+    "Hind": {
+      "ct": 1610557,
+      "v1": {
+        "mm3": 1181356,
+        "delta_pct": -26.65,
+        "dice_pct": 65.13,
+        "mean_mm": 10.776
+      },
+      "v2": {
+        "mm3": 1526377,
+        "delta_pct": -5.23,
+        "dice_pct": 76.07,
+        "mean_mm": 8.518
+      }
+    },
+    "Pelvis": {
+      "ct": 292036,
+      "v1": {
+        "mm3": 252865,
+        "delta_pct": -13.41,
+        "dice_pct": 91.47,
+        "mean_mm": 3.954
+      },
+      "v2": {
+        "mm3": 274999,
+        "delta_pct": -5.83,
+        "dice_pct": 95.33,
+        "mean_mm": 2.575
+      }
+    },
+    "Thigh": {
+      "ct": 203119,
+      "v1": {
+        "mm3": 124997,
+        "delta_pct": -38.46,
+        "dice_pct": 69.8,
+        "mean_mm": 5.049
+      },
+      "v2": {
+        "mm3": 199535,
+        "delta_pct": -1.76,
+        "dice_pct": 84.71,
+        "mean_mm": 3.009
+      }
+    },
+    "Root": {
+      "ct": 734534,
+      "v1": {
+        "mm3": 515157,
+        "delta_pct": -29.87,
+        "dice_pct": 69.34,
+        "mean_mm": 8.396
+      },
+      "v2": {
+        "mm3": 703350,
+        "delta_pct": -4.25,
+        "dice_pct": 86.43,
+        "mean_mm": 4.144
+      }
+    },
+    "Tail": {
+      "ct": 282059,
+      "v1": {
+        "mm3": 212525,
+        "delta_pct": -24.65,
+        "dice_pct": 18.35,
+        "mean_mm": 21.968,
+        "centered_dice_pct": 75.04
+      },
+      "v2": {
+        "mm3": 277409,
+        "delta_pct": -1.65,
+        "dice_pct": 24.14,
+        "mean_mm": 21.316,
+        "centered_dice_pct": 86.1
+      }
+    }
+  },
+  "reference": {
+    "Neck0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999989
+    },
+    "RFDI-IV0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.988218
+    },
+    "RFDI-IV1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.997949
+    },
+    "RFDV0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.994969
+    },
+    "RFDV1": {
+      "open_rays": 1,
+      "grid_to_mesh_volume": 0.994969
+    },
+    "RFemur0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999244
+    },
+    "RFemur1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999498
+    },
+    "RForearm0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999943
+    },
+    "RForearm1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.000043
+    },
+    "RHumerus0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.000411
+    },
+    "RHumerus1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.001075
+    },
+    "RPalm0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.002957
+    },
+    "RPalm1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.001771
+    },
+    "RSole0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.000094
+    },
+    "RSole1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999881
+    },
+    "RTibFib0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999626
+    },
+    "RTibFib1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999244
+    },
+    "RToes0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.003372
+    },
+    "RToes1": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.005272
+    },
+    "Skull0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 0.999955
+    },
+    "Tail0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.000104
+    },
+    "Torso0": {
+      "open_rays": 0,
+      "grid_to_mesh_volume": 1.00014
+    }
+  }
+}
