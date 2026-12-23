@@ -1,0 +1,30 @@
+version = 1
+
+# Which licence covers each file. `reuse lint` fails in CI when a file has none,
+# so a new asset cannot be added without declaring its author and terms.
+# Later entries override earlier ones. CREDITS.md explains the scope in prose.
+
+[[annotations]]
+path = [
+  "tools/**", "tests/**", ".github/**", "Makefile", "REUSE.toml",
+  ".gitattributes", ".gitignore", ".blender-version",
+]
+SPDX-FileCopyrightText = "2026 Sebastian Machuca"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["*.md", "docs/**", "species/**/*.md", "species/**/*.json"]
+SPDX-FileCopyrightText = "2026 Sebastian Machuca"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Tyrannosaurus rex. Unchanged download.
+[[annotations]]
+path = "species/tyrannosaurus-rex/upstream/**"
+SPDX-FileCopyrightText = "AnimalAnimator.com"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Tyrannosaurus rex. Our adaptations of the download.
+[[annotations]]
+path = ["species/tyrannosaurus-rex/source/**", "species/tyrannosaurus-rex/reference/**"]
+SPDX-FileCopyrightText = ["AnimalAnimator.com", "2026 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"

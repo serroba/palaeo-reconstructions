@@ -23,6 +23,7 @@ env:
   # Update both together from https://download.blender.org/release/
   BLENDER_SHA256: 78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec
   RUFF_VERSION: 0.17.8
+  REUSE_VERSION: 6.3.0
 
 jobs:
   checks:
@@ -40,6 +41,13 @@ jobs:
           ruff check tools tests
       - name: Catalogue checks and unit tests
         run: make test PYTHON=python
+      - name: Every file declares a licence
+        run: |
+          python -m pip install --quiet "reuse[charset-normalizer]==$REUSE_VERSION"
+          reuse lint
+          # The root copies are what GitHub and readers see. Keep them identical.
+          cmp LICENSE LICENSES/MIT.txt
+          cmp LICENSE-CC-BY-4.0 LICENSES/CC-BY-4.0.txt
 
   blender:
     name: Headless Blender

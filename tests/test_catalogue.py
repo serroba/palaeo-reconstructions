@@ -34,6 +34,12 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             cat.check_claims(evidence)
 
+    def test_source_licence_allow_list(self):
+        cat.check_licence({"licence": "https://creativecommons.org/publicdomain/zero/1.0/"})
+        for blocked in ("by-sa", "by-nc", "by-nd"):
+            with self.assertRaisesRegex(ValueError, "allow-list"):
+                cat.check_licence({"licence": f"https://creativecommons.org/licenses/{blocked}/4.0/"})
+
     def test_corrupt_or_unexpected_bytes(self):
         with self.assertRaisesRegex(ValueError, "Truncated"):
             cat.read_glb(b"glTF")
