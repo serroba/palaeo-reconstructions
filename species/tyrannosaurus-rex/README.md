@@ -23,6 +23,12 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 | 03_Run | 1.2 | Reference only |
 | 04_Attack | 4 | Reference and jaw sampling only |
 
+## Review the proposed lips
+
+[Open the matched comparison](reviews/lips-v1/index.html) · [Review notes](reviews/lips-v1/README.md)
+
+Run `make lips` from the repository root. Open `build/tyrannosaurus-rex/lips-v1.blend` and toggle the **REX-03 | Scaly margins** collection in the Outliner. Step through frames 1–4 for proposed rest, original idle, parted jaws and gape. The two strips have their own UVs and editable retraction shape keys. Use Save As before editing, since rerunning the generator replaces the study.
+
 ## Inspect the jaw
 
 Run `make study` from the repository root. Open `build/tyrannosaurus-rex/study.blend`, then step through frames 1–3 with the arrow keys. The script fixes the rest of the rig in the idle pose and varies only the local rotation of `DEF-jaw`.

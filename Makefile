@@ -20,3 +20,7 @@ seed: check
 
 study: check
 	$(REX) study
+
+.PHONY: lips
+lips: check
+	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/lip_study.py
