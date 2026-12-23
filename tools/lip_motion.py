@@ -1,15 +1,15 @@
 """Generate the editable mouth study on the existing idle rig at 24 fps."""
 
 import sys
+from math import cos, degrees, pi, radians
 from pathlib import Path
-from math import radians, degrees, cos, pi
+
 import bpy
-from mathutils import Quaternion, Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blender_rex import load, require, frame_view, OUT
-from lip_study import add_margin, skin_material, contact_report
-
+from blender_rex import OUT, frame_view, load, require
+from lip_study import add_margin, contact_report, skin_material
 from rex_lips import CLOSURE
 
 VERSION = "v3" if "--v3" in sys.argv else "v2"
@@ -71,6 +71,7 @@ def opening(rig):
 def check_chin(rig):
     """Re-sample the v3 jaw sections after reopening, at the reference rest frame."""
     from math import sin
+
     from mathutils.bvhtree import BVHTree
     from rex_v3 import CHIN
 

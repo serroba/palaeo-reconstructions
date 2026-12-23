@@ -1,13 +1,14 @@
 """Report candidate crossings for the integrated mesh. Use triangles as inspection hints."""
 
-from pathlib import Path
-import sys
 import json
+import sys
+from pathlib import Path
+
 import bpy
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from face_studio import STUDY, SURFACE, OUT
+from face_studio import OUT, STUDY, SURFACE
 
 
 def measure(obj):

@@ -1,14 +1,15 @@
 """Estimate from skeletal hulls alone. Run with Blender and MuSkeMo enabled."""
 
-import bpy
-import bmesh
 import csv
 import hashlib
-import json
 import io
+import json
 import zipfile
-import numpy as np
 from pathlib import Path
+
+import bmesh
+import bpy
+import numpy as np
 from MuSkeMo import bl_info
 
 root = Path.cwd()
@@ -147,9 +148,9 @@ for fn in sorted(archive.namelist()):
     bm.free()
     ob = bpy.data.objects.new(label, me)
     col.objects.link(ob)
-    parts[label] = dict(
-        part=part, region=name, frame=A.tolist(), offset=c.tolist(), hull_mm3=vol
-    )
+    parts[label] = {
+        "part": part, "region": name, "frame": A.tolist(), "offset": c.tolist(), "hull_mm3": vol
+    }
 assert len(parts) == 44
 tv = tail_volume()
 print("Whole tail volume", tv)
@@ -180,8 +181,8 @@ for label, info in parts.items():
         label,
         vol,
     )
-data = dict(
-    donors=sorted(donors), version=bl_info["version"], factors=factors, parts=parts
-)
+data = {
+    "donors": sorted(donors), "version": bl_info["version"], "factors": factors, "parts": parts
+}
 Path("prediction.json").write_text(json.dumps(data, sort_keys=True))
 print("MuSkeMo verified", len(parts), "segments")

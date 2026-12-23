@@ -1,7 +1,7 @@
 """REX-03. Build an editable pair of scaly margins in head-local coordinates."""
 
-from math import sin, cos, pi, exp
 from bisect import bisect_right
+from math import cos, exp, pi, sin
 
 # Station, upper root radius, root height, seam radius and height, lower root
 # radius and height. Measurements are in thousandths of a model unit.
@@ -225,7 +225,7 @@ def margin(upper, opened=0):
                 a, b, c, d = n - rows - 2, n - 1, n, n - rows - 1
                 faces = [[a, b, c], [a, c, d]]
                 triangles.extend(faces if upper else [face[::-1] for face in faces])
-    return dict(points=points, uv=uv, tint=tint, triangles=triangles)
+    return {"points": points, "uv": uv, "tint": tint, "triangles": triangles}
 
 
 if __name__ == "__main__":

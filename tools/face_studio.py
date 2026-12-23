@@ -1,18 +1,20 @@
 """Integrated mouth experiment for the adult Blender rig."""
 
-from pathlib import Path
+import itertools
 import sys
 from heapq import heappop, heappush
-from math import atan2, radians, degrees, hypot, sin, cos, pi
-import bpy
+from math import atan2, cos, degrees, hypot, pi, radians, sin
+from pathlib import Path
+
 import bmesh
-from mathutils import Vector, Matrix
+import bpy
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blender_rex import load, require, OUT
+from blender_rex import OUT, load, require
 from lip_motion import opening
-from rex_lips import curve, CLOSURE, triwave
+from rex_lips import CLOSURE, curve, triwave
 from rex_v2 import smooth
 from rex_v3 import margin
 
@@ -173,7 +175,7 @@ def insert(bm, path, points, space, upper, material):
         v[tag] = 0
     for i, v in enumerate(path, 1):
         v[tag] = i
-    edges = [bm.edges.get((v, w)) for v, w in zip(path, path[1:])]
+    edges = [bm.edges.get((v, w)) for v, w in itertools.pairwise(path)]
     orig = [points[v] for v in path]
     bmesh.ops.split_edges(bm, edges=edges)
     lines = [[None] * len(path) for _ in range(2)]
@@ -211,7 +213,7 @@ def insert(bm, path, points, space, upper, material):
     stations = blur(blur([section(p)[0] for p in orig]))
     roots = blur(blur(orig))
     lengths = [0.0]
-    for a, b in zip(roots, roots[1:]):
+    for a, b in itertools.pairwise(roots):
         lengths.append(lengths[-1] + (b - a).length)
 
     # Pick a turning vertex at each repeat, never in the middle of a face.
@@ -226,7 +228,7 @@ def insert(bm, path, points, space, upper, material):
             )
         breaks.append(len(lengths) - 1)
         values = [0.0]
-        for segment, (a, b) in enumerate(zip(breaks, breaks[1:])):
+        for segment, (a, b) in enumerate(itertools.pairwise(breaks)):
             for k in range(a + 1, b + 1):
                 values.append(
                     triwave(

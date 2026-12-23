@@ -1,15 +1,15 @@
 """Generate REX-03 on a copy of the master and check the poses."""
 
 import sys
-from pathlib import Path
 from math import radians
+from pathlib import Path
 
 import bpy
-from mathutils import Matrix, Vector, Quaternion
+from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rex_lips import CLOSURE, margin
 from blender_rex import OUT, frame_view, load, require
+from rex_lips import CLOSURE, margin
 
 STUDY = OUT / "lips-v1.blend"
 LABEL = "REX-03 | Scaly margins"
@@ -109,8 +109,9 @@ def add_margin(upper, rig, collection, material, *, data=None, wide=None, flex=N
 
 def contact_report(rig, label):
     """Count intersections on highly weighted portions of the original head only."""
-    from mathutils.bvhtree import BVHTree
     from collections import Counter
+
+    from mathutils.bvhtree import BVHTree
 
     deps = bpy.context.evaluated_depsgraph_get()
     obj = bpy.data.objects["Tirannosaurus_Rex_v3"].evaluated_get(deps)

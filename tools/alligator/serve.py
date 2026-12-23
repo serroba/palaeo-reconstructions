@@ -1,9 +1,9 @@
 """Four hour review of the four comparison files on a private IPv4 address."""
 
-import sys
 import ipaddress
-from pathlib import Path
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from socketserver import TCPServer
 from threading import Timer
 

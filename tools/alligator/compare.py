@@ -1,23 +1,24 @@
 """Build mesh data for Blender, a lightweight viewer and a segment audit."""
 
-from pathlib import Path
+import hashlib
 import io
 import json
 import zipfile
-import hashlib
+from pathlib import Path
+
 import numpy as np
 import trimesh as tm
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import ConvexHull
-from skimage.measure import marching_cubes
 from skimage.draw import polygon
+from skimage.measure import marching_cubes
 
 a = zipfile.ZipFile("Alligator.zip")
 data = json.loads(Path("prediction.json").read_text())
 out = Path("assets")
 out.mkdir(exist_ok=True)
 manifest = []
-report = {r: dict(hull=0.0, estimate=0.0, ct=0.0) for r in data["factors"]}
+report = {r: {"hull": 0.0, "estimate": 0.0, "ct": 0.0} for r in data["factors"]}
 
 
 # World coordinates in millimetres, snout left and right limb nearest.
@@ -162,14 +163,14 @@ for r, x in report.items():
     print(r, *(round(y, 2) for y in x.values()))
 Path("metrics.json").write_text(
     json.dumps(
-        dict(
-            donors=data["donors"],
-            factors=data["factors"],
-            regions=report,
-            prediction_sha256=hashlib.sha256(
+        {
+            "donors": data["donors"],
+            "factors": data["factors"],
+            "regions": report,
+            "prediction_sha256": hashlib.sha256(
                 Path("prediction.json").read_bytes()
             ).hexdigest(),
-        ),
+        },
         indent=2,
     )
     + "\n"

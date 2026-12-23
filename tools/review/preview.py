@@ -1,11 +1,11 @@
 """Serve only the motion study and its movies on the selected local IPv4 interface."""
 
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import ipaddress
 import re
 import sys
-from socketserver import TCPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 from threading import Timer
 
 ROOT = Path(__file__).resolve().parents[2] / "species/tyrannosaurus-rex/reviews"
