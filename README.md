@@ -18,6 +18,8 @@ Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-
 
 ## Current experiment · Scaly lips
 
+**[V6 · Lower jaw comparison and full-loop checks](species/tyrannosaurus-rex/reviews/face-v6/README.md)**
+
 **[V5 · Compare the original, v4 and reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md)**
 
 **[V4 · Original and integrated face in motion](species/tyrannosaurus-rex/reviews/face-v4/comparison.mp4)** · [Blender controls, matched stills and current issues](species/tyrannosaurus-rex/reviews/face-v4/README.md)

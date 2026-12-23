@@ -47,3 +47,7 @@ face-motion: check
 
 face-contacts: face-studio
 	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/face_contacts.py
+
+.PHONY: face-sweep
+face-sweep: face-studio
+	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/face_contacts.py -- --sweep
