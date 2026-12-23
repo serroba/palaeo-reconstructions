@@ -22,7 +22,7 @@ Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and pres
 
 The first task is [REX-01](docs/first-iteration.md). Inspect the jaw in three matched poses before changing its shape. Use a branch for each revision and treat files in `build/` as disposable.
 
-From the repository root, use Python 3.10+ and Make. Blender tasks were tested with Blender 5.2.3. No Python packages, network access or HistEclipse checkout are required.
+From the repository root, use Python 3.10+ and Make. Blender tasks were tested with Blender 5.2.3, the version pinned in `.blender-version` and used by [the CI workflow](.github/workflows/ci.yml). No Python packages, network access or HistEclipse checkout are required.
 
 | Command | Result |
 | --- | --- |
