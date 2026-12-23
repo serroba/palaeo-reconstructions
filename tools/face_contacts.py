@@ -64,6 +64,79 @@ def measure(obj):
     return report
 
 
+INSPECTION = OUT / "face-contacts.blend"
+PALETTE = {
+    "upper / head": (1.0, 0.34, 0.025, 1.0),
+    "lower / head": (1.0, 0.34, 0.025, 1.0),
+    "upper / lower": (0.0, 0.7, 1.0, 1.0),
+    "upper / upper": (1.0, 0.025, 0.21, 1.0),
+    "lower / lower": (1.0, 0.025, 0.21, 1.0),
+}
+
+
+def inspection_copy(obj, records):
+    """Keep static face maps on a separate copy, leaving the studio materials intact."""
+    scene = bpy.context.scene
+    mesh = obj.data
+    scene.frame_set(92)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    attrs = mesh.color_attributes
+    for frame in (67, 92, 151):
+        # Draw self-crossings last, even if a fold also contacts the original mesh.
+        paint = {}
+        for label, color in PALETTE.items():
+            for pair in records[frame][label]:
+                for index in pair:
+                    paint[index] = color
+        attr = attrs.new(name=f"Contacts {frame}", type="BYTE_COLOR", domain="CORNER")
+        for poly in mesh.polygons:
+            color = paint.get(poly.index, (0.27, 0.32, 0.36, 1))
+            for loop in poly.loop_indices:
+                attr.data[loop].color = color
+    attrs.active_color = attrs["Contacts 92"]
+    for area in bpy.context.screen.areas:
+        if area.type == "VIEW_3D":
+            shading = area.spaces.active.shading
+            shading.type = "SOLID"
+            shading.light = "STUDIO"
+            shading.color_type = "VERTEX"
+            shading.show_cavity = True
+        if area.type == "PROPERTIES":
+            area.spaces.active.context = "DATA"
+    note = bpy.data.texts.new("CONTACTS | Pose maps")
+    note.write("""Contact candidates on 02 | Integrated face
+Orange = new tissue with existing head, blue = upper with lower, red = self-crossing.
+These are static maps for specific poses. Scrubbing does not update a map.
+Set the frame and choose the matching Contacts layer in Mesh Data > Color Attributes.
+Use Solid shading with Color set to Attribute. Orbit below and inside the jaw.
+F12 uses the standard skin. The maps only apply to this build, before manual changes.
+""")
+    bpy.ops.wm.save_as_mainfile(filepath=str(INSPECTION), compress=True)
+    bpy.ops.wm.open_mainfile(filepath=str(INSPECTION), use_scripts=False)
+    obj = bpy.context.active_object
+    attrs = obj.data.color_attributes
+    if obj.name != SURFACE or attrs.active_color.name != "Contacts 92":
+        raise ValueError("Missing contact view")
+    for frame in (67, 92, 151):
+        data = attrs[f"Contacts {frame}"].data
+        marked = {
+            p.index
+            for p in obj.data.polygons
+            if max(data[p.loop_start].color[:3]) > 0.8
+        }
+        expected = {
+            index
+            for pairs in records[frame].values()
+            for pair in pairs
+            for index in pair
+        }
+        if not marked or marked != expected:
+            raise ValueError(f"Invalid contact map at frame {frame}")
+        print("Verified contact map", frame, len(marked), "polygons")
+
+
 def main():
     bpy.ops.wm.open_mainfile(filepath=str(STUDY), use_scripts=False)
     obj = bpy.data.objects[SURFACE]
@@ -77,6 +150,7 @@ def main():
             {label: len(pairs) for label, pairs in records[frame].items()},
         )
     (OUT / "face-contacts.json").write_text(json.dumps(records, indent=1) + "\n")
+    inspection_copy(obj, records)
 
 
 if __name__ == "__main__":
