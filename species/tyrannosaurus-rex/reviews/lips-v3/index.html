@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0b151a" />
+  <title>T. rex in motion · Palaeo Reconstructions</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div>
+        <small>PALÆO &nbsp; / &nbsp; MOTION STUDY &nbsp; 03</small>
+        <h1>Tyrannosaurus rex</h1>
+      </div>
+      <button id="layout" type="button">Side by side</button>
+    </header>
+    <nav aria-label="Choose a version to compare with v3">
+      <button value="0" aria-pressed="false">Original</button>
+      <button value="1" aria-pressed="false">v1</button>
+      <button value="2" aria-pressed="true">v2</button>
+      <span>vs v3</span>
+      <button id="detail" aria-pressed="false">Zoom</button>
+    </nav>
+    <section aria-label="Matched lip studies" class="pair">
+      <figure>
+        <canvas
+          width="800"
+          height="544"
+          role="img"
+          aria-label="v2 lip study"
+        ></canvas>
+        <figcaption>v2</figcaption>
+      </figure>
+      <figure>
+        <canvas
+          width="800"
+          height="544"
+          role="img"
+          aria-label="v3 fitted chin and blended edges"
+        ></canvas>
+        <figcaption>v3</figcaption>
+      </figure>
+      <video
+        src="open.mp4"
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+    </section>
+    <div class="controls">
+      <button id="play">Play</button>
+      <input
+        type="range"
+        id="time"
+        min="0"
+        max="191"
+        step="1"
+        value="0"
+        aria-label="Frame"
+      />
+      <output>0.0 s</output>
+      <button id="speed" aria-label="Half speed" aria-pressed="false">
+        ½×
+      </button>
+    </div>
+    <div class="poses" aria-label="Jump to a pose">
+      <button data-frame="67">Parting</button>
+      <button data-frame="92">Open jaw</button>
+      <button data-frame="151">At rest</button>
+    </div>
+    <p id="note" aria-live="polite">
+      Look along the underside of the chin as the jaw opens. Switch versions to
+      compare the same frame.
+    </p>
+    <footer>
+      Adapted from
+      <a href="https://animalanimator.com/free-3d-animated-t-rex-reference/"
+        >AnimalAnimator.com</a
+      >
+      · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+      ><br />Experimental lip shapes and motion ·
+      <a id="original" href="open.mp4">View all four together</a>
+    </footer>
+  </main>
+  <script src="viewer.js"></script>
+</html>

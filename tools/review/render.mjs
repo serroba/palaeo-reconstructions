@@ -11,11 +11,12 @@ const three = resolve(
   dirname(createRequire(import.meta.url).resolve("three")),
   "..",
 );
-const motion = process.argv.includes("--motion");
+const blend = process.argv.includes("--v3");
+const motion = blend || process.argv.includes("--motion");
 const output = join(
   root,
   "build/tyrannosaurus-rex",
-  motion ? "motion" : "frames",
+  blend ? "motion-v3" : motion ? "motion" : "frames",
 );
 await mkdir(output, { recursive: true });
 const patch = execFileSync(
@@ -28,6 +29,13 @@ const v2 =
   execFileSync(
     process.env.PYTHON || "python3",
     [join(root, "tools/rex_v2.py")],
+    { maxBuffer: 16 * 1024 * 1024 },
+  );
+const v3 =
+  blend &&
+  execFileSync(
+    process.env.PYTHON || "python3",
+    [join(root, "tools/rex_v3.py")],
     { maxBuffer: 16 * 1024 * 1024 },
   );
 const origin = "http://study.test";
@@ -43,6 +51,8 @@ try {
     const url = new URL(route.request().url());
     const path = url.pathname;
     if (url.origin !== origin) return route.abort();
+    if (blend && path === "/v3.json")
+      return route.fulfill({ contentType: "application/json", body: v3 });
     if (path === "/")
       return route.fulfill({ contentType: "text/html", body: html });
     if (motion && path === "/next.json")
@@ -68,7 +78,7 @@ try {
       });
     return route.abort();
   });
-  await page.goto(origin + (motion ? "/?motion" : "/"));
+  await page.goto(origin + (blend ? "/?history" : motion ? "/?motion" : "/"));
   await page.waitForFunction(() => window.ready);
   if (motion) await renderMotion(page);
   else
@@ -105,14 +115,16 @@ try {
 async function renderMotion(page) {
   const { writeFile } = await import("node:fs/promises");
   const fps = 24;
-  for (const [name, seconds] of Object.entries({ open: 8, walk: 3, idle: 8 })) {
+  for (const [name, seconds] of Object.entries(
+    blend ? { open: 8 } : { open: 8, walk: 3, idle: 8 },
+  )) {
     const dir = join(output, name);
     await mkdir(dir, { recursive: true });
     let start;
     for (let index = 0; index <= seconds * fps; index++) {
       const frame = await page.evaluate(
         (args) => window.motion(...args),
-        [name, index / fps, 896, 608],
+        blend ? [name, index / fps, 800, 544] : [name, index / fps, 896, 608],
       );
       const bytes = Buffer.from(frame.split(",")[1], "base64");
       if (index === 0) start = bytes;

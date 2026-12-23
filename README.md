@@ -18,6 +18,10 @@ Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-
 
 ## Current experiment · Scaly lips
 
+**[Compare the original and three lip studies](species/tyrannosaurus-rex/reviews/lips-v3/index.html?frame=92)** · [V3 notes and phone setup](species/tyrannosaurus-rex/reviews/lips-v3/README.md)
+
+Run `make lips-v3` to rebuild the editable chin and snout study. Select Open jaw in the viewer to compare each version at the same point in the motion.
+
 **[Watch v1 and v2 in motion](species/tyrannosaurus-rex/reviews/lips-v2/index.html)** · [Motion notes and phone setup](species/tyrannosaurus-rex/reviews/lips-v2/README.md)
 
 Run `make lips-v2` to create `build/tyrannosaurus-rex/lips-v2.blend` with jaw-driven corrective shapes and an eight-second opening study.
