@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1519" />
+    <link rel="icon" href="cover.webp" />
+    <title>T. rex · The mouth in motion</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="viewer.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>Hell Creek &nbsp; / &nbsp; Late Cretaceous</small>
+          <h1>Tyrannosaurus rex</h1>
+        </div>
+        <button
+          id="mode"
+          aria-pressed="false"
+          aria-controls="stage"
+          title="Drag a divider across the same pose"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v20M8 8l-4 4 4 4m8-8 4 4-4 4" />
+          </svg>
+          Wipe
+        </button>
+      </header>
+      <nav aria-label="Compare with V6">
+        <button value="0" aria-pressed="true">Original</button>
+        <button value="2" aria-pressed="false">V4</button>
+        <button value="3" aria-pressed="false">V5</button>
+        <span>vs V6</span>
+        <button id="zoom" aria-pressed="false" aria-controls="stage">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6M7 10h6M10 7v6" /></svg
+          >Zoom
+        </button>
+      </nav>
+      <section id="stage" aria-label="Two views of the same jaw motion">
+        <figure>
+          <canvas
+            width="720"
+            height="480"
+            aria-label="Original adult with exposed teeth"
+            role="img"
+          ></canvas>
+          <figcaption>Original</figcaption>
+        </figure>
+        <figure>
+          <canvas
+            width="720"
+            height="480"
+            aria-label="V6 with a reshaped chin and covered teeth at rest"
+            role="img"
+          ></canvas>
+          <figcaption>V6</figcaption>
+        </figure>
+        <div id="wipe" hidden>
+          <i aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <path d="M8 8l-4 4 4 4m8-8 4 4-4 4" /></svg
+          ></i>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            id="divider"
+            aria-label="Reveal more of the earlier version"
+          />
+        </div>
+      </section>
+      <div class="timeline">
+        <button id="play" aria-label="Play">
+          <svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" /></svg>
+        </button>
+        <input
+          type="range"
+          min="0"
+          max="191"
+          step="1"
+          value="0"
+          id="frame"
+          aria-label="Animation frame"
+        />
+        <output for="frame">0 / 191</output>
+        <button id="rate" aria-label="Half speed" aria-pressed="false">
+          ½×
+        </button>
+      </div>
+      <div class="poses" role="group" aria-label="Pause on a pose">
+        <button data-frame="67">Parting</button>
+        <button data-frame="92">Open jaw</button>
+        <button data-frame="151">Closing</button>
+      </div>
+      <p id="caption" aria-live="polite">
+        Watch how the teeth disappear as the jaws close. The rear corner still
+        leaves a small gap.
+      </p>
+      <details>
+        <summary>What changed in the model?</summary>
+        <p>
+          This adult is an artistic reconstruction. The original exposes the
+          teeth. V4 joins new lip geometry to the face. V5 carries the snout
+          scales down over the edge. V6 also reshapes the chin and the inside of
+          the lower lip.
+        </p>
+        <p>
+          All four share the same camera, lights and motion. The shape and
+          movement of the soft tissue are uncertain. Look for the crease under
+          the chin, the gap near the cheek and the stretching of scales as the
+          jaw opens.
+        </p>
+        <p>
+          For the evidence behind covered teeth, see
+          <a href="https://doi.org/10.1126/science.abo7877"
+            >Cullen et al. (2023)</a
+          >.
+        </p>
+      </details>
+      <footer>
+        <a href="comparison.mp4">Original and V6 · MP4</a>
+        <div>
+          Adapted from
+          <a href="https://animalanimator.com/free-3d-animated-t-rex-reference/"
+            >AnimalAnimator.com</a
+          >
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+          ><br />Modified geometry, motion, shading and lighting.
+        </div>
+      </footer>
+      <video muted playsinline loop preload="auto" aria-hidden="true"></video>
+      <noscript
+        ><a href="comparison.mp4"
+          >Watch the eight-second comparison</a
+        ></noscript
+      >
+    </main>
+  </body>
+</html>
