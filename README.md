@@ -7,6 +7,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | I want to… | Start here |
 | --- | --- |
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
+| Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Understand the project and priorities | [Roadmap](ROADMAP.md) · [Open issues and dependencies](ISSUES.md) |
 | Open the animal and examine the jaw | [T. rex guide](species/tyrannosaurus-rex/README.md) · [First iteration](docs/first-iteration.md) |
 | Change a model or add a species | [Contributor workflow](CONTRIBUTING.md) · [Credits and provenance](CREDITS.md) |
