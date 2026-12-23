@@ -11,6 +11,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
 | Watch V3 and V4 together | [Alligator muscle wrapping, deformation and phone comparison](docs/alligator-v4/README.md) |
+| Compare V4 and V5 in motion | [Alligator hip motion, muscle sections and phone viewer](docs/alligator-v5/README.md) |
 | Understand the project and priorities | [Roadmap](ROADMAP.md) · [Open issues and dependencies](ISSUES.md) |
 | Open the animal and examine the jaw | [T. rex guide](species/tyrannosaurus-rex/README.md) · [First iteration](docs/first-iteration.md) |
 | Change a model or add a species | [Contributor workflow](CONTRIBUTING.md) · [Credits and provenance](CREDITS.md) |
