@@ -1,0 +1,22 @@
+# Continue from the alligator V5 study
+
+## Prompt to share
+
+> Continue the whole-animal reconstruction work in [serroba/palaeo-reconstructions](https://github.com/serroba/palaeo-reconstructions). Start from current `origin/main` containing alligator V5 (`5d8a838`). Verify your branch, HEAD and worktrees before editing. Read `AGENTS.md`, `ROADMAP.md`, `docs/handoffs/alligator-v5.md` and `docs/alligator-v5/README.md`. The aim is an editable, evidence-based workflow that can transfer from a living animal with CT data to T. rex and other species. Keep earlier interpretations available. Leave HistEclipse untouched.
+>
+> First reproduce the V5 measurements. Then investigate whether a measured alligator hip trajectory can replace the assumed sweep and glide. Look for accessible primary data with clear reuse terms. Check coordinate frames, scale, motion phase, specimen differences and the mirrored left socket offset before fitting. If suitable data are unavailable, document the gap and run a clearly labelled sensitivity test on the existing assumptions. Never present a synthetic motion as measured.
+>
+> Work in a new branch and separate output folder. Preserve V5 as the control. Share a synchronized phone comparison of V5 and the new experiment, plus the evidence, quantitative checks, limitations and next decision. Keep new work local until I request publication.
+
+## What exists
+
+- [V1](../alligator/README.md) compares a MuSkeMo estimate with the segmented CT body. [V2](../alligator-v2/README.md) adds regional muscle estimates. [V3](../alligator-v3/README.md) articulates the tail and maps attachments. [V4](../alligator-v4/README.md) wraps four muscle bellies. [V5](../alligator-v5/README.md) animates both femurs and shows sections in motion. [Watch V4 and V5](../alligator-v5/side-by-side.mp4).
+- The CT body provides an external reference. Muscle shapes and paths remain hypotheses. V5 holds the pelvis fixed, uses a ±22° sweep, 2–8° adduction, ±1 mm glide and a 3.6 mm lateral correction on the mirrored left femur. Its muscles are baked shape keys. Editing bones alone will break registration. Rebuild from [hip.py](../../tools/alligator_v5/hip.py).
+- T. rex has a separate [V6 face study](../../species/tyrannosaurus-rex/reviews/face-v6/README.md). Its animation rig is artistic. Preserve the exposed-teeth original, all lip studies, upstream files and adult master. See [existing reconstruction tools](../animal-reconstruction-tools.md) before adding software.
+
+## Resume and verify
+
+1. On the original Mac, inspect `$HOME/projects/palaeo-alligator` for the ignored `build/alligator*` folders. Fetch origin and verify `git merge-base --is-ancestor 5d8a838 origin/main`. Start a new branch from the verified base in a clean checkout. Preserve cached inputs and manual edits. A fresh clone needs the [V1 dependencies and archives](../alligator/README.md#reproduce-from-a-fresh-worktree) and the successive rebuilds through [V5](../alligator-v5/README.md#rebuild-and-handoff). GitHub contains the review media, measurements and scripts. Generated alligator Blender files and interactive HTML stay in local builds.
+2. Check the [V5 deformation data](../alligator-v5/deformation.json). Right brevis at frames 1 and 41 goes from 46.9 to 37.1 mm and 136.7 to 186.4 mm². This is a 36% area increase across V5 poses and +17.4% compared with V4 at frame 41. [The audit](../alligator-v5/motion.json) covers 81 frames and 14 attachment links. The loop has no belly–bone, belly–belly, femur–torso or non-tip connector–bone triangle intersections in V5. This alone cannot validate anatomy.
+3. Run `ruff check tools tests` and `make test blender-check seed study` with the pinned Blender. These CI checks cover the catalogue and T. rex. Independently rebuild and reopen the new alligator scene, check attachments, volume drift and crossings through the loop, and compare the same anatomical sections at matched motion phases. Document any new overlaps or trade-offs.
+4. Match the tail, lighting, camera and timeline. Give the phone viewer landscape and portrait layouts, shared scrub, replay and reset. Check the offline viewer and both video orientations. Distinguish browser emulation from physical phone results. Record source rights and uncertainty, exact commands, base and result commits, and review links using the [handoff guide](../parallel-work.md#handoff-to-the-next-agent). Check adjacent thigh muscles and skin clearance before interpreting an outer bulge.

@@ -1,6 +1,6 @@
 # Working across agents
 
-Use the [issue list](../ISSUES.md) for scope, the [roadmap](../ROADMAP.md) for intent and the [contributor guide](../CONTRIBUTING.md) for evidence and tests. The reconstruction checkout is separate from HistEclipse. This project is local to the Mac. An agent in a different checkout needs the same starting revision and access to the relevant files.
+Use the [issue list](../ISSUES.md) for scope, the [roadmap](../ROADMAP.md) for intent and the [contributor guide](../CONTRIBUTING.md) for evidence and tests. The reconstruction checkout is separate from HistEclipse. Generated studies in `build/` are local to each checkout. An agent in a different checkout needs the same starting revision and access to the relevant files.
 
 ## Give a new agent a starting point
 
@@ -8,19 +8,20 @@ Copy this prompt and substitute the assigned ID.
 
 > Work on REX-08 in `$HOME/projects/palaeo-reconstructions` on the Mac, or in the dedicated worktree assigned to you. Read AGENTS.md, ROADMAP.md and ISSUES.md first. Confirm the base commit and active worktrees. Follow the issue’s completion criteria and linked evidence. Keep the original and previous reviews intact. Work locally on this issue only. Record results, limitations, files and the next decision in a handoff. Do not publish or change HistEclipse.
 
-If agents have independent clones, local branch names cannot prevent duplicate work. Give each agent a different ID and the same base hash. Have them report any missing inputs. Keep project files local under the current sharing preference.
+If agents have independent clones, local branch names cannot prevent duplicate work. Give each agent a different ID and the same base hash. Have them report any missing inputs. Share the repository revision and document local inputs separately.
 
 ## Split work without overwriting it
 
-1. Choose one agent to integrate results. Start from the agreed local integration branch, currently `rex/face-studio`. Record the exact base hash. Check `git status --short --branch` and `git worktree list`. Uncommitted changes and ignored generated studies do not follow a branch into another worktree.
+1. Choose one agent to integrate results. Start from the agreed integration branch, normally `origin/main`. Record the exact base hash. Check `git status --short --branch` and `git worktree list`. Uncommitted changes and ignored generated studies do not follow a branch into another worktree.
 2. Assign one issue per worker. On the same Mac a shared local branch named `work/REX-08` records the assignment. If it already exists, check the handoff or coordinate with its owner. Never force-replace a branch or assume an old checkout is disposable.
 3. In the reconstruction checkout, a worker starting REX-08 can use the following commands. Substitute the assigned ID in both names. Skip creation if already given a dedicated worktree.
 
 ```sh
 git worktree list
 git branch --list 'work/*'
-git rev-parse rex/face-studio
-git worktree add -b work/REX-08 ../palaeo-REX-08 rex/face-studio
+git fetch origin main
+git rev-parse origin/main
+git worktree add -b work/REX-08 ../palaeo-REX-08 origin/main
 cd ../palaeo-REX-08
 git status --short --branch
 git rev-parse HEAD
