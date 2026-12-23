@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Weekly, so a broken download, runner image or cache shows up without a push.
+    - cron: "17 5 * * 1"
 
 # A .blend from a contributor can carry code. Keep the token read-only.
 permissions:
@@ -12,7 +15,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Replace superseded pull request runs. Let every run on main finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Checksum of blender-<version>-linux-x64.tar.xz for the version in .blender-version.
@@ -59,9 +63,22 @@ jobs:
           VERSION: ${{ steps.pin.outputs.version }}
         run: |
           file="blender-$VERSION-linux-x64.tar.xz"
-          curl --fail --silent --show-error --location --retry 3 \
-            --output "$RUNNER_TEMP/$file" \
-            "https://download.blender.org/release/Blender${VERSION%.*}/$file"
+          # download.blender.org sometimes refuses hosted runners. The checksum below
+          # makes a copy from an official mirror equally trustworthy.
+          for base in \
+            https://download.blender.org \
+            https://mirrors.ocf.berkeley.edu/blender \
+            https://mirror.clarkson.edu/blender \
+            https://ftp.nluug.nl/pub/graphics/blender
+          do
+            if curl --fail --silent --show-error --location --retry 2 \
+              --output "$RUNNER_TEMP/$file" \
+              "$base/release/Blender${VERSION%.*}/$file"
+            then
+              echo "Downloaded from $base"
+              break
+            fi
+          done
           echo "$BLENDER_SHA256  $RUNNER_TEMP/$file" | sha256sum --check
           mkdir -p ~/blender
           tar -xJf "$RUNNER_TEMP/$file" -C ~/blender --strip-components=1
