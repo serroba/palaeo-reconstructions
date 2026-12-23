@@ -1,11 +1,13 @@
 """Second scaly margin study. Keep the v1 reference generator reproducible."""
 
-from math import sin, cos, pi, exp, radians
+from math import cos, exp, pi, radians, sin
 
 if __package__:
-    from .rex_lips import margin as original, triwave, curve
+    from .rex_lips import curve, triwave
+    from .rex_lips import margin as original
 else:
-    from rex_lips import margin as original, triwave, curve
+    from rex_lips import curve, triwave
+    from rex_lips import margin as original
 
 
 def smooth(f):

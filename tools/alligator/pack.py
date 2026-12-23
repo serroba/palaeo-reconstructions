@@ -1,13 +1,14 @@
 import base64
-from pathlib import Path
-import struct
-import json
 import gzip
-import shutil
+import json
 import os
+import shutil
+import struct
 import subprocess
-import trimesh as tm
+from pathlib import Path
+
 import numpy as np
+import trimesh as tm
 
 here = Path(__file__).resolve().parent
 site = Path("phone")

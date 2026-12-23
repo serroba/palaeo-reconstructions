@@ -1,9 +1,10 @@
 """Editable side-by-side study and a fixed-scale orthographic comparison plate."""
 
-from pathlib import Path
 import json
-import bpy
 import math
+from pathlib import Path
+
+import bpy
 import numpy as np
 from mathutils import Vector
 

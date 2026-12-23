@@ -1,14 +1,15 @@
 """Render a saved face study and pack it with three matched views for phone review."""
 
+import sys
 from math import cos, pi
 from pathlib import Path
 from subprocess import run
-import sys
+
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from face_studio import OUT, CONTROL, update_control
 from blender_rex import SPECIES
+from face_studio import CONTROL, OUT, update_control
 
 directory = OUT / "face-motion"
 

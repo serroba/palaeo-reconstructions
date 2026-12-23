@@ -34,7 +34,7 @@ class MarginTests(unittest.TestCase):
             tip = [i for i, p in enumerate(rest) if p[1] > 155]
             self.assertTrue(tip)
 
-            def edge(points):
+            def edge(points, tip=tip, upper=upper):
                 values = (points[i][2] for i in tip)
                 return min(values) if upper else max(values)
 

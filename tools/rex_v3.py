@@ -3,11 +3,13 @@
 import math
 
 if __package__:
-    from .rex_v2 import margin as previous, smooth
     from .rex_lips import curve, triwave
+    from .rex_v2 import margin as previous
+    from .rex_v2 import smooth
 else:
-    from rex_v2 import margin as previous, smooth
     from rex_lips import curve, triwave
+    from rex_v2 import margin as previous
+    from rex_v2 import smooth
 
 # Station, negative-X and positive-X jaw radii at z=-4, then both at z=5.
 # Section axes and units follow the v1 rail. See the v3 review for sampling.
@@ -37,7 +39,7 @@ def margin(upper, shape="rest"):
         x0 = min(4, max(0, (u - 60) / 15))
         y0 = min(u, 120)
 
-        def radius(p):
+        def radius(p, dx=dx, dy=dy, x0=x0, y0=y0):
             return dx * (p[0] - x0) + dy * (p[1] - y0)
 
         first = col * 29
