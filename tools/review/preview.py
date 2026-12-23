@@ -7,14 +7,16 @@ import sys
 from pathlib import Path
 from threading import Timer
 
-ROOT = Path(__file__).resolve().parents[2] / "species/tyrannosaurus-rex/reviews/lips-v2"
+ROOT = Path(__file__).resolve().parents[2] / "species/tyrannosaurus-rex/reviews"
+VERSION = "v3" if "--v3" in sys.argv else "v2"
+ROOT = ROOT / f"lips-{VERSION}"
 TYPES = {
     "index.html": "text/html; charset=utf-8",
     "style.css": "text/css",
     "viewer.js": "text/javascript",
     **{f"{k}.mp4": "video/mp4" for k in ("walk", "idle", "open")},
 }
-PORT = 5257
+PORT = 5258 if VERSION == "v3" else 5257
 
 
 class Review(BaseHTTPRequestHandler):

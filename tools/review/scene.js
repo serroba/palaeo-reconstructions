@@ -115,6 +115,7 @@ async function init() {
       }
       const material = mat.clone();
       material.vertexColors = true;
+      material.transparent = p.tint.some((t) => t[3] < 1);
       const o = new T.Mesh(geo, material);
       o.castShadow = true;
       o.receiveShadow = true;
@@ -123,11 +124,17 @@ async function init() {
     });
 
   const shells = build(await (await fetch("patch.json")).json());
-  if (location.search === "?motion") {
+  if (location.search === "?motion" || location.search === "?history") {
     const v2 = build(await (await fetch("next.json")).json());
     const { setupMotion } = await import("./motion.js");
+    const versions = [shells, v2];
+    if (location.search === "?history") {
+      // No lip geometry for the unmodified reference in the first quadrant.
+      versions.unshift([]);
+      versions.push(build(await (await fetch("v3.json")).json()));
+    }
     setupMotion({
-      versions: [shells, v2],
+      versions,
       g,
       scene,
       camera,

@@ -15,7 +15,7 @@ STUDY = OUT / "lips-v1.blend"
 LABEL = "REX-03 | Scaly margins"
 
 
-def skin_material():
+def skin_material(feather=False):
     mat = bpy.data.materials["TRex_Head_v3"].copy()
     mat.name = "REX-03 | Reused head scales"
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
@@ -31,6 +31,10 @@ def skin_material():
     links.new(base.links[0].from_socket, mix.inputs[1])
     links.new(colors.outputs[0], mix.inputs[2])
     links.new(mix.outputs[0], base)
+    if feather:
+        links.new(colors.outputs["Alpha"], bsdf.inputs["Alpha"])
+        mat.surface_render_method = "BLENDED"
+        mat.use_backface_culling = True
     return mat
 
 

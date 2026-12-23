@@ -25,6 +25,10 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 
 ## Review the proposed lips
 
+[Compare the original, v1 and v2 with v3](reviews/lips-v3/index.html?frame=92) · [V3 findings and repeatable poses](reviews/lips-v3/README.md)
+
+Run `make lips-v3` to generate `build/tyrannosaurus-rex/lips-v3.blend`. The new study fits the lip roots to the source jaw and softens the transition into the surrounding skin.
+
 [Watch v1 and v2 in motion](reviews/lips-v2/index.html) · [Phone setup and findings](reviews/lips-v2/README.md)
 
 Run `make lips-v2` to build `build/tyrannosaurus-rex/lips-v2.blend`. Press Space to play the eight-second opening study. Inspect **Flex at idle** and **Retract at gape** on each margin. The original clips are available in the Action Editor.

@@ -32,6 +32,8 @@ These are planning ranges for one contributor working full time, with access to 
 
 ## 1 · Give the adult a credible resting mouth
 
+[Study 03](species/tyrannosaurus-rex/reviews/lips-v3/README.md) retains the original and three iterations in one opening sequence. Use frames 67, 92 and 151 for future reviews. The chin join has improved. Cheek texture, full motion and device review remain open.
+
 Study the existing head from both sides, in front and underneath. Establish a defensible closed position before shaping a thin, scaly margin. Preserve teeth and the tongue. Test a small patch or a local resculpt before committing to a new head mesh. Use the existing jaw rig and introduce corrective shapes only where motion demands them.
 
 **Review** — Compare the reference and candidate in identical lighting at rest, bite and wide gape. Check idle and walk frame by frame for intersections, stretched scales, exposed seams and mouth corners that slide. Confirm the entry for the proposed tissue coverage distinguishes evidence from artistic choices. Seek palaeoart or anatomical review before describing the change as scientifically reviewed.

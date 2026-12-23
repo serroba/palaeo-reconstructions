@@ -28,3 +28,7 @@ lips: check
 .PHONY: lips-v2
 lips-v2: check
 	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/lip_motion.py
+
+.PHONY: lips-v3
+lips-v3: check
+	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/lip_motion.py -- --v3

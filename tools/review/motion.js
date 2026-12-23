@@ -20,6 +20,7 @@ export function setupMotion({
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const ease = (x) => (1 - Math.cos(Math.PI * clamp(x))) / 2;
   const pair = document.createElement("canvas");
+  const rows = Math.ceil(versions.length / 2);
   const ctx = pair.getContext("2d");
   window.motion = (name, time, width, height) => {
     const clip = g.animations[name === "walk" ? 1 : 0];
@@ -66,26 +67,32 @@ export function setupMotion({
       bottom: (-span * height) / width / 2,
     });
     camera.updateProjectionMatrix();
-    if (pair.width !== width * 2 || pair.height !== height) {
+    if (pair.width !== width * 2 || pair.height !== height * rows) {
       renderer.setSize(width, height);
       pair.width = width * 2;
-      pair.height = height;
+      pair.height = height * rows;
     }
     const large = clamp((gap - 5) / 24);
     const small = clamp(gap / 3.36) * clamp((10 - gap) / 6.64);
-    versions.forEach((shells, id) => {
+    versions.forEach((shells) => {
+      if (!shells.length) return;
       shells[1].rotation.x = -gap * rad;
       for (const o of shells) {
         o.morphTargetInfluences[0] = large;
-        if (id === 1) o.morphTargetInfluences[1] = small;
+        if (o.morphTargetInfluences.length > 1)
+          o.morphTargetInfluences[1] = small;
       }
     });
-    for (let index = 0; index < 2; index++) {
+    for (let index = 0; index < versions.length; index++) {
       versions.forEach((shells, id) =>
         shells.forEach((o) => (o.visible = id === index)),
       );
       renderer.render(scene, camera);
-      ctx.drawImage(renderer.domElement, index * width, 0);
+      ctx.drawImage(
+        renderer.domElement,
+        (index % 2) * width,
+        Math.floor(index / 2) * height,
+      );
     }
     return pair.toDataURL("image/jpeg", 0.965);
   };
