@@ -7,6 +7,7 @@ from math import atan2, radians, degrees, hypot, sin, cos, pi
 import bpy
 import bmesh
 from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blender_rex import load, require, OUT
@@ -95,6 +96,67 @@ def trace(points, upper):
     return line[::-1]
 
 
+def extend_skin(outside, inside, goals):
+    """Diffuse the rim movement back through the outer snout along native edges."""
+    # Ignore inward routes through the two ends of the incision.
+    blocked = set(inside)
+    frontier = [(0.0, i, v.index, v) for i, v in enumerate(outside) if v not in blocked]
+    seen = {}
+    radius = 0.029
+    while frontier:
+        dist, i, _, v = heappop(frontier)
+        if v in seen or v in blocked or dist >= radius:
+            continue
+        seen[v] = (i, dist)
+        for e in v.link_edges:
+            w = e.other_vert(v)
+            if w not in seen and w not in blocked:
+                length = (v.co - w.co).length
+                heappush(frontier, (dist + length, i, w.index, w))
+    deltas = {v: [p - v.co for p in targets] for v, targets in goals.items()}
+    offsets = {
+        v: [d * (1 - dist / radius) ** 1.4 for d in deltas[outside[i]]]
+        for v, (i, dist) in seen.items()
+    }
+    for _ in range(12):
+        field = offsets.copy()
+        for v, ds in offsets.items():
+            if v in deltas:
+                continue
+            ns = [e.other_vert(v) for e in v.link_edges]
+            field[v] = [
+                d.lerp(
+                    sum((offsets[w][k] for w in ns if w in offsets), Vector())
+                    / len(ns),
+                    0.68,
+                )
+                for k, d in enumerate(ds)
+            ]
+        offsets = field
+    # Reject excessive stretch or reversed native triangles in any corrective.
+    faces = {f for v in offsets for f in v.link_faces}
+    for face in faces:
+        require(len(face.verts) == 3, "Unexpected source topology near snout")
+        a, b, c = face.verts
+        n = (b.co - a.co).cross(c.co - a.co)
+        for k in range(3):
+            x, y, z = (
+                v.co + offsets[v][k] if v in offsets else v.co for v in (a, b, c)
+            )
+            moved = (y - x).cross(z - x)
+            require(
+                moved.dot(n) > 0 and 0.4 * n.length < moved.length < 3 * n.length,
+                "Snout triangle flipped or stretched",
+            )
+    result = []
+    for v, ds in offsets.items():
+        coords = [v.co + d for d in ds]
+        v.co = coords[0]
+        result.append((v, coords))
+    print("Snout", len(result))
+    return result
+
+
 ROWS = 16
 
 
@@ -172,6 +234,7 @@ def insert(bm, path, points, space, upper, material):
         return values
 
     phase = tile(lengths, 29 if upper else 47)
+    goals = {}
     grid = []
     keys = []
 
@@ -221,10 +284,15 @@ def insert(bm, path, points, space, upper, material):
             + radial * max(-0.8 if upper else 2.2, offset.dot(radial))
         )
         column = [a]
-        for k in range(1, ROWS):
+        for k in range(0 if upper else 1, ROWS):
             coords = []
             for tip in targets:
                 t = k / 9 if k <= 9 else (ROWS - k) / 7
+                if upper and k <= 9:
+                    # Move the native textured edge partway down the outer arc.
+                    # Leave the two corners in place so the incision can taper.
+                    reach = (0.65 - 0.06 * nose) * smooth((u - 14) / 24)
+                    t = reach + (1 - reach) * t
                 source = anchor if k <= 9 else inner
                 delta = tip - rail
                 out = delta.dot(radial)
@@ -267,7 +335,23 @@ def insert(bm, path, points, space, upper, material):
                     p -= radial * (t**5) * (0.68 if upper else 0.98) * fade
                     if not upper:
                         p += radial * 1.4 * nose * fade * sin(pi * t)
+                if upper and k <= 9:
+                    # The two sides of the cheek sit at different depths.
+                    correction = (
+                        5.4 * smooth((u - 57) / 18) * (1 - smooth((u - 109) / 21))
+                    )
+                    p += (
+                        radial
+                        * correction
+                        * smooth((1 - t) / 0.35)
+                        * (1.0 if station > 0 else 0.55)
+                    )
+                if upper:
+                    p += radial * 1.44 * nose * smooth(t) * fade
                 coords.append(to_mesh(p))
+            if k == 0:
+                goals[a] = coords
+                continue
             v = bm.verts.new(coords[0])
             for g, w in a[deform].items():
                 v[deform][g] = w
@@ -275,6 +359,7 @@ def insert(bm, path, points, space, upper, material):
             column.append(v)
         column.append(b)
         grid.append(column)
+    extra = extend_skin(outside, inside, goals) if upper else []
     for i in range(len(grid) - 1):
         for row in range(ROWS):
             corners = [(i, row), (i + 1, row), (i + 1, row + 1), (i, row + 1)]
@@ -288,7 +373,7 @@ def insert(bm, path, points, space, upper, material):
                 length = stations[col] * 0.84
                 if k <= 9:
                     if upper:
-                        x = 123 + 47 * k / 9 + 1.4 * sin(length / 6)
+                        x = 131 + 11 * k / 9 + 1.4 * sin(length / 6)
                         y = 862 + 57 * phase[col]
                     else:
                         x = 108 + 39 * triwave(k / 5) + 1.5 * sin(length / 8)
@@ -310,13 +395,13 @@ def insert(bm, path, points, space, upper, material):
                     ],
                 )[0]
                 if upper:
-                    loop[tone] = (shade * 1.12, shade * 1.07, shade * 1.08, 1.0)
+                    loop[tone] = (shade * 0.68, shade * 0.68, shade * 0.72, 1.0)
                 else:
                     loop[tone] = (shade * 1.10, shade * 1.03, shade * 1.01, 1.0)
     bm.verts.index_update()
     bm.normal_update()
     print("rails", upper, len(grid), "new points", len(keys))
-    return keys
+    return keys, extra
 
 
 def build():
@@ -344,6 +429,7 @@ def build():
     obj.data.materials.append(obj.data.materials[1].copy())
     newkeys = []
     bands = []
+    snout = []
     for upper, bone in ((True, head), (False, jaw)):
         space = (
             Matrix.Translation(jaw.head_local)
@@ -357,9 +443,12 @@ def build():
             v: (inv @ v.co) * 1000 for v in bm.verts if v[deform].get(group, 0) > 0.49
         }
         path = trace(points, upper)
-        band = insert(bm, path, points, space, upper, len(obj.data.materials) - 1)
+        band, extra = insert(
+            bm, path, points, space, upper, len(obj.data.materials) - 1
+        )
         bands.append(band)
-        newkeys += band
+        snout.extend(extra)
+        newkeys += band + extra
     bm.verts.index_update()
     require(
         sum(not e.is_manifold for e in bm.edges) == before, "Changed open edge count"
@@ -368,6 +457,7 @@ def build():
         (label, [v.index for v, _ in band])
         for label, band in zip(("Mouth | Upper", "Mouth | Lower"), bands)
     ]
+    masks.insert(0, ("Mouth | Snout", [v.index for v, _ in snout]))
     newkeys = [(v.index, coords) for v, coords in newkeys]
     bm.verts.layers.int.remove(bm.verts.layers.int["rail"])
     bm.to_mesh(obj.data)
@@ -618,7 +708,7 @@ def studio(obj, rig, reference):
         if area.type == "PROPERTIES":
             area.spaces.active.context = "OBJECT"
     note = bpy.data.texts.new("START HERE | Face studio")
-    note.write("""TYRANNOSAURUS REX   /   Facial study 04
+    note.write("""TYRANNOSAURUS REX   /   Facial study 05
 
 Space plays the eight-second loop. Use the timeline markers at 67, 92 and 151.
 Select 01 | Face controls. In Object Properties expand Custom Properties.
@@ -629,7 +719,8 @@ Turn it off to return to the animated jaw. Frame width controls the close-up. Nu
 F12 renders the current view. Use Save As before editing a generated file.
 
 02 | Integrated face has editable connected geometry, mouth selection groups,
-a Mouth tone attribute and driven shape keys. Original clips remain on TRex_Rig.
+a Mouth tone attribute and driven shape keys. Mouth | Snout selects the
+original skin carried toward the upper edge. Original clips remain on TRex_Rig.
 The new geometry and motion are interpretations. Inspect the back corner and
 tooth clearance. This study is separate from the HistEclipse release.
 
@@ -637,7 +728,7 @@ Adapted from AnimalAnimator.com under CC BY 4.0.
 https://animalanimator.com/free-3d-animated-t-rex-reference/
 https://creativecommons.org/licenses/by/4.0/
 Changes include connected mouth geometry, UVs, materials, lighting and controls.
-See species/tyrannosaurus-rex/reviews/face-v4 in the reconstruction repository.
+See species/tyrannosaurus-rex/reviews/face-v5 in the reconstruction repository.
 """)
     OUT.mkdir(exist_ok=True, parents=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(STUDY), compress=True)
@@ -718,6 +809,28 @@ def check():
     )
 
 
+def mouth_triangles(obj):
+    # The generated margins use a fixed vertex order. Keep the head vertices
+    # out of this test except where a new face shares the original edge.
+    groups = [obj.vertex_groups["Mouth | " + name].index for name in ("Upper", "Lower")]
+    tags = {
+        v.index: g.group
+        for v in obj.data.vertices
+        for g in v.groups
+        if g.group in groups
+    }
+    for group in groups:
+        triangles = [
+            tuple(t.vertices)
+            for t in obj.data.loop_triangles
+            if t.material_index == 2 and any(tags.get(v) == group for v in t.vertices)
+        ]
+        require(triangles, "Empty lip surface")
+        ids = sorted({v for t in triangles for v in t})
+        lookup = {v: i for i, v in enumerate(ids)}
+        yield ids, [tuple(lookup[v] for v in t) for t in triangles]
+
+
 def check_loop(scene, obj, rig):
     """Evaluate the whole loop so a bad driver or vertex remap fails the build."""
     deps = bpy.context.evaluated_depsgraph_get()
@@ -727,6 +840,7 @@ def check_loop(scene, obj, rig):
         if any(g.group >= len(obj.vertex_groups) - 2 for g in v.groups)
     ]
     require(len(samples) == 2850, "Unexpected mouth selection groups")
+    surfaces = list(mouth_triangles(obj))
     first = None
     for f in range(193):
         scene.frame_set(f)
@@ -742,6 +856,11 @@ def check_loop(scene, obj, rig):
             f"Bad opening at {f}",
         )
         posed = obj.evaluated_get(deps).data.vertices
+        upper, lower = (
+            BVHTree.FromPolygons([posed[v].co for v in ids], tris, all_triangles=True)
+            for ids, tris in surfaces
+        )
+        require(not upper.overlap(lower), f"Opposing lips cross at frame {f}")
         sample = [posed[i].co.copy() for i in samples[::19]]
         require(all(v.length < 2 for v in sample), f"Invalid coordinates at {f}")
         if f == 0:
