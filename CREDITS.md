@@ -12,6 +12,7 @@ The artist describes a combination of AI-assisted and manual work. The download 
 | `source/adult.blend` | Reimported from the original GLB with packed textures, preserved actions, idle timeline, framed viewport and credit note. This is our editable starting file. |
 | `reference/tyrannosaurus.glb` | HistEclipse comparison asset. Resized WebP textures, added tangents and two skinned meshes reparented from an identity transform. Geometry, weights and animation keys retained. |
 | `reference/tyrannosaurus.webp` | Lit head detail rendered from the web model |
+| REX-03 lip study and review frames | Original model with paired scaly margins, reused skin textures, corrective shapes and isolated jaw poses. Same attribution and CC BY 4.0 licence as the source. |
 | Generated jaw study | Isolated jaw rotations from idle and attack applied to a fixed pose in Blender |
 
 The attribution above applies to the animal and its derivatives. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b151a" />
+  <title>T. rex · Mouth study 01</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="viewer.js" defer></script>
+  <main>
+    <header>
+      <span class="mark"></span>Palaeo Reconstructions
+      <span class="id">REX / 01</span>
+    </header>
+    <h1><i>T. rex</i> with lips</h1>
+    <p class="intro">Same jaw angle, camera and lighting in each pair.</p>
+    <section class="row" aria-label="Side-by-side comparison">
+      <figure>
+        <figcaption>Current model</figcaption>
+        <img
+          id="before"
+          alt="Original adult with exposed teeth"
+          src="frames/profile-rest-base.webp"
+        />
+      </figure>
+      <figure>
+        <figcaption>Lips · v1</figcaption>
+        <img
+          id="after"
+          alt="Adult with reconstructed scaly lips"
+          src="frames/profile-rest-new.webp"
+        />
+      </figure>
+    </section>
+    <nav id="poses" aria-label="Jaw pose">
+      <button value="rest" aria-pressed="true">At rest</button>
+      <button value="idle">Site idle</button>
+      <button value="parted">Parted</button>
+      <button value="gape">Gape</button>
+    </nav>
+    <nav id="angles" aria-label="View">
+      <button value="profile" aria-pressed="true">Profile</button>
+      <button value="angle">¾ view</button>
+      <button value="front">Front</button>
+      <button value="right">Reverse</button>
+    </nav>
+    <div class="detail">
+      <div class="label">
+        <span>Current</span><span>Drag to compare</span><span>Lips · v1</span>
+      </div>
+      <div class="wipe">
+        <img id="reveal" src="frames/profile-rest-new.webp" alt="" />
+        <img id="cover" src="frames/profile-rest-base.webp" alt="" />
+        <span class="split" aria-hidden="true"></span>
+        <input
+          aria-label="Proportion showing current model"
+          type="range"
+          min="0"
+          max="100"
+          value="40"
+        />
+      </div>
+      <p id="note" aria-live="polite">
+        The proposed rest pose brings the jaws closer together. The upper lip
+        overlaps the lower one and covers the tooth row.
+      </p>
+    </div>
+    <footer>
+      Adult reconstruction · First modelling pass<br />
+      Adapted from
+      <a href="https://animalanimator.com/free-3d-animated-t-rex-reference/"
+        >AnimalAnimator.com</a
+      >
+      · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+      Geometry and pose study<br />
+      <a href="https://doi.org/10.1126/science.abo7877">Cullen et al. (2023)</a>
+      informed the hypothesis. Lip shape and motion are interpretations.
+    </footer>
+  </main>
+</html>

@@ -16,11 +16,17 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 
 Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-rex-reference/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted for the web and rendered as a head detail. [Asset provenance and changes](CREDITS.md). Project code is under the [MIT licence](LICENSE). Our writing, evidence records and model changes are under [CC BY 4.0](LICENSE-CC-BY-4.0). [What each licence covers](CREDITS.md#licences).
 
+## Current experiment · Scaly lips
+
+[Compare the current model and v1](species/tyrannosaurus-rex/reviews/lips-v1/index.html) · [Findings and matched renders](species/tyrannosaurus-rex/reviews/lips-v1/README.md)
+
+Open the comparison in a browser. It works from disk with the accompanying frames. To inspect the editable geometry, run `make lips` and open `build/tyrannosaurus-rex/lips-v1.blend`. The master and the HistEclipse model remain unchanged.
+
 ## Run locally
 
 Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and press Space to play the idle. The file includes the original textures, a deformation rig and baked animations. The anatomical skeleton, individual muscles and revised lips are planned.
 
-The first task is [REX-01](docs/first-iteration.md). Inspect the jaw in three matched poses before changing its shape. Use a branch for each revision and treat files in `build/` as disposable.
+The [first iteration](docs/first-iteration.md) is in the mouth study phase. The next step is to refine the joins and review motion. Use a branch for each revision and treat files in `build/` as disposable.
 
 From the repository root, use Python 3.10+ and Make. Blender tasks were tested with Blender 5.2.3, the version pinned in `.blender-version` and used by [the CI workflow](.github/workflows/ci.yml). No Python packages, network access or HistEclipse checkout are required.
 

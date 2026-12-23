@@ -2,7 +2,7 @@
 
 **First result we want** — On a phone, a reader can open the existing Hell Creek animal, compare two interpretations of its mouth at the same angle, see the evidence for the change and return to the same place and time.
 
-**Current state · 23 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The lip revision, anatomical bones, muscles and feather layers remain future work.
+**Current state · 23 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The [first lip comparison](species/tyrannosaurus-rex/reviews/lips-v1/README.md) is ready for visual review. A production lip revision, anatomical bones, muscles and feather layers remain future work.
 
 [Parent project](https://github.com/serroba/histeclipse) · [Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
 
@@ -26,7 +26,7 @@ These are planning ranges for one contributor working full time, with access to 
 - [x] Create a full-resolution editable starting file with packed images and the original animation clips.
 - [x] Separate the jaw poses for controlled comparisons.
 - [x] Capture the initial evidence, assumptions and web delivery checks.
-- [ ] Before edits, record the comparison views and measurements specified in [the first iteration](docs/first-iteration.md).
+- [x] Record the [comparison views and initial collision measurements](species/tyrannosaurus-rex/reviews/lips-v1/README.md).
 
 **Decision** — Keep this repository responsible for reconstruction assets, evidence and production tools. HistEclipse owns the globe, navigation, publishing and measurement on devices. Imports into the site are deliberate and reversible.
 

@@ -16,8 +16,8 @@
       "sources": ["cullen2023"],
       "claim": "Dental wear and comparative anatomy support soft tissues covering the marginal teeth when the mouth was closed.",
       "limit": "The exact thickness, outline and motion of the lip margin remain uncertain. Open jaws may show teeth.",
-      "decision": "Test a scaly margin at rest, during the walk and at wide gape. Preserve the exposed-tooth reference.",
-      "state": "proposed"
+      "decision": "The v1 study tests a scaly margin in four isolated poses. Lip thickness and retraction are artistic choices. Review the full walk and idle before considering a release.",
+      "state": "visual study, review pending"
     },
     {
       "id": "scales",
