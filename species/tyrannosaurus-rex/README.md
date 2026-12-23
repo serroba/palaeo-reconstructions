@@ -25,6 +25,8 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 
 ## Review the proposed lips
 
+**[V6 · Lower jaw comparison and full-loop checks](reviews/face-v6/README.md)**
+
 **[V5 · Compare the original, v4 and reshaped snout](reviews/face-v5/README.md)**
 
 **[V4 · Original and integrated face in motion](reviews/face-v4/comparison.mp4)** · [Blender controls, matched stills and current issues](reviews/face-v4/README.md)

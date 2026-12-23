@@ -19,12 +19,12 @@ from rex_v3 import margin
 NAME = "Tirannosaurus_Rex_v3"
 # Station, upper attachment radius and height, lower attachment radius and height
 GUIDES = [
-    (8, 55, 40, 54, 15),
-    (17, 56, 44, 56, 15),
-    (28, 56, 46, 55, 13),
-    (42, 58, 45, 48, 12),
-    (55, 55, 42, 36, 10),
-    (67, 48, 42, 31, 8),
+    (8, 55, 40, 56, 21),
+    (17, 56, 44, 57, 22),
+    (28, 56, 46, 54, 22),
+    (42, 58, 45, 48, 21),
+    (55, 55, 42, 37, 16),
+    (67, 48, 42, 31, 9),
     (80, 38, 43, 28, 4),
     (94, 39, 40, 26, 1),
     (112, 41, 38, 25, 0),
@@ -64,7 +64,8 @@ def trace(points, upper):
         err = hypot((r - rad) * 1.2, z - height)
         if err < 11:
             scores[v] = (err, u)
-    dest = 210 - 10
+    # End the lower cut where the gum turns up into the cheek fold.
+    dest = 210 - (10 if upper else 17)
     start, end = (
         min(scores, key=lambda v: hypot(scores[v][1] - goal, scores[v][0]))
         for goal in (-dest, dest)
@@ -96,8 +97,8 @@ def trace(points, upper):
     return line[::-1]
 
 
-def extend_skin(outside, inside, goals):
-    """Diffuse the rim movement back through the outer snout along native edges."""
+def extend_skin(outside, inside, goals, allowed):
+    """Diffuse the rim movement back through the outer skin along native edges."""
     # Ignore inward routes through the two ends of the incision.
     blocked = set(inside)
     frontier = [(0.0, i, v.index, v) for i, v in enumerate(outside) if v not in blocked]
@@ -110,7 +111,7 @@ def extend_skin(outside, inside, goals):
         seen[v] = (i, dist)
         for e in v.link_edges:
             w = e.other_vert(v)
-            if w not in seen and w not in blocked:
+            if w not in seen and w not in blocked and (allowed is None or w in allowed):
                 length = (v.co - w.co).length
                 heappush(frontier, (dist + length, i, w.index, w))
     deltas = {v: [p - v.co for p in targets] for v, targets in goals.items()}
@@ -146,14 +147,14 @@ def extend_skin(outside, inside, goals):
             moved = (y - x).cross(z - x)
             require(
                 moved.dot(n) > 0 and 0.4 * n.length < moved.length < 3 * n.length,
-                "Snout triangle flipped or stretched",
+                "Facial triangle flipped or stretched",
             )
     result = []
     for v, ds in offsets.items():
         coords = [v.co + d for d in ds]
         v.co = coords[0]
         result.append((v, coords))
-    print("Snout", len(result))
+    print("Snout" if allowed is None else "Chin", len(result))
     return result
 
 
@@ -163,6 +164,7 @@ ROWS = 16
 def insert(bm, path, points, space, upper, material):
     # Split a single chain of existing edges. Keep the outer and oral
     # surfaces linked through the new faces, including both end caps.
+    row_id = bm.faces.layers.int["Mouth row"]
     tone = bm.loops.layers.float_color["Mouth tone"]
     uv = bm.loops.layers.uv.active
     deform = bm.verts.layers.deform.active
@@ -259,7 +261,11 @@ def insert(bm, path, points, space, upper, material):
             )
             anchor += radial * (smooth((u - 95) / 75) * 2.5)
         a.co = to_mesh(anchor)
-        inner = anchor + (-radial * 1.3 + vertical * 0.52) * fade
+        inner = (
+            anchor + (-radial * 1.3 + vertical * 0.52) * fade
+            if upper
+            else base + (radial * (-0.1) + vertical * 0.1) * fade
+        )
         b.co = to_mesh(inner)
         targets = [rim(g, station) + vertical * 2.65 for g in guides]
         nose = smooth((u - 114) / 45)
@@ -274,31 +280,43 @@ def insert(bm, path, points, space, upper, material):
                 corner = 1 - smooth((u - 13) / 36)
                 tip -= radial * 1.5 * corner
                 tip -= vertical * (3.0 if upper else 1.5) * corner
+            if not upper and index != 2:
+                tip += vertical * (0.8 * (1 - smooth((u - 31) / 34)))
             if index != 2:
                 tip += vertical * (2.4 * (1 - smooth((u - 36) / 31)))
         # Limit retraction to retain a rounded outer edge at full gape.
         offset = targets[2] - rail
         targets[2] = (
             rail
-            + vertical * max(3.4 if upper else 11, offset.dot(vertical))
+            + vertical * max(3.4 if upper else 3, offset.dot(vertical))
             + radial * max(-0.8 if upper else 2.2, offset.dot(radial))
         )
         column = [a]
-        for k in range(0 if upper else 1, ROWS):
+        for k in range(ROWS):
             coords = []
-            for tip in targets:
+            for shape_index, tip in enumerate(targets):
                 t = k / 9 if k <= 9 else (ROWS - k) / 7
                 if upper and k <= 9:
                     # Move the native textured edge partway down the outer arc.
                     # Leave the two corners in place so the incision can taper.
                     reach = (0.65 - 0.06 * nose) * smooth((u - 14) / 24)
                     t = reach + (1 - reach) * t
+                if not upper and k <= 9:
+                    # The front of the chin has little clearance behind the skin.
+                    # Use most of the native surface movement at the rear.
+                    reach = (
+                        0.44
+                        - 0.21 * smooth((u - 47) / 29)
+                        - 0.12 * nose
+                        - 0.095 * smooth((u - 140) / 45)
+                    ) * smooth((u - 19) / 23)
+                    t = reach + (1 - reach) * t
                 source = anchor if k <= 9 else inner
                 delta = tip - rail
                 out = delta.dot(radial)
                 thickness = 1.5 if upper else 1.35
                 # Two arcs reach a common lip crest. The inner wall turns back to the gum.
-                p = source.lerp(rail, smooth(t))
+                p = source.lerp(rail, smooth(t) if upper else smooth(t) * fade)
                 p += vertical * (
                     max(1.3, delta.dot(vertical)) * (1 - (1 - t) ** 1.42) * fade
                 )
@@ -311,14 +329,19 @@ def insert(bm, path, points, space, upper, material):
                     )
                     p += radial * (thickness * sin(pi * t) * fade)
                 else:
-                    p -= radial * ((2.1 + max(0, out) * 0.12) * sin(pi * t) * fade)
+                    if upper:
+                        p -= radial * ((2.1 + max(0, out) * 0.12) * sin(pi * t) * fade)
+                    else:
+                        p -= radial * (
+                            (1.9 - 0.5 * smooth((u - 45) / 35)) * t * sin(pi * t) * fade
+                        )
                 if not upper:
                     p += (
                         radial
                         * (1 - smooth((u - 123) / 21))
                         * smooth((u - 61) / 20)
                         * fade
-                        * (3.5 * sin(t * pi) * (1 - t) ** 0.4)
+                        * (3.1 * sin(t * pi) * (1 - t) ** 0.4)
                     )
                     p += (
                         radial
@@ -348,6 +371,37 @@ def insert(bm, path, points, space, upper, material):
                     )
                 if upper:
                     p += radial * 1.44 * nose * smooth(t) * fade
+                if not upper:
+                    p -= (
+                        vertical
+                        * 0.65
+                        * smooth((u - 59) / 10)
+                        * (1 - smooth((u - 75) / 9))
+                        * t
+                        * fade
+                    )
+                    # Bow the return outward until it clears the original gum.
+                    if k > 9:
+                        p += (
+                            radial
+                            * (1.9 + 3.25 * smooth((u - 49) / 42))
+                            * (1 - t) ** 2
+                            * sin(t * pi)
+                            * fade
+                        )
+                    p -= radial * 0.4 * nose * smooth(t) * fade
+                    if shape_index != 2:
+                        p.y -= 4.5 * (1 - smooth((u - 32) / 21)) * fade * smooth(t)
+                    p += radial * 1.45 * (1 - smooth((u - 28) / 19)) * fade * t
+                if not upper and k <= 9:
+                    p += radial * 2.1 * nose * (1 - t) ** 2
+                    p += (
+                        radial
+                        * (1.7 + 1.1 * smooth((u - 53) / 15))
+                        * (1 - smooth((u - 103) / 24))
+                        * fade
+                        * (1 - t**2)
+                    )
                 coords.append(to_mesh(p))
             if k == 0:
                 goals[a] = coords
@@ -359,7 +413,7 @@ def insert(bm, path, points, space, upper, material):
             column.append(v)
         column.append(b)
         grid.append(column)
-    extra = extend_skin(outside, inside, goals) if upper else []
+    extra = extend_skin(outside, inside, goals, None if upper else points)
     for i in range(len(grid) - 1):
         for row in range(ROWS):
             corners = [(i, row), (i + 1, row), (i + 1, row + 1), (i, row + 1)]
@@ -368,6 +422,7 @@ def insert(bm, path, points, space, upper, material):
             corners = list({grid[col][k]: (col, k) for col, k in corners}.items())
             face = bm.faces.new([v for v, _ in corners])
             face.material_index = material
+            face[row_id] = row + 1
             face.smooth = True
             for loop, (v, (col, k)) in zip(face.loops, corners):
                 length = stations[col] * 0.84
@@ -397,7 +452,13 @@ def insert(bm, path, points, space, upper, material):
                 if upper:
                     loop[tone] = (shade * 0.68, shade * 0.68, shade * 0.72, 1.0)
                 else:
-                    loop[tone] = (shade * 1.10, shade * 1.03, shade * 1.01, 1.0)
+                    scale = 0.65 + 0.29 * smooth(((210 - abs(stations[col])) - 60) / 55)
+                    loop[tone] = (
+                        shade * 1.05 * scale,
+                        shade * 1.04 * scale,
+                        shade * 1.05 * scale,
+                        1.0,
+                    )
     bm.verts.index_update()
     bm.normal_update()
     print("rails", upper, len(grid), "new points", len(keys))
@@ -417,6 +478,7 @@ def build():
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bm.loops.layers.float_color.new("Mouth tone")
+    bm.faces.layers.int.new("Mouth row")
     bm.verts.layers.int.new("rail")
     headverts = [
         v for v in bm.verts if any(f.material_index == 1 for f in v.link_faces)
@@ -429,7 +491,7 @@ def build():
     obj.data.materials.append(obj.data.materials[1].copy())
     newkeys = []
     bands = []
-    snout = []
+    patches = []
     for upper, bone in ((True, head), (False, jaw)):
         space = (
             Matrix.Translation(jaw.head_local)
@@ -447,7 +509,7 @@ def build():
             bm, path, points, space, upper, len(obj.data.materials) - 1
         )
         bands.append(band)
-        snout.extend(extra)
+        patches.append(extra)
         newkeys += band + extra
     bm.verts.index_update()
     require(
@@ -457,7 +519,13 @@ def build():
         (label, [v.index for v, _ in band])
         for label, band in zip(("Mouth | Upper", "Mouth | Lower"), bands)
     ]
-    masks.insert(0, ("Mouth | Snout", [v.index for v, _ in snout]))
+    require(
+        len({v for v, _ in newkeys}) == len(newkeys), "Overlapping corrective regions"
+    )
+    masks[:0] = [
+        (label, [v.index for v, _ in patch])
+        for label, patch in zip(("Mouth | Snout", "Mouth | Chin"), patches)
+    ]
     newkeys = [(v.index, coords) for v, coords in newkeys]
     bm.verts.layers.int.remove(bm.verts.layers.int["rail"])
     bm.to_mesh(obj.data)
@@ -708,7 +776,7 @@ def studio(obj, rig, reference):
         if area.type == "PROPERTIES":
             area.spaces.active.context = "OBJECT"
     note = bpy.data.texts.new("START HERE | Face studio")
-    note.write("""TYRANNOSAURUS REX   /   Facial study 05
+    note.write("""TYRANNOSAURUS REX   /   Facial study 06
 
 Space plays the eight-second loop. Use the timeline markers at 67, 92 and 151.
 Select 01 | Face controls. In Object Properties expand Custom Properties.
@@ -720,7 +788,8 @@ F12 renders the current view. Use Save As before editing a generated file.
 
 02 | Integrated face has editable connected geometry, mouth selection groups,
 a Mouth tone attribute and driven shape keys. Mouth | Snout selects the
-original skin carried toward the upper edge. Original clips remain on TRex_Rig.
+original skin carried toward the upper edge. Mouth | Chin selects the native
+lower skin. Mouth row labels the outer faces 1-9 and inner return 10-16. Original clips remain on TRex_Rig.
 The new geometry and motion are interpretations. Inspect the back corner and
 tooth clearance. This study is separate from the HistEclipse release.
 
@@ -728,7 +797,7 @@ Adapted from AnimalAnimator.com under CC BY 4.0.
 https://animalanimator.com/free-3d-animated-t-rex-reference/
 https://creativecommons.org/licenses/by/4.0/
 Changes include connected mouth geometry, UVs, materials, lighting and controls.
-See species/tyrannosaurus-rex/reviews/face-v5 in the reconstruction repository.
+See species/tyrannosaurus-rex/reviews/face-v6 in the reconstruction repository.
 """)
     OUT.mkdir(exist_ok=True, parents=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(STUDY), compress=True)
@@ -839,7 +908,7 @@ def check_loop(scene, obj, rig):
         for v in obj.data.vertices
         if any(g.group >= len(obj.vertex_groups) - 2 for g in v.groups)
     ]
-    require(len(samples) == 2850, "Unexpected mouth selection groups")
+    require(len(samples) == 2940, "Unexpected mouth selection groups")
     surfaces = list(mouth_triangles(obj))
     first = None
     for f in range(193):

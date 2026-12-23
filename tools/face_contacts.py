@@ -137,9 +137,43 @@ F12 uses the standard skin. The maps only apply to this build, before manual cha
         print("Verified contact map", frame, len(marked), "polygons")
 
 
+def sweep(obj):
+    """Separate visible margin crossings from inner returns over the opening loop."""
+    scene = bpy.context.scene
+    rows = obj.data.attributes["Mouth row"].data
+    if {r.value for r in rows} != set(range(17)):
+        raise ValueError("Incomplete mouth row map")
+    results = {}
+    for frame in range(scene.frame_start, scene.frame_end + 1):
+        scene.frame_set(frame)
+        hits = measure(obj)
+        stats = {key: len(pairs) for key, pairs in hits.items()}
+        for side in ("upper", "lower"):
+            pairs = hits[side + " / head"]
+            stats[side + " outer / head"] = sum(
+                1 <= rows[i].value <= 9 for i, _ in pairs
+            )
+        results[frame] = stats
+    for key in stats:
+        counts = [row[key] for row in results.values()]
+        print(
+            "Loop",
+            key,
+            "frames with hits",
+            sum(v > 0 for v in counts),
+            "range",
+            min(counts),
+            max(counts),
+        )
+    (OUT / "face-sweep.json").write_text(json.dumps(results, indent=1) + "\n")
+
+
 def main():
     bpy.ops.wm.open_mainfile(filepath=str(STUDY), use_scripts=False)
     obj = bpy.data.objects[SURFACE]
+    if "--sweep" in sys.argv:
+        sweep(obj)
+        return
     records = {}
     for frame in [0, 51, 67, 78, 92, 110, 126, 151, 180]:
         bpy.context.scene.frame_set(frame)
