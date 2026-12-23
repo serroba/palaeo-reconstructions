@@ -137,16 +137,86 @@ F12 uses the standard skin. The maps only apply to this build, before manual cha
         print("Verified contact map", frame, len(marked), "polygons")
 
 
-def sweep(obj):
+def fold_map(obj, counts, total):
+    """Give artists a static selection of upper folds across the entire opening."""
+    scene = bpy.context.scene
+    scene.frame_set(92)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    mesh = obj.data
+    frames = mesh.attributes.new("Upper fold frames", "INT", "FACE")
+    frames.data.foreach_set("value", counts)
+    colors = mesh.color_attributes.new("Upper folds", "BYTE_COLOR", "CORNER")
+    groups = {
+        "Fold | Persistent": {i for i, n in enumerate(counts) if n == total},
+        "Fold | Intermittent": {i for i, n in enumerate(counts) if 0 < n < total},
+    }
+    expected = {}
+    for name, indices in groups.items():
+        vertices = {v for i in indices for v in mesh.polygons[i].vertices}
+        expected[name] = vertices
+        group = obj.vertex_groups.new(name=name)
+        if vertices:
+            group.add(sorted(vertices), 1.0, "REPLACE")
+        print(name, len(indices), "faces", len(vertices), "vertices")
+    obj.vertex_groups.active_index = obj.vertex_groups["Fold | Persistent"].index
+    for poly in mesh.polygons:
+        n = counts[poly.index]
+        color = (0.27, 0.32, 0.36, 1)
+        if n:
+            color = (1, 0.02, 0.12, 1) if n == total else (1, 0.55, 0.02, 1)
+        for loop in poly.loop_indices:
+            colors.data[loop].color = color
+    mesh.color_attributes.active_color = colors
+    for area in bpy.context.screen.areas:
+        if area.type == "VIEW_3D":
+            shading = area.spaces.active.shading
+            shading.type = "SOLID"
+            shading.light = "STUDIO"
+            shading.color_type = "VERTEX"
+            shading.show_cavity = True
+        if area.type == "PROPERTIES":
+            area.spaces.active.context = "DATA"
+    bpy.data.texts.new("FOLDS | Start here").write(f"""Upper lip self-crossings over {total} frames
+Red faces cross on every sample. Amber faces cross on some samples. Grey means no
+upper self-crossing was detected. This is a static summary, including inside faces.
+In Edit Mode deselect all, then use a Fold group and Select. Frame Selected to zoom.
+The groups can share boundary vertices. Exact counts are on faces in Upper fold frames.
+Use Contacts for individual poses and head contacts. Rebuild after changing geometry.
+""")
+    output = OUT / "face-folds.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(output), compress=True)
+    bpy.ops.wm.open_mainfile(filepath=str(output), use_scripts=False)
+    obj = bpy.context.active_object
+    mesh = obj.data
+    if obj.name != SURFACE or mesh.color_attributes.active_color.name != "Upper folds":
+        raise ValueError("Upper fold map is not active")
+    if [f.value for f in mesh.attributes["Upper fold frames"].data] != counts:
+        raise ValueError("Upper fold frame counts changed")
+    for name, vertices in expected.items():
+        group = obj.vertex_groups[name].index
+        actual = {v.index for v in mesh.vertices if any(g.group == group for g in v.groups)}
+        if actual != vertices:
+            raise ValueError(f"Missing fold selection in {name}")
+    print("Verified upper fold map and vertex selections")
+
+
+def sweep(obj, *, folds=False):
     """Separate visible margin crossings from inner returns over the opening loop."""
     scene = bpy.context.scene
     rows = obj.data.attributes["Mouth row"].data
     if {r.value for r in rows} != set(range(17)):
         raise ValueError("Incomplete mouth row map")
+    counts_by_face = [0] * len(obj.data.polygons)
     results = {}
     for frame in range(scene.frame_start, scene.frame_end + 1):
         scene.frame_set(frame)
         hits = measure(obj)
+        if folds:
+            # A face may intersect several neighbours during the same frame.
+            for face in {i for pair in hits["upper / upper"] for i in pair}:
+                counts_by_face[face] += 1
         stats = {key: len(pairs) for key, pairs in hits.items()}
         for side in ("upper", "lower"):
             pairs = hits[side + " / head"]
@@ -165,14 +235,16 @@ def sweep(obj):
             min(counts),
             max(counts),
         )
+    if folds:
+        fold_map(obj, counts_by_face, len(results))
     (OUT / "face-sweep.json").write_text(json.dumps(results, indent=1) + "\n")
 
 
 def main():
     bpy.ops.wm.open_mainfile(filepath=str(STUDY), use_scripts=False)
     obj = bpy.data.objects[SURFACE]
-    if "--sweep" in sys.argv:
-        sweep(obj)
+    if "--sweep" in sys.argv or "--folds" in sys.argv:
+        sweep(obj, folds="--folds" in sys.argv)
         return
     records = {}
     for frame in [0, 51, 67, 78, 92, 110, 126, 151, 180]:

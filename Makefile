@@ -51,3 +51,7 @@ face-contacts: face-studio
 .PHONY: face-sweep
 face-sweep: face-studio
 	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/face_contacts.py -- --sweep
+
+.PHONY: face-folds
+face-folds: face-studio
+	"$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/face_contacts.py -- --folds
