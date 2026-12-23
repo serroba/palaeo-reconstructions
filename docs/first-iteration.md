@@ -4,6 +4,8 @@
 
 **Baseline** — The existing idle and walk leave the jaw slightly open. The bite sample still exposes teeth. The [Cullen et al. study](https://doi.org/10.1126/science.abo7877) concerns coverage when closed. A bite key in an artist’s animation cannot define an anatomical resting position.
 
+This original work package defines the mouth deliverables. See [open issues](../ISSUES.md) for live status and the skull investigation running alongside it.
+
 ## Work in order
 
 | Task | Work | Review output |
