@@ -14,4 +14,17 @@ The artist describes a combination of AI-assisted and manual work. The download 
 | `reference/tyrannosaurus.webp` | Lit head detail rendered from the web model |
 | Generated jaw study | Isolated jaw rotations from idle and attack applied to a fixed pose in Blender |
 
-The attribution above applies to the animal and its derivatives. Original project code and writing are released under the [MIT licence](LICENSE). That licence does not cover the animal, its derivatives or any other third-party media, which keep the terms listed here. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
+The attribution above applies to the animal and its derivatives. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
+
+## Licences
+
+| Material | Licence | Credit to keep |
+| --- | --- | --- |
+| Code in `tools/`, `tests/`, `.github/` and the `Makefile` | [MIT](LICENSE) | The copyright notice in the licence file |
+| Our writing, `manifest.json` and `evidence.json` records | [CC BY 4.0](LICENSE-CC-BY-4.0) | Palaeo Reconstructions, with a link to this repository |
+| Our changes to a model, such as sculpting, rigging, studies and exports | [CC BY 4.0](LICENSE-CC-BY-4.0) | Palaeo Reconstructions, together with the original artist's credit above |
+| Third-party models and media | The licence recorded for each asset above and in its manifest | The original author, source link, licence and a notice of changes |
+
+A model we have edited therefore carries two credits: the original artist's and ours. Our licence covers only what we added. It does not replace or relax the terms of the source.
+
+New source material must allow adaptation and redistribution. CC0 and CC BY sources fit this catalogue. Keep ShareAlike material as a separate asset, because anything built from it must take the same licence. Do not build on NonCommercial or NoDerivatives material. Record scans with other terms by specimen and link, without adding the files.
