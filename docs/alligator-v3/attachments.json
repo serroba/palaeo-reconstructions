@@ -1,0 +1,704 @@
+[
+  {
+    "id": "01 R Caudofemoralis longus",
+    "muscle": "R Caudofemoralis longus",
+    "role": "Insertion",
+    "landmark": "fourth trochanter region",
+    "bone": "RFemur",
+    "bone_vertex": 1196,
+    "muscle_vertex": 16,
+    "bone_group": 0,
+    "seed_mm": [
+      -42,
+      -46,
+      -1
+    ],
+    "anchor_mm": [
+      -42.355350494384766,
+      -45.60016632080078,
+      0.16092592477798462
+    ],
+    "posed_mm": [
+      -42.355350494384766,
+      -45.60016632080078,
+      0.16092592477798462
+    ],
+    "rest_span_mm": 0.9986023302786587,
+    "posed_span_mm": 0.9986023302786587
+  },
+  {
+    "id": "02 R Caudofemoralis longus",
+    "muscle": "R Caudofemoralis longus",
+    "role": "Origin",
+    "landmark": "haemal arch A",
+    "bone": "WholeTail",
+    "bone_vertex": 7823,
+    "muscle_vertex": 3392,
+    "bone_group": 8,
+    "seed_mm": [
+      173,
+      -2,
+      -12
+    ],
+    "anchor_mm": [
+      173.28419494628906,
+      -1.791020154953003,
+      -12.136842727661133
+    ],
+    "posed_mm": [
+      172.52107447539908,
+      -11.784790920720445,
+      -1.8906953380519385
+    ],
+    "rest_span_mm": 0.9028532583258252,
+    "posed_span_mm": 0.7410609762492973
+  },
+  {
+    "id": "03 R Caudofemoralis longus",
+    "muscle": "R Caudofemoralis longus",
+    "role": "Origin",
+    "landmark": "haemal arch B",
+    "bone": "WholeTail",
+    "bone_vertex": 7088,
+    "muscle_vertex": 3934,
+    "bone_group": 10,
+    "seed_mm": [
+      205,
+      -2,
+      -12
+    ],
+    "anchor_mm": [
+      205.51243591308594,
+      -2.3342294692993164,
+      -11.61120891571045
+    ],
+    "posed_mm": [
+      203.78433043532274,
+      -16.258592599251028,
+      -0.6979771426180577
+    ],
+    "rest_span_mm": 0.8740845208033041,
+    "posed_span_mm": 0.7675329677272424
+  },
+  {
+    "id": "04 R Caudofemoralis longus",
+    "muscle": "R Caudofemoralis longus",
+    "role": "Origin",
+    "landmark": "haemal arch C",
+    "bone": "WholeTail",
+    "bone_vertex": 6780,
+    "muscle_vertex": 4187,
+    "bone_group": 11,
+    "seed_mm": [
+      221,
+      -2,
+      -10
+    ],
+    "anchor_mm": [
+      221.63967895507812,
+      -2.550034523010254,
+      -10.126949310302734
+    ],
+    "posed_mm": [
+      219.5962718251561,
+      -18.450484867823185,
+      0.5113562358623938
+    ],
+    "rest_span_mm": 0.79092332087668,
+    "posed_span_mm": 0.7166508133314913
+  },
+  {
+    "id": "05 L Caudofemoralis longus",
+    "muscle": "L Caudofemoralis longus",
+    "role": "Insertion",
+    "landmark": "fourth trochanter region",
+    "bone": "RFemur",
+    "bone_vertex": 2744,
+    "muscle_vertex": 16,
+    "bone_group": 0,
+    "seed_mm": [
+      -42,
+      46,
+      -1
+    ],
+    "anchor_mm": [
+      -42.355350494384766,
+      45.60016632080078,
+      0.16092592477798462
+    ],
+    "posed_mm": [
+      -42.355350494384766,
+      45.60016632080078,
+      0.16092592477798462
+    ],
+    "rest_span_mm": 0.9986023302786587,
+    "posed_span_mm": 0.9986023302786587
+  },
+  {
+    "id": "06 L Caudofemoralis longus",
+    "muscle": "L Caudofemoralis longus",
+    "role": "Origin",
+    "landmark": "haemal arch A",
+    "bone": "WholeTail",
+    "bone_vertex": 7828,
+    "muscle_vertex": 3425,
+    "bone_group": 8,
+    "seed_mm": [
+      173,
+      2,
+      -12
+    ],
+    "anchor_mm": [
+      173.44720458984375,
+      -0.069768026471138,
+      -9.89934253692627
+    ],
+    "posed_mm": [
+      172.80835669550723,
+      -10.108052062905115,
+      0.36799983083110277
+    ],
+    "rest_span_mm": 2.229495027446806,
+    "posed_span_mm": 2.2655302932569077
+  },
+  {
+    "id": "07 L Caudofemoralis longus",
+    "muscle": "L Caudofemoralis longus",
+    "role": "Origin",
+    "landmark": "haemal arch B",
+    "bone": "WholeTail",
+    "bone_vertex": 7091,
+    "muscle_vertex": 3936,
+    "bone_group": 10,
+    "seed_mm": [
+      205,
+      2,
+      -12
+    ],
+    "anchor_mm": [
+      205.82131958007812,
+      -1.5375499725341797,
+      -10.29947566986084
+    ],
+    "posed_mm": [
+      204.2069630485038,
+      -15.521100106879612,
+      0.6166474983115044
+    ],
+    "rest_span_mm": 3.4410122859502112,
+    "posed_span_mm": 3.463937502524915
+  },
+  {
+    "id": "08 L Caudofemoralis longus",
+    "muscle": "L Caudofemoralis longus",
+    "role": "Origin",
+    "landmark": "haemal arch C",
+    "bone": "WholeTail",
+    "bone_vertex": 6785,
+    "muscle_vertex": 4129,
+    "bone_group": 11,
+    "seed_mm": [
+      221,
+      2,
+      -10
+    ],
+    "anchor_mm": [
+      219.93862915039062,
+      -1.415732979774475,
+      -8.519783973693848
+    ],
+    "posed_mm": [
+      218.09893569846804,
+      -17.139729843540298,
+      2.185601330895839
+    ],
+    "rest_span_mm": 3.4716848151043322,
+    "posed_span_mm": 3.4470021355939138
+  },
+  {
+    "id": "09 R Caudofemoralis brevis",
+    "muscle": "R Caudofemoralis brevis",
+    "role": "Insertion",
+    "landmark": "fourth trochanter region",
+    "bone": "RFemur",
+    "bone_vertex": 1194,
+    "muscle_vertex": 19,
+    "bone_group": 0,
+    "seed_mm": [
+      -43,
+      -43,
+      -2
+    ],
+    "anchor_mm": [
+      -41.984214782714844,
+      -42.90174102783203,
+      -0.7162333726882935
+    ],
+    "posed_mm": [
+      -41.984214782714844,
+      -42.90174102783203,
+      -0.7162333726882935
+    ],
+    "rest_span_mm": 2.0345714182741217,
+    "posed_span_mm": 2.0345714182741217
+  },
+  {
+    "id": "10 R Caudofemoralis brevis",
+    "muscle": "R Caudofemoralis brevis",
+    "role": "Origin",
+    "landmark": "posterior ilium",
+    "bone": "Torso",
+    "bone_vertex": 480,
+    "muscle_vertex": 357,
+    "bone_group": 0,
+    "seed_mm": [
+      -29,
+      -23,
+      6
+    ],
+    "anchor_mm": [
+      -29.186988830566406,
+      -22.802539825439453,
+      5.166075706481934
+    ],
+    "posed_mm": [
+      -29.186988830566406,
+      -22.802539825439453,
+      5.166075706481934
+    ],
+    "rest_span_mm": 2.8813760914153472,
+    "posed_span_mm": 2.8813760914153472
+  },
+  {
+    "id": "11 R Caudofemoralis brevis",
+    "muscle": "R Caudofemoralis brevis",
+    "role": "Origin",
+    "landmark": "proximal caudal",
+    "bone": "WholeTail",
+    "bone_vertex": 1404,
+    "muscle_vertex": 956,
+    "bone_group": 0,
+    "seed_mm": [
+      28,
+      -8,
+      -2
+    ],
+    "anchor_mm": [
+      25.054168701171875,
+      -8.2528715133667,
+      -3.440364360809326
+    ],
+    "posed_mm": [
+      25.054168701171875,
+      -8.2528715133667,
+      -3.440364360809326
+    ],
+    "rest_span_mm": 24.366140156090612,
+    "posed_span_mm": 24.366140156090612
+  },
+  {
+    "id": "12 L Caudofemoralis brevis",
+    "muscle": "L Caudofemoralis brevis",
+    "role": "Insertion",
+    "landmark": "fourth trochanter region",
+    "bone": "RFemur",
+    "bone_vertex": 2742,
+    "muscle_vertex": 19,
+    "bone_group": 0,
+    "seed_mm": [
+      -43,
+      43,
+      -2
+    ],
+    "anchor_mm": [
+      -41.984214782714844,
+      42.90174102783203,
+      -0.7162333726882935
+    ],
+    "posed_mm": [
+      -41.984214782714844,
+      42.90174102783203,
+      -0.7162333726882935
+    ],
+    "rest_span_mm": 2.0345714182741217,
+    "posed_span_mm": 2.0345714182741217
+  },
+  {
+    "id": "13 L Caudofemoralis brevis",
+    "muscle": "L Caudofemoralis brevis",
+    "role": "Origin",
+    "landmark": "posterior ilium",
+    "bone": "Torso",
+    "bone_vertex": 407,
+    "muscle_vertex": 358,
+    "bone_group": 0,
+    "seed_mm": [
+      -29,
+      23,
+      6
+    ],
+    "anchor_mm": [
+      -27.706785202026367,
+      22.45747184753418,
+      10.425482749938965
+    ],
+    "posed_mm": [
+      -27.706785202026367,
+      22.45747184753418,
+      10.425482749938965
+    ],
+    "rest_span_mm": 5.023256158673934,
+    "posed_span_mm": 5.023256158673934
+  },
+  {
+    "id": "14 L Caudofemoralis brevis",
+    "muscle": "L Caudofemoralis brevis",
+    "role": "Origin",
+    "landmark": "proximal caudal",
+    "bone": "WholeTail",
+    "bone_vertex": 1328,
+    "muscle_vertex": 959,
+    "bone_group": 0,
+    "seed_mm": [
+      28,
+      8,
+      -2
+    ],
+    "anchor_mm": [
+      27.72649383544922,
+      5.5183844566345215,
+      -1.8982667922973633
+    ],
+    "posed_mm": [
+      27.72649383544922,
+      5.5183844566345215,
+      -1.8982667922973633
+    ],
+    "rest_span_mm": 27.275861321304095,
+    "posed_span_mm": 27.275861321304095
+  },
+  {
+    "id": "15 R Iliotibialis",
+    "muscle": "R Iliotibialis",
+    "role": "Origin",
+    "landmark": "lateral ilium",
+    "bone": "Torso",
+    "bone_vertex": 3504,
+    "muscle_vertex": 25,
+    "bone_group": 0,
+    "seed_mm": [
+      -46,
+      -24,
+      10
+    ],
+    "anchor_mm": [
+      -45.78754425048828,
+      -24.033275604248047,
+      8.929924964904785
+    ],
+    "posed_mm": [
+      -45.78754425048828,
+      -24.033275604248047,
+      8.929924964904785
+    ],
+    "rest_span_mm": 2.7081174129581203,
+    "posed_span_mm": 2.7081174129581203
+  },
+  {
+    "id": "16 R Iliotibialis",
+    "muscle": "R Iliotibialis",
+    "role": "Insertion",
+    "landmark": "anterior proximal tibia",
+    "bone": "RTibFib",
+    "bone_vertex": 1163,
+    "muscle_vertex": 1129,
+    "bone_group": 0,
+    "seed_mm": [
+      -23,
+      -94,
+      13
+    ],
+    "anchor_mm": [
+      -21.425079345703125,
+      -93.37944793701172,
+      12.380997657775879
+    ],
+    "posed_mm": [
+      -21.425079345703125,
+      -93.37944793701172,
+      12.380997657775879
+    ],
+    "rest_span_mm": 0.7900490627022271,
+    "posed_span_mm": 0.7900490627022271
+  },
+  {
+    "id": "17 L Iliotibialis",
+    "muscle": "L Iliotibialis",
+    "role": "Origin",
+    "landmark": "lateral ilium",
+    "bone": "Torso",
+    "bone_vertex": 3821,
+    "muscle_vertex": 8,
+    "bone_group": 0,
+    "seed_mm": [
+      -46,
+      24,
+      10
+    ],
+    "anchor_mm": [
+      -47.293067932128906,
+      21.667835235595703,
+      12.9782133102417
+    ],
+    "posed_mm": [
+      -47.293067932128906,
+      21.667835235595703,
+      12.9782133102417
+    ],
+    "rest_span_mm": 2.2620105034835922,
+    "posed_span_mm": 2.2620105034835922
+  },
+  {
+    "id": "18 L Iliotibialis",
+    "muscle": "L Iliotibialis",
+    "role": "Insertion",
+    "landmark": "anterior proximal tibia",
+    "bone": "RTibFib",
+    "bone_vertex": 2385,
+    "muscle_vertex": 1129,
+    "bone_group": 0,
+    "seed_mm": [
+      -23,
+      94,
+      13
+    ],
+    "anchor_mm": [
+      -21.425079345703125,
+      93.37944793701172,
+      12.380997657775879
+    ],
+    "posed_mm": [
+      -21.425079345703125,
+      93.37944793701172,
+      12.380997657775879
+    ],
+    "rest_span_mm": 0.7900490627022271,
+    "posed_span_mm": 0.7900490627022271
+  },
+  {
+    "id": "19 R Femorotibialis",
+    "muscle": "R Femorotibialis",
+    "role": "Origin",
+    "landmark": "dorsal femur",
+    "bone": "RFemur",
+    "bone_vertex": 1165,
+    "muscle_vertex": 3,
+    "bone_group": 0,
+    "seed_mm": [
+      -42,
+      -40,
+      6
+    ],
+    "anchor_mm": [
+      -41.21700668334961,
+      -38.91640090942383,
+      4.2330522537231445
+    ],
+    "posed_mm": [
+      -41.21700668334961,
+      -38.91640090942383,
+      4.2330522537231445
+    ],
+    "rest_span_mm": 9.558819406643007,
+    "posed_span_mm": 9.558819406643007
+  },
+  {
+    "id": "20 R Femorotibialis",
+    "muscle": "R Femorotibialis",
+    "role": "Insertion",
+    "landmark": "cnemial region",
+    "bone": "RTibFib",
+    "bone_vertex": 1189,
+    "muscle_vertex": 997,
+    "bone_group": 0,
+    "seed_mm": [
+      -22,
+      -92,
+      13
+    ],
+    "anchor_mm": [
+      -21.9991397857666,
+      -92.50354766845703,
+      12.863774299621582
+    ],
+    "posed_mm": [
+      -21.9991397857666,
+      -92.50354766845703,
+      12.863774299621582
+    ],
+    "rest_span_mm": 2.528461228838765,
+    "posed_span_mm": 2.528461228838765
+  },
+  {
+    "id": "21 L Femorotibialis",
+    "muscle": "L Femorotibialis",
+    "role": "Origin",
+    "landmark": "dorsal femur",
+    "bone": "RFemur",
+    "bone_vertex": 2713,
+    "muscle_vertex": 3,
+    "bone_group": 0,
+    "seed_mm": [
+      -42,
+      40,
+      6
+    ],
+    "anchor_mm": [
+      -41.21700668334961,
+      38.91640090942383,
+      4.2330522537231445
+    ],
+    "posed_mm": [
+      -41.21700668334961,
+      38.91640090942383,
+      4.2330522537231445
+    ],
+    "rest_span_mm": 9.558819406643007,
+    "posed_span_mm": 9.558819406643007
+  },
+  {
+    "id": "22 L Femorotibialis",
+    "muscle": "L Femorotibialis",
+    "role": "Insertion",
+    "landmark": "cnemial region",
+    "bone": "RTibFib",
+    "bone_vertex": 2411,
+    "muscle_vertex": 997,
+    "bone_group": 0,
+    "seed_mm": [
+      -22,
+      92,
+      13
+    ],
+    "anchor_mm": [
+      -21.9991397857666,
+      92.50354766845703,
+      12.863774299621582
+    ],
+    "posed_mm": [
+      -21.9991397857666,
+      92.50354766845703,
+      12.863774299621582
+    ],
+    "rest_span_mm": 2.528461228838765,
+    "posed_span_mm": 2.528461228838765
+  },
+  {
+    "id": "23 R Adductores",
+    "muscle": "R Adductores",
+    "role": "Origin",
+    "landmark": "ischium",
+    "bone": "Torso",
+    "bone_vertex": 2293,
+    "muscle_vertex": 11,
+    "bone_group": 0,
+    "seed_mm": [
+      -37,
+      -16,
+      -20
+    ],
+    "anchor_mm": [
+      -39.50287628173828,
+      -14.62798023223877,
+      -18.770540237426758
+    ],
+    "posed_mm": [
+      -39.50287628173828,
+      -14.62798023223877,
+      -18.770540237426758
+    ],
+    "rest_span_mm": 1.7321143565158736,
+    "posed_span_mm": 1.7321143565158736
+  },
+  {
+    "id": "24 R Adductores",
+    "muscle": "R Adductores",
+    "role": "Insertion",
+    "landmark": "ventral femur",
+    "bone": "RFemur",
+    "bone_vertex": 475,
+    "muscle_vertex": 1001,
+    "bone_group": 0,
+    "seed_mm": [
+      -36,
+      -79,
+      2
+    ],
+    "anchor_mm": [
+      -36.51158905029297,
+      -79.11040496826172,
+      2.313840866088867
+    ],
+    "posed_mm": [
+      -36.51158905029297,
+      -79.11040496826172,
+      2.313840866088867
+    ],
+    "rest_span_mm": 1.2921250235469275,
+    "posed_span_mm": 1.2921250235469275
+  },
+  {
+    "id": "25 L Adductores",
+    "muscle": "L Adductores",
+    "role": "Origin",
+    "landmark": "ischium",
+    "bone": "Torso",
+    "bone_vertex": 1696,
+    "muscle_vertex": 8,
+    "bone_group": 0,
+    "seed_mm": [
+      -37,
+      16,
+      -20
+    ],
+    "anchor_mm": [
+      -36.64125061035156,
+      15.26386547088623,
+      -19.840696334838867
+    ],
+    "posed_mm": [
+      -36.64125061035156,
+      15.26386547088623,
+      -19.840696334838867
+    ],
+    "rest_span_mm": 2.6123641490068477,
+    "posed_span_mm": 2.6123641490068477
+  },
+  {
+    "id": "26 L Adductores",
+    "muscle": "L Adductores",
+    "role": "Insertion",
+    "landmark": "ventral femur",
+    "bone": "RFemur",
+    "bone_vertex": 2023,
+    "muscle_vertex": 1001,
+    "bone_group": 0,
+    "seed_mm": [
+      -36,
+      79,
+      2
+    ],
+    "anchor_mm": [
+      -36.51158905029297,
+      79.11040496826172,
+      2.313840866088867
+    ],
+    "posed_mm": [
+      -36.51158905029297,
+      79.11040496826172,
+      2.313840866088867
+    ],
+    "rest_span_mm": 1.2921250235469275,
+    "posed_span_mm": 1.2921250235469275
+  }
+]
