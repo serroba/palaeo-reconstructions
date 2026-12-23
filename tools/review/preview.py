@@ -4,19 +4,35 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import ipaddress
 import re
 import sys
+from socketserver import TCPServer
 from pathlib import Path
 from threading import Timer
 
 ROOT = Path(__file__).resolve().parents[2] / "species/tyrannosaurus-rex/reviews"
-VERSION = "v3" if "--v3" in sys.argv else "v2"
-ROOT = ROOT / f"lips-{VERSION}"
+VERSION = "face" if "--face" in sys.argv else "v3" if "--v3" in sys.argv else "v2"
+ROOT = ROOT / ("face-motion" if VERSION == "face" else f"lips-{VERSION}")
 TYPES = {
     "index.html": "text/html; charset=utf-8",
     "style.css": "text/css",
     "viewer.js": "text/javascript",
-    **{f"{k}.mp4": "video/mp4" for k in ("walk", "idle", "open")},
+    **(
+        {
+            "studies.mp4": "video/mp4",
+            "comparison.mp4": "video/mp4",
+            "cover.webp": "image/webp",
+        }
+        if VERSION == "face"
+        else {f"{k}.mp4": "video/mp4" for k in ("walk", "idle", "open")}
+    ),
 }
-PORT = 5258 if VERSION == "v3" else 5257
+PORT = {"v2": 5257, "v3": 5258, "face": 5259}[VERSION]
+
+
+class LocalReviewServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # A Wi-Fi review uses a literal address. Avoid waiting on reverse DNS.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
 
 
 class Review(BaseHTTPRequestHandler):
@@ -83,7 +99,7 @@ if __name__ == "__main__":
     if not ip.is_private or ip.is_unspecified:
         raise SystemExit("Choose a private IPv4 interface.")
     network = ipaddress.ip_network(f"{ip}/24", strict=False)
-    with ThreadingHTTPServer((str(ip), PORT), Review) as server:
+    with LocalReviewServer((str(ip), PORT), Review) as server:
         print(f"http://{ip}:{PORT}/", flush=True)
         timer = Timer(4 * 3600, server.shutdown)
         timer.daemon = True

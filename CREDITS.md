@@ -19,6 +19,7 @@ The artist describes a combination of AI-assisted and manual work. The download 
 | REX-03 v4 Blender studio, stills and paired movie | Reconnected head geometry, integrated mouth, animated shape keys, new UVs, tone, camera and lights. Both views use the same modified eye shader and jaw study. Same artist and CC BY 4.0 licence. |
 | REX-03 v5 studio and stills | Reshaped the existing snout and upper lip across three poses, narrowed the UV sample and revised the edge colour. Same artist and CC BY 4.0 licence. |
 | REX-03 v6 studio and stills | Moved the lower attachment, reshaped the chin and gum return, and adjusted the edge tone and motion. Same artist and CC BY 4.0 licence. |
+| REX-03 Blender motion viewer | Paired movie, four-view movie and cover from the original geometry and V4–V6 studies. Shared lighting and opening motion, reframed and encoded for phone review. Same artist and CC BY 4.0 licence. |
 
 The attribution above applies to the animal and its derivatives. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
 
