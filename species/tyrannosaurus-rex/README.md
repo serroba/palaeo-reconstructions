@@ -1,0 +1,39 @@
+# Tyrannosaurus rex · Adult reference
+
+**Status** — Artistic baseline 0.1.0. No anatomy review has been recorded. This is a general adult comparison for the Hell Creek story. It does not portray either debated juvenile fossil.
+
+[Editable master](source/adult.blend) · [Web reference](reference/tyrannosaurus.glb) · [Evidence](evidence.json) · [Asset record](manifest.json) · [First iteration](../../docs/first-iteration.md)
+
+## Explore the master
+
+The starting file was imported from the original [AnimalAnimator.com model](https://animalanimator.com/free-3d-animated-t-rex-reference/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The packed images reach 4096 pixels. The 84-bone armature deforms the surface. Its controls are baked, and it contains no separate anatomical skeleton or muscle meshes. The source animal spans about one metre in file units. Preserve the scale until measurements are documented.
+
+Turn on viewport overlays to see the selected rig. The Action Editor contains the following clips.
+
+| Action | Seconds | Role |
+| --- | ---: | --- |
+| 01_Idle | 8 | Site default |
+| 02_Walk | 3 | In-place movement on the site |
+| 03_Run | 1.2 | Reference only |
+| 04_Attack | 4 | Reference and jaw sampling only |
+
+## Inspect the jaw
+
+Run `make study` from the repository root. Open `build/tyrannosaurus-rex/study.blend`, then step through frames 1–3 with the arrow keys. The script fixes the rest of the rig in the idle pose and varies only the local rotation of `DEF-jaw`.
+
+| Study frame | Source at 24 fps | What to examine |
+| --- | --- | --- |
+| 1 | Idle, frame 0 | Existing resting gap and exposed teeth |
+| 2 | Attack, frame 48 | How closely the two tooth rows approach in a bite |
+| 3 | Attack, frame 34 | Corner deformation and soft tissue clearance at wide gape |
+
+These are comparison poses from the artist’s animation. The bite sample is an approximation. The tongue remains in its idle pose. The study cannot establish the real jaw range, a natural seal or the final moving appearance. Save deliberate changes to the master on a branch, never to the generated study alone.
+
+## Evidence vocabulary
+
+- **Observation** records a feature preserved in a named specimen.
+- **Inference** connects evidence to an anatomical interpretation.
+- **Hypothesis** marks a possibility to test or compare.
+- **Artistic** identifies an appearance or movement selected for presentation.
+
+These describe the basis of a claim. Review status is separate. Record sources, limitations and the modelling decision alongside each claim. State when a feature remains unreviewed. Retain prior interpretations in version history and link any replacement to the evidence that changed the decision.

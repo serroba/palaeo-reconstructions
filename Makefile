@@ -1,0 +1,22 @@
+PYTHON ?= python3
+BLENDER ?= blender
+REX = "$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/blender_rex.py --
+
+.PHONY: check test package blender-check seed study
+check:
+	$(PYTHON) tools/catalogue.py
+
+test: check
+	$(PYTHON) -m unittest discover -s tests -v
+
+package:
+	$(PYTHON) tools/catalogue.py --package
+
+blender-check: check
+	$(REX) check
+
+seed: check
+	$(REX) seed
+
+study: check
+	$(REX) study

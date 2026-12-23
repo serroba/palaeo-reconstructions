@@ -1,0 +1,50 @@
+{
+  "sources": {
+    "cullen2023": {
+      "citation": "Cullen et al. (2023). Theropod dinosaur facial reconstruction and the importance of soft tissues in paleobiology. Science.",
+      "url": "https://doi.org/10.1126/science.abo7877"
+    },
+    "bell2017": {
+      "citation": "Bell et al. (2017). Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution. Biology Letters.",
+      "url": "https://doi.org/10.1098/rsbl.2017.0092"
+    }
+  },
+  "claims": [
+    {
+      "id": "closed-mouth",
+      "basis": "inference",
+      "sources": ["cullen2023"],
+      "claim": "Dental wear and comparative anatomy support soft tissues covering the marginal teeth when the mouth was closed.",
+      "limit": "The exact thickness, outline and motion of the lip margin remain uncertain. Open jaws may show teeth.",
+      "decision": "Test a scaly margin at rest, during the walk and at wide gape. Preserve the exposed-tooth reference.",
+      "state": "proposed"
+    },
+    {
+      "id": "scales",
+      "basis": "observation",
+      "sources": ["bell2017"],
+      "claim": "Skin impressions associated with the T. rex specimen Wyrex preserve scales in sampled regions.",
+      "limit": "The preserved patches do not determine the covering of the entire animal or the pattern of juveniles.",
+      "decision": "Map the preserved patches before revising the existing scale texture. The reference texture is artistic.",
+      "state": "proposed"
+    },
+    {
+      "id": "sparse-filaments",
+      "basis": "hypothesis",
+      "sources": ["bell2017"],
+      "claim": "Sparse filaments in unsampled regions are a possible comparison.",
+      "limit": "No direct feather evidence for this individual is supplied. The paper constrains where a variant is plausible.",
+      "decision": "Keep disabled by default and explicitly label any variant speculative.",
+      "state": "deferred"
+    },
+    {
+      "id": "surface-colour",
+      "basis": "artistic",
+      "sources": [],
+      "claim": "The brown palette comes from the artist.",
+      "limit": "No specimen-specific colour evidence underlies these textures.",
+      "decision": "Retain for visual continuity with the HistEclipse reference.",
+      "state": "reference"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "tyrannosaurus-rex",
+  "name": "Tyrannosaurus rex",
+  "stage": "adult",
+  "scope": "Generic adult comparison. Neither Hell Creek juvenile is modelled.",
+  "status": "artistic-reference",
+  "source": "source/adult.blend",
+  "provenance": {
+    "credit": "Tyrannosaurus rex 3D model by AnimalAnimator.com (https://animalanimator.com), licensed under CC BY 4.0",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://animalanimator.com/free-3d-animated-t-rex-reference/",
+    "download": "https://media.animalanimator.com/free-3d-animated-t-rex-reference/model/tyrannosaurus-rex-rigged-animated.glb",
+    "retrieved": "2026-12-23",
+    "file": "upstream/animalanimator.glb",
+    "sha256": "4e4c0bdf971b4df688653b6caec170e19a9ab8712ce37c64607a1246ebaf51ce"
+  },
+  "reference": {
+    "version": "0.1.0",
+    "model": "reference/tyrannosaurus.glb",
+    "sha256": "21afbc9d740fe74a40e9e886b638371b2347d433e11814d1dbeede7462292d21",
+    "poster": "reference/tyrannosaurus.webp",
+    "poster_sha256": "510c6cd69bb37db4f62ee6ef19e23aaffc7ed9a23c8127cfe2a68b916188daf0",
+    "changes": "Resized WebP textures, added tangents and reparented two skinned meshes from an identity transform. Rendered a head detail for the poster.",
+    "triangles": 38356,
+    "joints": 84,
+    "images": 12,
+    "roles": {"head": "DEF-head", "jaw": "DEF-jaw"},
+    "clips_seconds": {"01_Idle": 8, "02_Walk": 3, "03_Run": 1.2, "04_Attack": 4},
+    "viewer_clips": ["01_Idle", "02_Walk"],
+    "scale": "Approximate 1 m asset length. Biological scale unverified.",
+    "budget_bytes": 10000000
+  }
+}
