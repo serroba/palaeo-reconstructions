@@ -2,7 +2,7 @@
 
 **Status** — Artistic baseline 0.1.0. No anatomy review has been recorded. This is a general adult comparison for the Hell Creek story. It does not portray either debated juvenile fossil.
 
-[Editable master](source/adult.blend) · [Web reference](reference/tyrannosaurus.glb) · [Evidence](evidence.json) · [Asset record](manifest.json) · [First iteration](../../docs/first-iteration.md)
+[Editable master](source/adult.blend) · [Web reference](reference/tyrannosaurus.glb) · [Evidence](evidence.json) · [Asset record](manifest.json) · [First iteration](../../docs/first-iteration.md) · [Skull and mandible sources](../../docs/tyrannosaurus-skull-sources.md)
 
 ## Where the animal appears
 

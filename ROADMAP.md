@@ -57,7 +57,7 @@ Mark the areas constrained by published skin impressions, keeping specimen ident
 
 ## 4 · Reconstruct one anatomical region
 
-Start with the skull and lower jaw. Find a reusable specimen or a documented set of measurements and record its scale, missing portions, reconstruction history and permissions. Align landmarks independently of the animation armature. Reconstruct one jaw adductor group from a cited anatomical interpretation. Keep attachments and uncertain boundaries visible for review.
+Start with the [T. rex skull and lower jaw sources](docs/tyrannosaurus-skull-sources.md). Find a reusable specimen or a documented set of measurements and record its scale, missing portions, reconstruction history and permissions. Align landmarks independently of the animation armature. Reconstruct one jaw adductor group from a cited anatomical interpretation. Keep attachments and uncertain boundaries visible for review.
 
 **Pass** — In a single camera view, exterior, muscle and bone align throughout a bounded opening movement. Record landmark deviations against the source and explain discrepancies. A reviewer can distinguish a scanned surface from an inferred element. If no suitable source is available, retain the exterior and publish the gap in the research notes.
 
