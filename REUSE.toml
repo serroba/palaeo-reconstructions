@@ -6,6 +6,7 @@ version = 1
 
 [[annotations]]
 path = [
+  "species/*/reviews/**/*.js", "species/*/reviews/**/*.css", "species/*/reviews/**/*.html",
   "tools/**", "tests/**", ".github/**", "Makefile", "REUSE.toml",
   ".gitattributes", ".gitignore", ".blender-version",
 ]
@@ -13,7 +14,7 @@ SPDX-FileCopyrightText = "2026 Sebastian Machuca"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["*.md", "docs/**", "species/**/*.md", "species/**/*.json"]
+path = ["*.md", "docs/**/*.md", "docs/*.md", "species/**/*.md", "species/**/*.json"]
 SPDX-FileCopyrightText = "2026 Sebastian Machuca"
 SPDX-License-Identifier = "CC-BY-4.0"
 
@@ -27,4 +28,22 @@ SPDX-License-Identifier = "CC-BY-4.0"
 [[annotations]]
 path = ["species/tyrannosaurus-rex/source/**", "species/tyrannosaurus-rex/reference/**"]
 SPDX-FileCopyrightText = ["AnimalAnimator.com", "2026 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Rendered comparisons of the original animal and our mouth studies.
+[[annotations]]
+path = [
+  "species/tyrannosaurus-rex/reviews/**/*.webp",
+  "species/tyrannosaurus-rex/reviews/**/*.mp4",
+]
+SPDX-FileCopyrightText = ["AnimalAnimator.com", "2026 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Alligator reconstructions and measurements from Liverpool DataCat 2164.
+[[annotations]]
+path = [
+  "docs/alligator-thigh.png", "docs/alligator*/*.png",
+  "docs/alligator*/*.mp4", "docs/alligator*/*.json",
+]
+SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
