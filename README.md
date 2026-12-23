@@ -6,6 +6,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 
 | I want to… | Start here |
 | --- | --- |
+| Continue the alligator study | [Prompt for the next agent and V5 baseline](docs/handoffs/alligator-v5.md) |
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |

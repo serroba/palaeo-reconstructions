@@ -8,6 +8,8 @@
 
 [Parent project](https://github.com/serroba/histeclipse) · [Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
 
+**Whole-animal study** — [Alligator V5](docs/alligator-v5/README.md) compares fixed and moving hips in motion. The [continuation prompt](docs/handoffs/alligator-v5.md) proposes testing the assumed hip motion against measured data.
+
 ## What to do next
 
 Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work.md) to divide it. The milestones describe outcomes. Work on the skull and mouth can overlap. Begin the anatomy investigation now so it can inform the closing pose before a production lip revision. The [motion comparison](species/tyrannosaurus-rex/reviews/face-motion/README.md) is a local review. A site release still needs a tested export and a physical phone check.
