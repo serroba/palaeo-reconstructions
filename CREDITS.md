@@ -17,6 +17,7 @@ The artist describes a combination of AI-assisted and manual work. The download 
 | Generated jaw study | Isolated jaw rotations from idle and attack applied to a fixed pose in Blender |
 | REX-03 v3 geometry and four-view movie | Fitted lip roots, vertex alpha, updated texture sampling and matching views of the original and three lip studies on the shared opening curve. Same artist and CC BY 4.0 licence. |
 | REX-03 v4 Blender studio, stills and paired movie | Reconnected head geometry, integrated mouth, animated shape keys, new UVs, tone, camera and lights. Both views use the same modified eye shader and jaw study. Same artist and CC BY 4.0 licence. |
+| REX-03 v5 studio and stills | Reshaped the existing snout and upper lip across three poses, narrowed the UV sample and revised the edge colour. Same artist and CC BY 4.0 licence. |
 
 The attribution above applies to the animal and its derivatives. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
 

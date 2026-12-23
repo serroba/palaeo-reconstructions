@@ -25,7 +25,9 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 
 ## Review the proposed lips
 
-**[Original and integrated face in motion](reviews/face-v4/comparison.mp4)** · [Blender controls, matched stills and current issues](reviews/face-v4/README.md)
+**[V5 · Compare the original, v4 and reshaped snout](reviews/face-v5/README.md)**
+
+**[V4 · Original and integrated face in motion](reviews/face-v4/comparison.mp4)** · [Blender controls, matched stills and current issues](reviews/face-v4/README.md)
 
 Run `make face-studio` to open up the mouth geometry for editing. The generated file at `build/tyrannosaurus-rex/face-studio.blend` has both interpretations on the same rig. Select **01 | Face controls** and toggle **Original** in Object Properties → Custom Properties.
 
