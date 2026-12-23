@@ -18,6 +18,8 @@ Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-
 
 ## Current experiment · Scaly lips
 
+[24 December morning review · Phone comparison and Blender fold map](docs/2026-12-24-morning.md)
+
 **[Compare the original, V4, V5 and V6 in motion](species/tyrannosaurus-rex/reviews/face-motion/index.html)** · [Phone setup](species/tyrannosaurus-rex/reviews/face-motion/README.md) · [Original and V6 movie](species/tyrannosaurus-rex/reviews/face-motion/comparison.mp4)
 
 **[V6 · Lower jaw comparison and full-loop checks](species/tyrannosaurus-rex/reviews/face-v6/README.md)**
