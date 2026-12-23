@@ -14,4 +14,4 @@ The artist describes a combination of AI-assisted and manual work. The download 
 | `reference/tyrannosaurus.webp` | Lit head detail rendered from the web model |
 | Generated jaw study | Isolated jaw rotations from idle and attack applied to a fixed pose in Blender |
 
-The attribution above applies to the animal and its derivatives. No separate licence for original project code or writing has been selected. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
+The attribution above applies to the animal and its derivatives. Original project code and writing are released under the [MIT licence](LICENSE). That licence does not cover the animal, its derivatives or any other third-party media, which keep the terms listed here. Research articles are cited for evidence. No rights to reuse their illustrations, scans or data are claimed.
