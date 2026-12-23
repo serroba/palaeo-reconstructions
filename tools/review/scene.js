@@ -78,38 +78,68 @@ async function init() {
   animal.traverse((o) => {
     if (o.material?.name === "TRex_Head_v3") mat = o.material;
   });
-  const shells = (await (await fetch("patch.json")).json()).map((p) => {
-    const geo = new T.BufferGeometry();
-    geo.setAttribute(
-      "position",
-      new T.Float32BufferAttribute(p.points.flat(), 3),
-    );
-    geo.setAttribute(
-      "uv",
-      new T.Float32BufferAttribute(
-        p.uv.flatMap(([u, v]) => [u, 1 - v]),
-        2,
-      ),
-    );
-    geo.setAttribute("color", new T.Float32BufferAttribute(p.tint.flat(), 4));
-    geo.setIndex(p.triangles.flat());
-    geo.computeVertexNormals();
-    const wide = geo.clone();
-    wide.setAttribute(
-      "position",
-      new T.Float32BufferAttribute(p.wide.flat(), 3),
-    );
-    wide.computeVertexNormals();
-    geo.morphAttributes.position = [wide.attributes.position];
-    geo.morphAttributes.normal = [wide.attributes.normal];
-    const material = mat.clone();
-    material.vertexColors = true;
-    const o = new T.Mesh(geo, material);
-    o.castShadow = true;
-    o.receiveShadow = true;
-    scene.add(o);
-    return o;
-  });
+  const build = (patches) =>
+    patches.map((p) => {
+      const geo = new T.BufferGeometry();
+      geo.setAttribute(
+        "position",
+        new T.Float32BufferAttribute(p.points.flat(), 3),
+      );
+      geo.setAttribute(
+        "uv",
+        new T.Float32BufferAttribute(
+          p.uv.flatMap(([u, v]) => [u, 1 - v]),
+          2,
+        ),
+      );
+      geo.setAttribute("color", new T.Float32BufferAttribute(p.tint.flat(), 4));
+      geo.setIndex(p.triangles.flat());
+      geo.computeVertexNormals();
+      const wide = geo.clone();
+      wide.setAttribute(
+        "position",
+        new T.Float32BufferAttribute(p.wide.flat(), 3),
+      );
+      wide.computeVertexNormals();
+      geo.morphAttributes.position = [wide.attributes.position];
+      geo.morphAttributes.normal = [wide.attributes.normal];
+      if (p.flex) {
+        const flex = geo.clone();
+        flex.setAttribute(
+          "position",
+          new T.Float32BufferAttribute(p.flex.flat(), 3),
+        );
+        flex.computeVertexNormals();
+        geo.morphAttributes.position.push(flex.attributes.position);
+        geo.morphAttributes.normal.push(flex.attributes.normal);
+      }
+      const material = mat.clone();
+      material.vertexColors = true;
+      const o = new T.Mesh(geo, material);
+      o.castShadow = true;
+      o.receiveShadow = true;
+      scene.add(o);
+      return o;
+    });
+
+  const shells = build(await (await fetch("patch.json")).json());
+  if (location.search === "?motion") {
+    const v2 = build(await (await fetch("next.json")).json());
+    const { setupMotion } = await import("./motion.js");
+    setupMotion({
+      versions: [shells, v2],
+      g,
+      scene,
+      camera,
+      renderer,
+      head,
+      jaw,
+      mixer,
+      group,
+    });
+    window.ready = true;
+    return;
+  }
   window.draw = (angle, pose, mode, width, height) => {
     if (pose === "idle") jaw.quaternion.copy(idle);
     else if (pose === "bite" || pose === "gape")

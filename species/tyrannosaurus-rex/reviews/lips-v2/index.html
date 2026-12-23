@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0b151a" />
+  <title>T. rex in motion · Palaeo Reconstructions</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div>
+        <small>PALÆO &nbsp; / &nbsp; MOTION STUDY &nbsp; 02</small>
+        <h1>Tyrannosaurus rex</h1>
+      </div>
+      <button id="layout" type="button">Side by side</button>
+    </header>
+    <nav aria-label="Animation">
+      <button value="open" aria-pressed="true">Jaw opening</button>
+      <button value="idle" aria-pressed="false">Site idle</button>
+      <button value="walk" aria-pressed="false">Walk</button>
+    </nav>
+    <section aria-label="Matched lip studies" class="pair">
+      <figure>
+        <canvas
+          width="896"
+          height="608"
+          role="img"
+          aria-label="First lip study"
+        ></canvas>
+        <figcaption>v1</figcaption>
+      </figure>
+      <figure>
+        <canvas
+          width="896"
+          height="608"
+          role="img"
+          aria-label="Thinner upper lip and flexible margins"
+        ></canvas>
+        <figcaption>v2</figcaption>
+      </figure>
+      <video muted loop playsinline preload="auto" aria-hidden="true"></video>
+    </section>
+    <div class="controls">
+      <button id="play">Play</button>
+      <input
+        type="range"
+        id="time"
+        min="0"
+        max="191"
+        step="1"
+        value="0"
+        aria-label="Frame"
+      />
+      <output>0.0 s</output>
+      <button id="speed" aria-label="Half speed" aria-pressed="false">
+        ½×
+      </button>
+    </div>
+    <p id="note" aria-live="polite"></p>
+    <footer>
+      Adapted from
+      <a href="https://animalanimator.com/free-3d-animated-t-rex-reference/"
+        >AnimalAnimator.com</a
+      >
+      · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+      ><br />Experimental lip shapes and motion ·
+      <a id="original" href="open.mp4">Open paired video</a>
+    </footer>
+    <noscript
+      ><a href="open.mp4">Play jaw opening</a> · <a href="idle.mp4">Idle</a> ·
+      <a href="walk.mp4">Walk</a></noscript
+    >
+  </main>
+  <script src="viewer.js"></script>
+</html>

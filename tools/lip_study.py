@@ -34,7 +34,7 @@ def skin_material():
     return mat
 
 
-def add_margin(upper, rig, collection, material):
+def add_margin(upper, rig, collection, material, *, data=None, wide=None, flex=None):
     head, jaw = (rig.data.bones[n] for n in ("DEF-head", "DEF-jaw"))
     frame = (
         Matrix.Translation(jaw.head_local)
@@ -46,7 +46,9 @@ def add_margin(upper, rig, collection, material):
     def local(points):
         return [frame @ (Vector(v) * 0.001) for v in points]
 
-    data = margin(upper)
+    if data is None:
+        data = margin(upper)
+        wide = margin(upper, 1)["points"]
     name = "Upper margin" if upper else "Lower margin"
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(local(data["points"]), [], data["triangles"])
@@ -71,24 +73,33 @@ def add_margin(upper, rig, collection, material):
     )
     obj.modifiers.new("Follow jaw rig", "ARMATURE").object = rig
     obj.shape_key_add(name="Rest")
-    key = obj.shape_key_add(name="Retract at gape")
-    for v, point in zip(key.data, local(margin(upper, 1)["points"])):
-        v.co = point
-    # Convert the local rotation back to the GLB jaw angle before interpolating.
+    # The original jaw rotation is relative to the resting bone orientation.
     basis = (head.matrix_local.inverted() @ jaw.matrix_local).to_euler("XYZ").x
-    driver = key.driver_add("value").driver
-    var = driver.variables.new()
-    var.name = "opening"
-    var.type = "TRANSFORMS"
-    target = var.targets[0]
-    target.id = rig
-    target.bone_target = jaw.name
-    target.transform_type = "ROT_X"
-    target.transform_space = "LOCAL_SPACE"
-    target.rotation_mode = "XYZ"
-    driver.expression = (
-        f"max(0,min(1,({radians(CLOSURE - 5) - basis:.9f}-opening)/{radians(24):.9f}))"
-    )
+    gap = f"(({radians(CLOSURE) - basis:.9f}-opening)/{radians(1):.12f})"
+
+    def corrective(label, points, expression):
+        key = obj.shape_key_add(name=label)
+        for v, point in zip(key.data, local(points)):
+            v.co = point
+        driver = key.driver_add("value").driver
+        var = driver.variables.new()
+        var.name = "opening"
+        var.type = "TRANSFORMS"
+        target = var.targets[0]
+        target.id = rig
+        target.bone_target = jaw.name
+        target.transform_type = "ROT_X"
+        target.transform_space = "LOCAL_SPACE"
+        target.rotation_mode = "XYZ"
+        driver.expression = expression
+
+    corrective("Retract at gape", wide, f"max(0,min(1,({gap}-5)/24))")
+    if flex is not None:
+        corrective(
+            "Flex at idle",
+            flex,
+            f"max(0,min(1,{gap}/3.36))*max(0,min(1,(10-{gap})/6.64))",
+        )
     return obj
 
 
