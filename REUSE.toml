@@ -71,6 +71,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The editable Tyrannosaurus body study. Pictures and numbers of solids drawn
+# round the convex hulls in Dinosaur Convex Hull Volumes, Figshare 27283401
+# version 2, and widened with ratios computed from the Macaulay et al. table.
+[[annotations]]
+path = [
+  "docs/body-volume/tyrannosaurus/envelope-v1/*.json",
+  "docs/body-volume/tyrannosaurus/envelope-v1/*.png",
+]
+SPDX-FileCopyrightText = [
+  "2025 Matthew Dempsey", "2023 Macaulay et al.", "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

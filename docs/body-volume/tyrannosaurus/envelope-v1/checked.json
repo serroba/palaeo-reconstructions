@@ -1,0 +1,139 @@
+{
+ "blender": "5.2.3 LTS",
+ "frames": {
+  "bones": {
+   "frame": 1,
+   "title": "Bones only",
+   "whole_body": 5.31384,
+   "readout_whole_body": 5.31384,
+   "merged_whole_body": 5.23318,
+   "merged_two_ways_differ_by": 2.73354e-07,
+   "regions": {
+    "Head": 0.46337,
+    "Neck": 0.203326,
+    "Torso": 3.75941,
+    "Tail": 0.380087,
+    "Humeral": 0.00145489,
+    "Forearm": 0.000677261,
+    "Hand": 0.000367136,
+    "Thigh": 0.114052,
+    "Shank": 0.0846311,
+    "MT": 0.0372935,
+    "Pes": 0.0153481
+   },
+   "readout": {
+    "Head": 0.46337,
+    "Neck": 0.203326,
+    "Torso": 3.75941,
+    "Tail": 0.380087,
+    "Humeral": 0.00145489,
+    "Forearm": 0.000677261,
+    "Hand": 0.000367136,
+    "Thigh": 0.114052,
+    "Shank": 0.0846311,
+    "MT": 0.0372935,
+    "Pes": 0.0153481
+   }
+  },
+  "bird": {
+   "frame": 2,
+   "title": "Bird factors",
+   "whole_body": 8.64202,
+   "readout_whole_body": 8.64202,
+   "merged_whole_body": 8.22263,
+   "merged_two_ways_differ_by": 1.15982e-07,
+   "regions": {
+    "Head": 0.464291,
+    "Neck": 0.669358,
+    "Torso": 5.17178,
+    "Tail": 1.09148,
+    "Humeral": 0.00250515,
+    "Forearm": 0.00107611,
+    "Hand": 0.000406595,
+    "Thigh": 0.428965,
+    "Shank": 0.137353,
+    "MT": 0.0281821,
+    "Pes": 0.024068
+   },
+   "readout": {
+    "Head": 0.464292,
+    "Neck": 0.669358,
+    "Torso": 5.17178,
+    "Tail": 1.09148,
+    "Humeral": 0.00250515,
+    "Forearm": 0.00107611,
+    "Hand": 0.000406595,
+    "Thigh": 0.428965,
+    "Shank": 0.137353,
+    "MT": 0.0281821,
+    "Pes": 0.024068
+   }
+  },
+  "crocodilian": {
+   "frame": 3,
+   "title": "Crocodilian factors",
+   "whole_body": 10.1179,
+   "readout_whole_body": 10.1179,
+   "merged_whole_body": 9.56196,
+   "merged_two_ways_differ_by": 0.000289534,
+   "regions": {
+    "Head": 0.450551,
+    "Neck": 1.4659,
+    "Torso": 5.08043,
+    "Tail": 1.16943,
+    "Humeral": 0.00521966,
+    "Forearm": 0.00190212,
+    "Hand": 0.00190178,
+    "Thigh": 0.544353,
+    "Shank": 0.258616,
+    "MT": 0.11593,
+    "Pes": 0.0478732
+   },
+   "readout": {
+    "Head": 0.450551,
+    "Neck": 1.4659,
+    "Torso": 5.08043,
+    "Tail": 1.16943,
+    "Humeral": 0.00521966,
+    "Forearm": 0.00190212,
+    "Hand": 0.00190178,
+    "Thigh": 0.544353,
+    "Shank": 0.258616,
+    "MT": 0.11593,
+    "Pes": 0.0478732
+   }
+  }
+ },
+ "largest_difference_from_plan": 3.20451e-08,
+ "largest_readout_difference": 5.73165e-07,
+ "followed_by_hand": {
+  "solid": "Thigh",
+  "trials": {
+   "whole_solid_scaled": {
+    "expected": 0.150549,
+    "shown": 0.150549,
+    "expected_whole_body": 5.35033,
+    "shown_whole_body": 5.35033
+   },
+   "slider_half_way": {
+    "expected": 0.246349,
+    "shown": 0.246349,
+    "expected_whole_body": 5.57843,
+    "shown_whole_body": 5.57843
+   },
+   "mesh_reshaped": {
+    "expected": 0.151803,
+    "shown": 0.151803,
+    "expected_whole_body": 5.38934,
+    "shown_whole_body": 5.38934
+   },
+   "put_back": {
+    "expected": 0.114052,
+    "shown": 0.114052,
+    "expected_whole_body": 5.31384,
+    "shown_whole_body": 5.31384
+   }
+  },
+  "largest_difference": 5.2864e-07
+ }
+}

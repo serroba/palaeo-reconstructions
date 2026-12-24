@@ -31,7 +31,7 @@ Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work
 | 4 · Anatomy | Skull, jaw and one muscle group aligned with the exterior | Start from 0, review the fit alongside 1 with usable references | 3–6 weeks |
 | 5 · Close relative | Independently proportioned Tarbosaurus head and movement test | 2 and skull references | 2–4 weeks |
 | 6 · Different body plan | Psittacosaurus study and a second family of rigs | Review of 5 | Re-estimate after 5 |
-| W · Body from bones | A Tyrannosaurus body estimate with an error measured on living animals | Published volume tables and bone envelopes | Held-out test and first estimate done. Stop condition met: the range is recorded and is not evidence for a body shape |
+| W · Body from bones | A Tyrannosaurus body estimate with an error measured on living animals | Published volume tables and bone envelopes | Held-out test, first estimate and editable body study done. Stop condition met: the range is recorded and is not evidence for a body shape |
 
 These are planning ranges for one contributor working full time, with access to Blender and suitable references. Milestones 1–5 total roughly 8–18 contributor-weeks if sequential. Specialist review, rights clearance and finding usable scans can add calendar time. Re-estimate after the first phone comparison. A full musculoskeletal reconstruction or a catalogue of finished species would be a larger programme.
 
@@ -107,6 +107,8 @@ This milestone runs beside the others and gives the alligator study its purpose.
 **Stop condition met** — Carrying the cross-group errors of the held-out test, the body without its tail lies between 4.6 and 10.8 m³, a spread of 2.4 times. Published lean and bulky models of one specimen differ by 1.3 to 2.0 times. The method cannot tell them apart, so the range is recorded and is not presented as evidence for a lean or a bulky animal. Narrowing it needs evidence this method does not have: a second skeleton, muscle reconstructed region by region, or a living sample closer in size.
 
 **The licensed adult beside it** — No single scale fits the artistic model to this skeleton. By whole length, trunk, thigh or shank it holds 17 to 24 m³, about twice the estimate. By its head or metatarsus it holds 4.6 to 7.4 m³. Its head is about 1.65 times as long for its body as the skeleton's. A body length or volume read from it is not a Tyrannosaurus measurement. A body built outward from bones is the reusable alternative, and the hull pieces and widened shapes written by `just body-fossil` are a first stage of one.
+
+**Editable body study, 25 December 2026** — [Result](docs/body-volume/tyrannosaurus/envelope-v1/README.md). `just body-study` writes a Blender file with the published hulls and one closed solid of rings round each body region. A board shows every solid's volume and the whole body's, worked out again whenever a solid is reshaped. Three starting shapes hold 5.31, 8.64 and 10.12 m³: the bones alone and the two estimates. The solids round the bones are 0.6% larger than the published hulls. Merged into one body the widened shapes hold 4.9% and 5.5% less than their sums, because the regions cross. The same command built Allosaurus and Velociraptor from the same archive without a change. This is a tool for shaping a body outward from bones. It adds no evidence for a lean or a bulky animal, and published work sets the rings by judgement.
 
 ## Review record for every candidate
 

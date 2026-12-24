@@ -11,6 +11,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
 | See how well bones predict a body's volume | [Test on living birds and reptiles, each held out of the fit](docs/body-volume/README.md) |
 | See a Tyrannosaurus body estimated from published bone hulls | [Estimate, its range and the licensed adult beside it](docs/body-volume/tyrannosaurus/README.md) |
+| Reshape a Tyrannosaurus body round its bones in Blender | [Solids round the bone hulls, with their volume shown as they change](docs/body-volume/tyrannosaurus/envelope-v1/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
@@ -85,6 +86,8 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just rex-landmarks` | Measure the adult head's jaw hinge, landmarks and tooth rows |
 | `just body-volume` | Test body volumes predicted from bone hulls on held-out animals. Needs NumPy and the two files named in the [study](docs/body-volume/README.md#reproduce) |
 | `just body-fossil` | Estimate a fossil's body from published bone hulls and compare it with the licensed adult. Needs NumPy, SciPy, trimesh and the two files named in the [study](docs/body-volume/tyrannosaurus/README.md#reproduce) |
+| `just body-study` | Build the editable Blender body study from the same two files. Needs NumPy, SciPy, trimesh and Blender. See the [study](docs/body-volume/tyrannosaurus/envelope-v1/README.md#reproduce) |
+| `just body-check` | Build the body study from a made-up skeleton and check its volumes. Needs only Blender |
 
 For macOS without a Blender command on PATH, run `just BLENDER=/Applications/Blender.app/Contents/MacOS/Blender study`. Without just, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
 

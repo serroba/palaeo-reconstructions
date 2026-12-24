@@ -1,0 +1,138 @@
+{
+ "about": {"units": "cubic metres; one side only for the paired limbs unless a row says whole body", "bones": "the tightest solid of rings round the region's published hulls", "bird": "each region scaled to the volume the median ratio of living birds gives it, the tail from the non-avian sauropsids", "crocodilian": "each region scaled to the volume the median ratio of living crocodilians gives it", "lofted_along": "the axis the region's rings are set along, or null where the region stays as its separate published hulls", "hull": "the published hulls of the region, each separate surface on its own", "target": "the volume the shape was scaled to hold", "volume": "the volume the solid holds, measured on its triangles", "scale": "how far every ring is scaled about its own centre; for hands and feet, how far each hull is widened about its centre of volume", "bones_outside_mm": "the farthest a corner of a bone hull lies outside the solid, in millimetres; null where it was not measured", "whole_body": "every region summed, paired limbs twice, with solids that pass through one another counted in full"},
+ "animal": "Tyrannosaurus",
+ "version": "envelope-v1",
+ "source": {
+  "hulls": {"archive_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a", "file": "Tyrannosaurus.obj", "doi": "10.6084/m9.figshare.27283401.v2", "licence": "CC-BY-4.0"},
+  "rules": {"archive_sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26", "doi": "10.1038/s41467-023-37317-y", "licence": "CC-BY-4.0"}
+ },
+ "settings": {"rule": "median_ratio", "cut": "each_piece", "rings_to_start": 40, "sides": 48, "near": 1e-06, "thin": 0.0001, "follow": 0.0002},
+ "titles": {"bones": "Bones only", "bird": "Bird factors", "crocodilian": "Crocodilian factors"},
+ "shapes": ["bones", "bird", "crocodilian"],
+ "regions": {
+  "Head": {
+   "lofted_along": "x",
+   "copies": 1,
+   "pieces": 1,
+   "rings": 174,
+   "hull": 0.4604,
+   "target": {"bird": 0.4643, "crocodilian": 0.4506},
+   "bones_outside_mm": {"bones": 0.3209, "bird": 0.07823, "crocodilian": 7.164},
+   "scale": {"bones": 1.0, "bird": 1.001, "crocodilian": 0.9861},
+   "volume": {"bones": 0.4634, "bird": 0.4643, "crocodilian": 0.4506}
+  },
+  "Neck": {
+   "lofted_along": "x",
+   "copies": 1,
+   "pieces": 2,
+   "rings": 179,
+   "hull": 0.202,
+   "target": {"bird": 0.6694, "crocodilian": 1.466},
+   "bones_outside_mm": {"bones": 0.3504, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.814, "crocodilian": 2.685},
+   "volume": {"bones": 0.2033, "bird": 0.6694, "crocodilian": 1.466}
+  },
+  "Torso": {
+   "lofted_along": "x",
+   "copies": 1,
+   "pieces": 1,
+   "rings": 139,
+   "hull": 3.742,
+   "target": {"bird": 5.172, "crocodilian": 5.08},
+   "bones_outside_mm": {"bones": 0.6278, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.173, "crocodilian": 1.162},
+   "volume": {"bones": 3.759, "bird": 5.172, "crocodilian": 5.08}
+  },
+  "Tail": {
+   "lofted_along": "x",
+   "copies": 1,
+   "pieces": 4,
+   "rings": 118,
+   "hull": 0.3731,
+   "target": {"bird": 1.091, "crocodilian": 1.169},
+   "bones_outside_mm": {"bones": 1.573, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.695, "crocodilian": 1.754},
+   "volume": {"bones": 0.3801, "bird": 1.091, "crocodilian": 1.169}
+  },
+  "Humeral": {
+   "lofted_along": "y",
+   "copies": 2,
+   "pieces": 1,
+   "rings": 170,
+   "hull": 0.001451,
+   "target": {"bird": 0.002505, "crocodilian": 0.00522},
+   "bones_outside_mm": {"bones": 0.0771, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.312, "crocodilian": 1.894},
+   "volume": {"bones": 0.001455, "bird": 0.002505, "crocodilian": 0.00522}
+  },
+  "Forearm": {
+   "lofted_along": "y",
+   "copies": 2,
+   "pieces": 1,
+   "rings": 165,
+   "hull": 0.0006756,
+   "target": {"bird": 0.001076, "crocodilian": 0.001902},
+   "bones_outside_mm": {"bones": 0.04741, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.261, "crocodilian": 1.676},
+   "volume": {"bones": 0.0006773, "bird": 0.001076, "crocodilian": 0.001902}
+  },
+  "Hand": {
+   "lofted_along": null,
+   "copies": 2,
+   "pieces": 3,
+   "rings": null,
+   "hull": 0.0003671,
+   "target": {"bird": 0.0004066, "crocodilian": 0.001902},
+   "bones_outside_mm": null,
+   "scale": {"bones": 1.0, "bird": 1.052, "crocodilian": 2.276},
+   "volume": {"bones": 0.0003671, "bird": 0.0004066, "crocodilian": 0.001902}
+  },
+  "Thigh": {
+   "lofted_along": "y",
+   "copies": 2,
+   "pieces": 1,
+   "rings": 150,
+   "hull": 0.1135,
+   "target": {"bird": 0.429, "crocodilian": 0.5444},
+   "bones_outside_mm": {"bones": 0.2419, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.939, "crocodilian": 2.185},
+   "volume": {"bones": 0.1141, "bird": 0.429, "crocodilian": 0.5444}
+  },
+  "Shank": {
+   "lofted_along": "y",
+   "copies": 2,
+   "pieces": 1,
+   "rings": 137,
+   "hull": 0.08424,
+   "target": {"bird": 0.1374, "crocodilian": 0.2586},
+   "bones_outside_mm": {"bones": 0.2412, "bird": 0.0, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 1.274, "crocodilian": 1.748},
+   "volume": {"bones": 0.08463, "bird": 0.1374, "crocodilian": 0.2586}
+  },
+  "MT": {
+   "lofted_along": "y",
+   "copies": 2,
+   "pieces": 1,
+   "rings": 215,
+   "hull": 0.0371,
+   "target": {"bird": 0.02818, "crocodilian": 0.1159},
+   "bones_outside_mm": {"bones": 0.1503, "bird": 25.69, "crocodilian": 0.0},
+   "scale": {"bones": 1.0, "bird": 0.8693, "crocodilian": 1.763},
+   "volume": {"bones": 0.03729, "bird": 0.02818, "crocodilian": 0.1159}
+  },
+  "Pes": {
+   "lofted_along": null,
+   "copies": 2,
+   "pieces": 4,
+   "rings": null,
+   "hull": 0.01535,
+   "target": {"bird": 0.02407, "crocodilian": 0.04787},
+   "bones_outside_mm": null,
+   "scale": {"bones": 1.0, "bird": 1.252, "crocodilian": 1.766},
+   "volume": {"bones": 0.01535, "bird": 0.02407, "crocodilian": 0.04787}
+  }
+ },
+ "whole_body": {"bones": 5.314, "bird": 8.642, "crocodilian": 10.12},
+ "hull_whole_body": 5.283,
+ "target_whole_body": {"bird": 8.642, "crocodilian": 10.12}
+}
