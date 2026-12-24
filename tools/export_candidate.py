@@ -1,4 +1,4 @@
-"""Export face study V6 as a local web candidate, then reopen and measure it.
+"""Export face study V7 as a local web candidate, then reopen and measure it.
 
 Run in Blender with -- export or -- check. Nothing here publishes anything. The
 candidate stays under build/. The review is species/tyrannosaurus-rex/reviews/export-v1.
@@ -21,7 +21,10 @@ import face_studio
 from blender_rex import META, OUT, REFERENCE, ROOT, SPECIES, require
 from rex_lips import CLOSURE
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
+# Largest share of the head's unmoved vertices whose normal may turn by more than a degree.
+# Candidate 0.3.0 turns 0.5%, all beside the new lips. Candidate 0.2.0 turned 83%.
+NORMALS_TURNED = 0.05
 FOLDER = OUT / f"candidate-{VERSION}"
 WORK = FOLDER / "work"
 STUDY = WORK / "face-studio.blend"
@@ -40,10 +43,10 @@ LOADABLE = {"EXT_texture_webp"}
 # Largest distance, in model units, a vertex may sit from where it should. The animal is one unit long.
 LIMIT = 1e-4
 CHANGES = (
-    "Lips added by Palaeo Reconstructions, face study V6: connected mouth geometry, two "
+    "Lips added by Palaeo Reconstructions, face study V7: connected mouth geometry, two "
     "jaw-driven morph targets and a mouth tone in vertex colours. The lips are this project's "
-    "modification and not the original artist's work. Duplicate head vertices merged, which "
-    "changes the head's shading. Textures resized and converted to WebP. Added tangent vectors. "
+    "modification and not the original artist's work. Duplicate head vertices merged, with "
+    "the original normals kept except beside the lips. Textures resized and converted to WebP. Added tangent vectors. "
     "Moved skinned meshes out of identity parent. Joint animation unchanged."
 )
 INPUTS = {"Base Color": "baseColorTexture", "Metallic": "metallicRoughnessTexture",
@@ -54,7 +57,7 @@ INPUTS = {"Base Color": "baseColorTexture", "Metallic": "metallicRoughnessTextur
 
 
 def build_study():
-    """Build face study V6 with its own generator and its own checks, inside this candidate's folder."""
+    """Build face study V7 with its own generator and its own checks, inside this candidate's folder."""
     WORK.mkdir(parents=True, exist_ok=True)
     face_studio.STUDY = STUDY
     face_studio.build()
@@ -512,6 +515,14 @@ def document_checks(data, source, reference_data):
         angles, missing = candidate.normals_carried(doc, binary, material, rows)
         carried[material] = {**candidate.summarise(angles), "corners_without_a_vertex": missing}
         require(not missing and carried[material]["max"] < 0.1, f"Normals of {material} differ from the study")
+    # A vertex that kept its place and texture coordinate should be lit as it was. The lips add
+    # new neighbours along the mouth, so a few vertices turn. A merge that drops the artist's
+    # normals turns most of the head, which is what candidate 0.2.0 shipped with.
+    changed = {material: candidate.normal_change(doc, binary, other, other_binary, material)
+               for material in ("TRex_Body_v3", "TRex_Head_v3")}
+    turned = {material: candidate.share_over(angles, 1.0) for material, angles in changed.items()}
+    require(turned["TRex_Body_v3"] == 0 and turned["TRex_Head_v3"] < NORMALS_TURNED,
+            "The shading of the original skin changed away from the mouth")
     return {
         "bytes": len(data), "reference_bytes": len(reference_data), "budget_bytes": REFERENCE["budget_bytes"],
         "sha256": catalogue.digest(data), "asset": asset,
@@ -527,8 +538,8 @@ def document_checks(data, source, reference_data):
         "bytes_by_use": candidate.bytes_by_use(doc), "reference_bytes_by_use": candidate.bytes_by_use(other),
         "normals_against_study_degrees": carried,
         "normal_change_degrees": {
-            material: candidate.summarise(candidate.normal_change(doc, binary, other, other_binary, material))
-            for material in ("TRex_Body_v3", "TRex_Head_v3")},
+            material: {**candidate.summarise(angles), "share_over_one_degree": turned[material]}
+            for material, angles in changed.items()},
     }
 
 

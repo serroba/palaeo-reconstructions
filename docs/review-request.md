@@ -12,14 +12,14 @@
 
 For a palaeoartist or someone who works on theropod skulls.
 
-The animal is a licensed artistic model by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-rex-reference/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added a scaly lip margin after [Cullen et al. 2023](https://doi.org/10.1126/science.abo7877). The jaw turns on the artist's animation rig. No skull or lower jaw has been fitted inside the head. [Full study](../species/tyrannosaurus-rex/reviews/face-v6/README.md) · [All versions in motion](../species/tyrannosaurus-rex/reviews/face-motion/comparison.mp4)
+The animal is a licensed artistic model by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-rex-reference/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added a scaly lip margin after [Cullen et al. 2023](https://doi.org/10.1126/science.abo7877). The jaw turns on the artist's animation rig. No skull or lower jaw has been fitted inside the head. [Full study](../species/tyrannosaurus-rex/reviews/face-v6/README.md) · [Latest views](../species/tyrannosaurus-rex/reviews/face-v7/README.md) · [All versions in motion](../species/tyrannosaurus-rex/reviews/face-motion/comparison.mp4)
 
 | Moment | Original | With lips |
 | --- | --- | --- |
-| Parting | ![Original, jaws parting](../species/tyrannosaurus-rex/reviews/face-v6/frames/67-152-reference.webp) | ![With lips, jaws parting](../species/tyrannosaurus-rex/reviews/face-v6/frames/67-152-integrated.webp) |
-| Open | ![Original, open](../species/tyrannosaurus-rex/reviews/face-v6/frames/92-145-reference.webp) | ![With lips, open](../species/tyrannosaurus-rex/reviews/face-v6/frames/92-145-integrated.webp) |
-| Closing | ![Original, closing](../species/tyrannosaurus-rex/reviews/face-v6/frames/151-178-reference.webp) | ![With lips, closing](../species/tyrannosaurus-rex/reviews/face-v6/frames/151-178-integrated.webp) |
-| Closing, from the front | ![Original, front](../species/tyrannosaurus-rex/reviews/face-v6/frames/151-90-reference.webp) | ![With lips, front](../species/tyrannosaurus-rex/reviews/face-v6/frames/151-90-integrated.webp) |
+| Parting | ![Original, jaws parting](../species/tyrannosaurus-rex/reviews/face-v7/frames/67-152-reference.webp) | ![With lips, jaws parting](../species/tyrannosaurus-rex/reviews/face-v7/frames/67-152-integrated.webp) |
+| Open | ![Original, open](../species/tyrannosaurus-rex/reviews/face-v7/frames/92-145-reference.webp) | ![With lips, open](../species/tyrannosaurus-rex/reviews/face-v7/frames/92-145-integrated.webp) |
+| Closing | ![Original, closing](../species/tyrannosaurus-rex/reviews/face-v7/frames/151-178-reference.webp) | ![With lips, closing](../species/tyrannosaurus-rex/reviews/face-v7/frames/151-178-integrated.webp) |
+| Closing, from the front | ![Original, front](../species/tyrannosaurus-rex/reviews/face-v7/frames/151-90-reference.webp) | ![With lips, front](../species/tyrannosaurus-rex/reviews/face-v7/frames/151-90-integrated.webp) |
 
 1. Is the lip margin too thick, too thin or in the wrong place against the upper teeth?
 2. With the jaws open, how much tooth and gum should show toward the back of the row?

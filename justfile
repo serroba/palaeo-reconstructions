@@ -75,7 +75,7 @@ face-sweep: face-studio
 face-folds: face-studio
     {{ HEADLESS }} tools/face_contacts.py -- --folds
 
-# Export face V6 as a web candidate under build/. Local only, nothing is published
+# Export the face study as a web candidate under build/. Local only, nothing is published
 candidate: check
     {{ HEADLESS }} tools/export_candidate.py -- export
 

@@ -467,6 +467,47 @@ def insert(bm, path, points, space, upper, material):
     return keys, extra
 
 
+KEPT_NORMAL = "Original normal"
+KEPT_PLACE = "Original place"
+
+
+def restore_normals(mesh):
+    """Give back the artist's normals wherever the skin was left as it was.
+
+    A corner keeps Blender's own smooth normal if its vertex moved, or if a
+    new face touches that vertex, so the lips still blend into the skin.
+    """
+    kept = mesh.attributes[KEPT_NORMAL].data
+    home = mesh.attributes[KEPT_PLACE].data
+    changed = {
+        v.index for v in mesh.vertices if (v.co - home[v.index].vector).length > 1e-6
+    }
+    # A corner of a new face was never given a normal to carry.
+    changed.update(
+        loop.vertex_index for loop in mesh.loops if kept[loop.index].vector.length < 0.5
+    )
+    custom = [
+        (0.0, 0.0, 0.0)
+        if loop.vertex_index in changed
+        else tuple(kept[loop.index].vector)
+        for loop in mesh.loops
+    ]
+    mesh.normals_split_custom_set(custom)
+    for name in (KEPT_NORMAL, KEPT_PLACE):
+        mesh.attributes.remove(mesh.attributes[name])
+    mesh.update()
+    # Read the normals back. Blender stores them in its own form and may
+    # average neighbours, so check what it will draw against what was asked.
+    turned = [
+        degrees(corner.vector.angle(Vector(normal)))
+        for corner, normal in zip(mesh.corner_normals, custom)
+        if any(normal)
+    ]
+    require(turned and max(turned) < 1.0, "Restored normals differ from the original")
+    print("largest restored normal error", round(max(turned), 4), "degrees")
+    return len(turned), len(custom)
+
+
 def build():
     rig = load(False)
     opening(rig)
@@ -482,6 +523,23 @@ def build():
     bm.loops.layers.float_color.new("Mouth tone")
     bm.faces.layers.int.new("Mouth row")
     bm.verts.layers.int.new("rail")
+    # The merge below joins vertices the artist kept apart. Blender stores each
+    # custom normal against its neighbours, so after the merge the stored
+    # values read as different directions over most of the head. Carry every
+    # corner's own normal and every vertex's place across the edit, and put
+    # the normals back afterwards where the skin was left as it was.
+    kept = bm.loops.layers.float_vector.new(KEPT_NORMAL)
+    home = bm.verts.layers.float_vector.new(KEPT_PLACE)
+    normals = [n.vector.copy() for n in obj.data.corner_normals]
+    for face, polygon in zip(bm.faces, obj.data.polygons):
+        for loop, index in zip(face.loops, polygon.loop_indices):
+            require(
+                loop.vert.index == obj.data.loops[index].vertex_index,
+                "Corner order changed",
+            )
+            loop[kept] = normals[index]
+    for v in bm.verts:
+        v[home] = v.co
     headverts = [
         v for v in bm.verts if any(f.material_index == 1 for f in v.link_faces)
     ]
@@ -533,6 +591,8 @@ def build():
     bm.to_mesh(obj.data)
     bm.free()
     obj.data.update()
+    restored, corners = restore_normals(obj.data)
+    print("original normals restored on", restored, "of", corners, "corners")
     for label, indices in masks:
         obj.vertex_groups.new(name=label).add(indices, 1.0, "REPLACE")
     for vi, coords in newkeys:
@@ -799,7 +859,7 @@ Adapted from AnimalAnimator.com under CC BY 4.0.
 https://animalanimator.com/free-3d-animated-t-rex-reference/
 https://creativecommons.org/licenses/by/4.0/
 Changes include connected mouth geometry, UVs, materials, lighting and controls.
-See species/tyrannosaurus-rex/reviews/face-v6 in the reconstruction repository.
+See species/tyrannosaurus-rex/reviews/face-v7 in the reconstruction repository.
 """)
     OUT.mkdir(exist_ok=True, parents=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(STUDY), compress=True)
