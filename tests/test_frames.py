@@ -1,6 +1,6 @@
 """Anatomical frames must recover a known plane and round-trip joint coordinates.
 
-These need NumPy, SciPy and trimesh from tools/alligator/requirements.txt. CI
+These need NumPy, SciPy and trimesh from tools/gator/requirements.txt. CI
 installs them and fails if a test skips. Without them the tests skip locally.
 """
 
@@ -15,8 +15,8 @@ if READY:
     import numpy as np
     from scipy.spatial.transform import Rotation
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/alligator_v6"))
-    import frames
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from gator import frames
 
 
 @unittest.skipUnless(READY, "needs " + ", ".join(NEEDS))

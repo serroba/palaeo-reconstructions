@@ -39,6 +39,8 @@ Blender opens in a matched orthographic view. Collection 01 is the smooth estima
 
 Use [Blender 5.2.3](https://www.blender.org/) with MuSkeMo 0.9.86 installed in user add-ons. The files in `build/` are local and ignored by Git. The two archives must be saved as `Alligator.zip` and `scripts.zip` in the working directory below. The predictor checks both SHA-256 hashes. Use a new output directory for a new iteration.
 
+The scripts for this version are no longer on the main branch. They are kept at the tag [`alligator-v1`](https://github.com/serroba/palaeo-reconstructions/tree/alligator-v1), together with every earlier version's. Check the tag out beside your working copy with `git worktree add ../palaeo-alligator-v1 alligator-v1` and run the commands there.
+
 ```sh
 mkdir -p build/alligator
 cd build/alligator

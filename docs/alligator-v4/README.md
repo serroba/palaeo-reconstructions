@@ -25,7 +25,7 @@ These are geometry checks on the reduced torso, mirrored femur and tail meshes. 
 
 - Open the viewer and rotate the phone for horizontal panels. Portrait stacks them. Play, pause or scrub the shared timeline. It starts automatically unless the browser requests reduced motion. Drag to rotate, pinch to zoom and press Reset to return to peak bend. Choose **Longus** and **Tail close-up** for the moving section. **Brevis** opens the hip. **Video** plays the matched render in the current orientation.
 - The Blender study opens at frame 41. Frames 1, 41 and 81 are rest, maximum bend and return. V3 is above V4 in the camera view. They share skeletal mesh data, with absolute shape keys for the same sampled motion. This is a review file for a specified bend. Change the underlying controls in V3 for another pose, then regenerate V4 with the updated joint transforms. Blender hand edits are not read back by the numerical solver.
-- [wrap.py](../../tools/alligator_v4/wrap.py) holds both rest profiles, the clearance settings and the path solver. [bake.py](../../tools/alligator_v4/bake.py) produces the shared frames. [studio.py](../../tools/alligator_v4/studio.py) reopens Blender and checks every frame. Save manual edits separately before regenerating.
+- [wrap.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v4/tools/alligator_v4/wrap.py) holds both rest profiles, the clearance settings and the path solver. [bake.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v4/tools/alligator_v4/bake.py) produces the shared frames. [studio.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v4/tools/alligator_v4/studio.py) reopens Blender and checks every frame. Save manual edits separately before regenerating.
 
 ## Method and limits
 
@@ -38,6 +38,8 @@ These are geometry checks on the reduced torso, mirrored femur and tail meshes. 
 ## Rebuild and handoff
 
 First [reproduce V3](../alligator-v3/README.md#reproduce-and-verify) and retain the V1 and V3 build folders. Use the V1 Python environment, Blender 5.2.3, macOS Arial Bold, FFmpeg with H.264 and the same Three.js and Rolldown versions. Run from a fresh output directory.
+
+The scripts for this version are no longer on the main branch. They are kept at the tag [`alligator-v4`](https://github.com/serroba/palaeo-reconstructions/tree/alligator-v4), together with every earlier version's. Check the tag out beside your working copy with `git worktree add ../palaeo-alligator-v4 alligator-v4` and run the commands there.
 
 ```sh
 mkdir -p build/alligator-v4

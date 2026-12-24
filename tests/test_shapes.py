@@ -9,8 +9,8 @@ HAVE = all(importlib.util.find_spec(m) for m in ("numpy", "scipy", "trimesh"))
 if HAVE:
     import numpy as np
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/alligator_v7"))
-    import shapes
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    from gator import shapes
 
 
 @unittest.skipUnless(HAVE, "needs numpy, scipy and trimesh")

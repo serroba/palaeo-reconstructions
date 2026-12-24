@@ -60,7 +60,7 @@ jobs:
           # Read the versions from that file so the tests run on what the build uses.
           # Wheels only: a missing wheel should fail here, not compile for an hour.
           grep --extended-regexp '^(numpy|scipy|trimesh)==' \
-            tools/alligator/requirements.txt > "$RUNNER_TEMP/test-requirements.txt"
+            tools/gator/requirements.txt > "$RUNNER_TEMP/test-requirements.txt"
           cat "$RUNNER_TEMP/test-requirements.txt"
           python -m pip install --quiet --only-binary=:all: \
             --requirement "$RUNNER_TEMP/test-requirements.txt"

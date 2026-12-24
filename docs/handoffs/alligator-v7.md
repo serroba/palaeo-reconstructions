@@ -5,11 +5,12 @@ This file records what V7 left behind and how to pick it up. Next steps are trac
 ## What exists
 
 - [V1](../alligator/README.md) to [V6](../alligator-v6/README.md) are unchanged. [V7](../alligator-v7/README.md) plays the mean measured stance of one size class of walking alligators on the hip and carries the two tail muscles through it. [Watch V6 and V7](../alligator-v7/side-by-side.mp4).
-- Hip landmarks are now fitted shapes. Use [landmarks.py](../../tools/alligator_v7/landmarks.py) and [shapes.py](../../tools/alligator_v7/shapes.py) for joint centres and axes. [landmarks.json](../alligator-v7/landmarks.json) holds the fits, how far each moves when its selection rule changes, and V5's swing in both the old and the fitted frames.
-- [stance.py](../../tools/alligator_v7/stance.py) converts the paper's three angles to and from a pose. Its docstring lists every assumption. [signs.py](../../tools/alligator_v7/signs.py) tests the sign reading against the foot's path.
-- [carry.py](../../tools/alligator_v7/carry.py) replaces V5's `reshape` for walking poses. V5's and V6's tools are untouched and still build their own versions.
-- [pose.py](../../tools/alligator_v7/pose.py) builds V7. It also moves both right insertions, reseats the left muscles near the hip and reseeds five left origins. V7's anchors are in [anchors.json](../alligator-v7/anchors.json) beside V6's.
-- [pack.py](../../tools/alligator_v7/pack.py) and its viewer store a repeated surface once and take the two version names as arguments. They pack any pair of versions.
+- Hip landmarks are now fitted shapes. Use [landmarks.py](../../tools/gator/landmarks.py) and [shapes.py](../../tools/gator/shapes.py) for joint centres and axes. [landmarks.json](../alligator-v7/landmarks.json) holds the fits, how far each moves when its selection rule changes, and V5's swing in both the old and the fitted frames.
+- [stance.py](../../tools/gator/stance.py) converts the paper's three angles to and from a pose. Its docstring lists every assumption. [signs_v7.py](../../tools/alligator_v7/signs_v7.py) tests the sign reading against the foot's path.
+- [carry.py](../../tools/gator/carry.py) replaces V5's `reshape` for walking poses. `reshape` is now in [sections.py](../../tools/gator/sections.py) and V6 still builds with it.
+- [build_v7.py](../../tools/alligator_v7/build_v7.py) builds V7. It also moves both right insertions, reseats the left muscles near the hip and reseeds five left origins. V7's anchors are in [anchors.json](../alligator-v7/anchors.json) beside V6's.
+- [pack.py](../../tools/gator/pack.py) and its viewer store a repeated surface once and read the two version names from a version's `page.json`. They pack any pair of versions.
+- Shared code is one package, [tools/gator](../../tools/gator): the maths, one Blender scene script, one video script, one packer, one viewer and one browser check. A version's folder holds only its build scripts, its page, its settings and its expected readouts. The scripts of V1 to V5 are no longer on the main branch. Each version's scripts as published are at the tags `alligator-v1` to `alligator-v7`.
 
 ## What is measured
 
@@ -26,10 +27,10 @@ Only the right hip's three angles from foot-down to foot-off, as the mean of 20 
 ## Resume and verify
 
 1. On the original Mac the ignored builds are in `$HOME/projects/palaeo-alligator/build/alligator*` for V1 to V5 and in this worktree's `build/alligator-v6` and `build/alligator-v7`. V7 reads the earlier folders and never writes into them.
-2. Follow the [rebuild commands](../alligator-v7/README.md#rebuild). `pose.py` takes about ten minutes and stops if a section cannot be placed. `studio.py` asserts that V6's 81 audit rows equal `docs/alligator-v6/motion.json`, that nothing crosses in either version, and that volume holds.
+2. Follow the [rebuild commands](../alligator-v7/README.md#rebuild). `build_v7.py` takes about ten minutes and stops if a section cannot be placed. `scene.py` asserts that V6's 81 audit rows equal `docs/alligator-v6/motion.json`, that nothing crosses in either version, and that volume holds.
 3. Compare `frames.json`, `stance.json`, `deformation.json` and `motion.json` with the copies in `docs/alligator-v7`.
-4. Run `ruff check tools tests` and `make test blender-check seed study`. `tests/test_frames.py`, `test_shapes.py` and `test_stance.py` need NumPy and SciPy and skip in the catalogue CI. Run them with `build/env/.venv/bin/python -m unittest tests.test_frames tests.test_shapes tests.test_stance`.
-5. Module names must stay unique across the `tools/alligator*` folders. Each version puts the earlier folders on its import path.
+4. Run `ruff check tools tests` and `make test blender-check seed study`. `tests/test_frames.py`, `test_shapes.py`, `test_stance.py` and `test_carry.py` need NumPy, SciPy and trimesh. CI installs them and fails if a test skips. Locally run `build/env/.venv/bin/python -m unittest tests.test_frames tests.test_shapes tests.test_stance tests.test_carry`.
+5. A new version adds a folder with its build script, `scene.json`, `page.html`, `page.json` and `expect.cjs`, and imports from `gator`. Change a shared module only if the earlier versions still rebuild to the committed JSON, byte for byte.
 
 ## Known limits to carry forward
 
@@ -41,4 +42,5 @@ Only the right hip's three angles from foot-down to foot-off, as the mean of 20 
 - The haemal arches are about as thick as the mirror planes' fitting error. The facing rule, not the plane, decides which face a mirrored origin lands on.
 - The knee, shin and foot are absent. The sign test assumes a shin length.
 - V6 and V7 share three surfaces, so their offline viewer is still 20 MB.
-- No physical phone, hosted CI or specialist has checked V7.
+- Blender sometimes draws the bones black for a run of frames and reports no error. It happened in 3 of 9 video renders on a busy machine. Nothing checks for it. Compare a new render with the committed videos, or look at it.
+- No physical phone or specialist has checked V7.

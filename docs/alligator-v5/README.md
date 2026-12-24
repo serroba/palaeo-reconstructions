@@ -26,13 +26,13 @@ The 36% compares two V5 poses. The viewer compares V5 against V4 at the same fra
 - *Alligator mississippiensis*, same source and scale as [V1](../alligator/README.md). Life stage unverified. The CT-derived skeleton anchors the study. There is no measured muscle segmentation, recorded stride for this specimen or new external CT fit score. The four muscle surfaces and their [14 attachments](anchors.json) carry forward the hypotheses in V3 and V4.
 - [Gatesy's high-walk study](https://doi.org/10.1111/j.1469-7998.1991.tb03786.x) motivates the thigh sweep. [Contrast-enhanced XROMM](https://pubmed.ncbi.nlm.nih.gov/31691966/) shows the femoral head moving relative to the socket. The following parameters are illustrative choices. This loop isolates the hips with a fixed pelvis and omits the lower leg, foot contact, neighbouring thigh muscles, cartilage and outer skin.
 - [Hip transforms](hip.json) use estimated centres (−44, ±29, −2) mm, with negative Y on the right and positive X toward the tail. Each side sweeps ±22° about Z, with 2–8° adduction and ±1 mm fore–aft glide. The sides move in opposition. The mirrored left femur crossed the asymmetric pelvis in V4. V5 moves that copy 3.6 mm laterally throughout the loop to clear it. This placement needs anatomical review. V4 is preserved.
-- [hip.py](../../tools/alligator_v5/hip.py) transfers displacement from each femoral insertion to the proximal rings with distance-dependent weights. It scales radii by the inverse square root of smoothed local axial stretch, limits expansion near sampled bone and brevis surfaces, then iterates to recover each belly's V4 rest volume. The connectors follow their original bone and muscle vertices. Near-constant volume is a modelling assumption.
+- [hip.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v5/tools/alligator_v5/hip.py) transfers displacement from each femoral insertion to the proximal rings with distance-dependent weights. It scales radii by the inverse square root of smoothed local axial stretch, limits expansion near sampled bone and brevis surfaces, then iterates to recover each belly's V4 rest volume. The connectors follow their original bone and muscle vertices. Near-constant volume is a modelling assumption.
 
 ## Edit and verify
 
 In Blender enable viewport overlays, select **Hip controls** and enter Pose Mode for **Femur.R** and **Femur.L**. Each bone drives its own rigid femur. Muscle and link surfaces use absolute shape keys baked for this sequence. Editing a pose manually will separate those surfaces from the new movement. Change the sweep and glide in `hip.py` and regenerate for a consistent comparison. Save any manual edits separately.
 
-[studio.py](../../tools/alligator_v5/studio.py) reopened the saved scene with scripts disabled and evaluated all 81 frames. [Frame audit](motion.json) records triangle overlaps on the reduced meshes. Counts depend on mesh density and do not measure penetration depth.
+[studio.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v5/tools/alligator_v5/studio.py) reopened the saved scene with scripts disabled and evaluated all 81 frames. [Frame audit](motion.json) records triangle overlaps on the reduced meshes. Counts depend on mesh density and do not measure penetration depth.
 
 | Peak across the loop | V4 | V5 |
 | --- | ---: | ---: |
@@ -46,6 +46,8 @@ All 14 links stayed connected within 0.000031 mm. Eleven V5 links showed contact
 ## Rebuild and handoff
 
 [Rebuild V4 first](../alligator-v4/README.md#rebuild-and-handoff) and keep the earlier build folders. Use the V1 Python environment with NumPy and SciPy, Blender 5.2.3, macOS Arial Bold, FFmpeg with libx264, and V4's Node dependencies. Run from the repository root. The HTML and Blender links above resolve after this build.
+
+The scripts for this version are no longer on the main branch. They are kept at the tag [`alligator-v5`](https://github.com/serroba/palaeo-reconstructions/tree/alligator-v5), together with every earlier version's. Check the tag out beside your working copy with `git worktree add ../palaeo-alligator-v5 alligator-v5` and run the commands there.
 
 ```sh
 mkdir -p build/alligator-v5

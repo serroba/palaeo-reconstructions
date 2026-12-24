@@ -3,57 +3,28 @@
 Every shape here is made up: a straight tube stands for the belly and points
 on a cylinder for sampled bone. Nothing is read from the CT study or from
 build/, so this runs in about a second. It needs NumPy, SciPy and trimesh
-from tools/alligator/requirements.txt and skips without them.
+from tools/gator/requirements.txt and skips without them.
 """
 
 import importlib.util
-import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NEEDS = ("numpy", "scipy", "trimesh")
 READY = all(importlib.util.find_spec(n) for n in NEEDS)
-# carry.py imports V6's motion.py, which runs V5's hip.py and V4's wrap.py.
-# Those two read these files of the earlier studies, beside the working
-# folder, as they load. The functions tested here use none of what the files
-# hold, so empty stand-ins in a temporary folder take their place.
-STAND_INS = {
-    "alligator-v3/metrics.json": '{"joints": [], "angles": []}',
-    "alligator-v3/attachments.json": "[]",
-    "alligator-v4/anchors.json": "[]",
-}
-
-
-def load_carry():
-    path, here = sys.path[:], Path.cwd()
-    with tempfile.TemporaryDirectory() as tmp:
-        for name, text in STAND_INS.items():
-            file = Path(tmp, name)
-            file.parent.mkdir(exist_ok=True)
-            file.write_text(text)
-        os.chdir(Path(tmp, "alligator-v4"))
-        try:
-            sys.path.insert(0, str(ROOT / "tools/alligator_v7"))
-            import carry
-        finally:
-            os.chdir(here)
-            # The older studies put their folders first on the path. Their
-            # file names repeat, so leave the path as the other tests expect.
-            sys.path[:] = path
-    return carry
-
 
 if READY:
     import numpy as np
     from scipy.spatial import cKDTree
     from scipy.spatial.transform import Rotation
 
-    carry = load_carry()
+    sys.path.insert(0, str(ROOT / "tools"))
+    from gator import carry, sections
+
     N = carry.N
-    volume = carry.v5.volume
+    volume = sections.volume
     STILL = (np.eye(3), np.zeros(3))
     NO_BONE = cKDTree([[500.0, 500.0, 500.0]])
 
