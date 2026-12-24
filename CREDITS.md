@@ -14,6 +14,8 @@ The artist describes a combination of AI-assisted and manual work. The download 
 | `reference/tyrannosaurus.webp` | Lit head detail rendered from the web model |
 | REX-03 lip study and review frames | Original model with paired scaly margins, reused skin textures, corrective shapes and isolated jaw poses. Same attribution and CC BY 4.0 licence as the source. |
 | REX-03 v2 geometry and paired movies | Modified margins, head texture sampling and jaw-driven flex. Original idle and walk plus a custom opening sequence, matched lighting and camera. Same artist and CC BY 4.0 licence. |
+| REX-08 marked views | Original model at three frames of the face loop with landmark marks drawn over it. Fixed camera and light. Same artist and CC BY 4.0 licence. |
+| Export V1 candidate and stills | Face V6 exported to GLB. The jaw-driven lip shapes are stored as two morph targets keyed in each clip, and the textures are encoded again as WebP at the reference's sizes. The stills pair the reference with the candidate in Blender and in three.js. Same artist and CC BY 4.0 licence. |
 | Generated jaw study | Isolated jaw rotations from idle and attack applied to a fixed pose in Blender |
 | REX-03 v3 geometry and four-view movie | Fitted lip roots, vertex alpha, updated texture sampling and matching views of the original and three lip studies on the shared opening curve. Same artist and CC BY 4.0 licence. |
 | REX-03 v4 Blender studio, stills and paired movie | Reconnected head geometry, integrated mouth, animated shape keys, new UVs, tone, camera and lights. Both views use the same modified eye shader and jaw study. Same artist and CC BY 4.0 licence. |
