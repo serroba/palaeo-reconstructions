@@ -87,7 +87,8 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just body-volume` | Test body volumes predicted from bone hulls on held-out animals. Needs NumPy and the two files named in the [study](docs/body-volume/README.md#reproduce) |
 | `just body-fossil` | Estimate a fossil's body from published bone hulls and compare it with the licensed adult. Needs NumPy, SciPy, trimesh and the two files named in the [study](docs/body-volume/tyrannosaurus/README.md#reproduce) |
 | `just body-study` | Build the editable Blender body study from the same two files. Needs NumPy, SciPy, trimesh and Blender. See the [study](docs/body-volume/tyrannosaurus/envelope-v1/README.md#reproduce) |
-| `just body-check` | Build the body study from a made-up skeleton and check its volumes. Needs only Blender |
+| `just body-check` | Build the body study from a made-up skeleton, check its volumes and set up its film without drawing it. Needs only Blender |
+| `just body-film` | Film the built body study as an MP4 for a phone: each shape in turn, one solid widened by hand and a turn round the animal. Needs Blender and ffmpeg |
 
 For macOS without a Blender command on PATH, run `just BLENDER=/Applications/Blender.app/Contents/MacOS/Blender study`. Without just, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
 

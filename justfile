@@ -108,6 +108,11 @@ body-study HULLS ARCHIVE *FLAGS:
     {{ PYTHON }} -I tools/bodyvolume/study.py {{ quote(HULLS) }} {{ quote(ARCHIVE) }} {{ FLAGS }}
     {{ HEADLESS }} tools/body_study.py -- {{ FLAGS }}
 
-# Build the body study from a made-up skeleton and check its volumes, with no download
+# Build the body study from a made-up skeleton, check its volumes and set up its film, with no download
 body-check:
     {{ HEADLESS }} tools/body_study.py -- --sample --no-views
+    {{ HEADLESS }} tools/body_film.py -- --sample --no-frames
+
+# Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
+body-film *FLAGS:
+    {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
