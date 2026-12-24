@@ -2,7 +2,11 @@ PYTHON ?= python3
 BLENDER ?= blender
 REX = "$(BLENDER)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/blender_rex.py --
 
-.PHONY: check test package blender-check seed study
+.PHONY: check test package blender-check seed study explore
+# A menu of pages, movies and Blender studies. One entry: make explore SHOW=face
+explore:
+	@$(PYTHON) tools/explore.py $(SHOW)
+
 check:
 	$(PYTHON) tools/catalogue.py
 
