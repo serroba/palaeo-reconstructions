@@ -98,3 +98,7 @@ rex-landmarks-review: check
 # Test hull-times-factor body volumes on held-out animals: just body-volume scripts.zip path/to/MuSkeMo
 body-volume ARCHIVE MUSKEMO *FLAGS:
     {{ PYTHON }} -I tools/bodyvolume/holdout.py {{ quote(ARCHIVE) }} --muskemo {{ quote(MUSKEMO) }} {{ FLAGS }}
+
+# Estimate a fossil's body from published bone hulls: just body-fossil Theropods.zip scripts.zip --model adult.glb
+body-fossil HULLS ARCHIVE *FLAGS:
+    {{ PYTHON }} -I tools/bodyvolume/fossil.py {{ quote(HULLS) }} {{ quote(ARCHIVE) }} {{ FLAGS }}

@@ -32,6 +32,8 @@ The attribution above applies to the animal and its derivatives. Research articl
 
 The [alligator studies](docs/alligator-v7/README.md) use the same Macaulay et al. data under CC BY 4.0. Changes include alignment, mirroring, simplification, muscle reconstruction, animation, measurements and rendering. Each review records the methods and limitations.
 
+The [Tyrannosaurus body estimate](docs/body-volume/tyrannosaurus/README.md) and its two drawings are adapted from the convex hulls in Dempsey (2025), Dinosaur Convex Hull Volumes, [Figshare 27283401, version 2](https://doi.org/10.6084/m9.figshare.27283401.v2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as stated in the DataCite record for that DOI. The hulls belong to Dempsey, Cross, Maidment, Hutchinson & Bates (2025), [Biological Reviews](https://doi.org/10.1111/brv.70026). Changes include grouping the parts into body regions, taking multi-part regions apart, widening each hull to an estimated volume with ratios computed from the Macaulay et al. tables, projection to side and top views, slicing, and layout. The drawings also show contour lines and a volume profile of the AnimalAnimator.com adult, uniformly scaled. No hull file is redistributed. No endorsement by the authors is implied.
+
 [Alligator V7](docs/alligator-v7/README.md) also uses hip and knee angles from Iijima, Munteanu, Elsey & Blob (2021), [Figshare 16669747](https://doi.org/10.6084/m9.figshare.16669747), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include averaging the trials of each size class, an interpretation of the angles' signs, conversion to another hip convention and application to a different animal's bones. The published table is not in this repository.
 
 ## Licences

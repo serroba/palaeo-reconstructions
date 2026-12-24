@@ -14,7 +14,7 @@
 
 Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work.md) to divide it. The milestones describe outcomes. Work on the skull and mouth can overlap. Begin the anatomy investigation now so it can inform the closing pose before a production lip revision. The [motion comparison](species/tyrannosaurus-rex/reviews/face-motion/README.md) is a local review. The export route is tested. A site release still needs a face that is fit to show, the parent's viewer changes and a physical phone check.
 
-**Order of work, decided 24 December 2026** — Take the mouth as it stands through export and the phone journey before refining it further. Nothing has reached a reader yet, and what the viewer and a phone can carry should shape the modelling. Fit a skull before a production lip revision. An [outside reader](docs/review-request.md) is sought for each study.
+**Order of work, revised 24 December 2026** — Put the foundations for building an animal from evidence first. That means milestone W, a body from its bones, and then the skull fit when its file can be downloaded. The mouth went through export once, which was enough to test the route and to find a shading fault. Getting the newest lips onto the parent site is not essential. The site keeps the reference adult, and the phone journey and the viewer changes wait until there is a face worth showing. Fit a skull before a production lip revision. An [outside reader](docs/review-request.md) is sought for each study.
 
 **First decision** — Can one documented upper skull and lower jaw articulate inside this head? Measure the current face while seeking a usable pair. Compare the teeth and both joints in motion before reshaping the exterior around the bones. If the fit fails, record the discrepancy and revisit the pivot, tooth placement or head proportions. Keep all previous interpretations available.
 
@@ -31,7 +31,7 @@ Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work
 | 4 · Anatomy | Skull, jaw and one muscle group aligned with the exterior | Start from 0, review the fit alongside 1 with usable references | 3–6 weeks |
 | 5 · Close relative | Independently proportioned Tarbosaurus head and movement test | 2 and skull references | 2–4 weeks |
 | 6 · Different body plan | Psittacosaurus study and a second family of rigs | Review of 5 | Re-estimate after 5 |
-| W · Body from bones | A Tyrannosaurus body estimate with an error measured on living animals | Published volume tables and bone envelopes | Held-out test done, estimate not started |
+| W · Body from bones | A Tyrannosaurus body estimate with an error measured on living animals | Published volume tables and bone envelopes | Held-out test and first estimate done. Stop condition met: the range is recorded and is not evidence for a body shape |
 
 These are planning ranges for one contributor working full time, with access to Blender and suitable references. Milestones 1–5 total roughly 8–18 contributor-weeks if sequential. Specialist review, rights clearance and finding usable scans can add calendar time. Re-estimate after the first phone comparison. A full musculoskeletal reconstruction or a catalogue of finished species would be a larger programme.
 
@@ -100,7 +100,13 @@ This milestone runs beside the others and gives the alligator study its purpose.
 
 **Stop condition** — If the error across groups is too wide to tell a lean body from a bulky one, record that result and do not present a range as evidence.
 
-**Held-out test, 24 December 2026** — [Result](docs/body-volume/README.md). Within a group the middle animal's whole body, tail left out, comes within 10% for 31 birds and 7% for 6 crocodilians. The plain hull is 33% and 40% too small. Across groups the method is weaker and lopsided. Bird factors leave crocodilians 15% too small, and crocodilian factors make birds 31% too large. Torso and head carry over between the two groups. Neck, hand and metatarsus do not. The project's own factors do no better than the presets published with MuSkeMo. The table's largest animal is an ostrich of 118 litres, so nothing here tests the method at a dinosaur's size. No Tyrannosaurus estimate has been made, and the stop condition has not been judged.
+**Held-out test, 24 December 2026** — [Result](docs/body-volume/README.md). Within a group the middle animal's whole body, tail left out, comes within 10% for 31 birds and 7% for 6 crocodilians. The plain hull is 33% and 40% too small. Across groups the method is weaker and lopsided. Bird factors leave crocodilians 15% too small, and crocodilian factors make birds 31% too large. Torso and head carry over between the two groups. Neck, hand and metatarsus do not. The project's own factors do no better than the presets published with MuSkeMo. The table's largest animal is an ostrich of 118 litres, so nothing here tests the method at a dinosaur's size. The estimate and the judgement of the stop condition follow.
+
+**First estimate, 24 December 2026** — [Result](docs/body-volume/tyrannosaurus/README.md). The published hulls of one composite Tyrannosaurus skeleton, 11.5 m long, hold 5.3 m³. Bird factors give a body of 8.6 m³ and crocodilian factors 10.1 m³. The same code reproduces three masses published for this skeleton within one kilogram each, which checks the reading of the hulls and the factors and nothing more. Every large hull is 45 to 660 times the largest of its kind among the living animals.
+
+**Stop condition met** — Carrying the cross-group errors of the held-out test, the body without its tail lies between 4.6 and 10.8 m³, a spread of 2.4 times. Published lean and bulky models of one specimen differ by 1.3 to 2.0 times. The method cannot tell them apart, so the range is recorded and is not presented as evidence for a lean or a bulky animal. Narrowing it needs evidence this method does not have: a second skeleton, muscle reconstructed region by region, or a living sample closer in size.
+
+**The licensed adult beside it** — No single scale fits the artistic model to this skeleton. By whole length, trunk, thigh or shank it holds 17 to 24 m³, about twice the estimate. By its head or metatarsus it holds 4.6 to 7.4 m³. Its head is about 1.65 times as long for its body as the skeleton's. A body length or volume read from it is not a Tyrannosaurus measurement. A body built outward from bones is the reusable alternative, and the hull pieces and widened shapes written by `just body-fossil` are a first stage of one.
 
 ## Review record for every candidate
 

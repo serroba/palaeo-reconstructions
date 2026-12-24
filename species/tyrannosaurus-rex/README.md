@@ -2,6 +2,8 @@
 
 **Status** — Artistic baseline 0.1.0. No anatomy review has been recorded. This is a general adult comparison for the Hell Creek story. It does not portray either debated juvenile fossil.
 
+**Proportions** — Set beside the published bone hulls of one composite skeleton, no single scale fits this model. Its head is about 1.65 times as long for its body, and at the skeleton's length it holds about twice the volume estimated from the bones. See the [body estimate](../../docs/body-volume/tyrannosaurus/README.md#the-licensed-adult-beside-it) before quoting a size for it.
+
 [Editable master](source/adult.blend) · [Web reference](reference/tyrannosaurus.glb) · [Evidence](evidence.json) · [Asset record](manifest.json) · [First iteration](../../docs/first-iteration.md) · [Skull and mandible sources](../../docs/tyrannosaurus-skull-sources.md)
 
 ## Where the animal appears
@@ -33,9 +35,9 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 
 **[Compare the original, V4, V5 and V6 in motion](reviews/face-motion/index.html)** · [Phone setup](reviews/face-motion/README.md) · [Original and V6 movie](reviews/face-motion/comparison.mp4)
 
-**[V6 · Lower jaw comparison and full-loop checks](reviews/face-v6/README.md)**
-
 **[V7 · The artist's shading kept on the head](reviews/face-v7/README.md)** · same lips as V6
+
+**[V6 · Lower jaw comparison and full-loop checks](reviews/face-v6/README.md)**
 
 **[V5 · Compare the original, v4 and reshaped snout](reviews/face-v5/README.md)**
 

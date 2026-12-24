@@ -154,7 +154,7 @@ Crocodilian factors make the neck and every limb region of the middle bird too l
 | Metatarsus | 33 | +32 (−44 to +101) | 33 (0 to 101) | +311 (+76 to +529) | 311 (76 to 529) | +348 (+9 to +755) | 348 (9 to 755) |
 | Foot | 33 | −36 (−74 to +50) | 37 (3 to 74) | +99 (−19 to +369) | 99 (7 to 369) | +29 (−90 to +564) | 36 (1 to 564) |
 
-The whole-body errors of the two directions, 15% too small and 31% too large for the middle animal and from 20% too small to 96% too large across all animals, are what this table can say about an animal outside both groups. Whether that is too wide to tell a lean body from a bulky one is the stop condition of the [roadmap](../../ROADMAP.md)'s body-from-bones milestone and is not decided here.
+The whole-body errors of the two directions, 15% too small and 31% too large for the middle animal and from 20% too small to 96% too large across all animals, are what this table can say about an animal outside both groups. Whether that is too wide to tell a lean body from a bulky one is the stop condition of the [roadmap](../../ROADMAP.md)'s body-from-bones milestone. The [Tyrannosaurus estimate](tyrannosaurus/README.md) judges it: too wide.
 
 ## Compared with MuSkeMo's presets
 
