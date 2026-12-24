@@ -1,0 +1,1807 @@
+{
+ "about": {
+  "errors": "signed and absolute are [median, least, greatest] in percent of the measured skin volume; negative is too small",
+  "donors": "fewest and most animals a rule was learned from",
+  "worst": "the animal with the greatest absolute error",
+  "rules": {"plain_hull": "the hull's own volume, factor 1", "median_ratio": "hull times the donors' median skin-to-hull ratio", "median_ratio_floored": "the same, with the factor never under 1; listed only where the floor changed an estimate", "mean_ratio": "hull times the donors' mean ratio, the recipe of MuSkeMo's arithmetic presets", "log_fit": "line of log10 skin on log10 hull volume by ordinary least squares, the paper's OLS model and the recipe of MuSkeMo's logarithmic presets", "log_fit_tree": "the same line fitted along the paper's tree with Pagel's lambda, written for this study and not checked against the paper's R output"},
+  "bodies": "a whole body is the sum of its regions with each limb region counted twice; it is listed without the tail too, because birds have no tail region",
+  "volumes": "cubic metres",
+  "intervals": "95 % by ordinary least squares, which treats related animals as independent and so is too narrow",
+  "nominal_bodies": "placed against the largest animal of each group that has every region listed; the multiplier is what the group's own trend, anywhere in its interval, would do to the whole-body ratio over that gap, and is not an estimate for any animal"
+ },
+ "source": {"archive_sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26", "tables": ["SupplementaryCode3/CoM_part2birds.csv", "SupplementaryCode3/CoM_part2crocslizards.csv"], "tree": "SupplementaryCode3/alltrees.nex", "doi": "10.1038/s41467-023-37317-y", "data_doi": "10.17638/datacat.liverpool.ac.uk/2164", "licence": "CC-BY-4.0"},
+ "table": {
+  "species": {"bird": 33, "crocodilian": 7, "lepidosaur": 10},
+  "regions": {"bird": ["Head", "Neck", "Torso", "Humeral", "Forearm", "Hand", "Thigh", "Shank", "MT", "Pes"], "crocodilian": ["Head", "Neck", "Torso", "Tail", "Humeral", "Forearm", "Hand", "Thigh", "Shank", "MT", "Pes"], "lepidosaur": ["Head", "Neck", "Torso", "Tail", "Humeral", "Forearm", "Hand", "Thigh", "Shank", "MT", "Pes"]},
+  "missing_regions": {"Anas_platyrhynchos": ["Thigh"], "Aechmophorus_clarkii": ["Thigh"], "Caiman_crocodilus": ["Hand"], "Chamaeleo_chamaeleon": ["Tail"], "Varanus_komodoensis": ["Tail"]},
+  "torso_share_of_whole_body_skin_volume": {"bird": [0.6262, 0.4251, 0.7775], "crocodilian": [0.5038, 0.4659, 0.5207], "lepidosaur": [0.5561, 0.4822, 0.6806]},
+  "combined_table_repeats_group_tables": true,
+  "listed_totals_against_parts": {
+   "skin": {
+    "limbs_twice": 46,
+    "limbs_once": 0,
+    "neither": {"Aechmophorus_clarkii": 1.132}
+   },
+   "hull": {
+    "limbs_twice": 44,
+    "limbs_once": 0,
+    "neither": {"Anas_platyrhynchos": 1.017, "Aechmophorus_clarkii": 1.011, "Crocodylus_moreletii": 0.06204}
+   }
+  },
+  "bird_mass_over_listed_skin_volume": [950.0, 531.4, 1377.0]
+ },
+ "reproduction": {
+  "donors": ["Caiman_crocodilus", "Crocodylus_johnsoni", "Crocodylus_moreletii", "Crocodylus_niloticus", "Melanosuchus_niger", "Osteolaemus_tetraspis"],
+  "donor_counts_match": true,
+  "largest_difference_in_median": 0.0,
+  "factors": {
+   "Forearm": {"n": 6, "median": 2.714, "then": 2.714},
+   "Hand": {"n": 5, "median": 4.819, "then": 4.819},
+   "Head": {"n": 6, "median": 0.9624, "then": 0.9624},
+   "Humeral": {"n": 6, "median": 3.299, "then": 3.299},
+   "MT": {"n": 6, "median": 3.031, "then": 3.031},
+   "Neck": {"n": 6, "median": 6.826, "then": 6.826},
+   "Pes": {"n": 6, "median": 2.612, "then": 2.612},
+   "Shank": {"n": 6, "median": 2.879, "then": 2.879},
+   "Tail": {"n": 6, "median": 3.03, "then": 3.03},
+   "Thigh": {"n": 6, "median": 4.589, "then": 4.589},
+   "Torso": {"n": 6, "median": 1.343, "then": 1.343}
+  },
+  "total_error_percent": {"from_the_table": -13.13, "first_study_from_meshes": -13.14},
+  "table_m3_over_mesh_mm3_times_1e9": {"skin": [0.9965, 1.002], "hull": [0.9967, 1.003]}
+ },
+ "factors": {
+  "bird": {
+   "Head": {"n": 33, "median": 1.008, "mean": 1.008, "range": [0.7156, 1.817]},
+   "Neck": {"n": 33, "median": 3.314, "mean": 3.825, "range": [0.5857, 8.822]},
+   "Torso": {"n": 33, "median": 1.382, "mean": 1.436, "range": [1.036, 2.179]},
+   "Humeral": {"n": 33, "median": 1.726, "mean": 1.97, "range": [0.6889, 5.927]},
+   "Forearm": {"n": 33, "median": 1.593, "mean": 1.736, "range": [0.6071, 3.359]},
+   "Hand": {"n": 33, "median": 1.107, "mean": 1.303, "range": [0.4797, 4.713]},
+   "Thigh": {"n": 31, "median": 3.778, "mean": 4.538, "range": [1.692, 11.15]},
+   "Shank": {"n": 33, "median": 1.631, "mean": 1.729, "range": [0.8692, 3.608]},
+   "MT": {"n": 33, "median": 0.7597, "mean": 0.7922, "range": [0.4965, 1.771]},
+   "Pes": {"n": 33, "median": 1.568, "mean": 1.716, "range": [0.6652, 3.845]}
+  },
+  "crocodilian": {
+   "Head": {"n": 7, "median": 0.9786, "mean": 1.233, "range": [0.7038, 2.132]},
+   "Neck": {"n": 7, "median": 7.257, "mean": 7.815, "range": [5.716, 10.85]},
+   "Torso": {"n": 7, "median": 1.358, "mean": 1.335, "range": [1.135, 1.492]},
+   "Tail": {"n": 7, "median": 3.134, "mean": 3.878, "range": [2.383, 5.83]},
+   "Humeral": {"n": 7, "median": 3.597, "mean": 3.626, "range": [2.961, 4.9]},
+   "Forearm": {"n": 7, "median": 2.816, "mean": 2.708, "range": [1.637, 3.906]},
+   "Hand": {"n": 6, "median": 5.18, "mean": 4.817, "range": [3.147, 6.503]},
+   "Thigh": {"n": 7, "median": 4.794, "mean": 5.197, "range": [3.976, 6.991]},
+   "Shank": {"n": 7, "median": 3.07, "mean": 3.196, "range": [2.087, 5.869]},
+   "MT": {"n": 7, "median": 3.125, "mean": 4.214, "range": [1.575, 9.727]},
+   "Pes": {"n": 7, "median": 3.119, "mean": 3.017, "range": [0.8074, 5.782]}
+  },
+  "lepidosaur": {
+   "Head": {"n": 10, "median": 1.289, "mean": 1.289, "range": [1.026, 1.539]},
+   "Neck": {"n": 10, "median": 8.218, "mean": 9.228, "range": [5.15, 17.87]},
+   "Torso": {"n": 10, "median": 1.136, "mean": 1.138, "range": [0.7823, 1.446]},
+   "Tail": {"n": 8, "median": 2.328, "mean": 2.923, "range": [0.8497, 9.093]},
+   "Humeral": {"n": 10, "median": 2.027, "mean": 2.31, "range": [1.153, 3.447]},
+   "Forearm": {"n": 10, "median": 3.136, "mean": 2.976, "range": [1.57, 4.034]},
+   "Hand": {"n": 10, "median": 2.711, "mean": 2.813, "range": [2.141, 3.772]},
+   "Thigh": {"n": 10, "median": 5.027, "mean": 5.035, "range": [2.938, 8.07]},
+   "Shank": {"n": 10, "median": 2.291, "mean": 2.277, "range": [1.692, 2.866]},
+   "MT": {"n": 10, "median": 2.955, "mean": 2.989, "range": [1.843, 4.316]},
+   "Pes": {"n": 10, "median": 1.902, "mean": 2.229, "range": [1.379, 3.668]}
+  },
+  "non_avian": {
+   "Head": {"n": 17, "median": 1.187, "mean": 1.266, "range": [0.7038, 2.132]},
+   "Neck": {"n": 17, "median": 7.793, "mean": 8.646, "range": [5.15, 17.87]},
+   "Torso": {"n": 17, "median": 1.235, "mean": 1.219, "range": [0.7823, 1.492]},
+   "Tail": {"n": 15, "median": 2.925, "mean": 3.369, "range": [0.8497, 9.093]},
+   "Humeral": {"n": 17, "median": 2.964, "mean": 2.852, "range": [1.153, 4.9]},
+   "Forearm": {"n": 17, "median": 2.88, "mean": 2.866, "range": [1.57, 4.034]},
+   "Hand": {"n": 16, "median": 3.152, "mean": 3.564, "range": [2.141, 6.503]},
+   "Thigh": {"n": 17, "median": 5.009, "mean": 5.102, "range": [2.938, 8.07]},
+   "Shank": {"n": 17, "median": 2.313, "mean": 2.655, "range": [1.692, 5.869]},
+   "MT": {"n": 17, "median": 3.125, "mean": 3.494, "range": [1.575, 9.727]},
+   "Pes": {"n": 17, "median": 2.161, "mean": 2.553, "range": [0.8074, 5.782]}
+  }
+ },
+ "relatives": {
+  "unit": "the published tree's branch lengths, which fit million years: its root is 280 above the tips",
+  "bird": {"n": 32, "nearest_in_group": [78.02, 20.73, 93.24]},
+  "crocodilian": {"n": 7, "nearest_in_group": [12.43, 6.965, 64.12]},
+  "lepidosaur": {"n": 10, "nearest_in_group": [92.13, 55.8, 251.8]},
+  "bird_from_crocodilian": 236.5,
+  "archosaur_from_lepidosaur": 279.7
+ },
+ "holdouts": {
+  "bird_from_bird": {
+   "test": "bird",
+   "donors": ["bird"],
+   "left_out": "one species",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-0.8333, -44.96, 39.74], "absolute": [8.822, 0.5525, 44.96], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [0.6277, -44.58, 41.99], "absolute": [9.27, 0.6277, 44.58], "worst": "Gallus_gallus"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [-0.01889, -45.9, 42.16], "absolute": [9.427, 0.01889, 45.9], "worst": "Gallus_gallus"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [0.4433, -46.36, 38.13], "absolute": [7.073, 0.4433, 46.36], "worst": "Gallus_gallus"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [0.8155, -44.96, 38.0], "absolute": [6.876, 0.8155, 44.96], "worst": "Gallus_gallus"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-69.82, -88.66, 70.72], "absolute": [69.85, 32.62, 88.66], "worst": "Falco_columbarius"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [-0.8346, -62.77, 466.0], "absolute": [26.91, 0.8346, 466.0], "worst": "Struthio_camelus"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [15.89, -58.42, 570.2], "absolute": [34.75, 0.729, 570.2], "worst": "Struthio_camelus"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [4.841, -59.22, 339.8], "absolute": [37.8, 2.821, 339.8], "worst": "Struthio_camelus"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [1.474, -59.79, 311.0], "absolute": [37.92, 1.474, 311.0], "worst": "Struthio_camelus"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-27.65, -54.11, -3.474], "absolute": [27.65, 3.474, 54.11], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [0.5257, -37.5, 36.06], "absolute": [16.96, 0.5257, 37.5], "worst": "Callipepla_californica"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [4.029, -35.17, 39.83], "absolute": [16.72, 0.06233, 39.83], "worst": "Gavia_arctica"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [-2.709, -39.25, 39.64], "absolute": [15.16, 1.654, 39.64], "worst": "Gavia_arctica"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [5.481, -35.99, 41.92], "absolute": [17.94, 1.301, 41.92], "worst": "Gavia_arctica"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-42.08, -83.13, 45.16], "absolute": [45.16, 9.568, 83.13], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [1.51, -71.54, 160.2], "absolute": [30.97, 1.51, 160.2], "worst": "Gavia_arctica"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [14.54, -68.85, 191.8], "absolute": [29.88, 0.2514, 191.8], "worst": "Gavia_arctica"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [1.824, -73.17, 148.5], "absolute": [28.29, 1.659, 148.5], "worst": "Gavia_arctica"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [9.974, -70.05, 160.8], "absolute": [32.86, 0.5035, 160.8], "worst": "Gavia_arctica"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-37.22, -70.23, 64.71], "absolute": [38.76, 1.376, 70.23], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [-0.2217, -53.28, 165.7], "absolute": [28.37, 0.2217, 165.7], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [9.253, -49.83, 191.7], "absolute": [29.51, 4.82, 191.7], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [3.943, -56.3, 164.7], "absolute": [26.23, 0.002706, 164.7], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [11.14, -52.28, 180.1], "absolute": [31.24, 5.928, 180.1], "worst": "Buteo_buteo"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-9.705, -78.78, 108.5], "absolute": [37.7, 1.81, 108.5], "worst": "Buteo_buteo"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [-0.6095, -76.89, 133.2], "absolute": [35.56, 0.6095, 133.2], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [18.18, -74.62, 176.9], "absolute": [37.43, 0.7405, 176.9], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [2.961, -77.11, 145.1], "absolute": [36.69, 0.489, 145.1], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [7.148, -75.31, 153.7], "absolute": [34.2, 1.127, 153.7], "worst": "Buteo_buteo"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 31, "donors": [30, 30], "signed": [-73.53, -91.03, -40.89], "absolute": [73.53, 40.89, 91.03], "worst": "Urile_penicillatus"},
+     "median_ratio": {"n": 31, "donors": [30, 30], "signed": [-0.2928, -67.09, 129.1], "absolute": [32.11, 0.2928, 129.1], "worst": "Gallus_gallus_domesticus"},
+     "mean_ratio": {"n": 31, "donors": [30, 30], "signed": [20.78, -61.27, 173.8], "absolute": [40.94, 0.002497, 173.8], "worst": "Gallus_gallus_domesticus"},
+     "log_fit": {"n": 31, "donors": [30, 30], "signed": [7.121, -65.49, 138.6], "absolute": [38.64, 0.03117, 138.6], "worst": "Gallus_gallus_domesticus"},
+     "log_fit_tree": {"n": 31, "donors": [29, 30], "signed": [12.28, -63.71, 142.7], "absolute": [34.37, 2.744, 142.7], "worst": "Gallus_gallus_domesticus"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-38.67, -72.28, 15.04], "absolute": [38.67, 8.299, 72.28], "worst": "Aechmophorus_clarkii"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [2.195, -55.17, 93.19], "absolute": [21.75, 2.195, 93.19], "worst": "Eudocimus_ruber"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [6.199, -53.72, 102.0], "absolute": [20.29, 0.03508, 102.0], "worst": "Eudocimus_ruber"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [-0.2402, -54.84, 94.31], "absolute": [22.15, 0.2402, 94.31], "worst": "Eudocimus_ruber"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [0.1353, -54.67, 95.31], "absolute": [22.68, 0.1353, 95.31], "worst": "Eudocimus_ruber"}
+    },
+    "MT": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [31.63, -43.54, 101.4], "absolute": [32.6, 0.0, 101.4], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [0.352, -57.27, 54.1], "absolute": [18.64, 0.352, 57.27], "worst": "Alcedo_atthis"},
+     "median_ratio_floored": {"n": 33, "donors": [32, 32], "signed": [31.63, -43.54, 101.4], "absolute": [32.6, 0.0, 101.4], "worst": "Phoenicopterus_chilensis"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [4.419, -57.0, 61.42], "absolute": [19.84, 0.4568, 61.42], "worst": "Phoenicopterus_chilensis"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [-0.6216, -49.82, 47.27], "absolute": [17.01, 0.3139, 49.82], "worst": "Alcedo_atthis"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [-0.8953, -49.87, 47.08], "absolute": [16.82, 0.4841, 49.87], "worst": "Alcedo_atthis"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 33, "donors": [32, 32], "signed": [-36.23, -73.99, 50.33], "absolute": [36.63, 3.427, 73.99], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [32, 32], "signed": [0.07528, -59.31, 136.5], "absolute": [28.01, 0.07528, 136.5], "worst": "Gallus_gallus"},
+     "mean_ratio": {"n": 33, "donors": [32, 32], "signed": [9.728, -57.1, 162.9], "absolute": [30.06, 1.999, 162.9], "worst": "Gallus_gallus"},
+     "log_fit": {"n": 33, "donors": [32, 32], "signed": [1.932, -59.85, 155.3], "absolute": [30.05, 1.071, 155.3], "worst": "Gallus_gallus"},
+     "log_fit_tree": {"n": 33, "donors": [31, 32], "signed": [4.049, -58.67, 156.7], "absolute": [28.21, 1.396, 156.7], "worst": "Gallus_gallus"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 31, "donors": [30, 30], "signed": [-33.11, -54.19, -7.215], "absolute": [33.11, 7.215, 54.19], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 31, "donors": [30, 30], "signed": [0.8012, -33.5, 41.78], "absolute": [10.49, 0.6911, 41.78], "worst": "Gavia_arctica"},
+     "median_ratio_floored": {"n": 31, "donors": [30, 30], "signed": [1.25, -33.3, 42.11], "absolute": [10.57, 1.012, 42.11], "worst": "Gavia_arctica"},
+     "mean_ratio": {"n": 31, "donors": [30, 30], "signed": [6.016, -29.27, 51.15], "absolute": [9.393, 0.3614, 51.15], "worst": "Gavia_arctica"},
+     "log_fit": {"n": 31, "donors": [30, 30], "signed": [1.882, -32.85, 41.15], "absolute": [10.69, 1.074, 41.15], "worst": "Gavia_arctica"},
+     "log_fit_tree": {"n": 31, "donors": [29, 30], "signed": [6.251, -30.07, 42.82], "absolute": [12.1, 0.9058, 42.82], "worst": "Gavia_arctica"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body without tail": {"Phoenicopterus_chilensis": -15.9, "Columba_livia": -7.396, "Calypte_anna": 2.392, "Gavia_arctica": 41.78, "Puffinus_griseus": 13.71, "Eudocimus_ruber": 7.258, "Pelecanus_occidentalis": 41.63, "Urile_penicillatus": 8.457, "Larus_occidentalis": 12.4, "Buteo_buteo": 32.01, "Cathartes_aura": -13.83, "Bubo_virginianus": 19.54, "Alcedo_atthis": 7.332, "Dendrocopos_major": 10.33, "Falco_columbarius": 9.776, "Psittacula_krameri": -12.67, "Turdus_merula": 1.008, "Musophaga_violacea": 0.6911, "Struthio_camelus": -3.262, "Rhea_americana": -22.62, "Dromaius_novaehollandiae": -8.277, "Crypturellus_tataupa": 3.686, "Gallus_gallus_domesticus": 20.09, "Callipepla_californica": -33.5, "Numida_meleagris": -22.13, "Gallus_gallus": 0.8012, "Lagopus_lagopus": -9.569, "Meleagris_gallopavo": -15.68, "Alectoris_rufa": -15.25, "Phasianus_colchicus": -10.15, "Cariama_cristata": -10.49}
+   }
+  },
+  "crocodilian_from_crocodilian": {
+   "test": "crocodilian",
+   "donors": ["crocodilian"],
+   "left_out": "one species",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [2.191, -53.1, 42.09], "absolute": [21.63, 2.191, 53.1], "worst": "Crocodylus_niloticus"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [6.971, -54.87, 51.04], "absolute": [29.29, 6.971, 54.87], "worst": "Crocodylus_niloticus"},
+     "median_ratio_floored": {"n": 7, "donors": [6, 6], "signed": [6.971, -53.1, 51.04], "absolute": [29.29, 6.971, 53.1], "worst": "Crocodylus_niloticus"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [30.31, -49.22, 87.7], "absolute": [40.94, 8.688, 87.7], "worst": "Crocodylus_johnsoni"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [27.75, -51.96, 77.75], "absolute": [46.05, 3.388, 77.75], "worst": "Crocodylus_johnsoni"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [3.388, -70.68, 65.11], "absolute": [51.96, 3.388, 70.68], "worst": "Melanosuchus_niger"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-86.22, -90.79, -82.5], "absolute": [86.22, 82.5, 90.79], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [6.355, -37.1, 42.58], "absolute": [28.47, 6.355, 42.58], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [8.962, -32.66, 42.84], "absolute": [25.91, 8.962, 42.84], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [14.42, -45.74, 33.64], "absolute": [32.01, 14.42, 45.74], "worst": "Alligator_mississippiensis"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [14.42, -45.74, 39.75], "absolute": [32.01, 6.821, 45.74], "worst": "Alligator_mississippiensis"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-26.34, -32.99, -11.91], "absolute": [26.34, 11.91, 32.99], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [-1.056, -11.21, 21.23], "absolute": [7.455, 1.056, 21.23], "worst": "Osteolaemus_tetraspis"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [-1.946, -12.29, 20.54], "absolute": [7.871, 1.946, 20.54], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [-3.573, -9.219, 18.48], "absolute": [5.269, 3.374, 18.48], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [-3.374, -9.219, 18.48], "absolute": [5.544, 3.374, 18.48], "worst": "Osteolaemus_tetraspis"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-68.09, -82.85, -58.04], "absolute": [68.09, 58.04, 82.85], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [16.39, -48.03, 57.44], "absolute": [35.07, 16.39, 57.44], "worst": "Osteolaemus_tetraspis"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [27.69, -39.07, 73.17], "absolute": [38.0, 13.14, 73.17], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [17.66, -66.9, 67.81], "absolute": [35.44, 15.1, 67.81], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [23.53, -58.48, 71.53], "absolute": [41.5, 12.67, 71.53], "worst": "Osteolaemus_tetraspis"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-72.2, -79.59, -66.23], "absolute": [72.2, 66.23, 79.59], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [-4.033, -32.67, 26.64], "absolute": [24.93, 4.033, 32.67], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [0.9263, -30.34, 26.19], "absolute": [24.26, 0.9263, 30.34], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [0.7969, -34.91, 31.79], "absolute": [24.97, 0.7969, 34.91], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [11.79, -41.48, 40.43], "absolute": [29.95, 5.674, 41.48], "worst": "Melanosuchus_niger"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-64.48, -74.4, -38.92], "absolute": [64.48, 38.92, 74.4], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [-2.996, -30.52, 73.03], "absolute": [9.939, 2.996, 73.03], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [-4.472, -35.8, 76.28], "absolute": [11.84, 4.257, 76.28], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [-0.7273, -35.12, 60.49], "absolute": [26.84, 0.7273, 60.49], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [-0.7273, -35.12, 73.27], "absolute": [29.63, 0.7273, 73.27], "worst": "Crocodylus_moreletii"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 6, "donors": [5, 5], "signed": [-80.6, -84.62, -68.22], "absolute": [80.6, 68.22, 84.62], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [5, 5], "signed": [0.9765, -25.9, 76.07], "absolute": [20.95, 13.03, 76.07], "worst": "Crocodylus_moreletii"},
+     "mean_ratio": {"n": 6, "donors": [5, 5], "signed": [-7.857, -31.11, 63.69], "absolute": [25.17, 0.04028, 63.69], "worst": "Crocodylus_moreletii"},
+     "log_fit": {"n": 6, "donors": [5, 5], "signed": [-14.25, -50.76, 64.57], "absolute": [44.47, 5.478, 64.57], "worst": "Crocodylus_moreletii"},
+     "log_fit_tree": {"n": 6, "donors": [5, 5], "signed": [-11.01, -50.76, 66.04], "absolute": [44.47, 3.083, 66.04], "worst": "Crocodylus_moreletii"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-79.14, -85.7, -74.85], "absolute": [79.14, 74.85, 85.7], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [3.716, -34.36, 30.22], "absolute": [29.63, 3.716, 34.36], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [9.8, -29.94, 35.82], "absolute": [25.88, 7.637, 35.82], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [8.959, -39.7, 38.42], "absolute": [32.56, 8.959, 39.7], "worst": "Alligator_mississippiensis"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [14.91, -39.67, 53.54], "absolute": [38.11, 0.07172, 53.54], "worst": "Crocodylus_moreletii"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-67.43, -82.96, -52.08], "absolute": [67.43, 52.08, 82.96], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [-5.953, -50.95, 47.54], "absolute": [14.55, 5.953, 50.95], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [4.782, -53.14, 62.02], "absolute": [22.07, 4.112, 62.02], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [5.965, -50.35, 50.96], "absolute": [31.85, 0.7865, 50.96], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [18.0, -40.89, 60.67], "absolute": [40.1, 3.113, 60.67], "worst": "Osteolaemus_tetraspis"}
+    },
+    "MT": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-68.0, -89.72, -36.51], "absolute": [68.0, 36.51, 89.72], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [20.47, -68.84, 145.0], "absolute": [40.13, 20.47, 145.0], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [40.67, -66.12, 195.5], "absolute": [50.71, 9.579, 195.5], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [28.15, -70.97, 221.0], "absolute": [47.63, 28.15, 221.0], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [28.15, -89.19, 221.0], "absolute": [55.23, 28.15, 221.0], "worst": "Caiman_crocodilus"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 7, "donors": [6, 6], "signed": [-67.94, -82.71, 23.85], "absolute": [67.94, 16.18, 82.71], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [6, 6], "signed": [-11.81, -54.82, 303.5], "absolute": [54.75, 11.81, 303.5], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [6, 6], "signed": [-3.812, -55.79, 319.3], "absolute": [50.54, 3.812, 319.3], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [6, 6], "signed": [-2.704, -78.06, 230.5], "absolute": [78.06, 2.704, 230.5], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [6, 6], "signed": [13.49, -78.06, 261.7], "absolute": [78.06, 2.498, 261.7], "worst": "Caiman_crocodilus"}
+    },
+    "Body": {
+     "plain_hull": {"n": 6, "donors": [5, 5], "signed": [-46.78, -55.11, -30.48], "absolute": [46.78, 30.48, 55.11], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [5, 5], "signed": [1.007, -25.88, 30.79], "absolute": [9.353, 0.9706, 30.79], "worst": "Osteolaemus_tetraspis"},
+     "median_ratio_floored": {"n": 6, "donors": [5, 5], "signed": [1.212, -25.88, 30.79], "absolute": [9.222, 0.7693, 30.79], "worst": "Osteolaemus_tetraspis"},
+     "mean_ratio": {"n": 6, "donors": [5, 5], "signed": [4.199, -21.83, 37.06], "absolute": [8.45, 2.184, 37.06], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 6, "donors": [5, 5], "signed": [3.071, -27.46, 32.45], "absolute": [11.93, 0.6216, 32.45], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 6, "donors": [5, 5], "signed": [5.724, -21.4, 33.7], "absolute": [12.55, 3.411, 33.7], "worst": "Osteolaemus_tetraspis"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 6, "donors": [5, 5], "signed": [-40.2, -42.66, -24.1], "absolute": [40.2, 24.1, 42.66], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 6, "donors": [5, 5], "signed": [-5.032, -15.88, 24.61], "absolute": [6.841, 1.455, 24.61], "worst": "Osteolaemus_tetraspis"},
+     "median_ratio_floored": {"n": 6, "donors": [5, 5], "signed": [-4.776, -15.88, 24.61], "absolute": [6.543, 1.455, 24.61], "worst": "Osteolaemus_tetraspis"},
+     "mean_ratio": {"n": 6, "donors": [5, 5], "signed": [-3.828, -14.05, 28.7], "absolute": [4.512, 2.175, 28.7], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 6, "donors": [5, 5], "signed": [-2.671, -15.18, 24.26], "absolute": [6.728, 1.543, 24.26], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 6, "donors": [5, 5], "signed": [-0.8341, -15.21, 24.93], "absolute": [4.174, 0.1377, 24.93], "worst": "Osteolaemus_tetraspis"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {"Alligator_mississippiensis": -13.39, "Melanosuchus_niger": -25.88, "Crocodylus_niloticus": -0.9706, "Osteolaemus_tetraspis": 30.79, "Crocodylus_moreletii": 2.984, "Crocodylus_johnsoni": 5.316},
+    "Body without tail": {"Alligator_mississippiensis": -8.209, "Melanosuchus_niger": -15.88, "Crocodylus_niloticus": -5.472, "Osteolaemus_tetraspis": 24.61, "Crocodylus_moreletii": -4.592, "Crocodylus_johnsoni": -1.455}
+   }
+  },
+  "lepidosaur_from_lepidosaur": {
+   "test": "lepidosaur",
+   "donors": ["lepidosaur"],
+   "left_out": "one species",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-22.16, -35.04, -2.516], "absolute": [22.16, 2.516, 35.04], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.7322, -21.3, 33.29], "absolute": [15.85, 11.39, 33.29], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [0.389, -18.06, 28.53], "absolute": [10.49, 6.345, 28.53], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-0.3573, -18.57, 27.88], "absolute": [13.81, 6.318, 27.88], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-0.3573, -18.71, 27.07], "absolute": [13.81, 6.318, 27.07], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-87.8, -94.4, -80.58], "absolute": [87.8, 80.58, 94.4], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.5358, -56.39, 67.83], "absolute": [19.24, 9.83, 67.83], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [13.99, -53.73, 87.99], "absolute": [22.66, 1.707, 87.99], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [2.293, -54.72, 66.65], "absolute": [19.89, 0.1975, 66.65], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [2.293, -55.08, 57.02], "absolute": [19.89, 0.1975, 57.02], "worst": "Sphenodon_punctatus"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-11.85, -30.85, 27.82], "absolute": [16.56, 3.772, 30.85], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.295, -24.45, 50.8], "absolute": [11.04, 7.391, 50.8], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [0.3529, -23.67, 50.52], "absolute": [8.053, 3.924, 50.52], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-2.43, -36.66, 50.94], "absolute": [9.25, 1.358, 50.94], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-2.43, -36.66, 46.66], "absolute": [9.25, 1.358, 46.66], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 8, "donors": [7, 7], "signed": [-56.98, -89.0, 17.68], "absolute": [56.98, 17.68, 89.0], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 8, "donors": [7, 7], "signed": [0.2938, -75.38, 184.5], "absolute": [53.62, 7.377, 184.5], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 8, "donors": [7, 7], "signed": [29.43, -77.54, 278.9], "absolute": [56.24, 1.961, 278.9], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 8, "donors": [7, 7], "signed": [1.073, -65.32, 243.4], "absolute": [22.64, 3.247, 243.4], "worst": "Agama_agama"},
+     "log_fit_tree": {"n": 8, "donors": [7, 7], "signed": [1.073, -65.32, 243.4], "absolute": [22.64, 3.247, 243.4], "worst": "Agama_agama"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-50.67, -70.99, -13.29], "absolute": [50.67, 13.29, 70.99], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.0001847, -41.25, 75.94], "absolute": [27.51, 0.192, 75.94], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [15.53, -36.65, 111.5], "absolute": [27.23, 15.4, 111.5], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [7.744, -53.36, 106.0], "absolute": [29.75, 6.019, 106.0], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [7.744, -53.36, 106.0], "absolute": [29.75, 6.019, 106.0], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-68.11, -75.21, -36.3], "absolute": [68.11, 36.3, 75.21], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.02246, -23.08, 101.9], "absolute": [19.06, 2.097, 101.9], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [-5.659, -29.13, 99.52], "absolute": [24.85, 3.723, 99.52], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-7.72, -39.98, 79.74], "absolute": [25.53, 4.799, 79.74], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-5.159, -39.98, 79.74], "absolute": [22.06, 2.916, 79.74], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-63.11, -73.49, -53.3], "absolute": [63.11, 53.3, 73.49], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.03473, -29.06, 28.28], "absolute": [16.61, 2.601, 29.06], "worst": "Varanus_komodoensis"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [4.173, -28.25, 34.83], "absolute": [18.27, 2.495, 34.83], "worst": "Agama_agama"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [3.312, -32.34, 40.65], "absolute": [16.27, 2.367, 40.65], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [3.312, -31.93, 40.65], "absolute": [16.27, 2.367, 40.65], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-80.11, -87.61, -65.96], "absolute": [80.11, 65.96, 87.61], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.00245, -37.93, 71.69], "absolute": [13.62, 0.6975, 71.69], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [0.1863, -41.78, 79.3], "absolute": [14.64, 0.2033, 79.3], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-6.681, -38.87, 57.21], "absolute": [22.57, 5.12, 57.21], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-6.681, -38.87, 49.4], "absolute": [22.57, 5.12, 49.4], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-56.34, -65.11, -40.88], "absolute": [56.34, 40.88, 65.11], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [0.01652, -20.8, 36.65], "absolute": [5.755, 1.801, 36.65], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [-0.6561, -22.84, 38.46], "absolute": [5.348, 0.3476, 38.46], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-3.37, -25.11, 35.73], "absolute": [5.828, 0.5917, 35.73], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-3.37, -25.11, 35.73], "absolute": [5.828, 0.5917, 35.73], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "MT": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-65.85, -76.83, -45.74], "absolute": [65.85, 45.74, 76.83], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [1.81, -38.02, 75.52], "absolute": [31.24, 17.3, 75.52], "worst": "Agama_agama"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [2.312, -34.15, 69.12], "absolute": [24.54, 8.428, 69.12], "worst": "Agama_agama"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-4.923, -31.38, 50.66], "absolute": [23.42, 5.259, 50.66], "worst": "Agama_agama"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-4.923, -30.07, 50.66], "absolute": [23.42, 5.259, 50.66], "worst": "Agama_agama"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-46.42, -72.74, -27.46], "absolute": [46.42, 27.46, 72.74], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [3.79, -55.23, 56.76], "absolute": [42.57, 24.0, 56.76], "worst": "Iguana_iguana"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [21.58, -43.61, 68.52], "absolute": [40.21, 3.482, 68.52], "worst": "Iguana_iguana"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [14.26, -61.84, 63.34], "absolute": [41.49, 3.058, 63.34], "worst": "Iguana_iguana"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [14.26, -61.84, 63.34], "absolute": [41.87, 3.058, 63.34], "worst": "Iguana_iguana"}
+    },
+    "Body": {
+     "plain_hull": {"n": 8, "donors": [7, 7], "signed": [-28.76, -46.04, -16.37], "absolute": [28.76, 16.37, 46.04], "worst": "Agama_agama"},
+     "median_ratio": {"n": 8, "donors": [7, 7], "signed": [4.792, -21.59, 48.88], "absolute": [20.61, 8.585, 48.88], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 8, "donors": [7, 7], "signed": [8.894, -16.07, 66.79], "absolute": [18.05, 2.239, 66.79], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 8, "donors": [7, 7], "signed": [10.78, -21.0, 16.91], "absolute": [15.39, 6.789, 21.0], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 8, "donors": [7, 7], "signed": [10.65, -20.96, 16.96], "absolute": [15.31, 6.825, 20.96], "worst": "Pogona_vitticeps"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 10, "donors": [9, 9], "signed": [-27.78, -43.78, 3.753], "absolute": [27.78, 3.753, 43.78], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [9, 9], "signed": [-0.6556, -19.47, 44.57], "absolute": [16.2, 7.41, 44.57], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [9, 9], "signed": [0.8346, -17.23, 45.2], "absolute": [14.61, 4.322, 45.2], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [9, 9], "signed": [-2.371, -29.98, 43.3], "absolute": [15.62, 2.107, 43.3], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [9, 9], "signed": [-2.339, -29.98, 40.32], "absolute": [15.33, 2.169, 40.32], "worst": "Chamaeleo_chamaeleon"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {"Agama_agama": -19.63, "Hydrosaurus_amboinensis": 48.88, "Pogona_vitticeps": -21.59, "Basiliscus_basiliscus": 26.2, "Heloderma_suspectum": -18.36, "Iguana_iguana": 23.24, "Varanus_exanthematicus": -8.585, "Sphenodon_punctatus": 18.17},
+    "Body without tail": {"Agama_agama": -18.59, "Hydrosaurus_amboinensis": 15.7, "Pogona_vitticeps": -19.47, "Chamaeleo_chamaeleon": 44.57, "Basiliscus_basiliscus": 7.41, "Heloderma_suspectum": -8.73, "Iguana_iguana": 10.04, "Varanus_exanthematicus": -8.721, "Varanus_komodoensis": -16.69, "Sphenodon_punctatus": 19.53}
+   }
+  },
+  "crocodilian_from_non_avian": {
+   "test": "crocodilian",
+   "donors": ["crocodilian", "lepidosaur"],
+   "left_out": "one species",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [2.191, -53.1, 42.09], "absolute": [21.63, 2.191, 53.1], "worst": "Crocodylus_niloticus"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [22.57, -44.74, 70.43], "absolute": [37.96, 4.536, 70.43], "worst": "Crocodylus_johnsoni"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [31.21, -43.17, 84.88], "absolute": [35.91, 10.99, 84.88], "worst": "Crocodylus_johnsoni"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [20.65, -49.05, 78.64], "absolute": [42.23, 4.677, 78.64], "worst": "Crocodylus_johnsoni"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [20.65, -49.05, 78.64], "absolute": [42.23, 4.677, 78.64], "worst": "Crocodylus_johnsoni"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-86.22, -90.79, -82.5], "absolute": [86.22, 82.5, 90.79], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [13.24, -28.27, 43.77], "absolute": [28.27, 13.24, 43.77], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [20.33, -21.6, 54.47], "absolute": [21.6, 4.655, 54.47], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [1.258, -40.18, 42.2], "absolute": [19.36, 1.258, 42.2], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [1.258, -40.18, 42.2], "absolute": [19.36, 1.258, 42.2], "worst": "Caiman_crocodilus"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-26.34, -32.99, -11.91], "absolute": [26.34, 11.91, 32.99], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [-9.677, -17.82, 9.087], "absolute": [9.677, 1.252, 17.82], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [-10.84, -19.44, 7.862], "absolute": [10.84, 1.939, 19.44], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [-7.617, -9.815, 12.91], "absolute": [9.552, 0.4771, 12.91], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [-7.617, -9.815, 7.481], "absolute": [7.617, 0.4771, 9.815], "worst": "Crocodylus_johnsoni"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 7, "donors": [14, 14], "signed": [-68.09, -82.85, -58.04], "absolute": [68.09, 58.04, 82.85], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [14, 14], "signed": [-9.017, -51.09, 23.77], "absolute": [23.77, 1.682, 51.09], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [14, 14], "signed": [8.019, -45.23, 44.3], "absolute": [24.55, 8.019, 45.23], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [14, 14], "signed": [-14.84, -65.42, 17.44], "absolute": [17.44, 2.29, 65.42], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [14, 14], "signed": [-24.49, -84.32, 3.705], "absolute": [24.49, 3.705, 84.32], "worst": "Melanosuchus_niger"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-72.2, -79.59, -66.23], "absolute": [72.2, 66.23, 79.59], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [-17.65, -39.55, 0.7285], "absolute": [17.65, 0.5907, 39.55], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [-22.01, -44.41, -3.918], "absolute": [22.01, 3.918, 44.41], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [-13.47, -34.71, 11.86], "absolute": [13.47, 10.38, 34.71], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [-18.25, -42.46, 3.191], "absolute": [18.25, 2.363, 42.46], "worst": "Melanosuchus_niger"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-64.48, -74.4, -38.92], "absolute": [64.48, 38.92, 74.4], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [4.649, -26.66, 79.97], "absolute": [12.79, 3.38, 79.97], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [1.884, -28.31, 79.71], "absolute": [10.3, 0.5723, 79.71], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [7.211, -24.35, 70.4], "absolute": [12.84, 4.294, 70.4], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [12.68, -17.82, 79.79], "absolute": [17.41, 4.531, 79.79], "worst": "Caiman_crocodilus"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 6, "donors": [15, 15], "signed": [-80.6, -84.62, -68.22], "absolute": [80.6, 68.22, 84.62], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [15, 15], "signed": [-38.95, -51.61, 0.3198], "absolute": [38.95, 0.3187, 51.61], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [15, 15], "signed": [-32.91, -48.2, 14.15], "absolute": [32.91, 13.76, 48.2], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [15, 15], "signed": [-27.9, -40.8, 34.9], "absolute": [36.11, 18.49, 40.8], "worst": "Alligator_mississippiensis"},
+     "log_fit_tree": {"n": 6, "donors": [15, 15], "signed": [-30.1, -42.08, 25.29], "absolute": [31.84, 17.38, 42.08], "worst": "Melanosuchus_niger"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-79.14, -85.7, -74.85], "absolute": [79.14, 74.85, 85.7], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [4.846, -29.89, 26.42], "absolute": [25.84, 4.846, 29.89], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [6.813, -28.72, 30.08], "absolute": [25.08, 6.813, 30.08], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [13.6, -26.2, 44.7], "absolute": [21.24, 2.286, 44.7], "worst": "Crocodylus_moreletii"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [12.77, -26.67, 45.28], "absolute": [18.92, 0.8887, 45.28], "worst": "Crocodylus_moreletii"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-67.43, -82.96, -52.08], "absolute": [67.43, 52.08, 82.96], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [-24.68, -60.6, 12.85], "absolute": [24.68, 4.944, 60.6], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [-14.35, -58.18, 28.96], "absolute": [19.49, 1.27, 58.18], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [-3.94, -53.06, 39.6], "absolute": [14.45, 3.94, 53.06], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [-3.94, -53.06, 38.74], "absolute": [14.71, 3.94, 53.06], "worst": "Melanosuchus_niger"}
+    },
+    "MT": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-68.0, -89.72, -36.51], "absolute": [68.0, 36.51, 89.72], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [-1.241, -68.84, 101.9], "absolute": [33.98, 1.241, 101.9], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [12.54, -68.09, 129.5], "absolute": [32.93, 12.54, 129.5], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [21.88, -67.24, 116.6], "absolute": [34.66, 21.88, 116.6], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [21.88, -67.24, 116.6], "absolute": [34.66, 21.88, 116.6], "worst": "Caiman_crocodilus"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 7, "donors": [16, 16], "signed": [-67.94, -82.71, 23.85], "absolute": [67.94, 16.18, 82.71], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [16, 16], "signed": [-31.61, -63.11, 208.7], "absolute": [54.78, 18.41, 208.7], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [16, 16], "signed": [-19.27, -59.33, 229.8], "absolute": [48.74, 19.27, 229.8], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [16, 16], "signed": [-20.24, -60.51, 189.1], "absolute": [54.01, 20.24, 189.1], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [16, 16], "signed": [-20.24, -60.51, 189.1], "absolute": [54.01, 20.24, 189.1], "worst": "Caiman_crocodilus"}
+    },
+    "Body": {
+     "plain_hull": {"n": 6, "donors": [14, 14], "signed": [-46.78, -55.11, -30.48], "absolute": [46.78, 30.48, 55.11], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [14, 14], "signed": [-8.717, -28.73, 18.3], "absolute": [13.91, 3.882, 28.73], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [14, 14], "signed": [-4.452, -26.63, 24.13], "absolute": [10.0, 1.347, 26.63], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [14, 14], "signed": [-7.255, -29.64, 19.94], "absolute": [13.25, 3.058, 29.64], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 6, "donors": [14, 14], "signed": [-9.576, -35.53, 14.57], "absolute": [12.88, 5.879, 35.53], "worst": "Melanosuchus_niger"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 6, "donors": [15, 15], "signed": [-40.2, -42.66, -24.1], "absolute": [40.2, 24.1, 42.66], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 6, "donors": [15, 15], "signed": [-10.38, -18.63, 17.03], "absolute": [11.48, 4.531, 18.63], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [15, 15], "signed": [-9.307, -18.24, 19.45], "absolute": [10.23, 3.047, 19.45], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 6, "donors": [15, 15], "signed": [-6.879, -13.49, 20.53], "absolute": [9.392, 1.419, 20.53], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 6, "donors": [15, 15], "signed": [-7.043, -13.51, 17.09], "absolute": [9.445, 1.424, 17.09], "worst": "Osteolaemus_tetraspis"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {"Alligator_mississippiensis": -16.79, "Melanosuchus_niger": -28.73, "Crocodylus_niloticus": -11.04, "Osteolaemus_tetraspis": 18.3, "Crocodylus_moreletii": -6.392, "Crocodylus_johnsoni": -3.882},
+    "Body without tail": {"Alligator_mississippiensis": -11.4, "Melanosuchus_niger": -18.63, "Crocodylus_niloticus": -11.57, "Osteolaemus_tetraspis": 17.03, "Crocodylus_moreletii": -9.361, "Crocodylus_johnsoni": -4.531}
+   }
+  },
+  "lepidosaur_from_non_avian": {
+   "test": "lepidosaur",
+   "donors": ["crocodilian", "lepidosaur"],
+   "left_out": "one species",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-22.16, -35.04, -2.516], "absolute": [22.16, 2.516, 35.04], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [-8.282, -23.45, 16.92], "absolute": [14.62, 0.2701, 23.45], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [-1.549, -18.87, 24.88], "absolute": [10.3, 4.774, 24.88], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [-2.205, -19.97, 28.28], "absolute": [11.45, 3.763, 28.28], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [-2.205, -19.97, 28.28], "absolute": [11.45, 3.763, 28.28], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-87.8, -94.4, -80.58], "absolute": [87.8, 80.58, 94.4], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [-2.295, -56.44, 59.58], "absolute": [19.33, 5.34, 59.58], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [5.836, -54.84, 72.14], "absolute": [14.59, 0.04189, 72.14], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [-0.8557, -53.93, 65.49], "absolute": [14.07, 0.6431, 65.49], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [-0.8557, -53.93, 61.69], "absolute": [14.07, 0.6431, 61.69], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-11.85, -30.85, 27.82], "absolute": [16.56, 3.772, 30.85], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [9.154, -15.2, 58.28], "absolute": [14.27, 0.4081, 58.28], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [7.932, -16.67, 59.33], "absolute": [13.44, 0.1247, 59.33], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [2.973, -37.73, 46.99], "absolute": [10.08, 1.532, 46.99], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [2.973, -37.73, 47.44], "absolute": [10.08, 1.532, 47.44], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 8, "donors": [14, 14], "signed": [-56.98, -89.0, 17.68], "absolute": [56.98, 17.68, 89.0], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 8, "donors": [14, 14], "signed": [26.89, -68.64, 247.1], "absolute": [50.2, 4.123, 247.1], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 8, "donors": [14, 14], "signed": [48.13, -67.45, 317.6], "absolute": [60.76, 2.709, 317.6], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 8, "donors": [14, 14], "signed": [27.64, -76.28, 262.0], "absolute": [54.94, 1.955, 262.0], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 8, "donors": [14, 14], "signed": [31.41, -70.14, 235.3], "absolute": [55.12, 7.326, 235.3], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-50.67, -70.99, -13.29], "absolute": [50.67, 13.29, 70.99], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [47.15, -14.06, 158.6], "absolute": [47.15, 2.249, 158.6], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [43.24, -18.35, 156.5], "absolute": [43.24, 2.373, 156.5], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [21.85, -55.97, 107.3], "absolute": [26.35, 9.716, 107.3], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [24.51, -45.52, 126.5], "absolute": [30.86, 5.171, 126.5], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-68.11, -75.21, -36.3], "absolute": [68.11, 36.3, 75.21], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [-8.638, -28.98, 87.69], "absolute": [25.27, 1.815, 87.69], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [-9.156, -30.77, 87.69], "absolute": [26.83, 0.5175, 87.69], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [-17.29, -42.4, 70.25], "absolute": [29.1, 13.81, 70.25], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [-13.61, -43.03, 66.05], "absolute": [29.7, 9.286, 66.05], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 10, "donors": [15, 15], "signed": [-63.11, -73.49, -53.3], "absolute": [63.11, 53.3, 73.49], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [15, 15], "signed": [16.46, -16.56, 47.43], "absolute": [17.28, 1.583, 47.43], "worst": "Agama_agama"},
+     "mean_ratio": {"n": 10, "donors": [15, 15], "signed": [33.58, -5.862, 70.88], "absolute": [33.58, 4.935, 70.88], "worst": "Agama_agama"},
+     "log_fit": {"n": 10, "donors": [15, 15], "signed": [15.63, -27.36, 62.86], "absolute": [19.5, 5.114, 62.86], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 10, "donors": [15, 15], "signed": [22.98, -22.12, 61.43], "absolute": [23.32, 0.9289, 61.43], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-80.11, -87.61, -65.96], "absolute": [80.11, 65.96, 87.61], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [-2.309, -39.26, 71.09], "absolute": [15.47, 1.792, 71.09], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [1.588, -39.08, 78.25], "absolute": [12.78, 0.09368, 78.25], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [-7.601, -34.81, 58.86], "absolute": [18.52, 0.01787, 58.86], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [-10.12, -38.31, 50.11], "absolute": [18.51, 0.1111, 50.11], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-56.34, -65.11, -40.88], "absolute": [56.34, 40.88, 65.11], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [2.802, -19.32, 39.2], "absolute": [6.907, 1.765, 39.2], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [16.92, -7.811, 60.54], "absolute": [16.92, 3.567, 60.54], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [2.955, -24.62, 40.67], "absolute": [11.48, 2.309, 40.67], "worst": "Varanus_komodoensis"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [2.955, -24.62, 40.67], "absolute": [11.48, 2.309, 40.67], "worst": "Varanus_komodoensis"}
+    },
+    "MT": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-65.85, -76.83, -45.74], "absolute": [65.85, 45.74, 76.83], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [6.289, -29.77, 72.54], "absolute": [25.52, 6.29, 72.54], "worst": "Agama_agama"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [20.51, -20.24, 95.17], "absolute": [26.38, 2.949, 95.17], "worst": "Agama_agama"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [-0.6518, -31.17, 46.1], "absolute": [18.41, 3.07, 46.1], "worst": "Agama_agama"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [-0.6518, -31.17, 46.1], "absolute": [18.41, 3.07, 46.1], "worst": "Agama_agama"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 10, "donors": [16, 16], "signed": [-46.42, -72.74, -27.46], "absolute": [46.42, 27.46, 72.74], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [16, 16], "signed": [32.93, -41.85, 80.84], "absolute": [46.82, 14.07, 80.84], "worst": "Iguana_iguana"},
+     "mean_ratio": {"n": 10, "donors": [16, 16], "signed": [39.12, -32.3, 90.55], "absolute": [45.62, 10.21, 90.55], "worst": "Iguana_iguana"},
+     "log_fit": {"n": 10, "donors": [16, 16], "signed": [5.709, -50.43, 72.59], "absolute": [30.6, 4.014, 72.59], "worst": "Iguana_iguana"},
+     "log_fit_tree": {"n": 10, "donors": [16, 16], "signed": [5.709, -50.43, 72.59], "absolute": [30.6, 4.014, 72.59], "worst": "Iguana_iguana"}
+    },
+    "Body": {
+     "plain_hull": {"n": 8, "donors": [14, 14], "signed": [-28.76, -46.04, -16.37], "absolute": [28.76, 16.37, 46.04], "worst": "Agama_agama"},
+     "median_ratio": {"n": 8, "donors": [14, 14], "signed": [13.3, -12.37, 63.61], "absolute": [18.01, 2.927, 63.61], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 8, "donors": [14, 14], "signed": [16.45, -8.983, 79.28], "absolute": [18.37, 5.149, 79.28], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 8, "donors": [14, 14], "signed": [9.247, -24.65, 65.55], "absolute": [22.1, 1.061, 65.55], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 8, "donors": [14, 14], "signed": [9.758, -23.78, 60.31], "absolute": [22.07, 0.8551, 60.31], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 10, "donors": [15, 15], "signed": [-27.78, -43.78, 3.753], "absolute": [27.78, 3.753, 43.78], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [15, 15], "signed": [5.672, -12.41, 46.97], "absolute": [12.3, 0.7794, 46.97], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [15, 15], "signed": [6.96, -11.39, 51.41], "absolute": [11.83, 0.9855, 51.41], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [15, 15], "signed": [1.061, -30.09, 40.69], "absolute": [14.85, 0.07712, 40.69], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [15, 15], "signed": [0.5598, -30.13, 40.94], "absolute": [14.88, 1.073, 40.94], "worst": "Chamaeleo_chamaeleon"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {"Agama_agama": -11.01, "Hydrosaurus_amboinensis": 63.61, "Pogona_vitticeps": -12.37, "Basiliscus_basiliscus": 37.82, "Heloderma_suspectum": -9.061, "Iguana_iguana": 34.07, "Varanus_exanthematicus": 2.927, "Sphenodon_punctatus": 23.66},
+    "Body without tail": {"Agama_agama": -12.41, "Hydrosaurus_amboinensis": 18.7, "Pogona_vitticeps": -12.19, "Chamaeleo_chamaeleon": 46.97, "Basiliscus_basiliscus": 10.34, "Heloderma_suspectum": 0.9997, "Iguana_iguana": 14.7, "Varanus_exanthematicus": 0.7794, "Varanus_komodoensis": -9.99, "Sphenodon_punctatus": 22.59}
+   }
+  },
+  "crocodilian_from_bird": {
+   "test": "crocodilian",
+   "donors": ["bird"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [2.191, -53.1, 42.09], "absolute": [21.63, 2.191, 53.1], "worst": "Crocodylus_niloticus"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [3.05, -52.71, 43.29], "absolute": [22.66, 3.05, 52.71], "worst": "Crocodylus_niloticus"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [3.031, -52.72, 43.26], "absolute": [22.63, 3.031, 52.72], "worst": "Crocodylus_niloticus"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-7.326, -56.06, 31.76], "absolute": [16.66, 2.032, 56.06], "worst": "Crocodylus_niloticus"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-6.806, -55.85, 32.43], "absolute": [16.29, 2.46, 55.85], "worst": "Crocodylus_niloticus"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-86.22, -90.79, -82.5], "absolute": [86.22, 82.5, 90.79], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [-54.34, -69.46, -42.02], "absolute": [54.34, 42.02, 69.46], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [-47.3, -64.76, -33.09], "absolute": [47.3, 33.09, 64.76], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-66.16, -79.25, -46.33], "absolute": [66.16, 46.33, 79.25], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-68.05, -80.59, -48.07], "absolute": [68.05, 48.07, 80.59], "worst": "Melanosuchus_niger"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-26.34, -32.99, -11.91], "absolute": [26.34, 11.91, 32.99], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [1.798, -7.38, 21.75], "absolute": [6.965, 0.8962, 21.75], "worst": "Osteolaemus_tetraspis"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [5.775, -3.761, 26.51], "absolute": [5.775, 0.3126, 26.51], "worst": "Osteolaemus_tetraspis"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [6.615, 2.007, 29.07], "absolute": [6.615, 2.007, 29.07], "worst": "Osteolaemus_tetraspis"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [8.175, -0.4351, 29.74], "absolute": [8.175, 0.4351, 29.74], "worst": "Osteolaemus_tetraspis"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 0},
+     "median_ratio": {"n": 0},
+     "mean_ratio": {"n": 0},
+     "log_fit": {"n": 0},
+     "log_fit_tree": {"n": 0}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-72.2, -79.59, -66.23], "absolute": [72.2, 66.23, 79.59], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [-52.01, -64.77, -41.7], "absolute": [52.01, 41.7, 64.77], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [-45.24, -59.8, -33.47], "absolute": [45.24, 33.47, 59.8], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-54.42, -68.07, -39.61], "absolute": [54.42, 39.61, 68.07], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-51.23, -65.84, -35.41], "absolute": [51.23, 35.41, 65.84], "worst": "Melanosuchus_niger"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-64.48, -74.4, -38.92], "absolute": [64.48, 38.92, 74.4], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [-43.43, -59.22, -2.706], "absolute": [43.43, 2.706, 59.22], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [-38.35, -55.56, 6.023], "absolute": [38.35, 6.023, 55.56], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-46.02, -62.21, 1.083], "absolute": [46.02, 1.083, 62.21], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-41.9, -59.1, 7.014], "absolute": [41.9, 7.014, 59.1], "worst": "Melanosuchus_niger"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 6, "donors": [33, 33], "signed": [-80.6, -84.62, -68.22], "absolute": [80.6, 68.22, 84.62], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [33, 33], "signed": [-78.52, -82.97, -64.81], "absolute": [78.52, 64.81, 82.97], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [33, 33], "signed": [-74.73, -79.97, -58.6], "absolute": [74.73, 58.6, 79.97], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [33, 33], "signed": [-77.99, -82.26, -63.56], "absolute": [77.99, 63.56, 82.26], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 6, "donors": [32, 32], "signed": [-76.91, -81.43, -61.84], "absolute": [76.91, 61.84, 81.43], "worst": "Melanosuchus_niger"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 7, "donors": [31, 31], "signed": [-79.14, -85.7, -74.85], "absolute": [79.14, 74.85, 85.7], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [31, 31], "signed": [-21.2, -45.96, -4.982], "absolute": [21.2, 4.982, 45.96], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [31, 31], "signed": [-5.351, -35.09, 14.12], "absolute": [14.12, 3.51, 35.09], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [31, 31], "signed": [-21.39, -47.71, -3.876], "absolute": [21.39, 3.876, 47.71], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [30, 30], "signed": [-16.43, -43.81, 1.696], "absolute": [16.43, 0.05822, 43.81], "worst": "Melanosuchus_niger"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-67.43, -82.96, -52.08], "absolute": [67.43, 52.08, 82.96], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [-46.89, -72.22, -21.86], "absolute": [46.89, 21.86, 72.22], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [-43.7, -70.55, -17.16], "absolute": [43.7, 17.16, 70.55], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-44.43, -70.43, -19.26], "absolute": [44.43, 19.26, 70.43], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-44.14, -70.27, -18.87], "absolute": [44.14, 18.87, 70.27], "worst": "Melanosuchus_niger"}
+    },
+    "MT": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-68.0, -89.72, -36.51], "absolute": [68.0, 36.51, 89.72], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [-75.69, -92.19, -51.76], "absolute": [75.69, 51.76, 92.19], "worst": "Crocodylus_moreletii"},
+     "median_ratio_floored": {"n": 7, "donors": [33, 33], "signed": [-68.0, -89.72, -36.51], "absolute": [68.0, 36.51, 89.72], "worst": "Crocodylus_moreletii"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [-74.65, -91.86, -49.7], "absolute": [74.65, 49.7, 91.86], "worst": "Crocodylus_moreletii"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-77.61, -92.45, -51.06], "absolute": [77.61, 51.06, 92.45], "worst": "Crocodylus_moreletii"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-77.66, -92.46, -51.14], "absolute": [77.66, 51.14, 92.46], "worst": "Crocodylus_moreletii"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 7, "donors": [33, 33], "signed": [-67.94, -82.71, 23.85], "absolute": [67.94, 16.18, 82.71], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [33, 33], "signed": [-49.73, -72.88, 94.22], "absolute": [53.83, 25.51, 94.22], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [33, 33], "signed": [-44.98, -70.32, 112.5], "absolute": [49.48, 18.49, 112.5], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [33, 33], "signed": [-48.73, -72.31, 97.04], "absolute": [52.95, 23.97, 97.04], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [32, 32], "signed": [-47.52, -71.64, 101.4], "absolute": [51.84, 22.15, 101.4], "worst": "Caiman_crocodilus"}
+    },
+    "Body": {
+     "plain_hull": {"n": 0},
+     "median_ratio": {"n": 0},
+     "mean_ratio": {"n": 0},
+     "log_fit": {"n": 0},
+     "log_fit_tree": {"n": 0}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 6, "donors": [31, 31], "signed": [-40.2, -42.66, -24.1], "absolute": [40.2, 24.1, 42.66], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 6, "donors": [31, 31], "signed": [-15.22, -19.97, 6.422], "absolute": [15.22, 6.422, 19.97], "worst": "Melanosuchus_niger"},
+     "median_ratio_floored": {"n": 6, "donors": [31, 31], "signed": [-15.16, -19.91, 6.551], "absolute": [15.16, 6.551, 19.91], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [31, 31], "signed": [-10.93, -16.28, 11.78], "absolute": [12.05, 7.91, 16.28], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [31, 31], "signed": [-12.65, -15.45, 8.774], "absolute": [12.65, 8.774, 15.45], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 6, "donors": [30, 30], "signed": [-12.36, -17.04, 9.489], "absolute": [12.36, 9.489, 17.04], "worst": "Melanosuchus_niger"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {},
+    "Body without tail": {"Alligator_mississippiensis": -13.53, "Melanosuchus_niger": -19.97, "Crocodylus_niloticus": -17.49, "Osteolaemus_tetraspis": 6.422, "Crocodylus_moreletii": -16.9, "Crocodylus_johnsoni": -12.34}
+   }
+  },
+  "bird_from_crocodilian": {
+   "test": "bird",
+   "donors": ["crocodilian"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-0.8333, -44.96, 39.74], "absolute": [8.822, 0.5525, 44.96], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [-2.959, -46.14, 36.74], "absolute": [7.941, 0.155, 46.14], "worst": "Gallus_gallus"},
+     "median_ratio_floored": {"n": 33, "donors": [7, 7], "signed": [-0.8333, -44.96, 39.74], "absolute": [8.822, 0.5525, 44.96], "worst": "Gallus_gallus"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [22.25, -32.15, 72.27], "absolute": [22.6, 4.875, 72.27], "worst": "Pelecanus_occidentalis"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [27.72, -31.39, 65.63], "absolute": [28.28, 2.782, 65.63], "worst": "Cariama_cristata"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [27.72, -31.39, 65.63], "absolute": [28.28, 2.782, 65.63], "worst": "Cariama_cristata"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-69.82, -88.66, 70.72], "absolute": [69.85, 32.62, 88.66], "worst": "Falco_columbarius"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [119.0, -17.73, 1139.0], "absolute": [119.0, 6.529, 1139.0], "worst": "Struthio_camelus"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [135.8, -11.41, 1234.0], "absolute": [135.8, 1.44, 1234.0], "worst": "Struthio_camelus"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [87.66, -43.1, 1640.0], "absolute": [87.66, 3.508, 1640.0], "worst": "Struthio_camelus"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [83.68, -50.67, 1918.0], "absolute": [83.68, 1.631, 1918.0], "worst": "Struthio_camelus"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-27.65, -54.11, -3.474], "absolute": [27.65, 3.474, 54.11], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [-1.766, -37.7, 31.05], "absolute": [13.54, 1.187, 37.7], "worst": "Callipepla_californica"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [-3.405, -38.74, 28.87], "absolute": [12.81, 0.3773, 38.74], "worst": "Callipepla_californica"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [-16.3, -50.95, 17.87], "absolute": [17.87, 0.8948, 50.95], "worst": "Callipepla_californica"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [-16.3, -50.95, 17.87], "absolute": [17.87, 0.8948, 50.95], "worst": "Callipepla_californica"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-42.08, -83.13, 45.16], "absolute": [45.16, 9.568, 83.13], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [108.4, -39.31, 422.2], "absolute": [108.4, 9.575, 422.2], "worst": "Gavia_arctica"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [110.0, -38.83, 426.3], "absolute": [110.0, 8.857, 426.3], "worst": "Gavia_arctica"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [97.9, -39.9, 424.7], "absolute": [97.9, 3.702, 424.7], "worst": "Gavia_arctica"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [96.72, -48.78, 506.2], "absolute": [96.72, 0.6742, 506.2], "worst": "Pelecanus_occidentalis"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-37.22, -70.23, 64.71], "absolute": [38.76, 1.376, 70.23], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [76.76, -16.17, 363.7], "absolute": [76.76, 7.739, 363.7], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [69.98, -19.39, 346.0], "absolute": [69.98, 3.609, 346.0], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [27.84, -50.31, 385.1], "absolute": [41.06, 4.173, 385.1], "worst": "Pelecanus_occidentalis"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [27.84, -50.31, 385.1], "absolute": [41.06, 4.173, 385.1], "worst": "Pelecanus_occidentalis"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 33, "donors": [6, 6], "signed": [-9.705, -78.78, 108.5], "absolute": [37.7, 1.81, 108.5], "worst": "Buteo_buteo"},
+     "median_ratio": {"n": 33, "donors": [6, 6], "signed": [367.7, 9.913, 979.9], "absolute": [367.7, 9.913, 979.9], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [6, 6], "signed": [335.0, 2.217, 904.3], "absolute": [335.0, 2.217, 904.3], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [6, 6], "signed": [323.3, -2.014, 866.9], "absolute": [323.3, 2.014, 866.9], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [6, 6], "signed": [343.1, 2.064, 908.6], "absolute": [343.1, 2.064, 908.6], "worst": "Buteo_buteo"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 31, "donors": [7, 7], "signed": [-73.53, -91.03, -40.89], "absolute": [73.53, 40.89, 91.03], "worst": "Urile_penicillatus"},
+     "median_ratio": {"n": 31, "donors": [7, 7], "signed": [26.9, -56.99, 183.4], "absolute": [45.2, 0.8177, 183.4], "worst": "Gallus_gallus_domesticus"},
+     "mean_ratio": {"n": 31, "donors": [7, 7], "signed": [37.56, -53.38, 207.2], "absolute": [50.35, 3.827, 207.2], "worst": "Gallus_gallus_domesticus"},
+     "log_fit": {"n": 31, "donors": [7, 7], "signed": [25.33, -60.16, 190.7], "absolute": [48.03, 1.477, 190.7], "worst": "Gallus_gallus_domesticus"},
+     "log_fit_tree": {"n": 31, "donors": [7, 7], "signed": [27.54, -73.25, 207.6], "absolute": [42.89, 0.8431, 207.6], "worst": "Gallus_gallus"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-38.67, -72.28, 15.04], "absolute": [38.67, 8.299, 72.28], "worst": "Aechmophorus_clarkii"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [88.29, -14.91, 253.2], "absolute": [88.29, 14.91, 253.2], "worst": "Eudocimus_ruber"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [96.0, -11.42, 267.7], "absolute": [96.0, 11.42, 267.7], "worst": "Eudocimus_ruber"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [56.28, -53.55, 299.7], "absolute": [56.28, 0.1429, 299.7], "worst": "Struthio_camelus"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [46.13, -79.3, 652.5], "absolute": [57.83, 1.203, 652.5], "worst": "Struthio_camelus"}
+    },
+    "MT": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [31.63, -43.54, 101.4], "absolute": [32.6, 0.0, 101.4], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [311.4, 76.43, 529.4], "absolute": [311.4, 76.43, 529.4], "worst": "Phoenicopterus_chilensis"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [454.8, 137.9, 748.8], "absolute": [454.8, 137.9, 748.8], "worst": "Phoenicopterus_chilensis"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [348.5, 8.688, 755.0], "absolute": [348.5, 8.688, 755.0], "worst": "Phoenicopterus_chilensis"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [348.5, 8.688, 755.0], "absolute": [348.5, 8.688, 755.0], "worst": "Phoenicopterus_chilensis"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 33, "donors": [7, 7], "signed": [-36.23, -73.99, 50.33], "absolute": [36.63, 3.427, 73.99], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [7, 7], "signed": [98.91, -18.88, 368.9], "absolute": [98.91, 7.124, 368.9], "worst": "Gallus_gallus"},
+     "mean_ratio": {"n": 33, "donors": [7, 7], "signed": [92.41, -21.53, 353.6], "absolute": [92.41, 10.16, 353.6], "worst": "Gallus_gallus"},
+     "log_fit": {"n": 33, "donors": [7, 7], "signed": [28.98, -89.8, 563.6], "absolute": [36.12, 0.9249, 563.6], "worst": "Struthio_camelus"},
+     "log_fit_tree": {"n": 33, "donors": [7, 7], "signed": [26.66, -96.7, 1556.0], "absolute": [55.05, 3.932, 1556.0], "worst": "Struthio_camelus"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 31, "donors": [6, 6], "signed": [-33.11, -54.19, -7.215], "absolute": [33.11, 7.215, 54.19], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 31, "donors": [6, 6], "signed": [30.62, -16.95, 95.7], "absolute": [30.62, 0.5657, 95.7], "worst": "Pelecanus_occidentalis"},
+     "median_ratio_floored": {"n": 31, "donors": [6, 6], "signed": [30.7, -16.87, 96.05], "absolute": [30.7, 0.5258, 96.05], "worst": "Pelecanus_occidentalis"},
+     "mean_ratio": {"n": 31, "donors": [6, 6], "signed": [33.41, -14.91, 102.3], "absolute": [33.41, 1.595, 102.3], "worst": "Pelecanus_occidentalis"},
+     "log_fit": {"n": 31, "donors": [6, 6], "signed": [25.41, -34.14, 108.8], "absolute": [25.46, 0.7476, 108.8], "worst": "Pelecanus_occidentalis"},
+     "log_fit_tree": {"n": 31, "donors": [6, 6], "signed": [25.0, -37.44, 152.0], "absolute": [26.42, 0.644, 152.0], "worst": "Struthio_camelus"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body without tail": {"Phoenicopterus_chilensis": 31.44, "Columba_livia": 19.62, "Calypte_anna": 14.16, "Gavia_arctica": 94.94, "Puffinus_griseus": 41.26, "Eudocimus_ruber": 47.12, "Pelecanus_occidentalis": 95.7, "Urile_penicillatus": 34.57, "Larus_occidentalis": 45.85, "Buteo_buteo": 81.73, "Cathartes_aura": 30.62, "Bubo_virginianus": 64.1, "Alcedo_atthis": 22.99, "Dendrocopos_major": 36.45, "Falco_columbarius": 37.31, "Psittacula_krameri": 11.39, "Turdus_merula": 21.05, "Musophaga_violacea": 26.8, "Struthio_camelus": 32.99, "Rhea_americana": 4.456, "Dromaius_novaehollandiae": 26.19, "Crypturellus_tataupa": 31.94, "Gallus_gallus_domesticus": 50.35, "Callipepla_californica": -16.95, "Numida_meleagris": -0.5657, "Gallus_gallus": 33.65, "Lagopus_lagopus": 15.31, "Meleagris_gallopavo": 8.224, "Alectoris_rufa": 5.54, "Phasianus_colchicus": 17.03, "Cariama_cristata": 24.73}
+   }
+  },
+  "bird_from_non_avian": {
+   "test": "bird",
+   "donors": ["crocodilian", "lepidosaur"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-0.8333, -44.96, 39.74], "absolute": [8.822, 0.5525, 44.96], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [17.74, -34.66, 65.9], "absolute": [18.07, 1.001, 65.9], "worst": "Pelecanus_occidentalis"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [25.54, -30.32, 76.9], "absolute": [25.9, 7.699, 76.9], "worst": "Pelecanus_occidentalis"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [26.56, -31.25, 67.57], "absolute": [28.32, 0.1266, 67.57], "worst": "Cariama_cristata"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [26.56, -31.25, 67.57], "absolute": [28.32, 0.1266, 67.57], "worst": "Cariama_cristata"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-69.82, -88.66, 70.72], "absolute": [69.85, 32.62, 88.66], "worst": "Falco_columbarius"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [135.2, -11.66, 1230.0], "absolute": [135.2, 1.713, 1230.0], "worst": "Struthio_camelus"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [160.9, -1.99, 1376.0], "absolute": [160.9, 1.99, 1376.0], "worst": "Struthio_camelus"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [143.9, 3.071, 1023.0], "absolute": [143.9, 3.071, 1023.0], "worst": "Struthio_camelus"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [143.9, 3.071, 1023.0], "absolute": [143.9, 3.071, 1023.0], "worst": "Struthio_camelus"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-27.65, -54.11, -3.474], "absolute": [27.65, 3.474, 54.11], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [-10.65, -43.34, 19.19], "absolute": [14.07, 0.07529, 43.34], "worst": "Callipepla_californica"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [-11.79, -44.05, 17.68], "absolute": [15.16, 0.8786, 44.05], "worst": "Callipepla_californica"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [-17.79, -50.11, 16.1], "absolute": [17.79, 0.08152, 50.11], "worst": "Callipepla_californica"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [-17.79, -50.11, 16.1], "absolute": [17.79, 0.08152, 50.11], "worst": "Callipepla_californica"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-42.08, -83.13, 45.16], "absolute": [45.16, 9.568, 83.13], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [71.67, -50.0, 330.2], "absolute": [71.67, 6.742, 330.2], "worst": "Gavia_arctica"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [65.19, -51.88, 314.0], "absolute": [65.19, 2.824, 314.0], "worst": "Gavia_arctica"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [54.0, -48.51, 357.1], "absolute": [54.0, 3.28, 357.1], "worst": "Gavia_arctica"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [60.14, -50.97, 328.8], "absolute": [60.14, 1.112, 328.8], "worst": "Gavia_arctica"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-37.22, -70.23, 64.71], "absolute": [38.76, 1.376, 70.23], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [80.77, -14.27, 374.3], "absolute": [80.77, 7.123, 374.3], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [79.89, -14.69, 372.0], "absolute": [79.89, 7.576, 372.0], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [67.91, -18.63, 382.5], "absolute": [67.91, 9.293, 382.5], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [72.65, -19.39, 411.0], "absolute": [72.65, 5.328, 411.0], "worst": "Buteo_buteo"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 33, "donors": [16, 16], "signed": [-9.705, -78.78, 108.5], "absolute": [37.7, 1.81, 108.5], "worst": "Buteo_buteo"},
+     "median_ratio": {"n": 33, "donors": [16, 16], "signed": [184.6, -33.12, 557.1], "absolute": [184.6, 4.309, 557.1], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [16, 16], "signed": [221.9, -24.37, 643.1], "absolute": [221.9, 17.96, 643.1], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [16, 16], "signed": [226.7, -15.92, 704.7], "absolute": [226.7, 15.92, 704.7], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [16, 16], "signed": [219.6, -20.27, 669.4], "absolute": [219.6, 20.27, 669.4], "worst": "Buteo_buteo"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 31, "donors": [17, 17], "signed": [-73.53, -91.03, -40.89], "absolute": [73.53, 40.89, 91.03], "worst": "Urile_penicillatus"},
+     "median_ratio": {"n": 31, "donors": [17, 17], "signed": [32.58, -55.07, 196.1], "absolute": [51.37, 3.625, 196.1], "worst": "Gallus_gallus_domesticus"},
+     "mean_ratio": {"n": 31, "donors": [17, 17], "signed": [35.04, -54.24, 201.6], "absolute": [51.15, 5.542, 201.6], "worst": "Gallus_gallus_domesticus"},
+     "log_fit": {"n": 31, "donors": [17, 17], "signed": [27.94, -61.91, 202.0], "absolute": [53.54, 0.5033, 202.0], "worst": "Gallus_gallus_domesticus"},
+     "log_fit_tree": {"n": 31, "donors": [17, 17], "signed": [26.8, -64.23, 206.3], "absolute": [53.44, 0.1501, 206.3], "worst": "Gallus_gallus"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-38.67, -72.28, 15.04], "absolute": [38.67, 8.299, 72.28], "worst": "Aechmophorus_clarkii"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [41.86, -35.89, 166.1], "absolute": [41.86, 0.2876, 166.1], "worst": "Eudocimus_ruber"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [62.85, -26.4, 205.5], "absolute": [62.85, 10.77, 205.5], "worst": "Eudocimus_ruber"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [64.78, -24.2, 204.8], "absolute": [64.78, 5.132, 204.8], "worst": "Eudocimus_ruber"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [64.78, -24.2, 204.8], "absolute": [64.78, 5.132, 204.8], "worst": "Eudocimus_ruber"}
+    },
+    "MT": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [31.63, -43.54, 101.4], "absolute": [32.6, 0.0, 101.4], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [311.4, 76.43, 529.4], "absolute": [311.4, 76.43, 529.4], "worst": "Phoenicopterus_chilensis"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [359.9, 97.25, 603.7], "absolute": [359.9, 97.25, 603.7], "worst": "Phoenicopterus_chilensis"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [349.7, 31.07, 704.8], "absolute": [349.7, 31.07, 704.8], "worst": "Phoenicopterus_chilensis"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [349.7, 31.07, 704.8], "absolute": [349.7, 31.07, 704.8], "worst": "Phoenicopterus_chilensis"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 33, "donors": [17, 17], "signed": [-36.23, -73.99, 50.33], "absolute": [36.63, 3.427, 73.99], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [17, 17], "signed": [37.8, -43.8, 224.9], "absolute": [38.46, 0.7211, 224.9], "worst": "Gallus_gallus"},
+     "mean_ratio": {"n": 33, "donors": [17, 17], "signed": [62.83, -33.59, 283.8], "absolute": [62.83, 4.217, 283.8], "worst": "Gallus_gallus"},
+     "log_fit": {"n": 33, "donors": [17, 17], "signed": [47.9, -34.85, 304.9], "absolute": [47.9, 0.607, 304.9], "worst": "Gallus_gallus"},
+     "log_fit_tree": {"n": 33, "donors": [17, 17], "signed": [47.9, -34.85, 304.9], "absolute": [47.9, 0.607, 304.9], "worst": "Gallus_gallus"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 31, "donors": [16, 16], "signed": [-33.11, -54.19, -7.215], "absolute": [33.11, 7.215, 54.19], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 31, "donors": [16, 16], "signed": [19.21, -24.16, 86.43], "absolute": [19.85, 0.7039, 86.43], "worst": "Pelecanus_occidentalis"},
+     "mean_ratio": {"n": 31, "donors": [16, 16], "signed": [22.84, -22.13, 92.14], "absolute": [22.84, 1.181, 92.14], "worst": "Pelecanus_occidentalis"},
+     "log_fit": {"n": 31, "donors": [16, 16], "signed": [19.59, -30.03, 97.77], "absolute": [21.77, 0.3484, 97.77], "worst": "Pelecanus_occidentalis"},
+     "log_fit_tree": {"n": 31, "donors": [16, 16], "signed": [20.13, -29.87, 95.91], "absolute": [21.59, 0.1911, 95.91], "worst": "Pelecanus_occidentalis"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body without tail": {"Phoenicopterus_chilensis": 19.85, "Columba_livia": 8.588, "Calypte_anna": 7.359, "Gavia_arctica": 81.86, "Puffinus_griseus": 26.79, "Eudocimus_ruber": 35.69, "Pelecanus_occidentalis": 86.43, "Urile_penicillatus": 23.79, "Larus_occidentalis": 31.3, "Buteo_buteo": 65.45, "Cathartes_aura": 14.59, "Bubo_virginianus": 47.26, "Alcedo_atthis": 19.21, "Dendrocopos_major": 27.73, "Falco_columbarius": 24.56, "Psittacula_krameri": 3.132, "Turdus_merula": 11.33, "Musophaga_violacea": 17.8, "Struthio_camelus": 25.66, "Rhea_americana": -3.047, "Dromaius_novaehollandiae": 17.48, "Crypturellus_tataupa": 19.85, "Gallus_gallus_domesticus": 37.01, "Callipepla_californica": -24.16, "Numida_meleagris": -8.814, "Gallus_gallus": 22.47, "Lagopus_lagopus": 4.54, "Meleagris_gallopavo": -0.7039, "Alectoris_rufa": -3.654, "Phasianus_colchicus": 8.111, "Cariama_cristata": 13.37}
+   }
+  },
+  "crocodilian_from_lepidosaur": {
+   "test": "crocodilian",
+   "donors": ["lepidosaur"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [2.191, -53.1, 42.09], "absolute": [21.63, 2.191, 53.1], "worst": "Crocodylus_niloticus"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [31.77, -39.53, 83.22], "absolute": [36.27, 12.38, 83.22], "worst": "Crocodylus_johnsoni"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [31.75, -39.54, 83.19], "absolute": [36.25, 12.36, 83.19], "worst": "Crocodylus_johnsoni"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [36.25, -38.35, 87.64], "absolute": [37.15, 13.57, 87.64], "worst": "Crocodylus_johnsoni"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [36.25, -38.35, 87.64], "absolute": [37.15, 13.57, 87.64], "worst": "Crocodylus_johnsoni"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-86.22, -90.79, -82.5], "absolute": [86.22, 82.5, 90.79], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [13.24, -24.28, 43.77], "absolute": [24.28, 9.116, 43.77], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [27.15, -14.97, 61.44], "absolute": [27.15, 2.055, 61.44], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [-8.221, -41.45, 31.51], "absolute": [20.81, 5.616, 41.45], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [-8.221, -41.45, 31.51], "absolute": [20.81, 5.616, 41.45], "worst": "Melanosuchus_niger"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-26.34, -32.99, -11.91], "absolute": [26.34, 11.91, 32.99], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [-16.32, -23.86, 0.08569], "absolute": [16.32, 0.08569, 23.86], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [-16.17, -23.73, 0.2558], "absolute": [16.17, 0.2558, 23.73], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [-14.86, -18.94, 2.947], "absolute": [14.86, 2.947, 18.94], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [-14.86, -18.94, 2.947], "absolute": [14.86, 2.947, 18.94], "worst": "Melanosuchus_niger"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 7, "donors": [8, 8], "signed": [-68.09, -82.85, -58.04], "absolute": [68.09, 58.04, 82.85], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [8, 8], "signed": [-25.72, -60.07, -2.319], "absolute": [25.72, 2.319, 60.07], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [8, 8], "signed": [-6.732, -49.86, 22.65], "absolute": [22.65, 0.0711, 49.86], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [8, 8], "signed": [-80.16, -94.46, -70.08], "absolute": [80.16, 70.08, 94.46], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [8, 8], "signed": [-80.16, -94.46, -70.08], "absolute": [80.16, 70.08, 94.46], "worst": "Melanosuchus_niger"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-72.2, -79.59, -66.23], "absolute": [72.2, 66.23, 79.59], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [-43.65, -58.64, -31.55], "absolute": [43.65, 31.55, 58.64], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [-35.78, -52.86, -21.98], "absolute": [35.78, 21.98, 52.86], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [-34.65, -50.93, -19.98], "absolute": [34.65, 19.98, 50.93], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [-34.65, -50.93, -19.98], "absolute": [34.65, 19.98, 50.93], "worst": "Melanosuchus_niger"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-64.48, -74.4, -38.92], "absolute": [64.48, 38.92, 74.4], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [11.38, -19.72, 91.55], "absolute": [19.72, 4.069, 91.55], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [5.698, -23.81, 81.77], "absolute": [13.92, 1.242, 81.77], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [25.93, -3.567, 81.68], "absolute": [25.93, 3.567, 81.68], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [24.86, -5.294, 85.19], "absolute": [24.86, 5.294, 85.19], "worst": "Caiman_crocodilus"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 6, "donors": [10, 10], "signed": [-80.6, -84.62, -68.22], "absolute": [80.6, 68.22, 84.62], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [10, 10], "signed": [-47.4, -58.31, -13.84], "absolute": [47.4, 13.84, 58.31], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [10, 10], "signed": [-45.44, -56.75, -10.62], "absolute": [45.44, 10.62, 56.75], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [10, 10], "signed": [-41.14, -50.15, 0.2879], "absolute": [41.14, 0.2879, 50.15], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 6, "donors": [10, 10], "signed": [-41.14, -50.15, 0.2879], "absolute": [41.14, 0.2879, 50.15], "worst": "Melanosuchus_niger"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-79.14, -85.7, -74.85], "absolute": [79.14, 74.85, 85.7], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [4.846, -28.1, 26.42], "absolute": [24.73, 4.846, 28.1], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [5.021, -27.98, 26.63], "absolute": [24.61, 5.021, 27.98], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [20.79, -18.72, 58.46], "absolute": [20.79, 2.798, 58.46], "worst": "Crocodylus_moreletii"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [20.79, -18.72, 58.46], "absolute": [20.79, 2.798, 58.46], "worst": "Crocodylus_moreletii"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-67.43, -82.96, -52.08], "absolute": [67.43, 52.08, 82.96], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [-25.39, -60.97, 9.778], "absolute": [25.39, 2.092, 60.97], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [-25.83, -61.2, 9.121], "absolute": [25.83, 1.481, 61.2], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [-21.32, -58.08, 14.18], "absolute": [21.32, 2.947, 58.08], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [-21.32, -58.08, 14.18], "absolute": [21.32, 2.947, 58.08], "worst": "Melanosuchus_niger"}
+    },
+    "MT": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-68.0, -89.72, -36.51], "absolute": [68.0, 36.51, 89.72], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [-5.441, -69.62, 87.62], "absolute": [35.64, 0.5898, 87.62], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [-4.339, -69.27, 89.81], "absolute": [34.89, 1.762, 89.81], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [14.06, -65.39, 102.0], "absolute": [30.1, 14.06, 102.0], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [14.06, -65.39, 102.0], "absolute": [30.1, 14.06, 102.0], "worst": "Caiman_crocodilus"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 7, "donors": [10, 10], "signed": [-67.94, -82.71, 23.85], "absolute": [67.94, 16.18, 82.71], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 7, "donors": [10, 10], "signed": [-39.03, -67.11, 135.5], "absolute": [59.39, 9.672, 135.5], "worst": "Caiman_crocodilus"},
+     "mean_ratio": {"n": 7, "donors": [10, 10], "signed": [-28.55, -61.46, 176.0], "absolute": [52.75, 5.862, 176.0], "worst": "Caiman_crocodilus"},
+     "log_fit": {"n": 7, "donors": [10, 10], "signed": [-33.13, -63.98, 159.8], "absolute": [55.59, 1.024, 159.8], "worst": "Caiman_crocodilus"},
+     "log_fit_tree": {"n": 7, "donors": [10, 10], "signed": [-33.13, -63.98, 159.8], "absolute": [55.59, 1.024, 159.8], "worst": "Caiman_crocodilus"}
+    },
+    "Body": {
+     "plain_hull": {"n": 6, "donors": [8, 8], "signed": [-46.78, -55.11, -30.48], "absolute": [46.78, 30.48, 55.11], "worst": "Melanosuchus_niger"},
+     "median_ratio": {"n": 6, "donors": [8, 8], "signed": [-15.82, -33.84, 8.995], "absolute": [15.82, 8.995, 33.84], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [8, 8], "signed": [-10.26, -29.79, 15.58], "absolute": [13.85, 4.781, 29.79], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [8, 8], "signed": [-25.98, -42.21, -2.213], "absolute": [25.98, 2.213, 42.21], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 6, "donors": [8, 8], "signed": [-25.99, -42.22, -2.216], "absolute": [25.99, 2.216, 42.22], "worst": "Melanosuchus_niger"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 6, "donors": [10, 10], "signed": [-40.2, -42.66, -24.1], "absolute": [40.2, 24.1, 42.66], "worst": "Crocodylus_moreletii"},
+     "median_ratio": {"n": 6, "donors": [10, 10], "signed": [-14.37, -22.01, 11.62], "absolute": [14.37, 8.427, 22.01], "worst": "Melanosuchus_niger"},
+     "mean_ratio": {"n": 6, "donors": [10, 10], "signed": [-12.57, -20.74, 13.94], "absolute": [13.64, 6.171, 20.74], "worst": "Melanosuchus_niger"},
+     "log_fit": {"n": 6, "donors": [10, 10], "signed": [-12.35, -18.64, 13.51], "absolute": [13.24, 7.463, 18.64], "worst": "Melanosuchus_niger"},
+     "log_fit_tree": {"n": 6, "donors": [10, 10], "signed": [-12.37, -18.65, 13.5], "absolute": [13.25, 7.469, 18.65], "worst": "Melanosuchus_niger"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {"Alligator_mississippiensis": -22.35, "Melanosuchus_niger": -33.84, "Crocodylus_niloticus": -17.47, "Osteolaemus_tetraspis": 8.995, "Crocodylus_moreletii": -14.17, "Crocodylus_johnsoni": -11.16},
+    "Body without tail": {"Alligator_mississippiensis": -15.04, "Melanosuchus_niger": -22.01, "Crocodylus_niloticus": -15.33, "Osteolaemus_tetraspis": 11.62, "Crocodylus_moreletii": -13.69, "Crocodylus_johnsoni": -8.427}
+   }
+  },
+  "lepidosaur_from_crocodilian": {
+   "test": "lepidosaur",
+   "donors": ["crocodilian"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-22.16, -35.04, -2.516], "absolute": [22.16, 2.516, 35.04], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [-23.83, -36.43, -4.606], "absolute": [23.83, 4.606, 36.43], "worst": "Pogona_vitticeps"},
+     "median_ratio_floored": {"n": 10, "donors": [7, 7], "signed": [-22.16, -35.04, -2.516], "absolute": [22.16, 2.516, 35.04], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [-4.041, -19.92, 20.18], "absolute": [10.67, 1.754, 20.18], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-0.3215, -19.42, 25.29], "absolute": [10.21, 3.376, 25.29], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-0.3215, -19.42, 25.29], "absolute": [10.21, 3.376, 25.29], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-87.8, -94.4, -80.58], "absolute": [87.8, 80.58, 94.4], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [-11.45, -59.39, 40.93], "absolute": [23.36, 3.958, 59.39], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [-4.651, -56.27, 51.75], "absolute": [19.01, 0.2777, 56.27], "worst": "Pogona_vitticeps"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-34.19, -69.3, 21.11], "absolute": [34.19, 6.29, 69.3], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-41.21, -72.39, 26.27], "absolute": [41.21, 14.79, 72.39], "worst": "Pogona_vitticeps"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-11.85, -30.85, 27.82], "absolute": [16.56, 3.772, 30.85], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [19.67, -6.115, 73.54], "absolute": [19.67, 2.501, 73.54], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [17.68, -7.681, 70.64], "absolute": [17.68, 0.7907, 70.64], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [4.864, -31.28, 34.86], "absolute": [10.6, 0.2204, 34.86], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [4.864, -31.28, 34.86], "absolute": [10.6, 0.2204, 34.86], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 8, "donors": [7, 7], "signed": [-56.98, -89.0, 17.68], "absolute": [56.98, 17.68, 89.0], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 8, "donors": [7, 7], "signed": [34.83, -65.53, 268.8], "absolute": [52.76, 4.611, 268.8], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 8, "donors": [7, 7], "signed": [66.82, -57.35, 356.4], "absolute": [66.82, 18.03, 356.4], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 8, "donors": [7, 7], "signed": [85.49, -48.21, 350.6], "absolute": [85.49, 32.35, 350.6], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 8, "donors": [7, 7], "signed": [64.62, -58.3, 355.9], "absolute": [64.62, 16.36, 355.9], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-50.67, -70.99, -13.29], "absolute": [50.67, 13.29, 70.99], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [77.47, 4.354, 211.9], "absolute": [77.47, 4.354, 211.9], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [78.87, 5.182, 214.4], "absolute": [78.87, 5.182, 214.4], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [54.84, -17.13, 162.3], "absolute": [54.84, 4.121, 162.3], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [33.12, -44.99, 97.75], "absolute": [41.27, 9.926, 97.75], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-68.11, -75.21, -36.3], "absolute": [68.11, 36.3, 75.21], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [-10.21, -30.2, 79.35], "absolute": [26.55, 2.221, 79.35], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [-13.65, -32.87, 72.48], "absolute": [26.43, 5.969, 72.48], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-41.25, -62.92, 0.6321], "absolute": [41.25, 0.6321, 62.92], "worst": "Heloderma_suspectum"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-41.25, -62.92, 0.6321], "absolute": [41.25, 0.6321, 62.92], "worst": "Heloderma_suspectum"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 10, "donors": [6, 6], "signed": [-63.11, -73.49, -53.3], "absolute": [63.11, 53.3, 73.49], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [6, 6], "signed": [91.08, 37.34, 141.9], "absolute": [91.08, 37.34, 141.9], "worst": "Agama_agama"},
+     "mean_ratio": {"n": 10, "donors": [6, 6], "signed": [77.7, 27.72, 125.0], "absolute": [77.7, 27.72, 125.0], "worst": "Agama_agama"},
+     "log_fit": {"n": 10, "donors": [6, 6], "signed": [77.06, 17.68, 136.6], "absolute": [77.06, 17.68, 136.6], "worst": "Agama_agama"},
+     "log_fit_tree": {"n": 10, "donors": [6, 6], "signed": [86.75, 21.01, 153.9], "absolute": [86.75, 21.01, 153.9], "worst": "Agama_agama"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-80.11, -87.61, -65.96], "absolute": [80.11, 65.96, 87.61], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [-4.621, -40.59, 63.18], "absolute": [14.35, 3.748, 63.18], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [3.391, -35.6, 76.89], "absolute": [11.72, 1.958, 76.89], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-6.607, -32.56, 49.25], "absolute": [16.01, 3.122, 49.25], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-19.44, -45.65, 15.78], "absolute": [19.44, 4.798, 45.65], "worst": "Agama_agama"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-56.34, -65.11, -40.88], "absolute": [56.34, 40.88, 65.11], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [34.03, 7.117, 81.49], "absolute": [34.03, 7.117, 81.49], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [39.53, 11.51, 88.93], "absolute": [39.53, 11.51, 88.93], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-23.37, -50.31, 78.82], "absolute": [27.74, 6.7, 78.82], "worst": "Varanus_komodoensis"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-44.56, -69.53, 150.1], "absolute": [48.83, 14.42, 150.1], "worst": "Varanus_komodoensis"}
+    },
+    "MT": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-65.85, -76.83, -45.74], "absolute": [65.85, 45.74, 76.83], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [6.711, -27.59, 69.56], "absolute": [23.19, 3.394, 69.56], "worst": "Agama_agama"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [43.91, -2.353, 128.7], "absolute": [43.91, 2.353, 128.7], "worst": "Agama_agama"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-7.235, -35.67, 28.82], "absolute": [22.68, 2.344, 35.67], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-7.235, -35.67, 28.82], "absolute": [22.68, 2.344, 35.67], "worst": "Pogona_vitticeps"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 10, "donors": [7, 7], "signed": [-46.42, -72.74, -27.46], "absolute": [46.42, 27.46, 72.74], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [7, 7], "signed": [67.13, -14.97, 126.3], "absolute": [67.13, 1.806, 126.3], "worst": "Iguana_iguana"},
+     "mean_ratio": {"n": 10, "donors": [7, 7], "signed": [61.67, -17.75, 118.9], "absolute": [61.67, 1.52, 118.9], "worst": "Iguana_iguana"},
+     "log_fit": {"n": 10, "donors": [7, 7], "signed": [-44.96, -76.92, 68.47], "absolute": [58.83, 30.76, 76.92], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [7, 7], "signed": [-59.69, -84.77, 184.0], "absolute": [70.04, 29.48, 184.0], "worst": "Varanus_komodoensis"}
+    },
+    "Body": {
+     "plain_hull": {"n": 8, "donors": [6, 6], "signed": [-28.76, -46.04, -16.37], "absolute": [28.76, 16.37, 46.04], "worst": "Agama_agama"},
+     "median_ratio": {"n": 8, "donors": [6, 6], "signed": [20.64, -6.355, 73.69], "absolute": [20.64, 2.546, 73.69], "worst": "Hydrosaurus_amboinensis"},
+     "median_ratio_floored": {"n": 8, "donors": [6, 6], "signed": [20.81, -6.195, 73.81], "absolute": [20.81, 2.416, 73.81], "worst": "Hydrosaurus_amboinensis"},
+     "mean_ratio": {"n": 8, "donors": [6, 6], "signed": [25.63, -0.584, 93.23], "absolute": [25.63, 0.231, 93.23], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit": {"n": 8, "donors": [6, 6], "signed": [13.65, -14.05, 80.5], "absolute": [18.98, 3.392, 80.5], "worst": "Hydrosaurus_amboinensis"},
+     "log_fit_tree": {"n": 8, "donors": [6, 6], "signed": [9.963, -21.73, 80.66], "absolute": [20.67, 0.3092, 80.66], "worst": "Hydrosaurus_amboinensis"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 10, "donors": [6, 6], "signed": [-27.78, -43.78, 3.753], "absolute": [27.78, 3.753, 43.78], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [6, 6], "signed": [12.95, -6.715, 54.23], "absolute": [12.95, 3.593, 54.23], "worst": "Chamaeleo_chamaeleon"},
+     "median_ratio_floored": {"n": 10, "donors": [6, 6], "signed": [13.08, -6.521, 54.73], "absolute": [13.08, 3.536, 54.73], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [6, 6], "signed": [14.9, -4.419, 59.53], "absolute": [14.9, 2.17, 59.53], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [6, 6], "signed": [2.272, -27.8, 30.06], "absolute": [12.68, 3.029, 30.06], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [6, 6], "signed": [1.719, -31.69, 26.06], "absolute": [13.05, 6.225, 31.69], "worst": "Agama_agama"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {"Agama_agama": -4.473, "Hydrosaurus_amboinensis": 73.69, "Pogona_vitticeps": -6.355, "Basiliscus_basiliscus": 46.82, "Heloderma_suspectum": -2.546, "Iguana_iguana": 44.64, "Varanus_exanthematicus": 10.34, "Sphenodon_punctatus": 30.95},
+    "Body without tail": {"Agama_agama": -6.486, "Hydrosaurus_amboinensis": 25.93, "Pogona_vitticeps": -6.715, "Chamaeleo_chamaeleon": 54.23, "Basiliscus_basiliscus": 17.73, "Heloderma_suspectum": 8.09, "Iguana_iguana": 24.5, "Varanus_exanthematicus": 8.168, "Varanus_komodoensis": -3.593, "Sphenodon_punctatus": 29.74}
+   }
+  },
+  "lepidosaur_from_bird": {
+   "test": "lepidosaur",
+   "donors": ["bird"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-22.16, -35.04, -2.516], "absolute": [22.16, 2.516, 35.04], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-21.51, -34.49, -1.697], "absolute": [21.51, 1.697, 34.49], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-21.52, -34.5, -1.715], "absolute": [21.52, 1.715, 34.5], "worst": "Pogona_vitticeps"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-21.78, -35.21, -1.273], "absolute": [21.78, 1.273, 35.21], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-21.55, -34.99, -0.9654], "absolute": [21.55, 0.9654, 34.99], "worst": "Pogona_vitticeps"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-87.8, -94.4, -80.58], "absolute": [87.8, 80.58, 94.4], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-59.57, -81.46, -35.65], "absolute": [59.57, 35.65, 81.46], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-53.34, -78.6, -25.73], "absolute": [53.34, 25.73, 78.6], "worst": "Pogona_vitticeps"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-52.92, -77.24, -30.28], "absolute": [52.92, 30.28, 77.24], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-52.38, -77.28, -30.39], "absolute": [52.38, 30.39, 77.28], "worst": "Pogona_vitticeps"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-11.85, -30.85, 27.82], "absolute": [16.56, 3.772, 30.85], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [21.83, -4.427, 76.66], "absolute": [21.83, 4.343, 76.66], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [26.59, -0.6924, 83.56], "absolute": [26.59, 0.6924, 83.56], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [21.94, -7.857, 73.86], "absolute": [21.94, 7.857, 73.86], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [28.12, -0.3502, 85.07], "absolute": [28.12, 0.3502, 85.07], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Tail": {
+     "plain_hull": {"n": 0},
+     "median_ratio": {"n": 0},
+     "mean_ratio": {"n": 0},
+     "log_fit": {"n": 0},
+     "log_fit_tree": {"n": 0}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-50.67, -70.99, -13.29], "absolute": [50.67, 13.29, 70.99], "worst": "Agama_agama"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-14.83, -49.92, 49.71], "absolute": [27.86, 5.892, 49.92], "worst": "Agama_agama"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-2.815, -42.85, 70.82], "absolute": [26.65, 2.722, 70.82], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-5.008, -50.8, 76.06], "absolute": [22.47, 1.253, 76.06], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [1.595, -47.36, 88.26], "absolute": [24.03, 0.3773, 88.26], "worst": "Chamaeleo_chamaeleon"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-68.11, -75.21, -36.3], "absolute": [68.11, 36.3, 75.21], "worst": "Heloderma_suspectum"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-49.2, -60.51, 1.467], "absolute": [49.2, 1.467, 60.51], "worst": "Heloderma_suspectum"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-44.64, -56.97, 10.57], "absolute": [44.64, 3.552, 56.97], "worst": "Heloderma_suspectum"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-46.29, -64.58, 12.38], "absolute": [46.29, 9.878, 64.58], "worst": "Varanus_komodoensis"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-43.33, -61.38, 17.51], "absolute": [43.33, 13.94, 61.38], "worst": "Varanus_komodoensis"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-63.11, -73.49, -53.3], "absolute": [63.11, 53.3, 73.49], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-59.15, -70.64, -48.28], "absolute": [59.15, 48.28, 70.64], "worst": "Varanus_komodoensis"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-51.94, -65.46, -39.17], "absolute": [51.94, 39.17, 65.46], "worst": "Varanus_komodoensis"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-58.9, -70.55, -47.61], "absolute": [58.9, 47.61, 70.55], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-56.79, -68.98, -44.98], "absolute": [56.79, 44.98, 68.98], "worst": "Pogona_vitticeps"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 10, "donors": [31, 31], "signed": [-80.11, -87.61, -65.96], "absolute": [80.11, 65.96, 87.61], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [31, 31], "signed": [-24.84, -53.18, 28.59], "absolute": [25.49, 2.424, 53.18], "worst": "Varanus_komodoensis"},
+     "mean_ratio": {"n": 10, "donors": [31, 31], "signed": [-9.725, -43.77, 54.45], "absolute": [16.1, 1.804, 54.45], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [31, 31], "signed": [-17.96, -55.38, 46.4], "absolute": [19.74, 6.543, 55.38], "worst": "Varanus_komodoensis"},
+     "log_fit_tree": {"n": 10, "donors": [30, 30], "signed": [-15.73, -51.8, 48.63], "absolute": [16.83, 2.713, 51.8], "worst": "Varanus_komodoensis"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-56.34, -65.11, -40.88], "absolute": [56.34, 40.88, 65.11], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-28.81, -43.11, -3.607], "absolute": [28.81, 3.607, 43.11], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-24.54, -39.69, 2.187], "absolute": [24.54, 2.187, 39.69], "worst": "Pogona_vitticeps"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-31.06, -44.91, -8.287], "absolute": [31.06, 8.287, 44.91], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-30.73, -44.74, -8.029], "absolute": [30.73, 8.029, 44.74], "worst": "Pogona_vitticeps"}
+    },
+    "MT": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-65.85, -76.83, -45.74], "absolute": [65.85, 45.74, 76.83], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-74.06, -82.4, -58.78], "absolute": [74.06, 58.78, 82.4], "worst": "Varanus_komodoensis"},
+     "median_ratio_floored": {"n": 10, "donors": [33, 33], "signed": [-65.85, -76.83, -45.74], "absolute": [65.85, 45.74, 76.83], "worst": "Varanus_komodoensis"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-72.95, -81.64, -57.01], "absolute": [72.95, 57.01, 81.64], "worst": "Varanus_komodoensis"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-70.78, -85.09, -49.23], "absolute": [70.78, 49.23, 85.09], "worst": "Varanus_komodoensis"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-70.82, -85.12, -49.27], "absolute": [70.82, 49.27, 85.12], "worst": "Varanus_komodoensis"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 10, "donors": [33, 33], "signed": [-46.42, -72.74, -27.46], "absolute": [46.42, 27.46, 72.74], "worst": "Pogona_vitticeps"},
+     "median_ratio": {"n": 10, "donors": [33, 33], "signed": [-15.97, -57.25, 13.75], "absolute": [20.59, 2.025, 57.25], "worst": "Pogona_vitticeps"},
+     "mean_ratio": {"n": 10, "donors": [33, 33], "signed": [-8.048, -53.22, 24.49], "absolute": [22.6, 4.491, 53.22], "worst": "Pogona_vitticeps"},
+     "log_fit": {"n": 10, "donors": [33, 33], "signed": [-14.89, -56.77, 15.6], "absolute": [21.05, 1.264, 56.77], "worst": "Pogona_vitticeps"},
+     "log_fit_tree": {"n": 10, "donors": [32, 32], "signed": [-13.03, -55.85, 18.23], "absolute": [21.57, 0.5517, 55.85], "worst": "Pogona_vitticeps"}
+    },
+    "Body": {
+     "plain_hull": {"n": 0},
+     "median_ratio": {"n": 0},
+     "mean_ratio": {"n": 0},
+     "log_fit": {"n": 0},
+     "log_fit_tree": {"n": 0}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 10, "donors": [31, 31], "signed": [-27.78, -43.78, 3.753], "absolute": [27.78, 3.753, 43.78], "worst": "Varanus_komodoensis"},
+     "median_ratio": {"n": 10, "donors": [31, 31], "signed": [2.469, -17.13, 40.46], "absolute": [13.32, 0.5599, 40.46], "worst": "Chamaeleo_chamaeleon"},
+     "median_ratio_floored": {"n": 10, "donors": [31, 31], "signed": [2.581, -16.99, 40.55], "absolute": [13.37, 0.6117, 40.55], "worst": "Chamaeleo_chamaeleon"},
+     "mean_ratio": {"n": 10, "donors": [31, 31], "signed": [7.685, -12.58, 46.92], "absolute": [12.45, 5.242, 46.92], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit": {"n": 10, "donors": [31, 31], "signed": [4.645, -16.3, 41.31], "absolute": [12.82, 2.535, 41.31], "worst": "Chamaeleo_chamaeleon"},
+     "log_fit_tree": {"n": 10, "donors": [30, 30], "signed": [8.777, -14.36, 48.28], "absolute": [12.79, 6.4, 48.28], "worst": "Chamaeleo_chamaeleon"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body": {},
+    "Body without tail": {"Agama_agama": -17.13, "Hydrosaurus_amboinensis": 9.365, "Pogona_vitticeps": -14.06, "Chamaeleo_chamaeleon": 40.46, "Basiliscus_basiliscus": 4.172, "Heloderma_suspectum": 0.7668, "Iguana_iguana": 12.59, "Varanus_exanthematicus": 0.5599, "Varanus_komodoensis": -17.11, "Sphenodon_punctatus": 21.58}
+   }
+  },
+  "bird_from_lepidosaur": {
+   "test": "bird",
+   "donors": ["lepidosaur"],
+   "left_out": "the whole group",
+   "cells": {
+    "Head": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-0.8333, -44.96, 39.74], "absolute": [8.822, 0.5525, 44.96], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [27.87, -29.03, 80.18], "absolute": [28.23, 9.692, 80.18], "worst": "Pelecanus_occidentalis"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [27.85, -29.04, 80.15], "absolute": [28.21, 9.675, 80.15], "worst": "Pelecanus_occidentalis"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [26.12, -29.45, 83.69], "absolute": [26.57, 10.09, 83.69], "worst": "Pelecanus_occidentalis"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [26.12, -29.45, 83.69], "absolute": [26.57, 10.09, 83.69], "worst": "Pelecanus_occidentalis"}
+    },
+    "Neck": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-69.82, -88.66, 70.72], "absolute": [69.85, 32.62, 88.66], "worst": "Falco_columbarius"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [148.0, -6.844, 1303.0], "absolute": [148.0, 3.644, 1303.0], "worst": "Struthio_camelus"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [178.5, 4.606, 1475.0], "absolute": [178.5, 4.606, 1475.0], "worst": "Struthio_camelus"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [133.0, -0.9805, 862.4], "absolute": [133.0, 0.9805, 862.4], "worst": "Struthio_camelus"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [133.0, -0.9805, 862.4], "absolute": [133.0, 0.9805, 862.4], "worst": "Struthio_camelus"}
+    },
+    "Torso": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-27.65, -54.11, -3.474], "absolute": [27.65, 3.474, 54.11], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [-17.79, -47.86, 9.669], "absolute": [17.79, 0.7405, 47.86], "worst": "Callipepla_californica"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [-17.65, -47.77, 9.855], "absolute": [17.65, 0.9117, 47.77], "worst": "Callipepla_californica"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [-21.98, -49.65, 10.37], "absolute": [21.98, 0.5215, 49.65], "worst": "Callipepla_californica"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [-21.98, -49.65, 10.37], "absolute": [21.98, 0.5215, 49.65], "worst": "Callipepla_californica"}
+    },
+    "Humeral": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-42.08, -83.13, 45.16], "absolute": [45.16, 9.568, 83.13], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [17.41, -65.8, 194.2], "absolute": [28.74, 1.815, 194.2], "worst": "Gavia_arctica"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [33.81, -61.02, 235.4], "absolute": [41.93, 1.924, 235.4], "worst": "Gavia_arctica"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [31.69, -60.71, 240.9], "absolute": [38.1, 0.6521, 240.9], "worst": "Gavia_arctica"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [31.69, -60.71, 240.9], "absolute": [38.1, 0.6521, 240.9], "worst": "Gavia_arctica"}
+    },
+    "Forearm": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-37.22, -70.23, 64.71], "absolute": [38.76, 1.376, 70.23], "worst": "Gallus_gallus"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [96.88, -6.632, 416.5], "absolute": [96.88, 0.09163, 416.5], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [86.83, -11.4, 390.2], "absolute": [86.83, 4.011, 390.2], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [86.89, -14.58, 462.6], "absolute": [86.89, 2.165, 462.6], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [89.73, -11.33, 461.1], "absolute": [89.73, 2.941, 461.1], "worst": "Buteo_buteo"}
+    },
+    "Hand": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-9.705, -78.78, 108.5], "absolute": [37.7, 1.81, 108.5], "worst": "Buteo_buteo"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [144.8, -42.47, 465.2], "absolute": [144.8, 10.27, 465.2], "worst": "Buteo_buteo"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [154.0, -40.32, 486.4], "absolute": [154.0, 6.921, 486.4], "worst": "Buteo_buteo"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [170.3, -34.01, 540.4], "absolute": [170.3, 11.43, 540.4], "worst": "Buteo_buteo"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [170.3, -34.01, 540.4], "absolute": [170.3, 11.43, 540.4], "worst": "Buteo_buteo"}
+    },
+    "Thigh": {
+     "plain_hull": {"n": 31, "donors": [10, 10], "signed": [-73.53, -91.03, -40.89], "absolute": [73.53, 40.89, 91.03], "worst": "Urile_penicillatus"},
+     "median_ratio": {"n": 31, "donors": [10, 10], "signed": [33.05, -54.91, 197.1], "absolute": [51.2, 3.989, 197.1], "worst": "Gallus_gallus_domesticus"},
+     "mean_ratio": {"n": 31, "donors": [10, 10], "signed": [33.27, -54.83, 197.6], "absolute": [51.12, 4.162, 197.6], "worst": "Gallus_gallus_domesticus"},
+     "log_fit": {"n": 31, "donors": [10, 10], "signed": [40.7, -64.66, 240.6], "absolute": [52.3, 4.249, 240.6], "worst": "Gallus_gallus"},
+     "log_fit_tree": {"n": 31, "donors": [10, 10], "signed": [40.7, -64.66, 240.6], "absolute": [52.3, 4.249, 240.6], "worst": "Gallus_gallus"}
+    },
+    "Shank": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-38.67, -72.28, 15.04], "absolute": [38.67, 8.299, 72.28], "worst": "Aechmophorus_clarkii"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [40.49, -36.51, 163.5], "absolute": [40.49, 0.3652, 163.5], "worst": "Eudocimus_ruber"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [39.65, -36.89, 162.0], "absolute": [39.65, 0.2357, 162.0], "worst": "Eudocimus_ruber"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [41.13, -34.62, 168.8], "absolute": [41.13, 1.282, 168.8], "worst": "Eudocimus_ruber"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [41.13, -34.62, 168.8], "absolute": [41.13, 1.282, 168.8], "worst": "Eudocimus_ruber"}
+    },
+    "MT": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [31.63, -43.54, 101.4], "absolute": [32.6, 0.0, 101.4], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [289.0, 66.83, 495.1], "absolute": [289.0, 66.83, 495.1], "worst": "Phoenicopterus_chilensis"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [293.5, 68.77, 502.1], "absolute": [293.5, 68.77, 502.1], "worst": "Phoenicopterus_chilensis"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [335.2, 34.62, 663.0], "absolute": [335.2, 34.62, 663.0], "worst": "Phoenicopterus_chilensis"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [335.2, 34.62, 663.0], "absolute": [335.2, 34.62, 663.0], "worst": "Phoenicopterus_chilensis"}
+    },
+    "Pes": {
+     "plain_hull": {"n": 33, "donors": [10, 10], "signed": [-36.23, -73.99, 50.33], "absolute": [36.63, 3.427, 73.99], "worst": "Phoenicopterus_chilensis"},
+     "median_ratio": {"n": 33, "donors": [10, 10], "signed": [21.27, -50.54, 185.9], "absolute": [29.32, 0.04419, 185.9], "worst": "Gallus_gallus"},
+     "mean_ratio": {"n": 33, "donors": [10, 10], "signed": [42.12, -42.04, 235.0], "absolute": [42.12, 1.072, 235.0], "worst": "Gallus_gallus"},
+     "log_fit": {"n": 33, "donors": [10, 10], "signed": [33.18, -45.71, 213.0], "absolute": [34.94, 0.6231, 213.0], "worst": "Gallus_gallus"},
+     "log_fit_tree": {"n": 33, "donors": [10, 10], "signed": [33.18, -45.71, 213.0], "absolute": [34.94, 0.6231, 213.0], "worst": "Gallus_gallus"}
+    },
+    "Body without tail": {
+     "plain_hull": {"n": 31, "donors": [10, 10], "signed": [-33.11, -54.19, -7.215], "absolute": [33.11, 7.215, 54.19], "worst": "Callipepla_californica"},
+     "median_ratio": {"n": 31, "donors": [10, 10], "signed": [12.82, -28.36, 78.36], "absolute": [14.11, 1.667, 78.36], "worst": "Pelecanus_occidentalis"},
+     "mean_ratio": {"n": 31, "donors": [10, 10], "signed": [16.89, -27.12, 85.23], "absolute": [16.98, 0.0742, 85.23], "worst": "Pelecanus_occidentalis"},
+     "log_fit": {"n": 31, "donors": [10, 10], "signed": [14.39, -30.1, 85.51], "absolute": [14.81, 1.46, 85.51], "worst": "Pelecanus_occidentalis"},
+     "log_fit_tree": {"n": 31, "donors": [10, 10], "signed": [14.04, -30.02, 84.63], "absolute": [14.98, 1.384, 84.63], "worst": "Pelecanus_occidentalis"}
+    }
+   },
+   "median_ratio_by_animal": {
+    "Body without tail": {"Phoenicopterus_chilensis": 12.82, "Columba_livia": 1.667, "Calypte_anna": 2.727, "Gavia_arctica": 72.71, "Puffinus_griseus": 17.12, "Eudocimus_ruber": 28.28, "Pelecanus_occidentalis": 78.36, "Urile_penicillatus": 16.39, "Larus_occidentalis": 21.74, "Buteo_buteo": 56.19, "Cathartes_aura": 5.568, "Bubo_virginianus": 37.17, "Alcedo_atthis": 15.81, "Dendrocopos_major": 21.38, "Falco_columbarius": 16.65, "Psittacula_krameri": -2.034, "Turdus_merula": 5.387, "Musophaga_violacea": 11.98, "Struthio_camelus": 22.2, "Rhea_americana": -6.732, "Dromaius_novaehollandiae": 14.11, "Crypturellus_tataupa": 12.73, "Gallus_gallus_domesticus": 29.33, "Callipepla_californica": -28.36, "Numida_meleagris": -13.8, "Gallus_gallus": 16.42, "Lagopus_lagopus": -2.068, "Meleagris_gallopavo": -6.232, "Alectoris_rufa": -9.313, "Phasianus_colchicus": 2.798, "Cariama_cristata": 7.953}
+   }
+  }
+ },
+ "size": {
+  "body_size": "head + neck + torso skin volume, which every animal has; slopes are of log10 ratio on log10 size",
+  "table_spans_powers_of_ten": 4.417,
+  "groups": {
+   "bird": {
+    "n": 33,
+    "body_volume_m3": {"n": 31, "smallest": [4.536e-06, "Calypte_anna"], "largest": [0.1185, "Struthio_camelus"]},
+    "axial_volume_m3": {"n": 33, "smallest": [4.192e-06, "Calypte_anna"], "largest": [0.08415, "Struthio_camelus"]},
+    "ratio_against_body_size": {
+     "Head": {"n": 33, "slope": 0.003066, "intercept": 0.006556, "interval": [-0.03049, 0.03662], "x": [-5.378, -1.075]},
+     "Neck": {"n": 33, "slope": -0.1024, "intercept": 0.2089, "interval": [-0.1965, -0.008368], "x": [-5.378, -1.075]},
+     "Torso": {"n": 33, "slope": 0.02424, "intercept": 0.2266, "interval": [-0.009525, 0.05801], "x": [-5.378, -1.075]},
+     "Humeral": {"n": 33, "slope": 0.0146, "intercept": 0.2902, "interval": [-0.07867, 0.1079], "x": [-5.378, -1.075]},
+     "Forearm": {"n": 33, "slope": 0.01221, "intercept": 0.2436, "interval": [-0.06746, 0.09189], "x": [-5.378, -1.075]},
+     "Hand": {"n": 33, "slope": 0.09007, "intercept": 0.3375, "interval": [-0.003843, 0.184], "x": [-5.378, -1.075]},
+     "Thigh": {"n": 31, "slope": -0.004722, "intercept": 0.5865, "interval": [-0.1015, 0.09202], "x": [-5.378, -1.075]},
+     "Shank": {"n": 33, "slope": 0.03221, "intercept": 0.3219, "interval": [-0.02142, 0.08584], "x": [-5.378, -1.075]},
+     "MT": {"n": 33, "slope": -0.0565, "intercept": -0.2962, "interval": [-0.1047, -0.008332], "x": [-5.378, -1.075]},
+     "Pes": {"n": 33, "slope": 0.03226, "intercept": 0.3043, "interval": [-0.04175, 0.1063], "x": [-5.378, -1.075]},
+     "Body without tail": {"n": 31, "slope": 0.03029, "intercept": 0.2726, "interval": [-0.002658, 0.06324], "x": [-5.378, -1.075]}
+    },
+    "skin_against_hull": {
+     "Head": {"n": 33, "slope": 0.9807, "intercept": -0.08735, "interval": [0.9372, 1.024], "x": [-6.214, -3.062]},
+     "Neck": {"n": 33, "slope": 0.892, "intercept": 0.009289, "interval": [0.8172, 0.9668], "x": [-7.211, -2.293]},
+     "Torso": {"n": 33, "slope": 1.018, "intercept": 0.2094, "interval": [0.983, 1.052], "x": [-5.607, -1.304]},
+     "Humeral": {"n": 33, "slope": 0.9504, "intercept": 0.0002696, "interval": [0.8611, 1.04], "x": [-7.764, -3.398]},
+     "Forearm": {"n": 33, "slope": 0.9632, "intercept": 0.01644, "interval": [0.8825, 1.044], "x": [-7.921, -3.712]},
+     "Hand": {"n": 33, "slope": 1.012, "intercept": 0.1158, "interval": [0.8954, 1.128], "x": [-7.538, -4.298]},
+     "Thigh": {"n": 31, "slope": 0.9714, "intercept": 0.4555, "interval": [0.8914, 1.051], "x": [-7.854, -2.717]},
+     "Shank": {"n": 33, "slope": 1.02, "intercept": 0.3179, "interval": [0.9757, 1.065], "x": [-7.745, -2.482]},
+     "MT": {"n": 33, "slope": 0.9463, "intercept": -0.4004, "interval": [0.9109, 0.9817], "x": [-8.432, -2.886]},
+     "Pes": {"n": 33, "slope": 1.002, "intercept": 0.2148, "interval": [0.9339, 1.07], "x": [-8.476, -3.501]}
+    },
+    "nominal_bodies": [{"volume_m3": 1.0, "times_the_largest_body": 8.437, "powers_of_ten_beyond": 0.9262, "ratio_multiplier_if_trend_held": [0.9943, 1.144]}, {"volume_m3": 5.0, "times_the_largest_body": 42.19, "powers_of_ten_beyond": 1.625, "ratio_multiplier_if_trend_held": [0.9901, 1.267]}, {"volume_m3": 10.0, "times_the_largest_body": 84.37, "powers_of_ten_beyond": 1.926, "ratio_multiplier_if_trend_held": [0.9883, 1.324]}]
+   },
+   "crocodilian": {
+    "n": 7,
+    "body_volume_m3": {"n": 6, "smallest": [0.004343, "Alligator_mississippiensis"], "largest": [0.09023, "Melanosuchus_niger"]},
+    "axial_volume_m3": {"n": 7, "smallest": [0.001413, "Caiman_crocodilus"], "largest": [0.05522, "Melanosuchus_niger"]},
+    "ratio_against_body_size": {
+     "Head": {"n": 7, "slope": 0.03832, "intercept": 0.137, "interval": [-0.364, 0.4407], "x": [-2.85, -1.258]},
+     "Neck": {"n": 7, "slope": 0.1216, "intercept": 1.136, "interval": [-0.08024, 0.3234], "x": [-2.85, -1.258]},
+     "Torso": {"n": 7, "slope": 0.05153, "intercept": 0.232, "interval": [-0.01627, 0.1193], "x": [-2.85, -1.258]},
+     "Tail": {"n": 7, "slope": -0.01651, "intercept": 0.5292, "interval": [-0.3654, 0.3324], "x": [-2.85, -1.258]},
+     "Humeral": {"n": 7, "slope": 0.07253, "intercept": 0.7045, "interval": [-0.09482, 0.2399], "x": [-2.85, -1.258]},
+     "Forearm": {"n": 7, "slope": 0.1688, "intercept": 0.7732, "interval": [-0.01474, 0.3524], "x": [-2.85, -1.258]},
+     "Hand": {"n": 6, "slope": 0.1233, "intercept": 0.9091, "interval": [-0.2776, 0.5242], "x": [-2.536, -1.258]},
+     "Thigh": {"n": 7, "slope": 0.07518, "intercept": 0.8632, "interval": [-0.1338, 0.2842], "x": [-2.85, -1.258]},
+     "Shank": {"n": 7, "slope": 0.2175, "intercept": 0.9373, "interval": [0.004965, 0.4299], "x": [-2.85, -1.258]},
+     "MT": {"n": 7, "slope": 0.2666, "intercept": 1.118, "interval": [-0.2081, 0.7413], "x": [-2.85, -1.258]},
+     "Pes": {"n": 7, "slope": 0.4043, "intercept": 1.244, "interval": [-0.1135, 0.922], "x": [-2.85, -1.258]},
+     "Body": {"n": 6, "slope": 0.09307, "intercept": 0.4485, "interval": [-0.05512, 0.2413], "x": [-2.536, -1.258]},
+     "Body without tail": {"n": 6, "slope": 0.05828, "intercept": 0.3242, "interval": [-0.06787, 0.1844], "x": [-2.536, -1.258]}
+    },
+    "skin_against_hull": {
+     "Head": {"n": 7, "slope": 0.9698, "intercept": -0.03651, "interval": [0.5144, 1.425], "x": [-3.733, -2.326]},
+     "Neck": {"n": 7, "slope": 1.082, "intercept": 1.197, "interval": [0.8302, 1.335], "x": [-4.462, -3.179]},
+     "Torso": {"n": 7, "slope": 1.051, "intercept": 0.244, "interval": [0.9781, 1.124], "x": [-3.084, -1.536]},
+     "Tail": {"n": 7, "slope": 0.95, "intercept": 0.4071, "interval": [0.6345, 1.265], "x": [-4.029, -2.318]},
+     "Humeral": {"n": 7, "slope": 1.042, "intercept": 0.7396, "interval": [0.8417, 1.242], "x": [-5.206, -3.915]},
+     "Forearm": {"n": 7, "slope": 1.157, "intercept": 1.161, "interval": [0.9267, 1.388], "x": [-5.499, -4.149]},
+     "Hand": {"n": 6, "slope": 0.9824, "intercept": 0.5764, "interval": [0.4423, 1.522], "x": [-5.636, -4.631]},
+     "Thigh": {"n": 7, "slope": 1.035, "intercept": 0.8583, "interval": [0.7869, 1.283], "x": [-5.082, -3.763]},
+     "Shank": {"n": 7, "slope": 1.202, "intercept": 1.384, "interval": [0.8919, 1.513], "x": [-5.113, -3.874]},
+     "MT": {"n": 7, "slope": 1.108, "intercept": 1.074, "interval": [0.4649, 1.75], "x": [-5.35, -4.135]},
+     "Pes": {"n": 7, "slope": 1.334, "intercept": 2.176, "interval": [0.7038, 1.964], "x": [-6.092, -4.807]}
+    },
+    "nominal_bodies": [{"volume_m3": 1.0, "times_the_largest_body": 11.08, "powers_of_ten_beyond": 1.045, "ratio_multiplier_if_trend_held": [0.8494, 1.558]}, {"volume_m3": 5.0, "times_the_largest_body": 55.41, "powers_of_ten_beyond": 1.744, "ratio_multiplier_if_trend_held": [0.7615, 2.097]}, {"volume_m3": 10.0, "times_the_largest_body": 110.8, "powers_of_ten_beyond": 2.045, "ratio_multiplier_if_trend_held": [0.7265, 2.383]}]
+   },
+   "lepidosaur": {
+    "n": 10,
+    "body_volume_m3": {"n": 8, "smallest": [4.084e-05, "Agama_agama"], "largest": [0.001311, "Hydrosaurus_amboinensis"]},
+    "axial_volume_m3": {"n": 10, "smallest": [2.662e-05, "Agama_agama"], "largest": [0.03996, "Varanus_komodoensis"]},
+    "ratio_against_body_size": {
+     "Head": {"n": 10, "slope": 0.01537, "intercept": 0.1595, "interval": [-0.03665, 0.06739], "x": [-4.575, -1.398]},
+     "Neck": {"n": 10, "slope": -0.06582, "intercept": 0.7142, "interval": [-0.2028, 0.07114], "x": [-4.575, -1.398]},
+     "Torso": {"n": 10, "slope": 0.02201, "intercept": 0.1257, "interval": [-0.04709, 0.09112], "x": [-4.575, -1.398]},
+     "Tail": {"n": 8, "slope": -0.2147, "intercept": -0.4121, "interval": [-0.8342, 0.4049], "x": [-4.575, -3.089]},
+     "Humeral": {"n": 10, "slope": 0.03792, "intercept": 0.4707, "interval": [-0.1014, 0.1772], "x": [-4.575, -1.398]},
+     "Forearm": {"n": 10, "slope": 0.1106, "intercept": 0.8297, "interval": [-0.0007754, 0.222], "x": [-4.575, -1.398]},
+     "Hand": {"n": 10, "slope": 0.05805, "intercept": 0.6389, "interval": [-0.01226, 0.1284], "x": [-4.575, -1.398]},
+     "Thigh": {"n": 10, "slope": 0.08206, "intercept": 0.9676, "interval": [-0.008873, 0.173], "x": [-4.575, -1.398]},
+     "Shank": {"n": 10, "slope": 0.03069, "intercept": 0.4582, "interval": [-0.02303, 0.08441], "x": [-4.575, -1.398]},
+     "MT": {"n": 10, "slope": 0.08632, "intercept": 0.7574, "interval": [0.006617, 0.166], "x": [-4.575, -1.398]},
+     "Pes": {"n": 10, "slope": 0.03199, "intercept": 0.4314, "interval": [-0.1149, 0.1789], "x": [-4.575, -1.398]},
+     "Body": {"n": 8, "slope": -0.09941, "intercept": -0.1947, "interval": [-0.2139, 0.0151], "x": [-4.575, -3.089]},
+     "Body without tail": {"n": 10, "slope": 0.03425, "intercept": 0.2558, "interval": [-0.03797, 0.1065], "x": [-4.575, -1.398]}
+    },
+    "skin_against_hull": {
+     "Head": {"n": 10, "slope": 1.008, "intercept": 0.1443, "interval": [0.9422, 1.074], "x": [-5.561, -2.865]},
+     "Neck": {"n": 10, "slope": 0.9413, "intercept": 0.6166, "interval": [0.8307, 1.052], "x": [-6.876, -3.094]},
+     "Torso": {"n": 10, "slope": 1.016, "intercept": 0.1069, "interval": [0.9452, 1.086], "x": [-4.836, -1.617]},
+     "Tail": {"n": 8, "slope": 0.6242, "intercept": -1.361, "interval": [0.3504, 0.8981], "x": [-5.633, -3.518]},
+     "Humeral": {"n": 10, "slope": 1.024, "intercept": 0.4749, "interval": [0.8842, 1.164], "x": [-6.793, -3.554]},
+     "Forearm": {"n": 10, "slope": 1.076, "intercept": 0.8912, "interval": [0.9442, 1.208], "x": [-6.762, -3.708]},
+     "Hand": {"n": 10, "slope": 1.05, "intercept": 0.7401, "interval": [0.9746, 1.124], "x": [-7.281, -4.019]},
+     "Thigh": {"n": 10, "slope": 1.082, "intercept": 1.141, "interval": [0.9879, 1.176], "x": [-6.509, -3.532]},
+     "Shank": {"n": 10, "slope": 1.022, "intercept": 0.4768, "interval": [0.9659, 1.078], "x": [-6.58, -3.567]},
+     "MT": {"n": 10, "slope": 1.063, "intercept": 0.8394, "interval": [0.9745, 1.151], "x": [-6.917, -3.891]},
+     "Pes": {"n": 10, "slope": 0.9976, "intercept": 0.3071, "interval": [0.8417, 1.153], "x": [-7.44, -4.457]}
+    },
+    "nominal_bodies": [{"volume_m3": 1.0, "times_the_largest_body": 763.0, "powers_of_ten_beyond": 2.883, "ratio_multiplier_if_trend_held": [0.7772, 2.027]}, {"volume_m3": 5.0, "times_the_largest_body": 3815.0, "powers_of_ten_beyond": 3.582, "ratio_multiplier_if_trend_held": [0.7312, 2.406]}, {"volume_m3": 10.0, "times_the_largest_body": 7630.0, "powers_of_ten_beyond": 3.883, "ratio_multiplier_if_trend_held": [0.7122, 2.59]}]
+   }
+  }
+ },
+ "muskemo": {
+  "version": "0.9.86",
+  "presets_sha256": "c2bfbf5ecb424455bf2405d6072f354c66d5e590c24fa0506900720a81130c3e",
+  "rederived": {
+   "Macaulay 2023 Bird": {
+    "Head": {"shipped": 1.008, "recipe": "mean ratio of the 33 birds", "gap": 0.0002187},
+    "Neck": {"shipped": 3.825, "recipe": "mean ratio of the 33 birds", "gap": 0.0004983},
+    "Torso": {"shipped": 1.436, "recipe": "mean ratio of the 33 birds", "gap": 8.48e-05},
+    "Humeral": {"shipped": 1.97, "recipe": "mean ratio of the 33 birds", "gap": 2.433e-05},
+    "Forearm": {"shipped": 1.736, "recipe": "mean ratio of the 33 birds", "gap": 0.0001603},
+    "Hand": {"shipped": 1.303, "recipe": "mean ratio of the 33 birds", "gap": 0.0002587},
+    "Thigh": {"shipped": 4.538, "recipe": "mean ratio of the 33 birds", "gap": 7.522e-05},
+    "Shank": {"shipped": 1.729, "recipe": "mean ratio of the 33 birds", "gap": 0.0004123},
+    "MT": {"shipped": 0.792, "recipe": "mean ratio of the 33 birds", "gap": 0.0002269},
+    "Pes": {"shipped": 1.716, "recipe": "mean ratio of the 33 birds", "gap": 7.116e-05}
+   },
+   "Macaulay 2023 Non-Avian Sauropsid": {
+    "Head": {"shipped": 1.266, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 2.029e-05},
+    "Neck": {"shipped": 8.646, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 6.707e-05},
+    "Torso": {"shipped": 1.219, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0001761},
+    "Tail": {"shipped": 3.369, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0002088},
+    "Humeral": {"shipped": 2.852, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 1.845e-05},
+    "Forearm": {"shipped": 2.866, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0004443},
+    "Hand": {"shipped": 3.564, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0004652},
+    "Thigh": {"shipped": 5.102, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 6.956e-05},
+    "Shank": {"shipped": 2.655, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0004445},
+    "MT": {"shipped": 3.494, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0001691},
+    "Pes": {"shipped": 2.553, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0003826}
+   },
+   "Macaulay 2023 Average (Bird and Non-Avian Sauropsid)": {
+    "Head": {"shipped": 1.137, "recipe": "mean of those two means", "gap": 9.918e-05},
+    "Neck": {"shipped": 6.235, "recipe": "mean of those two means", "gap": 0.0002844},
+    "Torso": {"shipped": 1.328, "recipe": "mean of those two means", "gap": 0.0003696},
+    "Tail": {"shipped": 3.369, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0002088},
+    "Humeral": {"shipped": 2.411, "recipe": "mean of those two means", "gap": 2.139e-05},
+    "Forearm": {"shipped": 2.301, "recipe": "mean of those two means", "gap": 0.0003023},
+    "Hand": {"shipped": 2.434, "recipe": "mean of those two means", "gap": 0.0003968},
+    "Thigh": {"shipped": 4.82, "recipe": "mean of those two means", "gap": 7.239e-05},
+    "Shank": {"shipped": 2.192, "recipe": "mean of those two means", "gap": 1.611e-05},
+    "MT": {"shipped": 2.143, "recipe": "mean of those two means", "gap": 2.89e-05},
+    "Pes": {"shipped": 2.135, "recipe": "mean of those two means", "gap": 0.0002731}
+   },
+   "Macaulay 2023 Mixed (Bird and Non-Avian Sauropsid)": {
+    "Head": {"shipped": 1.137, "recipe": "mean of those two means", "gap": 9.918e-05},
+    "Neck": {"shipped": 3.825, "recipe": "mean ratio of the 33 birds", "gap": 0.0004983},
+    "Torso": {"shipped": 1.328, "recipe": "mean of those two means", "gap": 0.0003696},
+    "Tail": {"shipped": 3.369, "recipe": "mean ratio of the 17 non-avian sauropsids", "gap": 0.0002088},
+    "Humeral": {"shipped": 2.411, "recipe": "mean of those two means", "gap": 2.139e-05},
+    "Forearm": {"shipped": 2.301, "recipe": "mean of those two means", "gap": 0.0003023},
+    "Hand": {"shipped": 2.434, "recipe": "mean of those two means", "gap": 0.0003968},
+    "Thigh": {"shipped": 4.82, "recipe": "mean of those two means", "gap": 7.239e-05},
+    "Shank": {"shipped": 1.729, "recipe": "mean ratio of the 33 birds", "gap": 0.0004123},
+    "MT": {"shipped": 0.792, "recipe": "mean ratio of the 33 birds", "gap": 0.0002269},
+    "Pes": {"shipped": 1.716, "recipe": "mean ratio of the 33 birds", "gap": 7.116e-05}
+   },
+   "Macaulay 2023 Logarithmic Bird": {
+    "Head": {"shipped": [-0.085, 0.982], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0003353},
+    "Neck": {"shipped": [0.008, 0.892], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0004795},
+    "Torso": {"shipped": [0.213, 1.018], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0001791},
+    "Humeral": {"shipped": [0.001, 0.95], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0004159},
+    "Forearm": {"shipped": [0.017, 0.963], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0002352},
+    "Hand": {"shipped": [0.124, 1.012], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0002621},
+    "Thigh": {"shipped": [0.487, 0.975], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0002147},
+    "Shank": {"shipped": [0.322, 1.021], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0002393},
+    "MT": {"shipped": [-0.402, 0.946], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0001631},
+    "Pes": {"shipped": [0.21, 1.002], "recipe": "log fit to the 32 birds in the authors' tree", "gap": 0.0002179}
+   },
+   "Macaulay 2023 Logarithmic Non-Avian Sauropsid": {
+    "Head": {"shipped": [0.002, 0.978], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004018},
+    "Neck": {"shipped": [0.73, 0.961], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004973},
+    "Torso": {"shipped": [0.2, 1.039], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004457},
+    "Tail": {"shipped": [0.387, 0.984], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0003721},
+    "Humeral": {"shipped": [0.888, 1.09], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004004},
+    "Forearm": {"shipped": [0.677, 1.045], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004182},
+    "Hand": {"shipped": [1.127, 1.106], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0002616},
+    "Thigh": {"shipped": [0.951, 1.051], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004007},
+    "Shank": {"shipped": [0.788, 1.075], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0003483},
+    "MT": {"shipped": [0.908, 1.074], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0003136},
+    "Pes": {"shipped": [0.745, 1.067], "recipe": "log fit to the 17 non-avian sauropsids", "gap": 0.0004724}
+   }
+  },
+  "applied": {
+   "Macaulay 2023 Bird": {
+    "bird": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 33, "signed": [-0.04, -44.52, 40.85], "absolute": [9.161, 0.04, 44.52], "worst": "Gallus_gallus"},
+      "Neck": {"n": 33, "signed": [15.43, -56.64, 553.0], "absolute": [33.69, 0.72, 553.0], "worst": "Struthio_camelus"},
+      "Torso": {"n": 33, "signed": [3.901, -34.1, 38.61], "absolute": [16.2, 0.06635, 38.61], "worst": "Gavia_arctica"},
+      "Humeral": {"n": 33, "signed": [14.1, -66.76, 186.0], "absolute": [28.97, 0.2426, 186.0], "worst": "Gavia_arctica"},
+      "Forearm": {"n": 33, "signed": [8.982, -48.32, 185.9], "absolute": [28.61, 4.683, 185.9], "worst": "Buteo_buteo"},
+      "Hand": {"n": 33, "signed": [17.65, -72.35, 171.6], "absolute": [36.29, 0.738, 171.6], "worst": "Buteo_buteo"},
+      "Thigh": {"n": 31, "signed": [20.11, -59.29, 168.2], "absolute": [39.62, 0.004074, 168.2], "worst": "Gallus_gallus_domesticus"},
+      "Shank": {"n": 33, "signed": [6.036, -52.08, 98.91], "absolute": [19.66, 0.05787, 98.91], "worst": "Eudocimus_ruber"},
+      "MT": {"n": 33, "signed": [4.255, -55.29, 59.51], "absolute": [19.2, 0.4715, 59.51], "worst": "Phoenicopterus_chilensis"},
+      "Pes": {"n": 33, "signed": [9.429, -55.37, 158.0], "absolute": [29.15, 1.943, 158.0], "worst": "Gallus_gallus"},
+      "Body without tail": {"n": 31, "signed": [5.832, -28.39, 49.59], "absolute": [9.103, 0.3572, 49.59], "worst": "Gavia_arctica"}
+     }
+    },
+    "crocodilian": {
+     "preset_has_seen_this_group": false,
+     "cells": {
+      "Head": {"n": 7, "signed": [3.008, -52.73, 43.23], "absolute": [22.61, 3.008, 52.73], "worst": "Crocodylus_niloticus"},
+      "Neck": {"n": 7, "signed": [-47.29, -64.75, -33.08], "absolute": [47.29, 33.08, 64.75], "worst": "Melanosuchus_niger"},
+      "Torso": {"n": 7, "signed": [5.769, -3.767, 26.5], "absolute": [5.769, 0.3067, 26.5], "worst": "Osteolaemus_tetraspis"},
+      "Tail": {"n": 0},
+      "Humeral": {"n": 7, "signed": [-45.24, -59.8, -33.47], "absolute": [45.24, 33.47, 59.8], "worst": "Melanosuchus_niger"},
+      "Forearm": {"n": 7, "signed": [-38.34, -55.56, 6.033], "absolute": [38.34, 6.033, 55.56], "worst": "Melanosuchus_niger"},
+      "Hand": {"n": 6, "signed": [-74.72, -79.96, -58.6], "absolute": [74.72, 58.6, 79.96], "worst": "Melanosuchus_niger"},
+      "Thigh": {"n": 7, "signed": [-5.35, -35.09, 14.13], "absolute": [14.13, 3.511, 35.09], "worst": "Melanosuchus_niger"},
+      "Shank": {"n": 7, "signed": [-43.68, -70.54, -17.14], "absolute": [43.68, 17.14, 70.54], "worst": "Melanosuchus_niger"},
+      "MT": {"n": 7, "signed": [-74.66, -91.86, -49.71], "absolute": [74.66, 49.71, 91.86], "worst": "Crocodylus_moreletii"},
+      "Pes": {"n": 7, "signed": [-44.99, -70.32, 112.5], "absolute": [49.48, 18.49, 112.5], "worst": "Caiman_crocodilus"},
+      "Body": {"n": 0},
+      "Body without tail": {"n": 6, "signed": [-10.93, -16.28, 11.77], "absolute": [12.05, 7.915, 16.28], "worst": "Melanosuchus_niger"}
+     }
+    },
+    "lepidosaur": {
+     "preset_has_seen_this_group": false,
+     "cells": {
+      "Head": {"n": 10, "signed": [-21.54, -34.52, -1.736], "absolute": [21.54, 1.736, 34.52], "worst": "Pogona_vitticeps"},
+      "Neck": {"n": 10, "signed": [-53.33, -78.6, -25.72], "absolute": [53.33, 25.72, 78.6], "worst": "Pogona_vitticeps"},
+      "Torso": {"n": 10, "signed": [26.58, -0.6982, 83.55], "absolute": [26.58, 0.6982, 83.55], "worst": "Chamaeleo_chamaeleon"},
+      "Tail": {"n": 0},
+      "Humeral": {"n": 10, "signed": [-2.814, -42.85, 70.82], "absolute": [26.65, 2.72, 70.82], "worst": "Chamaeleo_chamaeleon"},
+      "Forearm": {"n": 10, "signed": [-44.64, -56.96, 10.58], "absolute": [44.64, 3.561, 56.96], "worst": "Heloderma_suspectum"},
+      "Hand": {"n": 10, "signed": [-51.94, -65.45, -39.15], "absolute": [51.94, 39.15, 65.45], "worst": "Varanus_komodoensis"},
+      "Thigh": {"n": 10, "signed": [-9.724, -43.77, 54.45], "absolute": [16.1, 1.802, 54.45], "worst": "Chamaeleo_chamaeleon"},
+      "Shank": {"n": 10, "signed": [-24.52, -39.68, 2.212], "absolute": [24.52, 2.212, 39.68], "worst": "Pogona_vitticeps"},
+      "MT": {"n": 10, "signed": [-72.96, -81.65, -57.03], "absolute": [72.96, 57.03, 81.65], "worst": "Varanus_komodoensis"},
+      "Pes": {"n": 10, "signed": [-8.052, -53.22, 24.48], "absolute": [22.6, 4.487, 53.22], "worst": "Pogona_vitticeps"},
+      "Body": {"n": 0},
+      "Body without tail": {"n": 10, "signed": [7.68, -12.58, 46.91], "absolute": [12.45, 5.237, 46.91], "worst": "Chamaeleo_chamaeleon"}
+     }
+    }
+   },
+   "Macaulay 2023 Non-Avian Sauropsid": {
+    "bird": {
+     "preset_has_seen_this_group": false,
+     "cells": {
+      "Head": {"n": 33, "signed": [25.55, -30.32, 76.91], "absolute": [25.9, 7.7, 76.91], "worst": "Pelecanus_occidentalis"},
+      "Neck": {"n": 33, "signed": [160.9, -1.991, 1376.0], "absolute": [160.9, 1.991, 1376.0], "worst": "Struthio_camelus"},
+      "Torso": {"n": 33, "signed": [-11.8, -44.06, 17.67], "absolute": [15.17, 0.8929, 44.06], "worst": "Callipepla_californica"},
+      "Humeral": {"n": 33, "signed": [65.19, -51.88, 314.0], "absolute": [65.19, 2.825, 314.0], "worst": "Gavia_arctica"},
+      "Forearm": {"n": 33, "signed": [79.92, -14.67, 372.0], "absolute": [79.92, 7.561, 372.0], "worst": "Buteo_buteo"},
+      "Hand": {"n": 33, "signed": [221.8, -24.38, 643.0], "absolute": [221.8, 17.94, 643.0], "worst": "Buteo_buteo"},
+      "Thigh": {"n": 31, "signed": [35.04, -54.23, 201.6], "absolute": [51.15, 5.544, 201.6], "worst": "Gallus_gallus_domesticus"},
+      "Shank": {"n": 33, "signed": [62.83, -26.41, 205.4], "absolute": [62.83, 10.75, 205.4], "worst": "Eudocimus_ruber"},
+      "MT": {"n": 33, "signed": [359.9, 97.26, 603.7], "absolute": [359.9, 97.26, 603.7], "worst": "Phoenicopterus_chilensis"},
+      "Pes": {"n": 33, "signed": [62.8, -33.6, 283.8], "absolute": [62.8, 4.202, 283.8], "worst": "Gallus_gallus"},
+      "Body without tail": {"n": 31, "signed": [22.83, -22.14, 92.13], "absolute": [22.83, 1.173, 92.13], "worst": "Pelecanus_occidentalis"}
+     }
+    },
+    "crocodilian": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 7, "signed": [29.37, -40.63, 79.89], "absolute": [33.8, 10.34, 79.89], "worst": "Crocodylus_johnsoni"},
+      "Neck": {"n": 7, "signed": [19.14, -20.33, 51.26], "absolute": [20.33, 4.382, 51.26], "worst": "Caiman_crocodilus"},
+      "Torso": {"n": 7, "signed": [-10.21, -18.31, 7.384], "absolute": [10.21, 1.839, 18.31], "worst": "Melanosuchus_niger"},
+      "Tail": {"n": 7, "signed": [7.491, -42.22, 41.36], "absolute": [22.91, 7.491, 42.22], "worst": "Melanosuchus_niger"},
+      "Humeral": {"n": 7, "signed": [-20.72, -41.8, -3.687], "absolute": [20.72, 3.687, 41.8], "worst": "Melanosuchus_niger"},
+      "Forearm": {"n": 7, "signed": [1.789, -26.63, 75.05], "absolute": [9.709, 0.5543, 75.05], "worst": "Caiman_crocodilus"},
+      "Hand": {"n": 6, "signed": [-30.86, -45.2, 13.25], "absolute": [30.86, 12.89, 45.2], "worst": "Melanosuchus_niger"},
+      "Thigh": {"n": 7, "signed": [6.414, -27.03, 28.31], "absolute": [23.61, 6.414, 28.31], "worst": "Osteolaemus_tetraspis"},
+      "Shank": {"n": 7, "signed": [-13.52, -54.76, 27.23], "absolute": [18.32, 1.212, 54.76], "worst": "Melanosuchus_niger"},
+      "MT": {"n": 7, "signed": [11.81, -64.08, 121.8], "absolute": [30.99, 11.81, 121.8], "worst": "Caiman_crocodilus"},
+      "Pes": {"n": 7, "signed": [-18.15, -55.85, 216.2], "absolute": [45.88, 18.15, 216.2], "worst": "Caiman_crocodilus"},
+      "Body": {"n": 6, "signed": [-4.218, -24.96, 22.63], "absolute": [9.403, 1.235, 24.96], "worst": "Melanosuchus_niger"},
+      "Body without tail": {"n": 6, "signed": [-8.768, -17.17, 18.3], "absolute": [9.637, 2.876, 18.3], "worst": "Osteolaemus_tetraspis"}
+     }
+    },
+    "lepidosaur": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 10, "signed": [-1.456, -17.76, 23.42], "absolute": [9.692, 4.495, 23.42], "worst": "Chamaeleo_chamaeleon"},
+      "Neck": {"n": 10, "signed": [5.491, -51.62, 67.89], "absolute": [13.74, 0.03865, 67.89], "worst": "Hydrosaurus_amboinensis"},
+      "Torso": {"n": 10, "signed": [7.45, -15.7, 55.81], "absolute": [12.63, 0.1029, 55.81], "worst": "Chamaeleo_chamaeleon"},
+      "Tail": {"n": 8, "signed": [44.93, -62.95, 296.5], "absolute": [56.71, 2.535, 296.5], "worst": "Hydrosaurus_amboinensis"},
+      "Humeral": {"n": 10, "signed": [40.7, -17.27, 147.3], "absolute": [40.7, 2.233, 147.3], "worst": "Chamaeleo_chamaeleon"},
+      "Forearm": {"n": 10, "signed": [-8.603, -28.95, 82.56], "absolute": [25.24, 0.4716, 82.56], "worst": "Chamaeleo_chamaeleon"},
+      "Hand": {"n": 10, "signed": [31.47, -5.508, 66.43], "absolute": [31.47, 4.639, 66.43], "worst": "Agama_agama"},
+      "Thigh": {"n": 10, "signed": [1.496, -36.78, 73.65], "absolute": [12.02, 0.08954, 73.65], "worst": "Chamaeleo_chamaeleon"},
+      "Shank": {"n": 10, "signed": [15.91, -7.367, 56.95], "absolute": [15.91, 3.34, 56.95], "worst": "Chamaeleo_chamaeleon"},
+      "MT": {"n": 10, "signed": [19.31, -19.05, 89.58], "absolute": [24.83, 2.781, 89.58], "worst": "Agama_agama"},
+      "Pes": {"n": 10, "signed": [36.8, -30.41, 85.2], "absolute": [42.93, 9.621, 85.2], "worst": "Iguana_iguana"},
+      "Body": {"n": 8, "signed": [15.43, -8.464, 74.12], "absolute": [17.26, 4.802, 74.12], "worst": "Hydrosaurus_amboinensis"},
+      "Body without tail": {"n": 10, "signed": [6.539, -10.73, 48.37], "absolute": [11.13, 0.9148, 48.37], "worst": "Chamaeleo_chamaeleon"}
+     }
+    }
+   },
+   "Macaulay 2023 Average (Bird and Non-Avian Sauropsid)": {
+    "bird": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 33, "signed": [12.75, -37.42, 58.88], "absolute": [13.07, 1.27, 58.88], "worst": "Pelecanus_occidentalis"},
+      "Neck": {"n": 33, "signed": [88.15, -29.32, 964.5], "absolute": [88.15, 8.096, 964.5], "worst": "Struthio_camelus"},
+      "Torso": {"n": 33, "signed": [-3.913, -39.06, 28.19], "absolute": [12.83, 0.9015, 39.06], "worst": "Callipepla_californica"},
+      "Humeral": {"n": 33, "signed": [39.65, -59.32, 250.0], "absolute": [46.38, 1.448, 250.0], "worst": "Gavia_arctica"},
+      "Forearm": {"n": 33, "signed": [44.45, -31.5, 279.0], "absolute": [44.45, 1.148, 279.0], "worst": "Buteo_buteo"},
+      "Hand": {"n": 33, "signed": [119.8, -48.35, 407.4], "absolute": [119.8, 14.39, 407.4], "worst": "Buteo_buteo"},
+      "Thigh": {"n": 31, "signed": [27.57, -56.76, 184.9], "absolute": [45.97, 0.2901, 184.9], "worst": "Gallus_gallus_domesticus"},
+      "Shank": {"n": 33, "signed": [34.43, -39.25, 152.2], "absolute": [36.6, 1.187, 152.2], "worst": "Eudocimus_ruber"},
+      "MT": {"n": 33, "signed": [182.1, 20.99, 331.6], "absolute": [182.1, 20.99, 331.6], "worst": "Phoenicopterus_chilensis"},
+      "Pes": {"n": 33, "signed": [36.15, -44.47, 221.0], "absolute": [36.8, 0.3176, 221.0], "worst": "Gallus_gallus"},
+      "Body without tail": {"n": 31, "signed": [14.02, -25.25, 70.7], "absolute": [15.99, 0.4056, 70.7], "worst": "Pelecanus_occidentalis"}
+     }
+    },
+    "crocodilian": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 7, "signed": [16.19, -46.68, 61.56], "absolute": [38.3, 0.9022, 61.56], "worst": "Crocodylus_johnsoni"},
+      "Neck": {"n": 7, "signed": [-14.09, -42.55, 9.082], "absolute": [14.09, 2.498, 42.55], "worst": "Melanosuchus_niger"},
+      "Torso": {"n": 7, "signed": [-2.186, -11.0, 16.99], "absolute": [6.939, 2.186, 16.99], "worst": "Osteolaemus_tetraspis"},
+      "Tail": {"n": 7, "signed": [7.491, -42.22, 41.36], "absolute": [22.91, 7.491, 42.22], "worst": "Melanosuchus_niger"},
+      "Humeral": {"n": 7, "signed": [-32.98, -50.8, -18.58], "absolute": [32.98, 18.58, 50.8], "worst": "Melanosuchus_niger"},
+      "Forearm": {"n": 7, "signed": [-18.28, -41.1, 40.54], "absolute": [19.27, 8.609, 41.1], "worst": "Melanosuchus_niger"},
+      "Hand": {"n": 6, "signed": [-52.78, -62.57, -22.66], "absolute": [52.78, 22.66, 62.57], "worst": "Melanosuchus_niger"},
+      "Thigh": {"n": 7, "signed": [0.5319, -31.06, 21.22], "absolute": [20.67, 0.5319, 31.06], "worst": "Melanosuchus_niger"},
+      "Shank": {"n": 7, "signed": [-28.6, -62.65, 5.045], "absolute": [28.6, 2.31, 62.65], "worst": "Melanosuchus_niger"},
+      "MT": {"n": 7, "signed": [-31.42, -77.97, 36.07], "absolute": [36.07, 13.64, 77.97], "worst": "Crocodylus_moreletii"},
+      "Pes": {"n": 7, "signed": [-31.55, -63.08, 164.4], "absolute": [54.74, 1.412, 164.4], "worst": "Caiman_crocodilus"},
+      "Body": {"n": 6, "signed": [-5.793, -24.64, 20.01], "absolute": [10.06, 0.6937, 24.64], "worst": "Melanosuchus_niger"},
+      "Body without tail": {"n": 6, "signed": [-9.874, -16.7, 15.06], "absolute": [10.73, 5.373, 16.7], "worst": "Melanosuchus_niger"}
+     }
+    },
+    "lepidosaur": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 10, "signed": [-11.5, -26.14, 10.84], "absolute": [13.84, 0.08803, 26.14], "worst": "Pogona_vitticeps"},
+      "Neck": {"n": 10, "signed": [-23.93, -65.11, 21.08], "absolute": [24.47, 6.662, 65.11], "worst": "Pogona_vitticeps"},
+      "Torso": {"n": 10, "signed": [17.06, -8.167, 69.75], "absolute": [17.06, 0.2603, 69.75], "worst": "Chamaeleo_chamaeleon"},
+      "Tail": {"n": 8, "signed": [44.93, -62.95, 296.5], "absolute": [56.71, 2.535, 296.5], "worst": "Hydrosaurus_amboinensis"},
+      "Humeral": {"n": 10, "signed": [18.94, -30.06, 109.1], "absolute": [24.11, 17.35, 109.1], "worst": "Chamaeleo_chamaeleon"},
+      "Forearm": {"n": 10, "signed": [-26.62, -42.96, 46.57], "absolute": [35.84, 7.647, 46.57], "worst": "Chamaeleo_chamaeleon"},
+      "Hand": {"n": 10, "signed": [-10.22, -35.47, 13.66], "absolute": [13.59, 2.037, 35.47], "worst": "Varanus_komodoensis"},
+      "Thigh": {"n": 10, "signed": [-4.114, -40.27, 64.05], "absolute": [14.42, 3.778, 64.05], "worst": "Chamaeleo_chamaeleon"},
+      "Shank": {"n": 10, "signed": [-4.304, -23.52, 29.58], "absolute": [6.883, 0.7387, 29.58], "worst": "Chamaeleo_chamaeleon"},
+      "MT": {"n": 10, "signed": [-26.82, -50.35, 16.28], "absolute": [26.82, 10.86, 50.35], "worst": "Varanus_komodoensis"},
+      "Pes": {"n": 10, "signed": [14.4, -41.8, 54.87], "absolute": [30.62, 1.201, 54.87], "worst": "Iguana_iguana"},
+      "Body": {"n": 8, "signed": [17.37, -8.095, 72.49], "absolute": [18.03, 6.09, 72.49], "worst": "Hydrosaurus_amboinensis"},
+      "Body without tail": {"n": 10, "signed": [7.139, -11.6, 47.68], "absolute": [11.19, 3.107, 47.68], "worst": "Chamaeleo_chamaeleon"}
+     }
+    }
+   },
+   "Macaulay 2023 Mixed (Bird and Non-Avian Sauropsid)": {
+    "bird": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 33, "signed": [12.75, -37.42, 58.88], "absolute": [13.07, 1.27, 58.88], "worst": "Pelecanus_occidentalis"},
+      "Neck": {"n": 33, "signed": [15.43, -56.64, 553.0], "absolute": [33.69, 0.72, 553.0], "worst": "Struthio_camelus"},
+      "Torso": {"n": 33, "signed": [-3.913, -39.06, 28.19], "absolute": [12.83, 0.9015, 39.06], "worst": "Callipepla_californica"},
+      "Humeral": {"n": 33, "signed": [39.65, -59.32, 250.0], "absolute": [46.38, 1.448, 250.0], "worst": "Gavia_arctica"},
+      "Forearm": {"n": 33, "signed": [44.45, -31.5, 279.0], "absolute": [44.45, 1.148, 279.0], "worst": "Buteo_buteo"},
+      "Hand": {"n": 33, "signed": [119.8, -48.35, 407.4], "absolute": [119.8, 14.39, 407.4], "worst": "Buteo_buteo"},
+      "Thigh": {"n": 31, "signed": [27.57, -56.76, 184.9], "absolute": [45.97, 0.2901, 184.9], "worst": "Gallus_gallus_domesticus"},
+      "Shank": {"n": 33, "signed": [6.036, -52.08, 98.91], "absolute": [19.66, 0.05787, 98.91], "worst": "Eudocimus_ruber"},
+      "MT": {"n": 33, "signed": [4.255, -55.29, 59.51], "absolute": [19.2, 0.4715, 59.51], "worst": "Phoenicopterus_chilensis"},
+      "Pes": {"n": 33, "signed": [9.429, -55.37, 158.0], "absolute": [29.15, 1.943, 158.0], "worst": "Gallus_gallus"},
+      "Body without tail": {"n": 31, "signed": [3.947, -29.55, 55.95], "absolute": [10.61, 0.1167, 55.95], "worst": "Pelecanus_occidentalis"}
+     }
+    },
+    "crocodilian": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 7, "signed": [16.19, -46.68, 61.56], "absolute": [38.3, 0.9022, 61.56], "worst": "Crocodylus_johnsoni"},
+      "Neck": {"n": 7, "signed": [-47.29, -64.75, -33.08], "absolute": [47.29, 33.08, 64.75], "worst": "Melanosuchus_niger"},
+      "Torso": {"n": 7, "signed": [-2.186, -11.0, 16.99], "absolute": [6.939, 2.186, 16.99], "worst": "Osteolaemus_tetraspis"},
+      "Tail": {"n": 7, "signed": [7.491, -42.22, 41.36], "absolute": [22.91, 7.491, 42.22], "worst": "Melanosuchus_niger"},
+      "Humeral": {"n": 7, "signed": [-32.98, -50.8, -18.58], "absolute": [32.98, 18.58, 50.8], "worst": "Melanosuchus_niger"},
+      "Forearm": {"n": 7, "signed": [-18.28, -41.1, 40.54], "absolute": [19.27, 8.609, 41.1], "worst": "Melanosuchus_niger"},
+      "Hand": {"n": 6, "signed": [-52.78, -62.57, -22.66], "absolute": [52.78, 22.66, 62.57], "worst": "Melanosuchus_niger"},
+      "Thigh": {"n": 7, "signed": [0.5319, -31.06, 21.22], "absolute": [20.67, 0.5319, 31.06], "worst": "Melanosuchus_niger"},
+      "Shank": {"n": 7, "signed": [-43.68, -70.54, -17.14], "absolute": [43.68, 17.14, 70.54], "worst": "Melanosuchus_niger"},
+      "MT": {"n": 7, "signed": [-74.66, -91.86, -49.71], "absolute": [74.66, 49.71, 91.86], "worst": "Crocodylus_moreletii"},
+      "Pes": {"n": 7, "signed": [-44.99, -70.32, 112.5], "absolute": [49.48, 18.49, 112.5], "worst": "Caiman_crocodilus"},
+      "Body": {"n": 6, "signed": [-9.61, -26.78, 15.18], "absolute": [13.18, 5.007, 26.78], "worst": "Melanosuchus_niger"},
+      "Body without tail": {"n": 6, "signed": [-13.9, -19.81, 9.121], "absolute": [13.9, 9.121, 19.81], "worst": "Melanosuchus_niger"}
+     }
+    },
+    "lepidosaur": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 10, "signed": [-11.5, -26.14, 10.84], "absolute": [13.84, 0.08803, 26.14], "worst": "Pogona_vitticeps"},
+      "Neck": {"n": 10, "signed": [-53.33, -78.6, -25.72], "absolute": [53.33, 25.72, 78.6], "worst": "Pogona_vitticeps"},
+      "Torso": {"n": 10, "signed": [17.06, -8.167, 69.75], "absolute": [17.06, 0.2603, 69.75], "worst": "Chamaeleo_chamaeleon"},
+      "Tail": {"n": 8, "signed": [44.93, -62.95, 296.5], "absolute": [56.71, 2.535, 296.5], "worst": "Hydrosaurus_amboinensis"},
+      "Humeral": {"n": 10, "signed": [18.94, -30.06, 109.1], "absolute": [24.11, 17.35, 109.1], "worst": "Chamaeleo_chamaeleon"},
+      "Forearm": {"n": 10, "signed": [-26.62, -42.96, 46.57], "absolute": [35.84, 7.647, 46.57], "worst": "Chamaeleo_chamaeleon"},
+      "Hand": {"n": 10, "signed": [-10.22, -35.47, 13.66], "absolute": [13.59, 2.037, 35.47], "worst": "Varanus_komodoensis"},
+      "Thigh": {"n": 10, "signed": [-4.114, -40.27, 64.05], "absolute": [14.42, 3.778, 64.05], "worst": "Chamaeleo_chamaeleon"},
+      "Shank": {"n": 10, "signed": [-24.52, -39.68, 2.212], "absolute": [24.52, 2.212, 39.68], "worst": "Pogona_vitticeps"},
+      "MT": {"n": 10, "signed": [-72.96, -81.65, -57.03], "absolute": [72.96, 57.03, 81.65], "worst": "Varanus_komodoensis"},
+      "Pes": {"n": 10, "signed": [-8.052, -53.22, 24.48], "absolute": [22.6, 4.487, 53.22], "worst": "Pogona_vitticeps"},
+      "Body": {"n": 8, "signed": [15.08, -10.14, 68.28], "absolute": [17.97, 4.371, 68.28], "worst": "Hydrosaurus_amboinensis"},
+      "Body without tail": {"n": 10, "signed": [3.773, -15.39, 45.47], "absolute": [13.32, 0.4354, 45.47], "worst": "Chamaeleo_chamaeleon"}
+     }
+    }
+   },
+   "Macaulay 2023 Logarithmic Bird": {
+    "bird": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 33, "signed": [-0.4597, -45.76, 32.74], "absolute": [7.5, 0.4597, 45.76], "worst": "Gallus_gallus"},
+      "Neck": {"n": 33, "signed": [4.315, -58.2, 207.6], "absolute": [36.3, 2.992, 207.6], "worst": "Struthio_camelus"},
+      "Torso": {"n": 33, "signed": [-2.199, -37.07, 38.73], "absolute": [14.33, 2.052, 38.73], "worst": "Gavia_arctica"},
+      "Humeral": {"n": 33, "signed": [2.43, -71.62, 140.0], "absolute": [27.68, 0.903, 140.0], "worst": "Gavia_arctica"},
+      "Forearm": {"n": 33, "signed": [4.133, -54.41, 155.8], "absolute": [23.71, 0.3782, 155.8], "worst": "Buteo_buteo"},
+      "Hand": {"n": 33, "signed": [4.204, -75.41, 140.9], "absolute": [33.7, 1.363, 140.9], "worst": "Buteo_buteo"},
+      "Thigh": {"n": 31, "signed": [10.04, -63.16, 139.1], "absolute": [32.13, 1.736, 139.1], "worst": "Gallus_gallus_domesticus"},
+      "Shank": {"n": 33, "signed": [-0.2162, -53.65, 90.66], "absolute": [21.42, 0.2162, 90.66], "worst": "Eudocimus_ruber"},
+      "MT": {"n": 33, "signed": [-0.6812, -44.28, 45.46], "absolute": [16.39, 0.3261, 45.46], "worst": "Phasianus_colchicus"},
+      "Pes": {"n": 33, "signed": [0.9368, -58.82, 138.6], "absolute": [27.85, 0.1325, 138.6], "worst": "Gallus_gallus"},
+      "Body without tail": {"n": 31, "signed": [1.891, -30.89, 39.6], "absolute": [10.29, 1.521, 39.6], "worst": "Gavia_arctica"}
+     }
+    },
+    "crocodilian": {
+     "preset_has_seen_this_group": false,
+     "cells": {
+      "Head": {"n": 7, "signed": [-7.472, -56.23, 31.36], "absolute": [17.09, 1.441, 56.23], "worst": "Crocodylus_niloticus"},
+      "Neck": {"n": 7, "signed": [-66.26, -79.31, -46.48], "absolute": [66.26, 46.48, 79.31], "worst": "Melanosuchus_niger"},
+      "Torso": {"n": 7, "signed": [7.177, 2.688, 29.79], "absolute": [7.177, 2.688, 29.79], "worst": "Osteolaemus_tetraspis"},
+      "Tail": {"n": 0},
+      "Humeral": {"n": 7, "signed": [-54.15, -67.9, -39.2], "absolute": [54.15, 39.2, 67.9], "worst": "Melanosuchus_niger"},
+      "Forearm": {"n": 7, "signed": [-45.83, -62.09, 1.474], "absolute": [45.83, 1.474, 62.09], "worst": "Melanosuchus_niger"},
+      "Hand": {"n": 6, "signed": [-77.68, -82.0, -63.04], "absolute": [77.68, 63.04, 82.0], "worst": "Melanosuchus_niger"},
+      "Thigh": {"n": 7, "signed": [-18.37, -45.49, -0.3461], "absolute": [18.37, 0.3461, 45.49], "worst": "Melanosuchus_niger"},
+      "Shank": {"n": 7, "signed": [-44.29, -70.35, -19.1], "absolute": [44.29, 19.1, 70.35], "worst": "Melanosuchus_niger"},
+      "MT": {"n": 7, "signed": [-77.63, -92.45, -51.07], "absolute": [77.63, 51.07, 92.45], "worst": "Crocodylus_moreletii"},
+      "Pes": {"n": 7, "signed": [-49.2, -72.57, 95.31], "absolute": [53.38, 24.67, 95.31], "worst": "Caiman_crocodilus"},
+      "Body": {"n": 0},
+      "Body without tail": {"n": 6, "signed": [-12.18, -14.9, 9.345], "absolute": [12.18, 9.345, 14.9], "worst": "Melanosuchus_niger"}
+     }
+    },
+    "lepidosaur": {
+     "preset_has_seen_this_group": false,
+     "cells": {
+      "Head": {"n": 10, "signed": [-22.52, -35.73, -2.162], "absolute": [22.52, 2.162, 35.73], "worst": "Pogona_vitticeps"},
+      "Neck": {"n": 10, "signed": [-53.04, -77.3, -30.46], "absolute": [53.04, 30.46, 77.3], "worst": "Pogona_vitticeps"},
+      "Torso": {"n": 10, "signed": [22.43, -7.582, 74.47], "absolute": [22.43, 7.582, 74.47], "worst": "Chamaeleo_chamaeleon"},
+      "Tail": {"n": 0},
+      "Humeral": {"n": 10, "signed": [-4.354, -50.55, 77.42], "absolute": [22.6, 0.5008, 77.42], "worst": "Chamaeleo_chamaeleon"},
+      "Forearm": {"n": 10, "signed": [-46.07, -64.47, 12.85], "absolute": [46.07, 10.37, 64.47], "worst": "Varanus_komodoensis"},
+      "Hand": {"n": 10, "signed": [-58.36, -70.17, -46.9], "absolute": [58.36, 46.9, 70.17], "worst": "Pogona_vitticeps"},
+      "Thigh": {"n": 10, "signed": [-15.84, -53.4, 49.56], "absolute": [17.41, 3.67, 53.4], "worst": "Varanus_komodoensis"},
+      "Shank": {"n": 10, "signed": [-30.94, -44.93, -8.378], "absolute": [30.94, 8.378, 44.93], "worst": "Pogona_vitticeps"},
+      "MT": {"n": 10, "signed": [-70.77, -85.1, -49.18], "absolute": [70.77, 49.18, 85.1], "worst": "Varanus_komodoensis"},
+      "Pes": {"n": 10, "signed": [-15.63, -57.14, 14.57], "absolute": [20.85, 2.085, 57.14], "worst": "Pogona_vitticeps"},
+      "Body": {"n": 0},
+      "Body without tail": {"n": 10, "signed": [5.1, -16.05, 41.64], "absolute": [12.73, 2.903, 41.64], "worst": "Chamaeleo_chamaeleon"}
+     }
+    }
+   },
+   "Macaulay 2023 Logarithmic Non-Avian Sauropsid": {
+    "bird": {
+     "preset_has_seen_this_group": false,
+     "cells": {
+      "Head": {"n": 33, "signed": [27.05, -31.0, 68.09], "absolute": [28.86, 0.1141, 68.09], "worst": "Cariama_cristata"},
+      "Neck": {"n": 33, "signed": [145.4, 3.712, 1026.0], "absolute": [145.4, 3.712, 1026.0], "worst": "Struthio_camelus"},
+      "Torso": {"n": 33, "signed": [-17.96, -50.19, 16.0], "absolute": [17.96, 0.1847, 50.19], "worst": "Callipepla_californica"},
+      "Humeral": {"n": 33, "signed": [53.49, -48.67, 355.7], "absolute": [53.49, 2.854, 355.7], "worst": "Gavia_arctica"},
+      "Forearm": {"n": 33, "signed": [67.18, -19.05, 380.7], "absolute": [67.18, 8.794, 380.7], "worst": "Buteo_buteo"},
+      "Hand": {"n": 33, "signed": [226.3, -16.02, 703.6], "absolute": [226.3, 16.02, 703.6], "worst": "Buteo_buteo"},
+      "Thigh": {"n": 31, "signed": [27.27, -62.17, 200.5], "absolute": [53.31, 1.025, 200.5], "worst": "Gallus_gallus_domesticus"},
+      "Shank": {"n": 33, "signed": [64.19, -24.47, 203.7], "absolute": [64.19, 4.72, 203.7], "worst": "Eudocimus_ruber"},
+      "MT": {"n": 33, "signed": [349.3, 30.83, 704.2], "absolute": [349.3, 30.83, 704.2], "worst": "Phoenicopterus_chilensis"},
+      "Pes": {"n": 33, "signed": [47.09, -35.2, 303.1], "absolute": [47.09, 0.0838, 303.1], "worst": "Gallus_gallus"},
+      "Body without tail": {"n": 31, "signed": [19.55, -30.12, 97.75], "absolute": [21.64, 0.4091, 97.75], "worst": "Pelecanus_occidentalis"}
+     }
+    },
+    "crocodilian": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 7, "signed": [15.5, -44.99, 64.72], "absolute": [38.34, 4.635, 64.72], "worst": "Crocodylus_johnsoni"},
+      "Neck": {"n": 7, "signed": [1.577, -34.17, 39.76], "absolute": [16.99, 1.577, 39.76], "worst": "Caiman_crocodilus"},
+      "Torso": {"n": 7, "signed": [-6.837, -9.082, 11.72], "absolute": [7.476, 0.3873, 11.72], "worst": "Osteolaemus_tetraspis"},
+      "Tail": {"n": 7, "signed": [-13.22, -54.46, 15.22], "absolute": [15.22, 2.226, 54.46], "worst": "Melanosuchus_niger"},
+      "Humeral": {"n": 7, "signed": [-12.47, -32.57, 9.917], "absolute": [12.47, 8.736, 32.57], "worst": "Alligator_mississippiensis"},
+      "Forearm": {"n": 7, "signed": [5.964, -20.83, 64.23], "absolute": [11.23, 3.466, 64.23], "worst": "Caiman_crocodilus"},
+      "Hand": {"n": 6, "signed": [-25.06, -38.91, 29.79], "absolute": [31.63, 16.66, 38.91], "worst": "Alligator_mississippiensis"},
+      "Thigh": {"n": 7, "signed": [12.19, -25.21, 37.55], "absolute": [17.87, 2.451, 37.55], "worst": "Crocodylus_moreletii"},
+      "Shank": {"n": 7, "signed": [-3.792, -46.43, 35.11], "absolute": [13.12, 3.792, 46.43], "worst": "Melanosuchus_niger"},
+      "MT": {"n": 7, "signed": [18.93, -64.27, 106.5], "absolute": [29.2, 18.93, 106.5], "worst": "Caiman_crocodilus"},
+      "Pes": {"n": 7, "signed": [-18.45, -54.2, 169.0], "absolute": [52.12, 18.45, 169.0], "worst": "Caiman_crocodilus"},
+      "Body": {"n": 6, "signed": [-6.732, -24.66, 17.76], "absolute": [12.39, 2.966, 24.66], "worst": "Melanosuchus_niger"},
+      "Body without tail": {"n": 6, "signed": [-6.44, -11.22, 18.35], "absolute": [8.791, 1.616, 18.35], "worst": "Osteolaemus_tetraspis"}
+     }
+    },
+    "lepidosaur": {
+     "preset_has_seen_this_group": true,
+     "cells": {
+      "Head": {"n": 10, "signed": [-0.9003, -18.18, 24.95], "absolute": [10.05, 3.829, 24.95], "worst": "Chamaeleo_chamaeleon"},
+      "Neck": {"n": 10, "signed": [0.1552, -50.5, 61.66], "absolute": [13.5, 0.9897, 61.66], "worst": "Hydrosaurus_amboinensis"},
+      "Torso": {"n": 10, "signed": [2.336, -29.01, 37.36], "absolute": [9.333, 1.192, 37.36], "worst": "Chamaeleo_chamaeleon"},
+      "Tail": {"n": 8, "signed": [24.01, -67.39, 226.6], "absolute": [48.21, 0.866, 226.6], "worst": "Hydrosaurus_amboinensis"},
+      "Humeral": {"n": 10, "signed": [19.21, -45.15, 85.44], "absolute": [21.13, 7.98, 85.44], "worst": "Chamaeleo_chamaeleon"},
+      "Forearm": {"n": 10, "signed": [-16.11, -38.48, 58.39], "absolute": [27.1, 13.42, 58.39], "worst": "Chamaeleo_chamaeleon"},
+      "Hand": {"n": 10, "signed": [13.58, -24.87, 57.72], "absolute": [17.3, 4.663, 57.72], "worst": "Hydrosaurus_amboinensis"},
+      "Thigh": {"n": 10, "signed": [-7.351, -28.76, 46.2], "absolute": [17.12, 0.4752, 46.2], "worst": "Chamaeleo_chamaeleon"},
+      "Shank": {"n": 10, "signed": [2.298, -22.65, 32.97], "absolute": [9.569, 1.729, 32.97], "worst": "Hydrosaurus_amboinensis"},
+      "MT": {"n": 10, "signed": [-0.5642, -28.52, 35.08], "absolute": [16.74, 2.278, 35.08], "worst": "Agama_agama"},
+      "Pes": {"n": 10, "signed": [3.378, -46.39, 66.03], "absolute": [27.67, 3.46, 66.03], "worst": "Iguana_iguana"},
+      "Body": {"n": 8, "signed": [8.235, -19.29, 57.56], "absolute": [18.46, 1.164, 57.56], "worst": "Hydrosaurus_amboinensis"},
+      "Body without tail": {"n": 10, "signed": [0.695, -23.41, 32.94], "absolute": [13.7, 0.3867, 32.94], "worst": "Chamaeleo_chamaeleon"}
+     }
+    }
+   }
+  }
+ }
+}

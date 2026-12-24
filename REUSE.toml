@@ -49,6 +49,13 @@ path = [
 SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Held-out body-volume test. Errors and a chart computed from the volume
+# table in the supplementary code of Macaulay et al. 2023.
+[[annotations]]
+path = ["docs/body-volume/*.json", "docs/body-volume/*.svg"]
+SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
