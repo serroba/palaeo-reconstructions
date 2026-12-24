@@ -56,6 +56,21 @@ path = ["docs/body-volume/*.json", "docs/body-volume/*.svg"]
 SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# A Tyrannosaurus body estimated from bone hulls. The outlines are the convex
+# hulls in Dinosaur Convex Hull Volumes, Figshare 27283401 version 2, widened
+# with ratios computed from the Macaulay et al. table. The drawings also carry
+# contour lines and a volume profile of the AnimalAnimator.com adult.
+[[annotations]]
+path = [
+  "docs/body-volume/tyrannosaurus/*.json",
+  "docs/body-volume/tyrannosaurus/*.svg",
+]
+SPDX-FileCopyrightText = [
+  "2025 Matthew Dempsey", "2023 Macaulay et al.", "AnimalAnimator.com",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

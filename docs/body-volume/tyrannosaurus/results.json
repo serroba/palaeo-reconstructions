@@ -1,0 +1,411 @@
+{
+ "about": {"units": "cubic metres; one side only for the paired limbs unless a row says whole body", "primary": "the way of cutting that the drawings and the implied volumes use", "each_piece": "the rule applied to the hull of each separate published surface, then summed", "one_hull": "one convex hull round every published part of the region", "as_given": "the rule applied to the volume the published surfaces enclose", "mass_kg": "whole body, with the neck at 800, the torso at 850 and every other region at 1000 kilograms per cubic metre", "mass_kg_floored": "the same, with the neck and the metatarsus never smaller than their hulls, as Dempsey et al. 2025 do", "borrowed": "regions the group lacks in the table, taken from the non-avian rule", "implied": "the estimate divided by 1 + error, for the median error of the same rule on living animals outside the donor group and then for the errors that give the lowest and the highest volume, whole body without tail", "reach": "the fossil's hull divided by the largest hull of that region among the donors"},
+ "animal": "Tyrannosaurus",
+ "primary": "each_piece",
+ "source": {
+  "hulls": {"archive_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a", "file": "Tyrannosaurus.obj", "doi": "10.6084/m9.figshare.27283401.v2", "licence": "CC-BY-4.0"},
+  "rules": {"archive_sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26", "doi": "10.1038/s41467-023-37317-y", "licence": "CC-BY-4.0"},
+  "heldout_sha256": "2f337a237ad1d0d2160393f0754726020f3f6e443ea85dd9f04982808ff6c2bf"
+ },
+ "extent_m": [11.52, 4.419, 1.381],
+ "regions": {
+  "Head": {"parts": ["Head"], "copies": 1, "pieces": 1, "each_piece": 0.4604, "one_hull": 0.4604, "as_given": 0.4604},
+  "Neck": {"parts": ["Neck1", "Neck2"], "copies": 1, "pieces": 2, "each_piece": 0.202, "one_hull": 0.2267, "as_given": 0.2014},
+  "Torso": {"parts": ["Torso"], "copies": 1, "pieces": 1, "each_piece": 3.742, "one_hull": 3.742, "as_given": 3.742},
+  "Tail": {"parts": ["Tail1", "Tail2", "Tail3", "Tail4"], "copies": 1, "pieces": 4, "each_piece": 0.3731, "one_hull": 0.4308, "as_given": 0.373},
+  "Humeral": {"parts": ["UpperArm"], "copies": 2, "pieces": 1, "each_piece": 0.001451, "one_hull": 0.001451, "as_given": 0.001451},
+  "Forearm": {"parts": ["Forearm"], "copies": 2, "pieces": 1, "each_piece": 0.0006756, "one_hull": 0.0006756, "as_given": 0.0006755},
+  "Hand": {"parts": ["MD", "Wrist"], "copies": 2, "pieces": 3, "each_piece": 0.0003671, "one_hull": 0.0009566, "as_given": 0.0003671},
+  "Thigh": {"parts": ["Thigh"], "copies": 2, "pieces": 1, "each_piece": 0.1135, "one_hull": 0.1135, "as_given": 0.1135},
+  "Shank": {"parts": ["Shank"], "copies": 2, "pieces": 1, "each_piece": 0.08424, "one_hull": 0.08424, "as_given": 0.08423},
+  "MT": {"parts": ["MT"], "copies": 2, "pieces": 1, "each_piece": 0.0371, "one_hull": 0.0371, "as_given": 0.03709},
+  "Pes": {"parts": ["PD"], "copies": 2, "pieces": 4, "each_piece": 0.01535, "one_hull": 0.05689, "as_given": 0.01535}
+ },
+ "hull_whole_body": {"each_piece": 5.283, "one_hull": 5.45, "as_given": 5.282},
+ "hull_mass_kg": {"each_piece": 4681.0, "one_hull": 4843.0, "as_given": 4681.0},
+ "estimates": {
+  "bird": {
+   "plain_hull": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.4604, "Neck": 0.202, "Torso": 3.742, "Tail": 0.3731, "Humeral": 0.001451, "Forearm": 0.0006756, "Hand": 0.0003671, "Thigh": 0.1135, "Shank": 0.08424, "MT": 0.0371, "Pes": 0.01535},
+     "body": 5.283,
+     "body_without_tail": 4.91,
+     "mass_kg": 4681.0,
+     "mass_kg_floored": 4681.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4604, "Neck": 0.2267, "Torso": 3.742, "Tail": 0.4308, "Humeral": 0.001451, "Forearm": 0.0006756, "Hand": 0.0009566, "Thigh": 0.1135, "Shank": 0.08424, "MT": 0.0371, "Pes": 0.05689},
+     "body": 5.45,
+     "body_without_tail": 5.019,
+     "mass_kg": 4843.0,
+     "mass_kg_floored": 4843.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4604, "Neck": 0.2014, "Torso": 3.742, "Tail": 0.373, "Humeral": 0.001451, "Forearm": 0.0006755, "Hand": 0.0003671, "Thigh": 0.1135, "Shank": 0.08423, "MT": 0.03709, "Pes": 0.01535},
+     "body": 5.282,
+     "body_without_tail": 4.909,
+     "mass_kg": 4681.0,
+     "mass_kg_floored": 4681.0
+    }
+   },
+   "median_ratio": {
+    "borrowed": ["Tail"],
+    "each_piece": {
+     "regions": {"Head": 0.4643, "Neck": 0.6694, "Torso": 5.172, "Tail": 1.091, "Humeral": 0.002505, "Forearm": 0.001076, "Hand": 0.0004066, "Thigh": 0.429, "Shank": 0.1374, "MT": 0.02818, "Pes": 0.02407},
+     "body": 8.642,
+     "body_without_tail": 7.551,
+     "mass_kg": 7732.0,
+     "mass_kg_floored": 7750.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4643, "Neck": 0.7513, "Torso": 5.172, "Tail": 1.26, "Humeral": 0.002505, "Forearm": 0.001076, "Hand": 0.001059, "Thigh": 0.429, "Shank": 0.1374, "MT": 0.02818, "Pes": 0.08921},
+     "body": 9.024,
+     "body_without_tail": 7.764,
+     "mass_kg": 8098.0,
+     "mass_kg_floored": 8116.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4643, "Neck": 0.6674, "Torso": 5.172, "Tail": 1.091, "Humeral": 0.002505, "Forearm": 0.001076, "Hand": 0.0004066, "Thigh": 0.429, "Shank": 0.1373, "MT": 0.02818, "Pes": 0.02407},
+     "body": 8.64,
+     "body_without_tail": 7.548,
+     "mass_kg": 7730.0,
+     "mass_kg_floored": 7748.0
+    },
+    "implied_body_without_tail": {
+     "crocodilian_from_bird": {"n": 6, "signed_error": [-15.22, -19.97, 6.422], "volume": [8.906, 7.095, 9.435]},
+     "lepidosaur_from_bird": {"n": 10, "signed_error": [2.469, -17.13, 40.46], "volume": [7.369, 5.376, 9.111]}
+    }
+   },
+   "mean_ratio": {
+    "borrowed": ["Tail"],
+    "each_piece": {
+     "regions": {"Head": 0.4642, "Neck": 0.7725, "Torso": 5.374, "Tail": 1.257, "Humeral": 0.002858, "Forearm": 0.001173, "Hand": 0.0004783, "Thigh": 0.5152, "Shank": 0.1456, "MT": 0.02939, "Pes": 0.02634},
+     "body": 9.31,
+     "body_without_tail": 8.053,
+     "mass_kg": 8349.0,
+     "mass_kg_floored": 8364.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4642, "Neck": 0.8671, "Torso": 5.374, "Tail": 1.451, "Humeral": 0.002858, "Forearm": 0.001173, "Hand": 0.001246, "Thigh": 0.5152, "Shank": 0.1456, "MT": 0.02939, "Pes": 0.09762},
+     "body": 9.743,
+     "body_without_tail": 8.291,
+     "mass_kg": 8763.0,
+     "mass_kg_floored": 8779.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4642, "Neck": 0.7703, "Torso": 5.374, "Tail": 1.257, "Humeral": 0.002858, "Forearm": 0.001172, "Hand": 0.0004783, "Thigh": 0.5152, "Shank": 0.1456, "MT": 0.02938, "Pes": 0.02634},
+     "body": 9.307,
+     "body_without_tail": 8.05,
+     "mass_kg": 8347.0,
+     "mass_kg_floored": 8362.0
+    },
+    "implied_body_without_tail": {
+     "crocodilian_from_bird": {"n": 6, "signed_error": [-10.93, -16.28, 11.78], "volume": [9.041, 7.204, 9.619]},
+     "lepidosaur_from_bird": {"n": 10, "signed_error": [7.685, -12.58, 46.92], "volume": [7.478, 5.481, 9.212]}
+    }
+   },
+   "log_fit": {
+    "borrowed": ["Tail"],
+    "each_piece": {
+     "regions": {"Head": 0.3822, "Neck": 0.2633, "Torso": 6.202, "Tail": 0.9352, "Humeral": 0.002008, "Forearm": 0.0009178, "Hand": 0.0004321, "Thigh": 0.3449, "Shank": 0.1666, "MT": 0.01761, "Pes": 0.02488},
+     "body": 8.897,
+     "body_without_tail": 7.962,
+     "mass_kg": 7914.0,
+     "mass_kg_floored": 7953.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.3822, "Neck": 0.2719, "Torso": 6.202, "Tail": 1.065, "Humeral": 0.002008, "Forearm": 0.0009178, "Hand": 0.001152, "Thigh": 0.3449, "Shank": 0.1666, "MT": 0.01761, "Pes": 0.09271},
+     "body": 9.172,
+     "body_without_tail": 8.108,
+     "mass_kg": 8188.0,
+     "mass_kg_floored": 8227.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.3822, "Neck": 0.2446, "Torso": 6.202, "Tail": 0.9242, "Humeral": 0.002007, "Forearm": 0.0009177, "Hand": 0.0004374, "Thigh": 0.3448, "Shank": 0.1666, "MT": 0.01761, "Pes": 0.02494},
+     "body": 8.867,
+     "body_without_tail": 7.943,
+     "mass_kg": 7888.0,
+     "mass_kg_floored": 7927.0
+    },
+    "implied_body_without_tail": {
+     "crocodilian_from_bird": {"n": 6, "signed_error": [-12.65, -15.45, 8.774], "volume": [9.115, 7.32, 9.417]},
+     "lepidosaur_from_bird": {"n": 10, "signed_error": [4.645, -16.3, 41.31], "volume": [7.608, 5.634, 9.512]}
+    }
+   }
+  },
+  "crocodilian": {
+   "plain_hull": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.4604, "Neck": 0.202, "Torso": 3.742, "Tail": 0.3731, "Humeral": 0.001451, "Forearm": 0.0006756, "Hand": 0.0003671, "Thigh": 0.1135, "Shank": 0.08424, "MT": 0.0371, "Pes": 0.01535},
+     "body": 5.283,
+     "body_without_tail": 4.91,
+     "mass_kg": 4681.0,
+     "mass_kg_floored": 4681.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4604, "Neck": 0.2267, "Torso": 3.742, "Tail": 0.4308, "Humeral": 0.001451, "Forearm": 0.0006756, "Hand": 0.0009566, "Thigh": 0.1135, "Shank": 0.08424, "MT": 0.0371, "Pes": 0.05689},
+     "body": 5.45,
+     "body_without_tail": 5.019,
+     "mass_kg": 4843.0,
+     "mass_kg_floored": 4843.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4604, "Neck": 0.2014, "Torso": 3.742, "Tail": 0.373, "Humeral": 0.001451, "Forearm": 0.0006755, "Hand": 0.0003671, "Thigh": 0.1135, "Shank": 0.08423, "MT": 0.03709, "Pes": 0.01535},
+     "body": 5.282,
+     "body_without_tail": 4.909,
+     "mass_kg": 4681.0,
+     "mass_kg_floored": 4681.0
+    }
+   },
+   "median_ratio": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.4506, "Neck": 1.466, "Torso": 5.08, "Tail": 1.169, "Humeral": 0.00522, "Forearm": 0.001902, "Hand": 0.001902, "Thigh": 0.5444, "Shank": 0.2586, "MT": 0.1159, "Pes": 0.04787},
+     "body": 10.12,
+     "body_without_tail": 8.948,
+     "mass_kg": 9063.0,
+     "mass_kg_floored": 9063.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4506, "Neck": 1.645, "Torso": 5.08, "Tail": 1.35, "Humeral": 0.00522, "Forearm": 0.001902, "Hand": 0.004955, "Thigh": 0.5444, "Shank": 0.2586, "MT": 0.1159, "Pes": 0.1774},
+     "body": 10.74,
+     "body_without_tail": 9.393,
+     "mass_kg": 9652.0,
+     "mass_kg_floored": 9652.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4505, "Neck": 1.462, "Torso": 5.08, "Tail": 1.169, "Humeral": 0.005219, "Forearm": 0.001902, "Hand": 0.001902, "Thigh": 0.5443, "Shank": 0.2586, "MT": 0.1159, "Pes": 0.04787},
+     "body": 10.11,
+     "body_without_tail": 8.944,
+     "mass_kg": 9059.0,
+     "mass_kg_floored": 9059.0
+    },
+    "implied_body_without_tail": {
+     "bird_from_crocodilian": {"n": 31, "signed_error": [30.62, -16.95, 95.7], "volume": [6.851, 4.573, 10.77]},
+     "lepidosaur_from_crocodilian": {"n": 10, "signed_error": [12.95, -6.715, 54.23], "volume": [7.923, 5.802, 9.593]}
+    }
+   },
+   "mean_ratio": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.5676, "Neck": 1.579, "Torso": 4.996, "Tail": 1.447, "Humeral": 0.005261, "Forearm": 0.001829, "Hand": 0.001769, "Thigh": 0.5901, "Shank": 0.2692, "MT": 0.1563, "Pes": 0.04631},
+     "body": 10.73,
+     "body_without_tail": 9.283,
+     "mass_kg": 9665.0,
+     "mass_kg_floored": 9665.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.5676, "Neck": 1.772, "Torso": 4.996, "Tail": 1.671, "Humeral": 0.005261, "Forearm": 0.001829, "Hand": 0.004608, "Thigh": 0.5901, "Shank": 0.2692, "MT": 0.1563, "Pes": 0.1716},
+     "body": 11.4,
+     "body_without_tail": 9.733,
+     "mass_kg": 10300.0,
+     "mass_kg_floored": 10300.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.5676, "Neck": 1.574, "Torso": 4.996, "Tail": 1.447, "Humeral": 0.005261, "Forearm": 0.001829, "Hand": 0.001769, "Thigh": 0.5901, "Shank": 0.2692, "MT": 0.1563, "Pes": 0.04631},
+     "body": 10.73,
+     "body_without_tail": 9.279,
+     "mass_kg": 9661.0,
+     "mass_kg_floored": 9661.0
+    },
+    "implied_body_without_tail": {
+     "bird_from_crocodilian": {"n": 31, "signed_error": [33.41, -14.91, 102.3], "volume": [6.959, 4.589, 10.91]},
+     "lepidosaur_from_crocodilian": {"n": 10, "signed_error": [14.9, -4.419, 59.53], "volume": [8.08, 5.819, 9.713]}
+    }
+   },
+   "log_fit": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.4333, "Neck": 2.644, "Torso": 7.021, "Tail": 1.038, "Humeral": 0.006063, "Forearm": 0.003106, "Hand": 0.001621, "Thigh": 0.7597, "Shank": 1.237, "MT": 0.3083, "Pes": 0.3892},
+     "body": 16.55,
+     "body_without_tail": 15.51,
+     "mass_kg": 14960.0,
+     "mass_kg_floored": 14960.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4333, "Neck": 3.16, "Torso": 7.021, "Tail": 1.147, "Humeral": 0.006063, "Forearm": 0.003106, "Hand": 0.004077, "Thigh": 0.7597, "Shank": 1.237, "MT": 0.3083, "Pes": 3.278},
+     "body": 22.96,
+     "body_without_tail": 21.81,
+     "mass_kg": 21270.0,
+     "mass_kg_floored": 21270.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4333, "Neck": 2.78, "Torso": 7.021, "Tail": 1.001, "Humeral": 0.006063, "Forearm": 0.003105, "Hand": 0.001591, "Thigh": 0.7597, "Shank": 1.237, "MT": 0.3083, "Pes": 0.5711},
+     "body": 17.01,
+     "body_without_tail": 16.01,
+     "mass_kg": 15400.0,
+     "mass_kg_floored": 15400.0
+    },
+    "implied_body_without_tail": {
+     "bird_from_crocodilian": {"n": 31, "signed_error": [25.41, -34.14, 108.8], "volume": [12.37, 7.427, 23.55]},
+     "lepidosaur_from_crocodilian": {"n": 10, "signed_error": [2.272, -27.8, 30.06], "volume": [15.16, 11.92, 21.48]}
+    }
+   }
+  },
+  "non_avian": {
+   "plain_hull": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.4604, "Neck": 0.202, "Torso": 3.742, "Tail": 0.3731, "Humeral": 0.001451, "Forearm": 0.0006756, "Hand": 0.0003671, "Thigh": 0.1135, "Shank": 0.08424, "MT": 0.0371, "Pes": 0.01535},
+     "body": 5.283,
+     "body_without_tail": 4.91,
+     "mass_kg": 4681.0,
+     "mass_kg_floored": 4681.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4604, "Neck": 0.2267, "Torso": 3.742, "Tail": 0.4308, "Humeral": 0.001451, "Forearm": 0.0006756, "Hand": 0.0009566, "Thigh": 0.1135, "Shank": 0.08424, "MT": 0.0371, "Pes": 0.05689},
+     "body": 5.45,
+     "body_without_tail": 5.019,
+     "mass_kg": 4843.0,
+     "mass_kg_floored": 4843.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4604, "Neck": 0.2014, "Torso": 3.742, "Tail": 0.373, "Humeral": 0.001451, "Forearm": 0.0006755, "Hand": 0.0003671, "Thigh": 0.1135, "Shank": 0.08423, "MT": 0.03709, "Pes": 0.01535},
+     "body": 5.282,
+     "body_without_tail": 4.909,
+     "mass_kg": 4681.0,
+     "mass_kg_floored": 4681.0
+    }
+   },
+   "median_ratio": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.5466, "Neck": 1.574, "Torso": 4.621, "Tail": 1.091, "Humeral": 0.004301, "Forearm": 0.001945, "Hand": 0.001157, "Thigh": 0.5687, "Shank": 0.1949, "MT": 0.1159, "Pes": 0.03317},
+     "body": 9.673,
+     "body_without_tail": 8.582,
+     "mass_kg": 8665.0,
+     "mass_kg_floored": 8665.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.5466, "Neck": 1.767, "Torso": 4.621, "Tail": 1.26, "Humeral": 0.004301, "Forearm": 0.001945, "Hand": 0.003015, "Thigh": 0.5687, "Shank": 0.1949, "MT": 0.1159, "Pes": 0.1229},
+     "body": 10.22,
+     "body_without_tail": 8.958,
+     "mass_kg": 9171.0,
+     "mass_kg_floored": 9171.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.5466, "Neck": 1.57, "Torso": 4.621, "Tail": 1.091, "Humeral": 0.0043, "Forearm": 0.001945, "Hand": 0.001157, "Thigh": 0.5687, "Shank": 0.1948, "MT": 0.1159, "Pes": 0.03317},
+     "body": 9.668,
+     "body_without_tail": 8.577,
+     "mass_kg": 8661.0,
+     "mass_kg_floored": 8661.0
+    },
+    "implied_body_without_tail": {
+     "bird_from_non_avian": {"n": 31, "signed_error": [19.21, -24.16, 86.43], "volume": [7.199, 4.603, 11.32]}
+    }
+   },
+   "mean_ratio": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.5829, "Neck": 1.746, "Torso": 4.562, "Tail": 1.257, "Humeral": 0.004138, "Forearm": 0.001936, "Hand": 0.001309, "Thigh": 0.5793, "Shank": 0.2237, "MT": 0.1296, "Pes": 0.03919},
+     "body": 10.11,
+     "body_without_tail": 8.85,
+     "mass_kg": 9073.0,
+     "mass_kg_floored": 9073.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.5829, "Neck": 1.96, "Torso": 4.562, "Tail": 1.451, "Humeral": 0.004138, "Forearm": 0.001936, "Hand": 0.00341, "Thigh": 0.5793, "Shank": 0.2237, "MT": 0.1296, "Pes": 0.1453},
+     "body": 10.73,
+     "body_without_tail": 9.28,
+     "mass_kg": 9655.0,
+     "mass_kg_floored": 9655.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.5829, "Neck": 1.741, "Torso": 4.562, "Tail": 1.257, "Humeral": 0.004138, "Forearm": 0.001936, "Hand": 0.001309, "Thigh": 0.5792, "Shank": 0.2237, "MT": 0.1296, "Pes": 0.03919},
+     "body": 10.1,
+     "body_without_tail": 8.844,
+     "mass_kg": 9068.0,
+     "mass_kg_floored": 9068.0
+    },
+    "implied_body_without_tail": {
+     "bird_from_non_avian": {"n": 31, "signed_error": [22.84, -22.13, 92.14], "volume": [7.204, 4.606, 11.36]}
+    }
+   },
+   "log_fit": {
+    "borrowed": [],
+    "each_piece": {
+     "regions": {"Head": 0.4706, "Neck": 1.182, "Torso": 6.235, "Tail": 0.9352, "Humeral": 0.006241, "Forearm": 0.002317, "Hand": 0.001905, "Thigh": 0.9088, "Shank": 0.4301, "MT": 0.2352, "Pes": 0.05974},
+     "body": 12.11,
+     "body_without_tail": 11.18,
+     "mass_kg": 10940.0,
+     "mass_kg_floored": 10940.0
+    },
+    "one_hull": {
+     "regions": {"Head": 0.4706, "Neck": 1.288, "Torso": 6.235, "Tail": 1.065, "Humeral": 0.006241, "Forearm": 0.002317, "Hand": 0.006136, "Thigh": 0.9088, "Shank": 0.4301, "MT": 0.2352, "Pes": 0.2612},
+     "body": 12.76,
+     "body_without_tail": 11.69,
+     "mass_kg": 11570.0,
+     "mass_kg_floored": 11570.0
+    },
+    "as_given": {
+     "regions": {"Head": 0.4706, "Neck": 1.15, "Torso": 6.235, "Tail": 0.9242, "Humeral": 0.00624, "Forearm": 0.002317, "Hand": 0.002128, "Thigh": 0.9088, "Shank": 0.43, "MT": 0.2351, "Pes": 0.06458},
+     "body": 12.08,
+     "body_without_tail": 11.15,
+     "mass_kg": 10910.0,
+     "mass_kg_floored": 10910.0
+    },
+    "implied_body_without_tail": {
+     "bird_from_non_avian": {"n": 31, "signed_error": [19.59, -30.03, 97.77], "volume": [9.346, 5.651, 15.97]}
+    }
+   }
+  }
+ },
+ "reach": {
+  "bird": {
+   "Head": {"largest_donor_hull": 0.0008675, "donor": "Pelecanus_occidentalis", "times_larger": 530.7},
+   "Neck": {"largest_donor_hull": 0.005094, "donor": "Struthio_camelus", "times_larger": 44.5},
+   "Torso": {"largest_donor_hull": 0.04963, "donor": "Struthio_camelus", "times_larger": 75.39},
+   "Humeral": {"largest_donor_hull": 0.0003997, "donor": "Struthio_camelus", "times_larger": 3.63},
+   "Forearm": {"largest_donor_hull": 0.0001943, "donor": "Pelecanus_occidentalis", "times_larger": 3.477},
+   "Hand": {"largest_donor_hull": 5.03e-05, "donor": "Struthio_camelus", "times_larger": 19.02},
+   "Thigh": {"largest_donor_hull": 0.001921, "donor": "Struthio_camelus", "times_larger": 59.11},
+   "Shank": {"largest_donor_hull": 0.003299, "donor": "Struthio_camelus", "times_larger": 25.53},
+   "MT": {"largest_donor_hull": 0.0013, "donor": "Struthio_camelus", "times_larger": 28.54},
+   "Pes": {"largest_donor_hull": 0.0003152, "donor": "Struthio_camelus", "times_larger": 180.5}
+  },
+  "crocodilian": {
+   "Head": {"largest_donor_hull": 0.004725, "donor": "Melanosuchus_niger", "times_larger": 97.44},
+   "Neck": {"largest_donor_hull": 0.0006628, "donor": "Melanosuchus_niger", "times_larger": 342.1},
+   "Torso": {"largest_donor_hull": 0.02909, "donor": "Melanosuchus_niger", "times_larger": 128.6},
+   "Tail": {"largest_donor_hull": 0.004813, "donor": "Melanosuchus_niger", "times_larger": 89.51},
+   "Humeral": {"largest_donor_hull": 0.0001215, "donor": "Melanosuchus_niger", "times_larger": 11.94},
+   "Forearm": {"largest_donor_hull": 7.1e-05, "donor": "Melanosuchus_niger", "times_larger": 9.515},
+   "Hand": {"largest_donor_hull": 2.34e-05, "donor": "Melanosuchus_niger", "times_larger": 40.88},
+   "Thigh": {"largest_donor_hull": 0.0001725, "donor": "Melanosuchus_niger", "times_larger": 658.2},
+   "Shank": {"largest_donor_hull": 0.0001337, "donor": "Melanosuchus_niger", "times_larger": 629.8},
+   "MT": {"largest_donor_hull": 7.33e-05, "donor": "Melanosuchus_niger", "times_larger": 506.1},
+   "Pes": {"largest_donor_hull": 1.56e-05, "donor": "Melanosuchus_niger", "times_larger": 3647.0}
+  },
+  "non_avian": {
+   "Head": {"largest_donor_hull": 0.004725, "donor": "Melanosuchus_niger", "times_larger": 97.44},
+   "Neck": {"largest_donor_hull": 0.0008063, "donor": "Varanus_komodoensis", "times_larger": 281.2},
+   "Torso": {"largest_donor_hull": 0.02909, "donor": "Melanosuchus_niger", "times_larger": 128.6},
+   "Tail": {"largest_donor_hull": 0.004813, "donor": "Melanosuchus_niger", "times_larger": 89.51},
+   "Humeral": {"largest_donor_hull": 0.0002794, "donor": "Varanus_komodoensis", "times_larger": 5.194},
+   "Forearm": {"largest_donor_hull": 0.0001958, "donor": "Varanus_komodoensis", "times_larger": 3.45},
+   "Hand": {"largest_donor_hull": 9.58e-05, "donor": "Varanus_komodoensis", "times_larger": 9.985},
+   "Thigh": {"largest_donor_hull": 0.000294, "donor": "Varanus_komodoensis", "times_larger": 386.2},
+   "Shank": {"largest_donor_hull": 0.0002707, "donor": "Varanus_komodoensis", "times_larger": 311.2},
+   "MT": {"largest_donor_hull": 0.0001284, "donor": "Varanus_komodoensis", "times_larger": 289.0},
+   "Pes": {"largest_donor_hull": 3.49e-05, "donor": "Varanus_komodoensis", "times_larger": 1630.0}
+  }
+ },
+ "model": {
+  "file": "tyrannosaurus.glb",
+  "drawn_at": "whole length",
+  "sha256": "21afbc9d740fe74a40e9e886b638371b2347d433e11814d1dbeede7462292d21",
+  "skin_volume_units3": 0.01337,
+  "length_units": 0.9986,
+  "anchors": {
+   "whole length": {"model_units": 0.9986, "skeleton_m": 11.52, "scale": 11.54, "length_m": 11.52, "volume_m3": 20.53},
+   "hip to shoulder": {"model_units": 0.2125, "skeleton_m": 2.286, "scale": 10.76, "length_m": 10.74, "volume_m3": 16.65},
+   "thigh": {"model_units": 0.1141, "skeleton_m": 1.395, "scale": 12.23, "length_m": 12.22, "volume_m3": 24.48},
+   "shank": {"model_units": 0.1046, "skeleton_m": 1.202, "scale": 11.49, "length_m": 11.47, "volume_m3": 20.27},
+   "thigh and shank": {"model_units": 0.2187, "skeleton_m": 2.597, "scale": 11.88, "length_m": 11.86, "volume_m3": 22.4},
+   "metatarsus": {"model_units": 0.09063, "skeleton_m": 0.7438, "scale": 8.207, "length_m": 8.196, "volume_m3": 7.392},
+   "head": {"model_units": 0.1988, "skeleton_m": 1.389, "scale": 6.985, "length_m": 6.976, "volume_m3": 4.558}
+  }
+ }
+}

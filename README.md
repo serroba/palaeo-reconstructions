@@ -10,6 +10,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | Pick up the whole-body study | [State, limits and how to resume](docs/handoffs/alligator-v7.md) |
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
 | See how well bones predict a body's volume | [Test on living birds and reptiles, each held out of the fit](docs/body-volume/README.md) |
+| See a Tyrannosaurus body estimated from published bone hulls | [Estimate, its range and the licensed adult beside it](docs/body-volume/tyrannosaurus/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
@@ -36,9 +37,9 @@ Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-
 
 **[Compare the original, V4, V5 and V6 in motion](species/tyrannosaurus-rex/reviews/face-motion/index.html)** · [Phone setup](species/tyrannosaurus-rex/reviews/face-motion/README.md) · [Original and V6 movie](species/tyrannosaurus-rex/reviews/face-motion/comparison.mp4)
 
-**[V6 · Lower jaw comparison and full-loop checks](species/tyrannosaurus-rex/reviews/face-v6/README.md)**
 **[V7 · The artist's shading kept on the head](species/tyrannosaurus-rex/reviews/face-v7/README.md)** · same lips as V6
 
+**[V6 · Lower jaw comparison and full-loop checks](species/tyrannosaurus-rex/reviews/face-v6/README.md)**
 
 **[V5 · Compare the original, v4 and reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md)**
 
@@ -83,6 +84,7 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just candidate` | Export the face study as a web candidate under `build/`, then `just candidate-check` to reopen and compare it |
 | `just rex-landmarks` | Measure the adult head's jaw hinge, landmarks and tooth rows |
 | `just body-volume` | Test body volumes predicted from bone hulls on held-out animals. Needs NumPy and the two files named in the [study](docs/body-volume/README.md#reproduce) |
+| `just body-fossil` | Estimate a fossil's body from published bone hulls and compare it with the licensed adult. Needs NumPy, SciPy, trimesh and the two files named in the [study](docs/body-volume/tyrannosaurus/README.md#reproduce) |
 
 For macOS without a Blender command on PATH, run `just BLENDER=/Applications/Blender.app/Contents/MacOS/Blender study`. Without just, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
 
