@@ -42,5 +42,5 @@ Only the right hip's three angles from foot-down to foot-off, as the mean of 20 
 - The haemal arches are about as thick as the mirror planes' fitting error. The facing rule, not the plane, decides which face a mirrored origin lands on.
 - The knee, shin and foot are absent. The sign test assumes a shin length.
 - V6 and V7 share three surfaces, so their offline viewer is still 20 MB.
-- Blender sometimes draws the bones black for a run of frames and reports no error. It happened in 3 of 9 video renders on a busy machine. Nothing checks for it. Compare a new render with the committed videos, or look at it.
+- Blender sometimes draws the bones black for a run of frames and reports no error. It happened in 3 of 9 video renders on a busy machine. The cause is not known. `film.py` now stops at the first such frame. Render again if it does. The stills that `scene.py` renders are not checked.
 - No physical phone or specialist has checked V7.

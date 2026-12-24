@@ -12,6 +12,9 @@ The "film" part of scene.json names the camera, the cut through the trunk, the
 captions, the number printed on every frame and the frame used for the stills.
 It needs ffmpeg. It writes frames/, front.mp4, side-by-side.mp4, comparison.png
 and wide.png.
+
+Each frame is checked as it is written. The script stops if the bones came out
+black, which Cycles has done without reporting an error.
 """
 
 import json
@@ -20,7 +23,8 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix
+import numpy as np
+from mathutils import Matrix, Vector
 
 plan = json.loads(Path(sys.argv[sys.argv.index("--") + 1]).read_text(encoding="utf-8"))
 film = plan["film"]
@@ -142,6 +146,62 @@ collections = {
     k: next(c for c in s.collection.children if c.name.lower().startswith(k))
     for k in shots
 }
+
+
+def bone_in_view(cam, hidden, step=16):
+    """Pixels, one every `step`, whose nearest drawn surface is the outside of a bone."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    wide, high = s.render.resolution_x, s.render.resolution_y
+    aim = cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+    reach = cam.data.clip_end - cam.data.clip_start
+    found = []
+    for py in range(step // 2, high, step):
+        for px in range(step // 2, wide, step):
+            x = ((px + 0.5) / wide - 0.5) * cam.data.ortho_scale
+            y = ((py + 0.5) / high - 0.5) * cam.data.ortho_scale * high / wide
+            start = cam.matrix_world @ Vector((x, y, -cam.data.clip_start))
+            # The other row is hidden from the render but not from the ray.
+            for _ in range(16):
+                hit, spot, normal, _, ob, _ = s.ray_cast(graph, start, aim, distance=reach)
+                if not hit or ob.name not in hidden:
+                    break
+                start = spot + aim * 1e-5
+            if hit and ob.name not in hidden and normal.dot(aim) < 0:
+                slots = ob.material_slots
+                if slots and slots[0].material == BONE:
+                    found.append((px, py))
+    return found
+
+
+def check_bones(path, cam, hidden, label):
+    """Stop if the bones came out black in the frame just written.
+
+    Cycles has drawn every bone black for a run of frames, with no error and
+    with the muscles correct (issue 22). A lit bone is never black here: the
+    darkest bone pixel of a good frame is brighter than DARK.
+    """
+    where = bone_in_view(cam, hidden)
+    assert len(where) >= 20, f"{label}: too little bone in view to check the render"
+    image = bpy.data.images.load(str(path))
+    wide, high = image.size
+    pixels = np.empty(wide * high * 4, np.float32)
+    image.pixels.foreach_get(pixels)
+    bpy.data.images.remove(image)
+    pixels = pixels.reshape(high, wide, 4)
+    dark = sum(pixels[py, px, :3].max() < DARK for px, py in where)
+    assert 2 * dark < len(where), (
+        f"{label}: {dark} of {len(where)} points on bone are black. "
+        "Blender does this now and then. Render again."
+    )
+
+
+BONE = bpy.data.materials["bone"]
+DARK = 0.03
+hidden = {
+    k: {o.name for other, c in collections.items() if other != k for o in c.all_objects}
+    | {o.name for other, (_, _, hud) in shots.items() if other != k for o in hud}
+    for k in shots
+}
 for i in range(1, 42):
     s.frame_set(i)
     for k, (cam, value, _extras) in shots.items():
@@ -155,6 +215,7 @@ for i in range(1, 42):
         s.camera = cam
         s.render.filepath = str((folder / f"{k}-{i:04d}.png").resolve())
         bpy.ops.render.render(write_still=True)
+        check_bones(s.render.filepath, cam, hidden[k], f"{k} frame {i}")
 
 
 def ffmpeg(*args):
