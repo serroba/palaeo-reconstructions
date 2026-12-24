@@ -14,15 +14,15 @@ If agents have independent clones, local branch names cannot prevent duplicate w
 
 1. Choose one agent to integrate results. Start from the agreed integration branch, normally `origin/main`. Record the exact base hash. Check `git status --short --branch` and `git worktree list`. Uncommitted changes and ignored generated studies do not follow a branch into another worktree.
 2. Assign one issue per worker. On the same Mac a shared local branch named `work/REX-08` records the assignment. If it already exists, check the handoff or coordinate with its owner. Never force-replace a branch or assume an old checkout is disposable.
-3. In the reconstruction checkout, a worker starting REX-08 can use the following commands. Substitute the assigned ID in both names. Skip creation if already given a dedicated worktree.
+3. From the root of the reconstruction checkout, a worker starting REX-08 can use the following commands. Substitute the assigned ID in both names. The worktree is created in `.worktrees/` inside the checkout, which Git ignores, so the project stays in one folder. Skip creation if already given a dedicated worktree.
 
 ```sh
 git worktree list
 git branch --list 'work/*'
 git fetch origin main
 git rev-parse origin/main
-git worktree add -b work/REX-08 ../palaeo-REX-08 origin/main
-cd ../palaeo-REX-08
+git worktree add -b work/REX-08 .worktrees/REX-08 origin/main
+cd .worktrees/REX-08
 git status --short --branch
 git rev-parse HEAD
 ```
