@@ -1,0 +1,921 @@
+{
+  "note": "Invented one-at-a-time changes to V5's right hip. Not measured.",
+  "compares": "frame 1, right femur forward, with frame 41, right femur back",
+  "rows": [
+    {
+      "label": "V5 values",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.0218859857763976,
+        2.890862472641184
+      ],
+      "brevis": {
+        "length_mm": [
+          46.85260728003188,
+          37.076490322833635
+        ],
+        "area_mm2": [
+          136.6985095036127,
+          186.42529961253445
+        ],
+        "shortening_mm": 9.776116957198248,
+        "area_increase_pct": 36.37698047293452,
+        "worst_volume_drift_pct": 3.839519358006527e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.4624844979621,
+          264.68593586691645
+        ],
+        "area_mm2": [
+          220.53571798283497,
+          276.43594442637965
+        ],
+        "shortening_mm": 13.77654863104567,
+        "area_increase_pct": 25.347470674975003,
+        "worst_volume_drift_pct": 4.8240014705047685e-05
+      }
+    },
+    {
+      "label": "Half the swing, \u00b111\u00b0",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 11.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.9492433521061217,
+        2.9691008553655123
+      ],
+      "brevis": {
+        "length_mm": [
+          44.912764837354054,
+          39.32852321968444
+        ],
+        "area_mm2": [
+          145.42232939330248,
+          174.15870584955584
+        ],
+        "shortening_mm": 5.584241617669612,
+        "area_increase_pct": 19.760635506349434,
+        "worst_volume_drift_pct": 3.8290452697431476e-05
+      },
+      "longus": {
+        "length_mm": [
+          276.1709958415074,
+          267.42928982156366
+        ],
+        "area_mm2": [
+          230.56574306315164,
+          262.3047555913285
+        ],
+        "shortening_mm": 8.741706019943763,
+        "area_increase_pct": 13.76571042450292,
+        "worst_volume_drift_pct": 6.061018553715769e-05
+      }
+    },
+    {
+      "label": "Half again as much swing, \u00b133\u00b0",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 33.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.5404230418008995,
+        2.8357610644761055
+      ],
+      "brevis": {
+        "length_mm": [
+          48.57284355037223,
+          34.85414276553462
+        ],
+        "area_mm2": [
+          129.51166921640697,
+          198.95514426367254
+        ],
+        "shortening_mm": 13.718700784837608,
+        "area_increase_pct": 53.61947341689288,
+        "worst_volume_drift_pct": 7.246981841291245e-05
+      },
+      "longus": {
+        "length_mm": [
+          280.46352144511036,
+          261.97886003856104
+        ],
+        "area_mm2": [
+          211.8188975939448,
+          289.8731199096565
+        ],
+        "shortening_mm": 18.48466140654932,
+        "area_increase_pct": 36.849508331093794,
+        "worst_volume_drift_pct": 4.90593460633626e-05
+      }
+    },
+    {
+      "label": "No drop toward the midline",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 0.0,
+        "adduction_range": 0.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.8547103283442812,
+        2.865686624487007
+      ],
+      "brevis": {
+        "length_mm": [
+          46.76117810171468,
+          36.71709352123973
+        ],
+        "area_mm2": [
+          136.0154724332245,
+          186.33837565565284
+        ],
+        "shortening_mm": 10.044084580474944,
+        "area_increase_pct": 36.9979255463998,
+        "worst_volume_drift_pct": 5.157036244707314e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.4564901496773,
+          264.80232206740277
+        ],
+        "area_mm2": [
+          220.64307875277473,
+          274.27119161387867
+        ],
+        "shortening_mm": 13.65416808227451,
+        "area_increase_pct": 24.305368273614846,
+        "worst_volume_drift_pct": 5.587483238311819e-05
+      }
+    },
+    {
+      "label": "Twice the drop, 4 to 16\u00b0",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 10.0,
+        "adduction_range": 6.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.1475017547413326,
+        2.9753638208184117
+      ],
+      "brevis": {
+        "length_mm": [
+          46.936818265372885,
+          37.48402653421961
+        ],
+        "area_mm2": [
+          137.06822027354,
+          185.96918876787365
+        ],
+        "shortening_mm": 9.452791731153276,
+        "area_increase_pct": 35.676372244962764,
+        "worst_volume_drift_pct": 3.107589525708221e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.4600250954277,
+          264.6319637874959
+        ],
+        "area_mm2": [
+          220.45908455051006,
+          275.98334133853643
+        ],
+        "shortening_mm": 13.828061307931762,
+        "area_increase_pct": 25.185742243842558,
+        "worst_volume_drift_pct": 4.361540352215698e-05
+      }
+    },
+    {
+      "label": "No fore and aft glide",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 0.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.308194804288806,
+        2.872890955480784
+      ],
+      "brevis": {
+        "length_mm": [
+          46.071953058751944,
+          37.81361858489739
+        ],
+        "area_mm2": [
+          139.86662341346147,
+          181.2225308393123
+        ],
+        "shortening_mm": 8.258334473854553,
+        "area_increase_pct": 29.568103108915487,
+        "worst_volume_drift_pct": 2.9495152320535567e-05
+      },
+      "longus": {
+        "length_mm": [
+          277.6699832082047,
+          265.45793307199784
+        ],
+        "area_mm2": [
+          223.6254336156371,
+          271.57626055875016
+        ],
+        "shortening_mm": 12.21205013620687,
+        "area_increase_pct": 21.442474663025134,
+        "worst_volume_drift_pct": 7.86027100740938e-05
+      }
+    },
+    {
+      "label": "Twice the glide, \u00b12 mm",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 2.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.5566133227377754,
+        2.956180540564667
+      ],
+      "brevis": {
+        "length_mm": [
+          47.6362215181626,
+          36.3453918992505
+        ],
+        "area_mm2": [
+          133.3314161159625,
+          191.93563388396987
+        ],
+        "shortening_mm": 11.290829618912099,
+        "area_increase_pct": 43.953795343355125,
+        "worst_volume_drift_pct": 4.583848109973587e-05
+      },
+      "longus": {
+        "length_mm": [
+          279.2566053467073,
+          263.9167268584772
+        ],
+        "area_mm2": [
+          217.52363817229977,
+          281.37602869297643
+        ],
+        "shortening_mm": 15.339878488230113,
+        "area_increase_pct": 29.35423067450693,
+        "worst_volume_drift_pct": 4.9332441498517454e-05
+      }
+    },
+    {
+      "label": "Swing about the pelvis's own axes",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": true
+      },
+      "femur_to_torso_clearance_mm": [
+        2.0387007862394046,
+        2.856828086104287
+      ],
+      "brevis": {
+        "length_mm": [
+          46.781641161906215,
+          37.040247731404044
+        ],
+        "area_mm2": [
+          136.9744260790246,
+          186.38746344179125
+        ],
+        "shortening_mm": 9.741393430502171,
+        "area_increase_pct": 36.07464457216183,
+        "worst_volume_drift_pct": 3.786672591044038e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.36238311485,
+          264.73188473928474
+        ],
+        "area_mm2": [
+          220.98224534443344,
+          276.2668362388608
+        ],
+        "shortening_mm": 13.630498375565253,
+        "area_increase_pct": 25.017661852543014,
+        "worst_volume_drift_pct": 4.856619216786484e-05
+      }
+    },
+    {
+      "label": "Femur twists 10\u00b0 forward with the swing",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 10.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.4638485058202821,
+        2.8077351551157532
+      ],
+      "brevis": {
+        "length_mm": [
+          46.98208696209442,
+          36.886947556639804
+        ],
+        "area_mm2": [
+          135.64561426189456,
+          187.57680520220364
+        ],
+        "shortening_mm": 10.095139405454617,
+        "area_increase_pct": 38.284460004762224,
+        "worst_volume_drift_pct": 4.427273683216271e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.56530529587985,
+          264.5043197282196
+        ],
+        "area_mm2": [
+          220.12954829008154,
+          277.3032852059559
+        ],
+        "shortening_mm": 14.060985567660225,
+        "area_increase_pct": 25.972768017736602,
+        "worst_volume_drift_pct": 5.297874176024564e-05
+      }
+    },
+    {
+      "label": "Femur twists 10\u00b0 back with the swing",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": -10.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.6037485015693396,
+        3.2589051620127614
+      ],
+      "brevis": {
+        "length_mm": [
+          46.69948955545287,
+          37.24125309201844
+        ],
+        "area_mm2": [
+          137.65047500924288,
+          185.37265348702525
+        ],
+        "shortening_mm": 9.458236463434432,
+        "area_increase_pct": 34.6690982901279,
+        "worst_volume_drift_pct": 3.267881167889897e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.3253081084182,
+          264.8296001124314
+        ],
+        "area_mm2": [
+          221.09478426291022,
+          275.7703132243549
+        ],
+        "shortening_mm": 13.495707995986777,
+        "area_increase_pct": 24.729452186637026,
+        "worst_volume_drift_pct": 4.513563097718887e-05
+      }
+    },
+    {
+      "label": "Hip centre 2 mm toward the head",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          -2.0,
+          0,
+          0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.6568383920644052,
+        3.245073427014944
+      ],
+      "brevis": {
+        "length_mm": [
+          47.2239818108481,
+          36.89377789554597
+        ],
+        "area_mm2": [
+          136.34983838592126,
+          185.64910099392637
+        ],
+        "shortening_mm": 10.330203915302128,
+        "area_increase_pct": 36.15645107584922,
+        "worst_volume_drift_pct": 3.573715579019421e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.8206610302156,
+          264.5319311194697
+        ],
+        "area_mm2": [
+          220.0849348400892,
+          275.7718841315283
+        ],
+        "shortening_mm": 14.288729910745928,
+        "area_increase_pct": 25.302481213400863,
+        "worst_volume_drift_pct": 4.656190523144588e-05
+      }
+    },
+    {
+      "label": "Hip centre 2 mm toward the tail",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          2.0,
+          0,
+          0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.3714720240015463,
+        2.576699508768538
+      ],
+      "brevis": {
+        "length_mm": [
+          46.48726692543816,
+          37.26900564248149
+        ],
+        "area_mm2": [
+          137.07505595708832,
+          187.20801605271402
+        ],
+        "shortening_mm": 9.218261282956675,
+        "area_increase_pct": 36.57336467644407,
+        "worst_volume_drift_pct": 4.3515373815417036e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.1079228722633,
+          264.8454422758259
+        ],
+        "area_mm2": [
+          220.98406749655499,
+          277.1107041924447
+        ],
+        "shortening_mm": 13.262480596437399,
+        "area_increase_pct": 25.39849923649573,
+        "worst_volume_drift_pct": 4.980985747193856e-05
+      }
+    },
+    {
+      "label": "Hip centre 2 mm toward the midline",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0,
+          2.0,
+          0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.5805348600421982,
+        2.9926738488049582
+      ],
+      "brevis": {
+        "length_mm": [
+          47.399793293717785,
+          36.5262097932222
+        ],
+        "area_mm2": [
+          134.12192257595433,
+          190.48258730295296
+        ],
+        "shortening_mm": 10.873583500495585,
+        "area_increase_pct": 42.02196303522352,
+        "worst_volume_drift_pct": 4.3223372392375836e-05
+      },
+      "longus": {
+        "length_mm": [
+          279.00645310428536,
+          264.0466236682176
+        ],
+        "area_mm2": [
+          218.27047353892323,
+          280.11703897593776
+        ],
+        "shortening_mm": 14.959829436067764,
+        "area_increase_pct": 28.334829001040163,
+        "worst_volume_drift_pct": 4.848104959709332e-05
+      }
+    },
+    {
+      "label": "Hip centre 2 mm away from the midline",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0,
+          -2.0,
+          0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.268883544324777,
+        2.8714512063080924
+      ],
+      "brevis": {
+        "length_mm": [
+          46.30822499398218,
+          37.63182544463818
+        ],
+        "area_mm2": [
+          139.0812854097682,
+          182.53724800704063
+        ],
+        "shortening_mm": 8.676399549343998,
+        "area_increase_pct": 31.245010764201876,
+        "worst_volume_drift_pct": 3.3928008624783956e-05
+      },
+      "longus": {
+        "length_mm": [
+          277.92030833335264,
+          265.32703015250587
+        ],
+        "area_mm2": [
+          222.83794849835698,
+          272.8231352046918
+        ],
+        "shortening_mm": 12.593278180846767,
+        "area_increase_pct": 22.431182409984984,
+        "worst_volume_drift_pct": 7.73915052931784e-05
+      }
+    },
+    {
+      "label": "Hip centre 2 mm lower",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0,
+          0,
+          -2.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.181522149262947,
+        2.996718959076129
+      ],
+      "brevis": {
+        "length_mm": [
+          46.89528997229867,
+          37.106040156421464
+        ],
+        "area_mm2": [
+          136.63661305224434,
+          186.985044224647
+        ],
+        "shortening_mm": 9.789249815877206,
+        "area_increase_pct": 36.8484186249197,
+        "worst_volume_drift_pct": 3.7802506724915474e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.50397716756004,
+          264.69795462633743
+        ],
+        "area_mm2": [
+          220.4555762183428,
+          276.9298752386466
+        ],
+        "shortening_mm": 13.806022541222603,
+        "area_increase_pct": 25.61708802700946,
+        "worst_volume_drift_pct": 4.8183566658810406e-05
+      }
+    },
+    {
+      "label": "Hip centre 2 mm higher",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 5.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0,
+          0,
+          2.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.869627648953544,
+        2.8136840394917515
+      ],
+      "brevis": {
+        "length_mm": [
+          46.80997110575834,
+          37.04835027393501
+        ],
+        "area_mm2": [
+          136.76294018161266,
+          185.86889621862085
+        ],
+        "shortening_mm": 9.761620831823336,
+        "area_increase_pct": 35.905893783651145,
+        "worst_volume_drift_pct": 3.894497122569618e-05
+      },
+      "longus": {
+        "length_mm": [
+          278.42101496295936,
+          264.6746988499792
+        ],
+        "area_mm2": [
+          220.61585727635875,
+          275.94277715765554
+        ],
+        "shortening_mm": 13.74631611298014,
+        "area_increase_pct": 25.078396704725737,
+        "worst_volume_drift_pct": 4.828046596960789e-05
+      }
+    },
+    {
+      "label": "Femur 20\u00b0 lower throughout",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 25.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.423639514295264,
+        3.1131380860187465
+      ],
+      "brevis": {
+        "length_mm": [
+          47.384716643074846,
+          38.165266430271984
+        ],
+        "area_mm2": [
+          137.97138658456242,
+          184.30849910811222
+        ],
+        "shortening_mm": 9.219450212802862,
+        "area_increase_pct": 33.58458131835174,
+        "worst_volume_drift_pct": 3.9968028886505635e-13
+      },
+      "longus": {
+        "length_mm": [
+          278.06075621000105,
+          264.65604806137685
+        ],
+        "area_mm2": [
+          220.89255667271792,
+          274.23686870798923
+        ],
+        "shortening_mm": 13.404708148624195,
+        "area_increase_pct": 24.149438459489648,
+        "worst_volume_drift_pct": 5.634171110768804e-05
+      }
+    },
+    {
+      "label": "Femur 40\u00b0 lower throughout",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 45.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.3298762152237082,
+        3.2605852048278186
+      ],
+      "brevis": {
+        "length_mm": [
+          47.23686537636774,
+          39.39709439741081
+        ],
+        "area_mm2": [
+          140.40809090118086,
+          179.58637762041073
+        ],
+        "shortening_mm": 7.839770978956928,
+        "area_increase_pct": 27.90315463145463,
+        "worst_volume_drift_pct": 2.4702174106217e-05
+      },
+      "longus": {
+        "length_mm": [
+          276.8467234638673,
+          264.9419289292462
+        ],
+        "area_mm2": [
+          223.7053789243256,
+          268.9559385843945
+        ],
+        "shortening_mm": 11.90479453462109,
+        "area_increase_pct": 20.22774770890785,
+        "worst_volume_drift_pct": 3.1847345760560586e-05
+      }
+    },
+    {
+      "label": "Femur 60\u00b0 lower throughout",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 65.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        2.0219600664494646,
+        2.9909232251966316
+      ],
+      "brevis": {
+        "length_mm": [
+          46.40943816462919,
+          40.606333442518824
+        ],
+        "area_mm2": [
+          144.5410031399785,
+          173.51233366477177
+        ],
+        "shortening_mm": 5.803104722110362,
+        "area_increase_pct": 20.043676116414133,
+        "worst_volume_drift_pct": 2.1596523669398238e-05
+      },
+      "longus": {
+        "length_mm": [
+          274.9081908583487,
+          265.45772905234844
+        ],
+        "area_mm2": [
+          228.61950977585218,
+          261.4291479809599
+        ],
+        "shortening_mm": 9.450461806000249,
+        "area_increase_pct": 14.351197864642273,
+        "worst_volume_drift_pct": 6.276212676237236e-05
+      }
+    },
+    {
+      "label": "Femur 69\u00b0 lower, at walking height",
+      "kind": "synthetic",
+      "parameters": {
+        "sweep": 22.0,
+        "adduction": 74.0,
+        "adduction_range": 3.0,
+        "glide": 1.0,
+        "twist": 0.0,
+        "centre": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pelvic_axes": false
+      },
+      "femur_to_torso_clearance_mm": [
+        1.7789333610588476,
+        2.771753138631596
+      ],
+      "failed": "ValueError in V5's deformation"
+    }
+  ]
+}

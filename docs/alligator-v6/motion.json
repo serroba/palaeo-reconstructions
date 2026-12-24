@@ -1,0 +1,7784 @@
+{
+ "v5": [
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.188827004674266e-05,
+    "R Caudofemoralis brevis": 3.912167265696098e-05,
+    "L Caudofemoralis longus": -7.396192845954275e-05,
+    "R Caudofemoralis longus": -4.828263243661368e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 2,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.7134971003484054e-05,
+    "R Caudofemoralis brevis": 3.8547211600459264e-05,
+    "L Caudofemoralis longus": -7.465565317055223e-05,
+    "R Caudofemoralis longus": -4.800499229240529e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.9225503395124974e-05,
+    "R Caudofemoralis brevis": 3.514987712005535e-05,
+    "L Caudofemoralis longus": -7.280150360333693e-05,
+    "R Caudofemoralis longus": -4.867812628539525e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 19,
+    "05": 5,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.4324327685398828e-05,
+    "R Caudofemoralis brevis": 3.426642480874875e-05,
+    "L Caudofemoralis longus": -6.96958984414131e-05,
+    "R Caudofemoralis longus": -4.847493110249346e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -7.032087557812261e-05,
+    "R Caudofemoralis brevis": 3.445450809103079e-05,
+    "L Caudofemoralis longus": -6.74544850420844e-05,
+    "R Caudofemoralis longus": -4.74806557515528e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 12,
+    "04": 16,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -5.434227309253359e-05,
+    "R Caudofemoralis brevis": 3.272773214657576e-05,
+    "L Caudofemoralis longus": -6.312396451102487e-05,
+    "R Caudofemoralis longus": -4.656310272910247e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 17,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -3.5067867398819175e-05,
+    "R Caudofemoralis brevis": 3.0893707347878774e-05,
+    "L Caudofemoralis longus": -5.980904465019421e-05,
+    "R Caudofemoralis longus": -4.657605807700804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 18,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.0400233508309782e-05,
+    "R Caudofemoralis brevis": 2.6913275119611058e-05,
+    "L Caudofemoralis longus": -5.750202565213414e-05,
+    "R Caudofemoralis longus": -4.674424912698427e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 11,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.0913744352691879e-07,
+    "R Caudofemoralis brevis": 2.4762168449043997e-05,
+    "L Caudofemoralis longus": -5.231114692527683e-05,
+    "R Caudofemoralis longus": -4.5612912435988306e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.327887949071794e-06,
+    "R Caudofemoralis brevis": -6.265937412264222e-05,
+    "L Caudofemoralis longus": -4.5207380383605056e-05,
+    "R Caudofemoralis longus": -4.482775466385647e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 4,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.2905014945552296e-06,
+    "R Caudofemoralis brevis": -5.101082425351677e-05,
+    "L Caudofemoralis longus": -4.2035314107291555e-05,
+    "R Caudofemoralis longus": -4.245315462503285e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.326747041349392e-07,
+    "R Caudofemoralis brevis": -3.220980697715703e-05,
+    "L Caudofemoralis longus": -3.452413670501642e-05,
+    "R Caudofemoralis longus": -3.9384346450788144e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.7158522602755966e-06,
+    "R Caudofemoralis brevis": -2.6640048655934834e-05,
+    "L Caudofemoralis longus": -2.830691208099978e-05,
+    "R Caudofemoralis longus": -3.45965924464231e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 10,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.9320693933622124e-07,
+    "R Caudofemoralis brevis": 6.0767680865048135e-05,
+    "L Caudofemoralis longus": -2.08229528508852e-05,
+    "R Caudofemoralis longus": -2.666167661091734e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.3078695338417674e-07,
+    "R Caudofemoralis brevis": -4.5059197983920996e-05,
+    "L Caudofemoralis longus": 7.303373390499246e-05,
+    "R Caudofemoralis longus": 6.682845514749403e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 2,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -4.584410073782408e-07,
+    "R Caudofemoralis brevis": 8.65620175538595e-07,
+    "L Caudofemoralis longus": 3.9637215643040236e-05,
+    "R Caudofemoralis longus": -7.911093002910263e-06
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.2029676144109658e-06,
+    "R Caudofemoralis brevis": 1.276112171488819e-06,
+    "L Caudofemoralis longus": -2.6606201142254093e-05,
+    "R Caudofemoralis longus": -7.028614654736032e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 8,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.7947079156144241e-06,
+    "R Caudofemoralis brevis": 1.272266691998425e-06,
+    "L Caudofemoralis longus": 4.907049890867654e-05,
+    "R Caudofemoralis longus": 4.1232272995905817e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 2,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.6191165236610914e-06,
+    "R Caudofemoralis brevis": 1.6557695214913792e-07,
+    "L Caudofemoralis longus": 6.76929033271989e-05,
+    "R Caudofemoralis longus": 3.464251503437765e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.203145023839454e-07,
+    "R Caudofemoralis brevis": 1.6618453058114824e-06,
+    "L Caudofemoralis longus": 4.817177223781499e-05,
+    "R Caudofemoralis longus": 3.649298940811008e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 6,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.3221557343688914e-06,
+    "R Caudofemoralis brevis": -2.6206583902954605e-06,
+    "L Caudofemoralis longus": 3.189100790113031e-05,
+    "R Caudofemoralis longus": -8.930458594846868e-08
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.1024353631135e-07,
+    "R Caudofemoralis brevis": -2.8793773032553815e-06,
+    "L Caudofemoralis longus": -1.804393141568994e-05,
+    "R Caudofemoralis longus": -2.5790032798234108e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 15,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 7.825835979247131e-07,
+    "R Caudofemoralis brevis": -2.375414753785776e-06,
+    "L Caudofemoralis longus": -3.0445015963831423e-05,
+    "R Caudofemoralis longus": -4.3320721898609804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 8.929771810883835e-07,
+    "R Caudofemoralis brevis": -2.4809259091540525e-07,
+    "L Caudofemoralis longus": -3.3592593551290406e-05,
+    "R Caudofemoralis longus": -5.184926806789392e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.4711662433295487e-07,
+    "R Caudofemoralis brevis": 2.7726980489362063e-06,
+    "L Caudofemoralis longus": -3.2740315469848014e-05,
+    "R Caudofemoralis longus": -5.664953460771116e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 6.573532829179385e-08,
+    "R Caudofemoralis brevis": 1.0677918549362175e-06,
+    "L Caudofemoralis longus": -5.969496126301266e-05,
+    "R Caudofemoralis longus": 2.1147801843035552e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 11,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.6424585802532476e-06,
+    "R Caudofemoralis brevis": 1.0492962054797772e-07,
+    "L Caudofemoralis longus": -7.399195879331799e-05,
+    "R Caudofemoralis longus": 3.479788017735075e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 6,
+    "04": 0,
+    "05": 0,
+    "06": 4,
+    "07": 2,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.1501436853199607e-06,
+    "R Caudofemoralis brevis": -3.632652512131074e-07,
+    "L Caudofemoralis longus": -7.313366542360811e-05,
+    "R Caudofemoralis longus": 5.034087353639194e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 11,
+    "02": 0,
+    "03": 0,
+    "04": 17,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 11,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.4973848705988075e-06,
+    "R Caudofemoralis brevis": 2.0503710285169063e-06,
+    "L Caudofemoralis longus": 2.289468843397202e-05,
+    "R Caudofemoralis longus": 7.0626942716423e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 3,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -7.914534028152787e-07,
+    "R Caudofemoralis brevis": 6.57268728332383e-07,
+    "L Caudofemoralis longus": 2.6387664320282056e-05,
+    "R Caudofemoralis longus": -1.7158274479012192e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.9236556902946234e-06,
+    "R Caudofemoralis brevis": -1.1196138127722577e-06,
+    "L Caudofemoralis longus": 2.819235991324831e-05,
+    "R Caudofemoralis longus": -2.0188629956674475e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 9.645162002414054e-07,
+    "R Caudofemoralis brevis": 1.6145380143939292e-06,
+    "L Caudofemoralis longus": 3.405010899903971e-05,
+    "R Caudofemoralis longus": -4.6410392817719526e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 11,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -4.2533272459621685e-07,
+    "R Caudofemoralis brevis": 6.967004750890737e-08,
+    "L Caudofemoralis longus": 3.454912596012605e-05,
+    "R Caudofemoralis longus": -6.366283834546849e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.175560870869674e-06,
+    "R Caudofemoralis brevis": 7.924613854015661e-07,
+    "L Caudofemoralis longus": 4.084039737506373e-05,
+    "R Caudofemoralis longus": -7.430143038611448e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 4.435972256189302e-07,
+    "R Caudofemoralis brevis": -5.428899219062089e-07,
+    "L Caudofemoralis longus": 4.220205831462209e-05,
+    "R Caudofemoralis longus": 1.643204654566688e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -8.535321560643183e-07,
+    "R Caudofemoralis brevis": 1.7803702956342704e-07,
+    "L Caudofemoralis longus": 4.402103346290431e-05,
+    "R Caudofemoralis longus": 1.70428533952105e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 7.467592322285554e-07,
+    "R Caudofemoralis brevis": 1.4602099529525958e-06,
+    "L Caudofemoralis longus": 4.905474351168948e-05,
+    "R Caudofemoralis longus": 1.849412454291155e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 20,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 7,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -8.920529204203831e-07,
+    "R Caudofemoralis brevis": -2.119133613032176e-06,
+    "L Caudofemoralis longus": 5.0110970528649545e-05,
+    "R Caudofemoralis longus": 1.812061809491894e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 7,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -4.799982522563084e-07,
+    "R Caudofemoralis brevis": -3.3685497724533775e-07,
+    "L Caudofemoralis longus": 4.991224558104079e-05,
+    "R Caudofemoralis longus": 1.842990329237182e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.596343053530632e-07,
+    "R Caudofemoralis brevis": -1.226523049790984e-06,
+    "L Caudofemoralis longus": 4.892661844557722e-05,
+    "R Caudofemoralis longus": 1.8534137136150264e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 11,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.658450215520247e-06,
+    "R Caudofemoralis brevis": 2.2468613636306145e-07,
+    "L Caudofemoralis longus": 4.8626870308154935e-05,
+    "R Caudofemoralis longus": 1.891339433957029e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.596343053530632e-07,
+    "R Caudofemoralis brevis": -1.226523049790984e-06,
+    "L Caudofemoralis longus": 4.892661844557722e-05,
+    "R Caudofemoralis longus": 1.8534137136150264e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -4.799982522563084e-07,
+    "R Caudofemoralis brevis": -3.3685497724533775e-07,
+    "L Caudofemoralis longus": 4.991224558104079e-05,
+    "R Caudofemoralis longus": 1.842990329237182e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 7,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -8.920529204203831e-07,
+    "R Caudofemoralis brevis": -2.119133613032176e-06,
+    "L Caudofemoralis longus": 5.0110970528649545e-05,
+    "R Caudofemoralis longus": 1.812061809491894e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 7.467592322285554e-07,
+    "R Caudofemoralis brevis": 1.4602099529525958e-06,
+    "L Caudofemoralis longus": 4.905474351168948e-05,
+    "R Caudofemoralis longus": 1.849412454291155e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -8.535321560643183e-07,
+    "R Caudofemoralis brevis": 1.7803702956342704e-07,
+    "L Caudofemoralis longus": 4.402103346290431e-05,
+    "R Caudofemoralis longus": 1.70428533952105e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 4.435972256189302e-07,
+    "R Caudofemoralis brevis": -5.428899219062089e-07,
+    "L Caudofemoralis longus": 4.220205831462209e-05,
+    "R Caudofemoralis longus": 1.643204654566688e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.175560870869674e-06,
+    "R Caudofemoralis brevis": 7.924613854015661e-07,
+    "L Caudofemoralis longus": 4.084039737506373e-05,
+    "R Caudofemoralis longus": -7.430143038611448e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 11,
+    "03": 2,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -4.2533272459621685e-07,
+    "R Caudofemoralis brevis": 6.967004750890737e-08,
+    "L Caudofemoralis longus": 3.454912596012605e-05,
+    "R Caudofemoralis longus": -6.366283834546849e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 9.645162002414054e-07,
+    "R Caudofemoralis brevis": 1.6145380143939292e-06,
+    "L Caudofemoralis longus": 3.405010899903971e-05,
+    "R Caudofemoralis longus": -4.6410392817719526e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.9236556902946234e-06,
+    "R Caudofemoralis brevis": -1.1196138127722577e-06,
+    "L Caudofemoralis longus": 2.819235991324831e-05,
+    "R Caudofemoralis longus": -2.0188629956674475e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 3,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -7.914534028152787e-07,
+    "R Caudofemoralis brevis": 6.57268728332383e-07,
+    "L Caudofemoralis longus": 2.6387664320282056e-05,
+    "R Caudofemoralis longus": -1.7158274479012192e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 11,
+    "02": 0,
+    "03": 12,
+    "04": 17,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 11,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.4973848705988075e-06,
+    "R Caudofemoralis brevis": 2.0503710285169063e-06,
+    "L Caudofemoralis longus": 2.289468843397202e-05,
+    "R Caudofemoralis longus": 7.0626942716423e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 6,
+    "04": 0,
+    "05": 0,
+    "06": 4,
+    "07": 2,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.1501436853199607e-06,
+    "R Caudofemoralis brevis": -3.632652512131074e-07,
+    "L Caudofemoralis longus": -7.313366542360811e-05,
+    "R Caudofemoralis longus": 5.034087353639194e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 11,
+    "06": 1,
+    "07": 0,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 2,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.6424585802532476e-06,
+    "R Caudofemoralis brevis": 1.0492962054797772e-07,
+    "L Caudofemoralis longus": -7.399195879331799e-05,
+    "R Caudofemoralis longus": 3.479788017735075e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 1,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 6.573532829179385e-08,
+    "R Caudofemoralis brevis": 1.0677918549362175e-06,
+    "L Caudofemoralis longus": -5.969496126301266e-05,
+    "R Caudofemoralis longus": 2.1147801843035552e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.4711662433295487e-07,
+    "R Caudofemoralis brevis": 2.7726980489362063e-06,
+    "L Caudofemoralis longus": -3.2740315469848014e-05,
+    "R Caudofemoralis longus": -5.664953460771116e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 11,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 3,
+    "07": 2,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 8.929771810883835e-07,
+    "R Caudofemoralis brevis": -2.4809259091540525e-07,
+    "L Caudofemoralis longus": -3.3592593551290406e-05,
+    "R Caudofemoralis longus": -5.184926806789392e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 15,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 7.825835979247131e-07,
+    "R Caudofemoralis brevis": -2.375414753785776e-06,
+    "L Caudofemoralis longus": -3.0445015963831423e-05,
+    "R Caudofemoralis longus": -4.3320721898609804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 3,
+    "03": 1,
+    "04": 0,
+    "05": 12,
+    "06": 1,
+    "07": 0,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.1024353631135e-07,
+    "R Caudofemoralis brevis": -2.8793773032553815e-06,
+    "L Caudofemoralis longus": -1.804393141568994e-05,
+    "R Caudofemoralis longus": -2.5790032798234108e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 6,
+    "02": 1,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.3221557343688914e-06,
+    "R Caudofemoralis brevis": -2.6206583902954605e-06,
+    "L Caudofemoralis longus": 3.189100790113031e-05,
+    "R Caudofemoralis longus": -8.930458594846868e-08
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.203145023839454e-07,
+    "R Caudofemoralis brevis": 1.6618453058114824e-06,
+    "L Caudofemoralis longus": 4.817177223781499e-05,
+    "R Caudofemoralis longus": 3.649298940811008e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 2,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.6191165236610914e-06,
+    "R Caudofemoralis brevis": 1.6557695214913792e-07,
+    "L Caudofemoralis longus": 6.76929033271989e-05,
+    "R Caudofemoralis longus": 3.464251503437765e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 3,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 8,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.7947079156144241e-06,
+    "R Caudofemoralis brevis": 1.272266691998425e-06,
+    "L Caudofemoralis longus": 4.907049890867654e-05,
+    "R Caudofemoralis longus": 4.1232272995905817e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.2029676144109658e-06,
+    "R Caudofemoralis brevis": 1.276112171488819e-06,
+    "L Caudofemoralis longus": -2.6606201142254093e-05,
+    "R Caudofemoralis longus": -7.028614654736032e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 2,
+    "06": 0,
+    "07": 0,
+    "08": 1,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -4.584410073782408e-07,
+    "R Caudofemoralis brevis": 8.65620175538595e-07,
+    "L Caudofemoralis longus": 3.9637215643040236e-05,
+    "R Caudofemoralis longus": -7.911093002910263e-06
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 2,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 1,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.3078695338417674e-07,
+    "R Caudofemoralis brevis": -4.5059197983920996e-05,
+    "L Caudofemoralis longus": 7.303373390499246e-05,
+    "R Caudofemoralis longus": 6.682845514749403e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 10,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.9320693933622124e-07,
+    "R Caudofemoralis brevis": 6.0767680865048135e-05,
+    "L Caudofemoralis longus": -2.08229528508852e-05,
+    "R Caudofemoralis longus": -2.666167661091734e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 10,
+    "03": 12,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 2,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 4,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.7158522602755966e-06,
+    "R Caudofemoralis brevis": -2.6640048655934834e-05,
+    "L Caudofemoralis longus": -2.830691208099978e-05,
+    "R Caudofemoralis longus": -3.45965924464231e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.326747041349392e-07,
+    "R Caudofemoralis brevis": -3.220980697715703e-05,
+    "L Caudofemoralis longus": -3.452413670501642e-05,
+    "R Caudofemoralis longus": -3.9384346450788144e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 3,
+    "04": 0,
+    "05": 4,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.2905014945552296e-06,
+    "R Caudofemoralis brevis": -5.101082425351677e-05,
+    "L Caudofemoralis longus": -4.2035314107291555e-05,
+    "R Caudofemoralis longus": -4.245315462503285e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.327887949071794e-06,
+    "R Caudofemoralis brevis": -6.265937412264222e-05,
+    "L Caudofemoralis longus": -4.5207380383605056e-05,
+    "R Caudofemoralis longus": -4.482775466385647e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.0913744352691879e-07,
+    "R Caudofemoralis brevis": 2.4762168449043997e-05,
+    "L Caudofemoralis longus": -5.231114692527683e-05,
+    "R Caudofemoralis longus": -4.5612912435988306e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 18,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.0400233508309782e-05,
+    "R Caudofemoralis brevis": 2.6913275119611058e-05,
+    "L Caudofemoralis longus": -5.750202565213414e-05,
+    "R Caudofemoralis longus": -4.674424912698427e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 18,
+    "05": 12,
+    "06": 0,
+    "07": 1,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -3.5067867398819175e-05,
+    "R Caudofemoralis brevis": 3.0893707347878774e-05,
+    "L Caudofemoralis longus": -5.980904465019421e-05,
+    "R Caudofemoralis longus": -4.657605807700804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -5.434227309253359e-05,
+    "R Caudofemoralis brevis": 3.272773214657576e-05,
+    "L Caudofemoralis longus": -6.312396451102487e-05,
+    "R Caudofemoralis longus": -4.656310272910247e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -7.032087557812261e-05,
+    "R Caudofemoralis brevis": 3.445450809103079e-05,
+    "L Caudofemoralis longus": -6.74544850420844e-05,
+    "R Caudofemoralis longus": -4.74806557515528e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 5,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.4324327685398828e-05,
+    "R Caudofemoralis brevis": 3.426642480874875e-05,
+    "L Caudofemoralis longus": -6.96958984414131e-05,
+    "R Caudofemoralis longus": -4.847493110249346e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 1,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.9225503395124974e-05,
+    "R Caudofemoralis brevis": 3.514987712005535e-05,
+    "L Caudofemoralis longus": -7.280150360333693e-05,
+    "R Caudofemoralis longus": -4.867812628539525e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 5,
+    "04": 15,
+    "05": 0,
+    "06": 0,
+    "07": 3,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.7134971003484054e-05,
+    "R Caudofemoralis brevis": 3.8547211600459264e-05,
+    "L Caudofemoralis longus": -7.465565317055223e-05,
+    "R Caudofemoralis longus": -4.800499229240529e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.188827004674266e-05,
+    "R Caudofemoralis brevis": 3.912167265696098e-05,
+    "L Caudofemoralis longus": -7.396192845954275e-05,
+    "R Caudofemoralis longus": -4.828263243661368e-05
+   }
+  }
+ ],
+ "v6": [
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 9,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.7584896777899104e-05,
+    "R Caudofemoralis brevis": 3.912167265696098e-05,
+    "L Caudofemoralis longus": -1.3779414753667396e-05,
+    "R Caudofemoralis longus": -4.828263243661368e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 2,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.5847919316035473e-05,
+    "R Caudofemoralis brevis": 3.8547211600459264e-05,
+    "L Caudofemoralis longus": -1.4174859441773435e-05,
+    "R Caudofemoralis longus": -4.800499229240529e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 7.806439825674971e-05,
+    "R Caudofemoralis brevis": 3.514987712005535e-05,
+    "L Caudofemoralis longus": -1.4151373961546199e-05,
+    "R Caudofemoralis longus": -4.867812628539525e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 19,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.377970944131505e-05,
+    "R Caudofemoralis brevis": 3.426642480874875e-05,
+    "L Caudofemoralis longus": -1.5154966603869724e-05,
+    "R Caudofemoralis longus": -4.847493110249346e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -7.446239956854228e-05,
+    "R Caudofemoralis brevis": 3.445450809103079e-05,
+    "L Caudofemoralis longus": -1.463687676617198e-05,
+    "R Caudofemoralis longus": -4.74806557515528e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 12,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.764793418298723e-08,
+    "R Caudofemoralis brevis": 3.272773214657576e-05,
+    "L Caudofemoralis longus": -1.6473131503325078e-05,
+    "R Caudofemoralis longus": -4.656310272910247e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 17,
+    "05": 10,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.1028061797091482e-07,
+    "R Caudofemoralis brevis": 3.0893707347878774e-05,
+    "L Caudofemoralis longus": -2.05986395607205e-05,
+    "R Caudofemoralis longus": -4.657605807700804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 18,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 12,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -3.6842092709932217e-07,
+    "R Caudofemoralis brevis": 2.6913275119611058e-05,
+    "L Caudofemoralis longus": -2.7378910116837574e-05,
+    "R Caudofemoralis longus": -4.674424912698427e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 11,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.0656892257543404e-06,
+    "R Caudofemoralis brevis": 2.4762168449043997e-05,
+    "L Caudofemoralis longus": -2.862578509787994e-05,
+    "R Caudofemoralis longus": -4.5612912435988306e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.518910437655848e-07,
+    "R Caudofemoralis brevis": -6.265937412264222e-05,
+    "L Caudofemoralis longus": -3.1859811222556544e-05,
+    "R Caudofemoralis longus": -4.482775466385647e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 7,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.3993705910996255e-06,
+    "R Caudofemoralis brevis": -5.101082425351677e-05,
+    "L Caudofemoralis longus": -3.8301288840525416e-05,
+    "R Caudofemoralis longus": -4.245315462503285e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.090364309952463e-06,
+    "R Caudofemoralis brevis": -3.220980697715703e-05,
+    "L Caudofemoralis longus": -4.2620517204383646e-05,
+    "R Caudofemoralis longus": -3.9384346450788144e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 4.0127252631805277e-07,
+    "R Caudofemoralis brevis": -2.6640048655934834e-05,
+    "L Caudofemoralis longus": -6.064893326440668e-05,
+    "R Caudofemoralis longus": -3.45965924464231e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 6.506262639760507e-07,
+    "R Caudofemoralis brevis": 6.0767680865048135e-05,
+    "L Caudofemoralis longus": -7.736648282019587e-05,
+    "R Caudofemoralis longus": -2.666167661091734e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 12,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.1154439694702774e-06,
+    "R Caudofemoralis brevis": -4.5059197983920996e-05,
+    "L Caudofemoralis longus": 9.757892893702547e-06,
+    "R Caudofemoralis longus": 6.682845514749403e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.478280247686371e-07,
+    "R Caudofemoralis brevis": 8.65620175538595e-07,
+    "L Caudofemoralis longus": 1.2196458021307421e-05,
+    "R Caudofemoralis longus": -7.911093002910263e-06
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.094553001683266e-07,
+    "R Caudofemoralis brevis": 1.276112171488819e-06,
+    "L Caudofemoralis longus": 2.095715159189382e-05,
+    "R Caudofemoralis longus": -7.028614654736032e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 8,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.6985712725237079e-06,
+    "R Caudofemoralis brevis": 1.272266691998425e-06,
+    "L Caudofemoralis longus": 2.552985278736486e-05,
+    "R Caudofemoralis longus": 4.1232272995905817e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 6,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 2,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.915383123802684e-06,
+    "R Caudofemoralis brevis": 1.6557695214913792e-07,
+    "L Caudofemoralis longus": 2.3813992022780894e-05,
+    "R Caudofemoralis longus": 3.464251503437765e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 9,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.334534369794142e-07,
+    "R Caudofemoralis brevis": 1.6618453058114824e-06,
+    "L Caudofemoralis longus": 2.3935473292269194e-05,
+    "R Caudofemoralis longus": 3.649298940811008e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 6,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -5.140361525324266e-06,
+    "R Caudofemoralis brevis": -2.6206583902954605e-06,
+    "L Caudofemoralis longus": 2.3036800400610957e-05,
+    "R Caudofemoralis longus": -8.930458594846868e-08
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.2763867740517298e-06,
+    "R Caudofemoralis brevis": -2.8793773032553815e-06,
+    "L Caudofemoralis longus": 2.682233934958589e-05,
+    "R Caudofemoralis longus": -2.5790032798234108e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 15,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -3.186199126758993e-06,
+    "R Caudofemoralis brevis": -2.375414753785776e-06,
+    "L Caudofemoralis longus": 2.4619070559950273e-05,
+    "R Caudofemoralis longus": -4.3320721898609804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.826195166782952e-06,
+    "R Caudofemoralis brevis": -2.4809259091540525e-07,
+    "L Caudofemoralis longus": 3.0337347101117018e-05,
+    "R Caudofemoralis longus": -5.184926806789392e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 6.126122498173459e-07,
+    "R Caudofemoralis brevis": 2.7726980489362063e-06,
+    "L Caudofemoralis longus": 2.9861097883276955e-05,
+    "R Caudofemoralis longus": -5.664953460771116e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 4.439824063950937e-08,
+    "R Caudofemoralis brevis": 1.0677918549362175e-06,
+    "L Caudofemoralis longus": 2.7731779916884136e-05,
+    "R Caudofemoralis longus": 2.1147801843035552e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 7,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.0495030117473334e-07,
+    "R Caudofemoralis brevis": 1.0492962054797772e-07,
+    "L Caudofemoralis longus": 2.740728317629504e-05,
+    "R Caudofemoralis longus": 3.479788017735075e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 6,
+    "04": 0,
+    "05": 0,
+    "06": 4,
+    "07": 2,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.967313423278938e-07,
+    "R Caudofemoralis brevis": -3.632652512131074e-07,
+    "L Caudofemoralis longus": 2.7859746709602007e-05,
+    "R Caudofemoralis longus": 5.034087353639194e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 11,
+    "02": 0,
+    "03": 0,
+    "04": 17,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 11,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.75423097662042e-06,
+    "R Caudofemoralis brevis": 2.0503710285169063e-06,
+    "L Caudofemoralis longus": 3.2588005161038325e-05,
+    "R Caudofemoralis longus": 7.0626942716423e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 3,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.596209939895402e-07,
+    "R Caudofemoralis brevis": 6.57268728332383e-07,
+    "L Caudofemoralis longus": 3.247831825703429e-05,
+    "R Caudofemoralis longus": -1.7158274479012192e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.4913141388461781e-06,
+    "R Caudofemoralis brevis": -1.1196138127722577e-06,
+    "L Caudofemoralis longus": 3.348464185926048e-05,
+    "R Caudofemoralis longus": -2.0188629956674475e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.49676501695717e-06,
+    "R Caudofemoralis brevis": 1.6145380143939292e-06,
+    "L Caudofemoralis longus": 3.244216331133032e-05,
+    "R Caudofemoralis longus": -4.6410392817719526e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 11,
+    "03": 0,
+    "04": 0,
+    "05": 5,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.4191328940048606e-07,
+    "R Caudofemoralis brevis": 6.967004750890737e-08,
+    "L Caudofemoralis longus": 3.246177677773687e-05,
+    "R Caudofemoralis longus": -6.366283834546849e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.666744469692617e-06,
+    "R Caudofemoralis brevis": 7.924613854015661e-07,
+    "L Caudofemoralis longus": 3.3437545110537314e-05,
+    "R Caudofemoralis longus": -7.430143038611448e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.1635221392202197e-06,
+    "R Caudofemoralis brevis": -5.428899219062089e-07,
+    "L Caudofemoralis longus": 3.161113244498637e-05,
+    "R Caudofemoralis longus": 1.643204654566688e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.1937789746194767e-06,
+    "R Caudofemoralis brevis": 1.7803702956342704e-07,
+    "L Caudofemoralis longus": 2.9307309024062533e-05,
+    "R Caudofemoralis longus": 1.70428533952105e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.410801808710005e-06,
+    "R Caudofemoralis brevis": 1.4602099529525958e-06,
+    "L Caudofemoralis longus": 2.970514001443547e-05,
+    "R Caudofemoralis longus": 1.849412454291155e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 20,
+    "04": 0,
+    "05": 6,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 7,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.9361829584063628e-06,
+    "R Caudofemoralis brevis": -2.119133613032176e-06,
+    "L Caudofemoralis longus": 2.957077114285056e-05,
+    "R Caudofemoralis longus": 1.812061809491894e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 7,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 9.234674802627296e-07,
+    "R Caudofemoralis brevis": -3.3685497724533775e-07,
+    "L Caudofemoralis longus": 2.961104097476408e-05,
+    "R Caudofemoralis longus": 1.842990329237182e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 7,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.6017465959427e-07,
+    "R Caudofemoralis brevis": -1.226523049790984e-06,
+    "L Caudofemoralis longus": 2.9520492694778966e-05,
+    "R Caudofemoralis longus": 1.8534137136150264e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 11,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.031232426702445e-06,
+    "R Caudofemoralis brevis": 2.2468613636306145e-07,
+    "L Caudofemoralis longus": 2.931599401012619e-05,
+    "R Caudofemoralis longus": 1.891339433957029e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 7,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.6017465959427e-07,
+    "R Caudofemoralis brevis": -1.226523049790984e-06,
+    "L Caudofemoralis longus": 2.9520492694778966e-05,
+    "R Caudofemoralis longus": 1.8534137136150264e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 9.234674802627296e-07,
+    "R Caudofemoralis brevis": -3.3685497724533775e-07,
+    "L Caudofemoralis longus": 2.961104097476408e-05,
+    "R Caudofemoralis longus": 1.842990329237182e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 6,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 7,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.9361829584063628e-06,
+    "R Caudofemoralis brevis": -2.119133613032176e-06,
+    "L Caudofemoralis longus": 2.957077114285056e-05,
+    "R Caudofemoralis longus": 1.812061809491894e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.410801808710005e-06,
+    "R Caudofemoralis brevis": 1.4602099529525958e-06,
+    "L Caudofemoralis longus": 2.970514001443547e-05,
+    "R Caudofemoralis longus": 1.849412454291155e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 10,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.1937789746194767e-06,
+    "R Caudofemoralis brevis": 1.7803702956342704e-07,
+    "L Caudofemoralis longus": 2.9307309024062533e-05,
+    "R Caudofemoralis longus": 1.70428533952105e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.1635221392202197e-06,
+    "R Caudofemoralis brevis": -5.428899219062089e-07,
+    "L Caudofemoralis longus": 3.161113244498637e-05,
+    "R Caudofemoralis longus": 1.643204654566688e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.666744469692617e-06,
+    "R Caudofemoralis brevis": 7.924613854015661e-07,
+    "L Caudofemoralis longus": 3.3437545110537314e-05,
+    "R Caudofemoralis longus": -7.430143038611448e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 11,
+    "03": 2,
+    "04": 0,
+    "05": 5,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.4191328940048606e-07,
+    "R Caudofemoralis brevis": 6.967004750890737e-08,
+    "L Caudofemoralis longus": 3.246177677773687e-05,
+    "R Caudofemoralis longus": -6.366283834546849e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 1,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.49676501695717e-06,
+    "R Caudofemoralis brevis": 1.6145380143939292e-06,
+    "L Caudofemoralis longus": 3.244216331133032e-05,
+    "R Caudofemoralis longus": -4.6410392817719526e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.4913141388461781e-06,
+    "R Caudofemoralis brevis": -1.1196138127722577e-06,
+    "L Caudofemoralis longus": 3.348464185926048e-05,
+    "R Caudofemoralis longus": -2.0188629956674475e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 3,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.596209939895402e-07,
+    "R Caudofemoralis brevis": 6.57268728332383e-07,
+    "L Caudofemoralis longus": 3.247831825703429e-05,
+    "R Caudofemoralis longus": -1.7158274479012192e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 11,
+    "02": 0,
+    "03": 12,
+    "04": 17,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 11,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.75423097662042e-06,
+    "R Caudofemoralis brevis": 2.0503710285169063e-06,
+    "L Caudofemoralis longus": 3.2588005161038325e-05,
+    "R Caudofemoralis longus": 7.0626942716423e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 6,
+    "04": 0,
+    "05": 0,
+    "06": 4,
+    "07": 2,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.967313423278938e-07,
+    "R Caudofemoralis brevis": -3.632652512131074e-07,
+    "L Caudofemoralis longus": 2.7859746709602007e-05,
+    "R Caudofemoralis longus": 5.034087353639194e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 12,
+    "06": 1,
+    "07": 0,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 2,
+    "12": 7,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.0495030117473334e-07,
+    "R Caudofemoralis brevis": 1.0492962054797772e-07,
+    "L Caudofemoralis longus": 2.740728317629504e-05,
+    "R Caudofemoralis longus": 3.479788017735075e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 1,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 4.439824063950937e-08,
+    "R Caudofemoralis brevis": 1.0677918549362175e-06,
+    "L Caudofemoralis longus": 2.7731779916884136e-05,
+    "R Caudofemoralis longus": 2.1147801843035552e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 6.126122498173459e-07,
+    "R Caudofemoralis brevis": 2.7726980489362063e-06,
+    "L Caudofemoralis longus": 2.9861097883276955e-05,
+    "R Caudofemoralis longus": -5.664953460771116e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 11,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 3,
+    "07": 2,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.826195166782952e-06,
+    "R Caudofemoralis brevis": -2.4809259091540525e-07,
+    "L Caudofemoralis longus": 3.0337347101117018e-05,
+    "R Caudofemoralis longus": -5.184926806789392e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 12,
+    "03": 0,
+    "04": 15,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -3.186199126758993e-06,
+    "R Caudofemoralis brevis": -2.375414753785776e-06,
+    "L Caudofemoralis longus": 2.4619070559950273e-05,
+    "R Caudofemoralis longus": -4.3320721898609804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 3,
+    "03": 1,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 1,
+    "09": 12,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 1.2763867740517298e-06,
+    "R Caudofemoralis brevis": -2.8793773032553815e-06,
+    "L Caudofemoralis longus": 2.682233934958589e-05,
+    "R Caudofemoralis longus": -2.5790032798234108e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 6,
+    "02": 1,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 0,
+    "08": 0,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -5.140361525324266e-06,
+    "R Caudofemoralis brevis": -2.6206583902954605e-06,
+    "L Caudofemoralis longus": 2.3036800400610957e-05,
+    "R Caudofemoralis longus": -8.930458594846868e-08
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 12,
+    "04": 0,
+    "05": 9,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 9,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.334534369794142e-07,
+    "R Caudofemoralis brevis": 1.6618453058114824e-06,
+    "L Caudofemoralis longus": 2.3935473292269194e-05,
+    "R Caudofemoralis longus": 3.649298940811008e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 12,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 6,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 8,
+    "10": 0,
+    "11": 0,
+    "12": 2,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.915383123802684e-06,
+    "R Caudofemoralis brevis": 1.6557695214913792e-07,
+    "L Caudofemoralis longus": 2.3813992022780894e-05,
+    "R Caudofemoralis longus": 3.464251503437765e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 3,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 1,
+    "08": 1,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 8,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.6985712725237079e-06,
+    "R Caudofemoralis brevis": 1.272266691998425e-06,
+    "L Caudofemoralis longus": 2.552985278736486e-05,
+    "R Caudofemoralis longus": 4.1232272995905817e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 4,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.094553001683266e-07,
+    "R Caudofemoralis brevis": 1.276112171488819e-06,
+    "L Caudofemoralis longus": 2.095715159189382e-05,
+    "R Caudofemoralis longus": -7.028614654736032e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 1,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.478280247686371e-07,
+    "R Caudofemoralis brevis": 8.65620175538595e-07,
+    "L Caudofemoralis longus": 1.2196458021307421e-05,
+    "R Caudofemoralis longus": -7.911093002910263e-06
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 2,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 1,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 12,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 3.1154439694702774e-06,
+    "R Caudofemoralis brevis": -4.5059197983920996e-05,
+    "L Caudofemoralis longus": 9.757892893702547e-06,
+    "R Caudofemoralis longus": 6.682845514749403e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 6.506262639760507e-07,
+    "R Caudofemoralis brevis": 6.0767680865048135e-05,
+    "L Caudofemoralis longus": -7.736648282019587e-05,
+    "R Caudofemoralis longus": -2.666167661091734e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 10,
+    "03": 12,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 2,
+    "08": 0,
+    "09": 6,
+    "10": 0,
+    "11": 4,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 4.0127252631805277e-07,
+    "R Caudofemoralis brevis": -2.6640048655934834e-05,
+    "L Caudofemoralis longus": -6.064893326440668e-05,
+    "R Caudofemoralis longus": -3.45965924464231e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.090364309952463e-06,
+    "R Caudofemoralis brevis": -3.220980697715703e-05,
+    "L Caudofemoralis longus": -4.2620517204383646e-05,
+    "R Caudofemoralis longus": -3.9384346450788144e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 3,
+    "04": 0,
+    "05": 7,
+    "06": 0,
+    "07": 2,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 2.3993705910996255e-06,
+    "R Caudofemoralis brevis": -5.101082425351677e-05,
+    "L Caudofemoralis longus": -3.8301288840525416e-05,
+    "R Caudofemoralis longus": -4.245315462503285e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.518910437655848e-07,
+    "R Caudofemoralis brevis": -6.265937412264222e-05,
+    "L Caudofemoralis longus": -3.1859811222556544e-05,
+    "R Caudofemoralis longus": -4.482775466385647e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.0656892257543404e-06,
+    "R Caudofemoralis brevis": 2.4762168449043997e-05,
+    "L Caudofemoralis longus": -2.862578509787994e-05,
+    "R Caudofemoralis longus": -4.5612912435988306e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 18,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 12,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -3.6842092709932217e-07,
+    "R Caudofemoralis brevis": 2.6913275119611058e-05,
+    "L Caudofemoralis longus": -2.7378910116837574e-05,
+    "R Caudofemoralis longus": -4.674424912698427e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 18,
+    "05": 10,
+    "06": 0,
+    "07": 1,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -1.1028061797091482e-07,
+    "R Caudofemoralis brevis": 3.0893707347878774e-05,
+    "L Caudofemoralis longus": -2.05986395607205e-05,
+    "R Caudofemoralis longus": -4.657605807700804e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -9.764793418298723e-08,
+    "R Caudofemoralis brevis": 3.272773214657576e-05,
+    "L Caudofemoralis longus": -1.6473131503325078e-05,
+    "R Caudofemoralis longus": -4.656310272910247e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 16,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -7.446239956854228e-05,
+    "R Caudofemoralis brevis": 3.445450809103079e-05,
+    "L Caudofemoralis longus": -1.463687676617198e-05,
+    "R Caudofemoralis longus": -4.74806557515528e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 12,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 5.377970944131505e-05,
+    "R Caudofemoralis brevis": 3.426642480874875e-05,
+    "L Caudofemoralis longus": -1.5154966603869724e-05,
+    "R Caudofemoralis longus": -4.847493110249346e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 12,
+    "03": 4,
+    "04": 0,
+    "05": 0,
+    "06": 1,
+    "07": 1,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": 7.806439825674971e-05,
+    "R Caudofemoralis brevis": 3.514987712005535e-05,
+    "L Caudofemoralis longus": -1.4151373961546199e-05,
+    "R Caudofemoralis longus": -4.867812628539525e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 5,
+    "04": 15,
+    "05": 0,
+    "06": 0,
+    "07": 3,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.5847919316035473e-05,
+    "R Caudofemoralis brevis": 3.8547211600459264e-05,
+    "L Caudofemoralis longus": -1.4174859441773435e-05,
+    "R Caudofemoralis longus": -4.800499229240529e-05
+   }
+  },
+  {
+   "hip_pairs": 0,
+   "bone_pairs": {
+    "L Caudofemoralis brevis": 0,
+    "R Caudofemoralis brevis": 0,
+    "L Caudofemoralis longus": 0,
+    "R Caudofemoralis longus": 0
+   },
+   "belly_pairs": 0,
+   "span_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 9,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "non_tip_pairs": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 0,
+    "06": 0,
+    "07": 0,
+    "08": 0,
+    "09": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0
+   },
+   "drift_pct": {
+    "L Caudofemoralis brevis": -2.7584896777899104e-05,
+    "R Caudofemoralis brevis": 3.912167265696098e-05,
+    "L Caudofemoralis longus": -1.3779414753667396e-05,
+    "R Caudofemoralis longus": -4.828263243661368e-05
+   }
+  }
+ ],
+ "max_gap_mm": 3.071068204008043e-05,
+ "max_sample_error_mm": 0.0001220703125
+}
