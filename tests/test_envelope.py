@@ -27,6 +27,10 @@ if HAVE:
     from bodyvolume.estimate import Animal
 
 NEEDS = "needs NumPy, SciPy and trimesh"
+# A value that should be zero comes out as rounding noise near 1e-17, and the
+# last digit of that noise differs between machines. Wherever a compared value
+# can be zero, allow this much either way. The shapes here are about 1 across.
+NOISE = 1e-12
 CORNERS = [(x, y, z) for x in (0, 1) for y in (0, 1) for z in (0, 1)]
 # The six faces of that box, each wound to face outward, counted from 0.
 QUADS = [
@@ -123,7 +127,7 @@ class RingTest(unittest.TestCase):
     def test_even_directions_divide_a_full_turn(self):
         found = envelope.even(4)
         np.testing.assert_allclose(
-            found, [turn(a) for a in (45, 135, 225, 315)], atol=1e-12
+            found, [turn(a) for a in (45, 135, 225, 315)], atol=NOISE
         )
 
     def test_ring_holds_every_point_and_every_side_touches_one(self):
@@ -146,7 +150,7 @@ class RingTest(unittest.TestCase):
 
     def test_one_point_gives_a_ring_shrunk_onto_it(self):
         ring = envelope.around(np.array([[2.0, 3.0]]), envelope.even(8))
-        np.testing.assert_allclose(ring, np.tile([2.0, 3.0], (8, 1)), atol=1e-12)
+        np.testing.assert_allclose(ring, np.tile([2.0, 3.0], (8, 1)), atol=NOISE)
 
     def test_ring_halfway_between_two_has_corners_halfway(self):
         rng = np.random.default_rng(3)
@@ -154,9 +158,13 @@ class RingTest(unittest.TestCase):
         low = envelope.reach(rng.normal(size=(20, 2)), outward)
         high = envelope.reach(rng.normal(size=(20, 2)) * 3 + 1, outward)
         both = envelope.polygon(np.stack([low, high]), outward)
-        np.testing.assert_allclose(both[0], envelope.polygon(low, outward))
         np.testing.assert_allclose(
-            envelope.polygon((low + high) / 2, outward), (both[0] + both[1]) / 2
+            both[0], envelope.polygon(low, outward), atol=NOISE
+        )
+        np.testing.assert_allclose(
+            envelope.polygon((low + high) / 2, outward),
+            (both[0] + both[1]) / 2,
+            atol=NOISE,
         )
 
     def test_middle_is_the_centre_of_area_not_of_the_corners(self):
@@ -177,7 +185,7 @@ class CutTest(unittest.TestCase):
     def test_cut_through_a_box_is_its_cross_section(self):
         met = envelope.cut(self.piece, 0, 0.5)
         self.assertTrue((met[:, 0] == 0.5).all())
-        np.testing.assert_allclose(np.ptp(met, axis=0), [0, 1, 1])
+        np.testing.assert_allclose(np.ptp(met, axis=0), [0, 1, 1], atol=NOISE)
 
     def test_cut_at_the_very_end_is_the_end_face_and_past_it_nothing(self):
         self.assertEqual(len(envelope.cut(self.piece, 0, 2.0)), 4)
@@ -265,7 +273,7 @@ class LoftTest(unittest.TestCase):
         np.testing.assert_allclose(
             self.body.centres[:, 1:],
             np.tile([0.5, 0.0], (len(stations), 1)),
-            atol=1e-12,
+            atol=NOISE,
         )
         self.assertEqual(self.body.across, (1, 2))
 
@@ -314,8 +322,13 @@ class LoftTest(unittest.TestCase):
     def test_scaling_keeps_length_and_centres_and_squares_the_volume(self):
         moved = envelope.shaped(self.body, 1.5).reshape(self.body.rings.shape)
         self.assertTrue((moved[:, :, 0] == self.body.rings[:, :, 0]).all())
-        np.testing.assert_allclose(moved.mean(axis=1), self.body.rings.mean(axis=1))
-        np.testing.assert_allclose(np.ptp(moved[0], axis=0), [0, 1.5, 1.5])
+        # A centre at zero comes out as rounding noise, which differs by machine.
+        np.testing.assert_allclose(
+            moved.mean(axis=1), self.body.rings.mean(axis=1), atol=NOISE
+        )
+        np.testing.assert_allclose(
+            np.ptp(moved[0], axis=0), [0, 1.5, 1.5], atol=NOISE
+        )
         self.assertAlmostEqual(self.volume(self.body, 1.5), 2.0 * 2.25)
 
     def test_fitted_scale_holds_the_target(self):
@@ -332,7 +345,7 @@ class LoftTest(unittest.TestCase):
         )
         # The last point is past the end but inside the end's outline.
         np.testing.assert_allclose(
-            envelope.outside(self.body, points, where), [0, 1.0, 0.75, 0], atol=1e-12
+            envelope.outside(self.body, points, where), [0, 1.0, 0.75, 0], atol=NOISE
         )
 
     def test_bone_shows_outside_a_solid_scaled_below_it(self):
@@ -479,7 +492,9 @@ class PlanTest(unittest.TestCase):
         for count in (1, 2):
             before = self.arrays[f"bone.Tail.{count}.bones"]
             after = self.arrays[f"bone.Tail.{count}.bird"]
-            np.testing.assert_allclose(after.mean(axis=0), before.mean(axis=0))
+            np.testing.assert_allclose(
+                after.mean(axis=0), before.mean(axis=0), atol=NOISE
+            )
             np.testing.assert_allclose(
                 np.ptp(after, axis=0) / np.ptp(before, axis=0), [1, 2**0.5, 2**0.5]
             )
@@ -487,6 +502,7 @@ class PlanTest(unittest.TestCase):
         np.testing.assert_allclose(
             self.arrays["skin.Pes.bird"],
             np.vstack([self.arrays[f"bone.Pes.{count}.bird"] for count in (1, 2)]),
+            atol=NOISE,
         )
 
     def test_region_that_fits_no_plan_is_refused(self):
