@@ -74,3 +74,7 @@ face-sweep: face-studio
 # Mark where the upper lip folds through itself
 face-folds: face-studio
     {{ HEADLESS }} tools/face_contacts.py -- --folds
+
+# Test hull-times-factor body volumes on held-out animals: just body-volume scripts.zip path/to/MuSkeMo
+body-volume ARCHIVE MUSKEMO *FLAGS:
+    {{ PYTHON }} -I tools/bodyvolume/holdout.py {{ quote(ARCHIVE) }} --muskemo {{ quote(MUSKEMO) }} {{ FLAGS }}
