@@ -75,6 +75,18 @@ face-sweep: face-studio
 face-folds: face-studio
     {{ HEADLESS }} tools/face_contacts.py -- --folds
 
+# Measure the adult head's jaw hinge, landmarks and tooth rows
+rex-landmarks: check
+    {{ HEADLESS }} tools/rex_landmarks.py --
+
+# Measure again and fail if the saved landmark table differs
+rex-landmarks-verify: check
+    {{ HEADLESS }} tools/rex_landmarks.py -- --verify
+
+# Measure, render the marked views and replace the saved table and views
+rex-landmarks-review: check
+    {{ HEADLESS }} tools/rex_landmarks.py -- --views --publish
+
 # Test hull-times-factor body volumes on held-out animals: just body-volume scripts.zip path/to/MuSkeMo
 body-volume ARCHIVE MUSKEMO *FLAGS:
     {{ PYTHON }} -I tools/bodyvolume/holdout.py {{ quote(ARCHIVE) }} --muskemo {{ quote(MUSKEMO) }} {{ FLAGS }}
