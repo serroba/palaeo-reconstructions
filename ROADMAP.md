@@ -4,15 +4,17 @@
 
 **First result on the site** — On a phone, a reader can open the existing Hell Creek animal, compare two interpretations of its mouth at the same angle, see the evidence for the change and return to the same place and time.
 
-**Current state · 24 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The [first lip comparison](species/tyrannosaurus-rex/reviews/lips-v1/README.md) and the [v1 versus v2 motion study](species/tyrannosaurus-rex/reviews/lips-v2/README.md) are ready for visual review. The [v3 join study](species/tyrannosaurus-rex/reviews/lips-v3/README.md) led to an [integrated mouth in Blender](species/tyrannosaurus-rex/reviews/face-v4/README.md). The [reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md) reduces the visible upper band. The [lower jaw study](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower lip through the opening loop. Upper folds, gum contact and the cheek corner need further work. A production lip revision, anatomical bones, muscles and feather layers remain future work.
+**Current state · 24 December 2026** — We have a working adult reference, full-resolution Blender master and a way to isolate the jaw. The current model is a licensed artistic reconstruction. The [first lip comparison](species/tyrannosaurus-rex/reviews/lips-v1/README.md) and the [v1 versus v2 motion study](species/tyrannosaurus-rex/reviews/lips-v2/README.md) are ready for visual review. The [v3 join study](species/tyrannosaurus-rex/reviews/lips-v3/README.md) led to an [integrated mouth in Blender](species/tyrannosaurus-rex/reviews/face-v4/README.md). The [reshaped snout](species/tyrannosaurus-rex/reviews/face-v5/README.md) reduces the visible upper band. The [lower jaw study](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower lip through the opening loop. Upper folds, gum contact and the cheek corner need further work. The [jaw hinge, landmarks and tooth rows of the head](species/tyrannosaurus-rex/reviews/rex-08/README.md) are measured for a skull to be compared against. A [first export](species/tyrannosaurus-rex/reviews/export-v1/README.md) carries the lips into the web format and plays in a copy of the viewer. It shows the face is not ready for a reader: the lips look artificial in walk, the mouth corner is unfinished in idle, and the study alters the shading of the head. A production lip revision, anatomical bones, muscles and feather layers remain future work.
 
 [Parent project](https://github.com/serroba/histeclipse) · [Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
 
-**Whole-animal study** — [Alligator V5](docs/alligator-v5/README.md) compares fixed and moving hips in motion. [Alligator V6](docs/alligator-v6/README.md) seats the copied left hip in the pelvis's own midline, reports the swing in a published hip convention and shows that the scanned limb is a resting sprawl. [Alligator V7](docs/alligator-v7/README.md) lowers the hip to walking height with stance angles measured from walking alligators and fits the hip's joint centres and axes to the bones. Its [handoff](docs/handoffs/alligator-v7.md) records the state. Next steps are [GitHub issues](https://github.com/serroba/palaeo-reconstructions/issues).
+**Whole-animal study** — The American alligator is a living animal with a CT-scanned body. It is here to test methods on an animal whose answer is known before they are used on a fossil. [V1](docs/alligator/README.md) predicted its body volume from other crocodilians, and a [test on living birds and reptiles](docs/body-volume/README.md) has since shown how far that method can be trusted. [V2](docs/alligator-v2/README.md) to [V7](docs/alligator-v7/README.md) then followed its tail, one hip and two thigh muscles in detail. That detailed study stops at V7, and its [handoff](docs/handoffs/alligator-v7.md) records the state. It resumes only when a question about a dinosaur needs it. The whole-body work that continues is [milestone W](#w--estimate-a-body-from-its-bones). Next steps are [GitHub issues](https://github.com/serroba/palaeo-reconstructions/issues).
 
 ## What to do next
 
-Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work.md) to divide it. The milestones describe outcomes. Work on the skull and mouth can overlap. Begin the anatomy investigation now so it can inform the closing pose before a production lip revision. The [motion comparison](species/tyrannosaurus-rex/reviews/face-motion/README.md) is a local review. A site release still needs a tested export and a physical phone check.
+Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work.md) to divide it. The milestones describe outcomes. Work on the skull and mouth can overlap. Begin the anatomy investigation now so it can inform the closing pose before a production lip revision. The [motion comparison](species/tyrannosaurus-rex/reviews/face-motion/README.md) is a local review. The export route is tested. A site release still needs a face that is fit to show, the parent's viewer changes and a physical phone check.
+
+**Order of work, decided 24 December 2026** — Take the mouth as it stands through export and the phone journey before refining it further. Nothing has reached a reader yet, and what the viewer and a phone can carry should shape the modelling. Fit a skull before a production lip revision. An [outside reader](docs/review-request.md) is sought for each study.
 
 **First decision** — Can one documented upper skull and lower jaw articulate inside this head? Measure the current face while seeking a usable pair. Compare the teeth and both joints in motion before reshaping the exterior around the bones. If the fit fails, record the discrepancy and revisit the pivot, tooth placement or head proportions. Keep all previous interpretations available.
 
@@ -29,6 +31,7 @@ Use [open issues](ISSUES.md) to pick work and [parallel work](docs/parallel-work
 | 4 · Anatomy | Skull, jaw and one muscle group aligned with the exterior | Start from 0, review the fit alongside 1 with usable references | 3–6 weeks |
 | 5 · Close relative | Independently proportioned Tarbosaurus head and movement test | 2 and skull references | 2–4 weeks |
 | 6 · Different body plan | Psittacosaurus study and a second family of rigs | Review of 5 | Re-estimate after 5 |
+| W · Body from bones | A Tyrannosaurus body estimate with an error measured on living animals | Published volume tables and bone envelopes | Held-out test done, estimate not started |
 
 These are planning ranges for one contributor working full time, with access to Blender and suitable references. Milestones 1–5 total roughly 8–18 contributor-weeks if sequential. Specialist review, rights clearance and finding usable scans can add calendar time. Re-estimate after the first phone comparison. A full musculoskeletal reconstruction or a catalogue of finished species would be a larger programme.
 
@@ -59,6 +62,8 @@ Study the existing head from both sides, in front and underneath. Establish a de
 - Try a full replacement first. Evaluate a separate head asset only if measurements show an important saving and the seam stays invisible.
 - In HistEclipse, compare the two versions with the same camera and playback phase. Describe why they differ. Never download both on opening the fossil.
 
+**First export, 24 December 2026** — [Result](species/tyrannosaurus-rex/reviews/export-v1/README.md). Face V6 exports to a 6.9 MB file, 15% larger than the reference and within the 10 MB ceiling. The jaw-driven lip shapes became two morph targets keyed in each clip, and the mouth stays within a millionth of the animal's length of the study through idle and walk. The joints, clips, textures and credit match the reference. The candidate loads and plays in a scratch copy of the viewer at desktop and phone size. The viewer has no way to switch between two mouths, and its size label and credit are fixed in its source. No phone has been used.
+
 **Pass** — Complete the [phone journey](docs/histeclipse.md) with a versioned candidate. No background model request, broken navigation, uncredited assets or silent fallback to the wrong revision. Record measurements on a physical phone before approving the release.
 
 ## 3 · Map skin evidence and test one alternative
@@ -87,6 +92,16 @@ Use specimen SMF R 4970 as the research starting point for an animal with a diff
 
 **Pass** — No shared tool requires a tyrannosaur bone name, tooth layout or gait. Both species can be inspected with their own scale and evidence. Decide whether enough work is reusable to expand the catalogue.
 
+## W · Estimate a body from its bones
+
+This milestone runs beside the others and gives the alligator study its purpose. Test on living animals how well the soft tissue round a body region can be predicted from the convex hull of its bones, with the test animal held out. Report the error for each region against the plain hull and against the published presets. Then apply the tested factors to the published Tyrannosaurus bone envelopes and compare the result with the artistic adult at one scale. See [existing tools and datasets](docs/animal-reconstruction-tools.md).
+
+**Pass** — The error on held-out living animals is recorded for each region, within a group and across groups. The Tyrannosaurus estimate appears as a range that carries that error, beside the existing animal. The reader is told that a volume leaves the outline open.
+
+**Stop condition** — If the error across groups is too wide to tell a lean body from a bulky one, record that result and do not present a range as evidence.
+
+**Held-out test, 24 December 2026** — [Result](docs/body-volume/README.md). Within a group the middle animal's whole body, tail left out, comes within 10% for 31 birds and 7% for 6 crocodilians. The plain hull is 33% and 40% too small. Across groups the method is weaker and lopsided. Bird factors leave crocodilians 15% too small, and crocodilian factors make birds 31% too large. Torso and head carry over between the two groups. Neck, hand and metatarsus do not. The project's own factors do no better than the presets published with MuSkeMo. The table's largest animal is an ostrich of 118 litres, so nothing here tests the method at a dinosaur's size. No Tyrannosaurus estimate has been made, and the stop condition has not been judged.
+
 ## Review record for every candidate
 
 Use the [review template](docs/review-template.md) to record the revision, source files, reviewer and date, anatomical question, evidence added or revised, matching before and after views, known artefacts, phone results, package size and rollback revision. Mark review as pending when no specialist has evaluated the claim. Keep rejected approaches in notes with the reason for rejection.
@@ -96,3 +111,4 @@ Use the [review template](docs/review-template.md) to record the revision, sourc
 - [Cullen et al. (2023), theropod facial tissues](https://doi.org/10.1126/science.abo7877)
 - [Bell et al. (2017), tyrannosauroid integument](https://doi.org/10.1098/rsbl.2017.0092)
 - [Vinther et al. (2016), Psittacosaurus camouflage](https://doi.org/10.1016/j.cub.2016.06.065)
+- [Macaulay et al. (2023), body shape and mass in living birds and reptiles](https://doi.org/10.1038/s41467-023-37317-y)

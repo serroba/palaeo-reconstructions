@@ -8,6 +8,8 @@
 
 As of 23 December 2026, the Hell Creek record is present in the parent’s tracked sources. The 3D viewer we tested lives in a local HistEclipse worktree based on `6cc57d8e` with uncommitted changes. That commit alone cannot reproduce the viewer. A fresh checkout or the public site may only show the fossil.
 
+**Snapshot, 24 December 2026** — That worktree's uncommitted work, viewer included, is also recorded in the parent repository as one commit under `refs/snapshots/codex-1678a495-2026-12-24`. The commit sits on no branch. It has not been pushed or reviewed. The worktree, its index and its HEAD were left as they were, and the snapshot matched every working file when it was taken. It leaves out `.codex-attachments` and `.pnpm-store`. A proper commit of the viewer is still the parent project's to make.
+
 These parent links pin the recorded fossil context to [the inspected revision](https://github.com/serroba/histeclipse/tree/902efc2217daaed83dd9f368f62db7cd8033ed52).
 
 - [Growing up Tyrannosaurus](https://github.com/serroba/histeclipse/blob/902efc2217daaed83dd9f368f62db7cd8033ed52/src/features/dinosaurs/cretaceousFinds.ts#L184-L214) describes the two juvenile specimens and the limits of the age and location data. The 69.1 Ma point represents the stage midpoint. Carter County, Montana is an approximate locality.
@@ -105,7 +107,9 @@ Open the printed URL on the phone. Other devices that can reach that address may
 
 ## Deliver or roll back a candidate
 
-The edited-master exporter is planned for [milestone 2](../ROADMAP.md). Today `just package` copies the original reference. Never use that output as proof that Blender edits reached the browser.
+`just candidate` exports the face V6 study as a web candidate under `build/`. `just candidate-check` reopens it and compares it with the study and the reference. The [first export](../species/tyrannosaurus-rex/reviews/export-v1/README.md) records what survived and what did not. `just package` still copies the original reference. Never use that output as proof that Blender edits reached the browser.
+
+**Trial in a scratch copy, 24 December 2026** — A candidate can be tried without writing to the parent. Export the snapshot named above with `git archive` into a scratch folder and copy the worktree's built `dist/` beside it. Replace `dist/models/dinosaurs/tyrannosaurus.glb` with the candidate and serve the folder with `vite preview`. Do not build or run the development server there, because the parent's build step downloads a file from the network. Candidate 0.2.0 was tried this way at desktop size and as a 375 × 812 touch phone. It made no model request before the tap and one after it. It played idle and walk, switched between the whole animal and the head, and returned to the globe at the same address, with no console errors. The size label still read 6 MB and the credit did not name the change, because both are fixed in the parent's source. This was not the parent's own checkout and not a phone.
 
 1. Give the candidate a distinct version and file paths. Record its source commit, evidence, scale, attribution, checksums and deviations in a [review record](review-template.md).
 2. In a separate parent change, add the candidate and matching poster beside the prior pair. Update the asset selection, caption, size and credits together. Retain the old pair for rollback.

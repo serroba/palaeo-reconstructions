@@ -23,7 +23,13 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 | 03_Run | 1.2 | Reference only |
 | 04_Attack | 4 | Reference and jaw sampling only |
 
+## Measure the head
+
+**[Jaw hinge, landmarks and tooth rows](reviews/rex-08/README.md)** · [Landmark table](reviews/rex-08/landmarks.json). This is what a skull and lower jaw would be compared against. Every point is read from the rig or measured on painted skin, and none is bone.
+
 ## Review the proposed lips
+
+**[First export to the web format](reviews/export-v1/README.md)** · what survived, what was lost, and how the lips look in idle and walk
 
 **[Compare the original, V4, V5 and V6 in motion](reviews/face-motion/index.html)** · [Phone setup](reviews/face-motion/README.md) · [Original and V6 movie](reviews/face-motion/comparison.mp4)
 

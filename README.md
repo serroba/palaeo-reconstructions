@@ -7,18 +7,24 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | I want to… | Start here |
 | --- | --- |
 | Look around on my laptop, new to Blender | [Run `just explore` and pick from the menu](#look-around-first) |
-| Continue the alligator study | [Prompt for the next agent and V5 baseline](docs/handoffs/alligator-v5.md) |
+| Pick up the whole-body study | [State, limits and how to resume](docs/handoffs/alligator-v7.md) |
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
+| See how well bones predict a body's volume | [Test on living birds and reptiles, each held out of the fit](docs/body-volume/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
 | Watch V3 and V4 together | [Alligator muscle wrapping, deformation and phone comparison](docs/alligator-v4/README.md) |
 | Compare V4 and V5 in motion | [Alligator hip motion, muscle sections and phone viewer](docs/alligator-v5/README.md) |
+| Compare V5 and V6 | [Alligator hip in a published convention, with the left side seated in the midline](docs/alligator-v6/README.md) |
+| Compare V6 and V7 | [Alligator hip at walking height with measured stance angles](docs/alligator-v7/README.md) |
 | Understand the project and priorities | [Roadmap](ROADMAP.md) · [Open issues and dependencies](ISSUES.md) |
 | Open the animal and examine the jaw | [T. rex guide](species/tyrannosaurus-rex/README.md) · [First iteration](docs/first-iteration.md) |
+| See what a skull would be compared against | [Jaw hinge, landmarks and tooth rows on the adult head](species/tyrannosaurus-rex/reviews/rex-08/README.md) |
+| See what survives the trip to the web format | [First export of the lips, with what was lost and how they look in idle and walk](species/tyrannosaurus-rex/reviews/export-v1/README.md) |
 | Change a model or add a species | [Contributor workflow](CONTRIBUTING.md) · [Credits and provenance](CREDITS.md) |
 | Find the parent code or try the phone journey | [HistEclipse integration](docs/histeclipse.md) |
 | Review a candidate and record a decision | [Review template](docs/review-template.md) |
+| Ask a specialist to check a study | [Request for review](docs/review-request.md) |
 
 ![Head of the reference adult Tyrannosaurus rex](species/tyrannosaurus-rex/reference/tyrannosaurus.webp)
 
@@ -72,10 +78,13 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just study` | Write `build/tyrannosaurus-rex/study.blend` for jaw inspection |
 | `just seed` | Recreate a starting file from the upstream GLB at `build/tyrannosaurus-rex/seed.blend` |
 | `just package` | Assemble a review copy of each existing web reference with credits, evidence and checksums |
+| `just candidate` | Export the face study as a web candidate under `build/`, then `just candidate-check` to reopen and compare it |
+| `just rex-landmarks` | Measure the adult head's jaw hinge, landmarks and tooth rows |
+| `just body-volume` | Test body volumes predicted from bone hulls on held-out animals. Needs NumPy and the two files named in the [study](docs/body-volume/README.md#reproduce) |
 
 For macOS without a Blender command on PATH, run `just BLENDER=/Applications/Blender.app/Contents/MacOS/Blender study`. Without just, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
 
-The Blender tools generate disposable studies. Packaging copies the existing web reference. Editing the master and running `just package` leaves the model on the globe unchanged. The exporter for edited candidates is planned for milestone 2.
+The Blender tools generate disposable studies. Packaging copies the existing web reference. Editing the master and running `just package` leaves the model on the globe unchanged. `just candidate` exports the face study as a web candidate under `build/` for local review. It publishes nothing.
 
 ## What belongs where
 
