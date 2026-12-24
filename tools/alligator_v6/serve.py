@@ -57,6 +57,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command == "GET":
             self.wfile.write(src.read_bytes())
+        return None
 
     do_HEAD = do_GET
 

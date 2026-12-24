@@ -43,7 +43,7 @@ def mean(book, sheet, size):
 def ankle(femur, knee, abduction=1, rotation=1, interior=False, shin=0.9):
     """Ankle from the hip: toward the head, down, outward. One row per point."""
     out = []
-    for (a, b, c), k in zip(femur, knee):
+    for (a, b, c), k in zip(femur, knee, strict=True):
         turn = stance.standard_rotation(a, abduction * b, rotation * c)
         bend = np.radians(180 - k if interior else k)
         lower = np.cos(bend) * turn[:, 0] + np.sin(bend) * turn[:, 1]
@@ -73,6 +73,7 @@ def score(row):
         row["travel"],
         row["share_of_travel_backward"],
         row["height"],
+        strict=True,
     ):
         if height < 0.5 or travel * share <= 0:
             return float("inf")

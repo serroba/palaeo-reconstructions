@@ -132,9 +132,8 @@ def spread(torso, normals, f0, fit):
     out["socket_centre_mm"] = float(
         np.linalg.norm(np.array(centres) - fit["socket_r"]["centre"], axis=1).max()
     )
-    heads, knees, tilts = [], [], []
-    for cut in (5.0, 7.0, 9.0, 11.0):
-        heads.append(femur_ends(f0, head_mm=cut)[0]["centre"])
+    heads = [femur_ends(f0, head_mm=cut)[0]["centre"] for cut in (5.0, 7.0, 9.0, 11.0)]
+    knees, tilts = [], []
     for cut in (6.0, 8.0, 10.0, 12.0):
         k = femur_ends(f0, knee_mm=cut)[1]
         knees.append(k["centre"])
@@ -153,22 +152,15 @@ def spread(torso, normals, f0, fit):
         np.arccos(min(1, abs(s["axis"] @ fit["sacrum"]["axis"])))
     )
     for beside, above in ((7.0, (0.0, 13.0)), (6.0, (1.0, 12.0)), (8.0, (-1.0, 14.0))):
-        for along in ((-62.0, -30.0), (-60.0, -32.0)):
-            whole.append(
-                tilt(
-                    sacrum(
-                        torso, plane, {"along": along, "beside": beside, "above": above}
-                    )
-                )
-            )
-        for along in ((-62.0, -46.0), (-46.0, -30.0)):
-            single.append(
-                tilt(
-                    sacrum(
-                        torso, plane, {"along": along, "beside": beside, "above": above}
-                    )
-                )
-            )
+        box = {"beside": beside, "above": above}
+        whole.extend(
+            tilt(sacrum(torso, plane, {"along": along, **box}))
+            for along in ((-62.0, -30.0), (-60.0, -32.0))
+        )
+        single.extend(
+            tilt(sacrum(torso, plane, {"along": along, **box}))
+            for along in ((-62.0, -46.0), (-46.0, -30.0))
+        )
     out["sacral_axis_deg"] = float(max(whole))
     out["sacral_axis_one_vertebra_alone_deg"] = float(max(single))
     return out

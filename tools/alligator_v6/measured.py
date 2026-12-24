@@ -53,10 +53,7 @@ def workbook(path):
             v = c.find(MAIN + "v")
             if v is None:
                 continue
-            if c.get("t") == "s":
-                value = strings[int(v.text)]
-            else:
-                value = float(v.text)
+            value = strings[int(v.text)] if c.get("t") == "s" else float(v.text)
             ref = c.get("r")
             rows.setdefault(int(re.search(r"\d+", ref).group()), {})[column(ref)] = (
                 value

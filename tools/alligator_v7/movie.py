@@ -92,7 +92,7 @@ collections = {
 }
 for i in range(1, 42):
     s.frame_set(i)
-    for k, (cam, value, extras) in shots.items():
+    for k, (cam, value, _extras) in shots.items():
         for other, c in collections.items():
             c.hide_render = other != k
         for other, (_, _, hud) in shots.items():

@@ -8,6 +8,7 @@ version = 1
 path = [
   "species/*/reviews/**/*.js", "species/*/reviews/**/*.css", "species/*/reviews/**/*.html",
   "tools/**", "tests/**", ".github/**", "justfile", "Makefile", "REUSE.toml",
+  "mypy.ini", "ruff.toml",
   ".gitattributes", ".gitignore", ".blender-version",
 ]
 SPDX-FileCopyrightText = "2026 Sebastian Machuca"

@@ -1,7 +1,7 @@
 """Anatomical frames must recover a known plane and round-trip joint coordinates.
 
-These need NumPy, SciPy and trimesh from tools/alligator/requirements.txt. The
-catalogue CI installs none of them, so the tests skip there and run locally.
+These need NumPy, SciPy and trimesh from tools/alligator/requirements.txt. CI
+installs them and fails if a test skips. Without them the tests skip locally.
 """
 
 import importlib.util

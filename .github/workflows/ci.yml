@@ -28,6 +28,7 @@ env:
   JUST_SHA256: 27e011cd6328fadd632e59233d2cf5f18460b8a8c4269acd324c1a8669f34db0
   RUFF_VERSION: 0.17.8
   REUSE_VERSION: 6.3.0
+  MYPY_VERSION: 2.5.0
 
 jobs:
   checks:
@@ -53,8 +54,33 @@ jobs:
           mkdir -p "$HOME/.local/bin"
           tar -xzf "$RUNNER_TEMP/$file" -C "$HOME/.local/bin" just
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install what the unit tests import
+        run: |
+          # The geometry tests need three of the packages the alligator build pins.
+          # Read the versions from that file so the tests run on what the build uses.
+          # Wheels only: a missing wheel should fail here, not compile for an hour.
+          grep --extended-regexp '^(numpy|scipy|trimesh)==' \
+            tools/alligator/requirements.txt > "$RUNNER_TEMP/test-requirements.txt"
+          cat "$RUNNER_TEMP/test-requirements.txt"
+          python -m pip install --quiet --only-binary=:all: \
+            --requirement "$RUNNER_TEMP/test-requirements.txt"
       - name: Catalogue checks and unit tests
-        run: just PYTHON=python test
+        shell: bash # with pipefail, so a failing test still fails through tee
+        run: |
+          just PYTHON=python test 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          # A test that cannot import its module skips and the run still says OK.
+          # Everything is installed above, so here a skipped test is a failure.
+          skipped=$(grep --count '\.\.\. skipped' "$RUNNER_TEMP/tests.log" || true)
+          if [ "$skipped" -ne 0 ]; then
+            echo "::error::$skipped unit tests were skipped. They must run in CI."
+            exit 1
+          fi
+      - name: Type-check the maths modules
+        run: |
+          # mypy.ini lists the modules. NumPy's own stubs supply the array types,
+          # so this runs after the packages above are installed.
+          python -m pip install --quiet "mypy==$MYPY_VERSION"
+          python -m mypy
       - name: Every file declares a licence
         run: |
           python -m pip install --quiet "reuse[charset-normalizer]==$REUSE_VERSION"

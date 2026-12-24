@@ -25,7 +25,7 @@ class MotionTests(unittest.TestCase):
             base = margin(upper)["points"]
             flex = margin(upper, "flex")["points"]
             self.assertEqual(base[::29], flex[::29])
-            for a, b in zip(base[27::29], flex[27::29]):
+            for a, b in zip(base[27::29], flex[27::29], strict=True):
                 if a[1] > 150:
                     self.assertGreater((a[2] - b[2]) * (1 if upper else -1), 1)
             self.assertTrue(any(a[1] > 150 for a in base[27::29]))
