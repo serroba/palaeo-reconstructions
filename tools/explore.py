@@ -168,6 +168,15 @@ SECTIONS = (
                 recipe=("tools/lip_study.py",),
             ),
             Entry(
+                "body",
+                "Tyrannosaurus body solids round the bone hulls, with live volumes",
+                "build/body-volume/tyrannosaurus/envelope-v1/tyrannosaurus-body-study.blend",
+                "Step through frames 1 to 3 with the Left and Right arrow keys. To"
+                " reshape, click a solid, press Tab, hold Alt and click an edge that"
+                " runs round it, then press S. The row marked Now follows.",
+                guide="docs/body-volume/tyrannosaurus/envelope-v1/README.md",
+            ),
+            Entry(
                 "alligator-blend",
                 "Alligator skeleton with moving hip muscles",
                 "build/alligator-v5/alligator-v5.blend",

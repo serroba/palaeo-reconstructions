@@ -102,3 +102,12 @@ body-volume ARCHIVE MUSKEMO *FLAGS:
 # Estimate a fossil's body from published bone hulls: just body-fossil Theropods.zip scripts.zip --model adult.glb
 body-fossil HULLS ARCHIVE *FLAGS:
     {{ PYTHON }} -I tools/bodyvolume/fossil.py {{ quote(HULLS) }} {{ quote(ARCHIVE) }} {{ FLAGS }}
+
+# Plan and build the editable Blender body study: just body-study Theropods.zip scripts.zip --animal Allosaurus
+body-study HULLS ARCHIVE *FLAGS:
+    {{ PYTHON }} -I tools/bodyvolume/study.py {{ quote(HULLS) }} {{ quote(ARCHIVE) }} {{ FLAGS }}
+    {{ HEADLESS }} tools/body_study.py -- {{ FLAGS }}
+
+# Build the body study from a made-up skeleton and check its volumes, with no download
+body-check:
+    {{ HEADLESS }} tools/body_study.py -- --sample --no-views

@@ -2,7 +2,7 @@
 
 24 December 2026 · First estimate · Roadmap milestone W · Specialist review pending
 
-[Side and top drawing](outline.svg) · [Volume along the body](along-the-body.svg) · [Every number](results.json) · [Held-out test on living animals](../README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Side and top drawing](outline.svg) · [Volume along the body](along-the-body.svg) · [Every number](results.json) · [Editable body study](envelope-v1/README.md) · [Held-out test on living animals](../README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Result** — Three things came out of this.
 
