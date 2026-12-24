@@ -75,6 +75,14 @@ face-sweep: face-studio
 face-folds: face-studio
     {{ HEADLESS }} tools/face_contacts.py -- --folds
 
+# Export face V6 as a web candidate under build/. Local only, nothing is published
+candidate: check
+    {{ HEADLESS }} tools/export_candidate.py -- export
+
+# Reopen the candidate, compare it with the study and the reference, render matched stills
+candidate-check: check
+    {{ HEADLESS }} tools/export_candidate.py -- check
+
 # Measure the adult head's jaw hinge, landmarks and tooth rows
 rex-landmarks: check
     {{ HEADLESS }} tools/rex_landmarks.py --
