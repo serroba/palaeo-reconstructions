@@ -33,7 +33,7 @@ The [alligator studies](docs/alligator-v5/README.md) use the same Macaulay et al
 
 | Material | Licence | Credit to keep |
 | --- | --- | --- |
-| Code in `tools/`, `tests/`, `.github/` and the `Makefile`, plus review viewer HTML, CSS and JavaScript | [MIT](LICENSE) | The copyright notice in the licence file |
+| Code in `tools/`, `tests/`, `.github/`, the `justfile` and the `Makefile`, plus review viewer HTML, CSS and JavaScript | [MIT](LICENSE) | The copyright notice in the licence file |
 | Our writing, `manifest.json` and `evidence.json` records | [CC BY 4.0](LICENSE-CC-BY-4.0) | Palaeo Reconstructions, with a link to this repository |
 | Our changes to a model, such as sculpting, rigging, studies and exports | [CC BY 4.0](LICENSE-CC-BY-4.0) | Palaeo Reconstructions, together with the original artist's credit above |
 | Third-party models and media | The licence recorded for each asset above and in its manifest | The original author, source link, licence and a notice of changes |

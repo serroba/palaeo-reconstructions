@@ -7,7 +7,7 @@ version = 1
 [[annotations]]
 path = [
   "species/*/reviews/**/*.js", "species/*/reviews/**/*.css", "species/*/reviews/**/*.html",
-  "tools/**", "tests/**", ".github/**", "Makefile", "REUSE.toml",
+  "tools/**", "tests/**", ".github/**", "justfile", "Makefile", "REUSE.toml",
   ".gitattributes", ".gitignore", ".blender-version",
 ]
 SPDX-FileCopyrightText = "2026 Sebastian Machuca"

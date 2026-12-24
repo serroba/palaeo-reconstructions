@@ -33,23 +33,23 @@ Turn on viewport overlays to see the selected rig. The Action Editor contains th
 
 **[V4 · Original and integrated face in motion](reviews/face-v4/comparison.mp4)** · [Blender controls, matched stills and current issues](reviews/face-v4/README.md)
 
-Run `make face-studio` to open up the mouth geometry for editing. The generated file at `build/tyrannosaurus-rex/face-studio.blend` has both interpretations on the same rig. Select **01 | Face controls** and toggle **Original** in Object Properties → Custom Properties.
+Run `just face-studio` to open up the mouth geometry for editing. The generated file at `build/tyrannosaurus-rex/face-studio.blend` has both interpretations on the same rig. Select **01 | Face controls** and toggle **Original** in Object Properties → Custom Properties.
 
 [Compare the original, v1 and v2 with v3](reviews/lips-v3/index.html?frame=92) · [V3 findings and repeatable poses](reviews/lips-v3/README.md)
 
-Run `make lips-v3` to generate `build/tyrannosaurus-rex/lips-v3.blend`. The new study fits the lip roots to the source jaw and softens the transition into the surrounding skin.
+Run `just lips-v3` to generate `build/tyrannosaurus-rex/lips-v3.blend`. The new study fits the lip roots to the source jaw and softens the transition into the surrounding skin.
 
 [Watch v1 and v2 in motion](reviews/lips-v2/index.html) · [Phone setup and findings](reviews/lips-v2/README.md)
 
-Run `make lips-v2` to build `build/tyrannosaurus-rex/lips-v2.blend`. Press Space to play the eight-second opening study. Inspect **Flex at idle** and **Retract at gape** on each margin. The original clips are available in the Action Editor.
+Run `just lips-v2` to build `build/tyrannosaurus-rex/lips-v2.blend`. Press Space to play the eight-second opening study. Inspect **Flex at idle** and **Retract at gape** on each margin. The original clips are available in the Action Editor.
 
 [Open the matched comparison](reviews/lips-v1/index.html) · [Review notes](reviews/lips-v1/README.md)
 
-Run `make lips` from the repository root. Open `build/tyrannosaurus-rex/lips-v1.blend` and toggle the **REX-03 | Scaly margins** collection in the Outliner. Step through frames 1–4 for proposed rest, original idle, parted jaws and gape. The two strips have their own UVs and editable retraction shape keys. Use Save As before editing, since rerunning the generator replaces the study.
+Run `just lips` from the repository root. Open `build/tyrannosaurus-rex/lips-v1.blend` and toggle the **REX-03 | Scaly margins** collection in the Outliner. Step through frames 1–4 for proposed rest, original idle, parted jaws and gape. The two strips have their own UVs and editable retraction shape keys. Use Save As before editing, since rerunning the generator replaces the study.
 
 ## Inspect the jaw
 
-Run `make study` from the repository root. Open `build/tyrannosaurus-rex/study.blend`, then step through frames 1–3 with the arrow keys. The script fixes the rest of the rig in the idle pose and varies only the local rotation of `DEF-jaw`.
+Run `just study` from the repository root. Open `build/tyrannosaurus-rex/study.blend`, then step through frames 1–3 with the arrow keys. The script fixes the rest of the rig in the idle pose and varies only the local rotation of `DEF-jaw`.
 
 | Study frame | Source at 24 fps | What to examine |
 | --- | --- | --- |

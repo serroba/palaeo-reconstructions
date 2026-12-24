@@ -1,6 +1,6 @@
 import os
-import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,14 +13,16 @@ from tools import explore
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def make_recipe(target):
-    """The Blender arguments a Makefile target runs, with its variables expanded."""
-    text = (ROOT / "Makefile").read_text()
-    variables = dict(re.findall(r"^(\w+) \??= (.*)$", text, re.MULTILINE))
-    line = re.search(rf"^{re.escape(target)}:.*\n\t(.*)$", text, re.MULTILINE)[1]
-    while "$(" in line:
-        line = re.sub(r"\$\((\w+)\)", lambda m: variables[m[1]], line)
-    words = shlex.split(line)[1:]
+def just_recipe(command):
+    """The Blender arguments a just command would run, after its dependencies."""
+    planned = subprocess.run(
+        ["just", "--dry-run", "BLENDER=blender", command],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stderr
+    words = shlex.split(planned.strip().splitlines()[-1])[1:]
     return words[:-1] if words[-1] == "--" else words
 
 
@@ -47,13 +49,14 @@ class ExploreTests(unittest.TestCase):
                 for source in (entry.copy_of, entry.guide, *entry.recipe[:1]):
                     self.assertTrue(not source or (ROOT / source).is_file())
 
-    def test_studies_are_built_exactly_as_the_makefile_builds_them(self):
+    @unittest.skipUnless(shutil.which("just"), "just is not installed")
+    def test_studies_are_built_exactly_as_the_justfile_builds_them(self):
         built = [e for e in explore.ENTRIES if e.recipe]
         self.assertTrue(built)
         for entry in built:
             with self.subTest(entry.key):
                 command = explore.build_command("blender", entry)
-                self.assertEqual(command[1:], make_recipe(entry.make))
+                self.assertEqual(command[1:], just_recipe(entry.command))
                 self.assertIn("--disable-autoexec", command)
 
     def test_the_master_is_opened_as_a_copy_that_keeps_local_edits(self):
