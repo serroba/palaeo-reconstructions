@@ -26,9 +26,12 @@ knee folds in, square to the fitted condylar axis.
 """
 
 import sys
+from collections.abc import Callable, Mapping
 from pathlib import Path
+from typing import Any
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial.transform import Rotation
 
@@ -48,8 +51,11 @@ TO_PELVIS = np.array([[0.0, -1, 0], [0, 0, 1], [-1, 0, 0]])
 TO_FEMUR = np.array([[1.0, 0, 0], [0, 0, -1], [0, 1, 0]])
 KEYS = ("retraction", "abduction", "long_axis_rotation")
 
+# Every array here holds 64-bit floats. The annotations do not record shapes.
+Array = NDArray[np.float64]
 
-def curves(path, size):
+
+def curves(path: str | Path, size: str) -> Array:
     """Mean retraction, abduction and rotation at 21 points of stance."""
     book = measured.workbook(path)
     out = []
@@ -61,7 +67,7 @@ def curves(path, size):
     return np.array(out).T
 
 
-def standard_rotation(retraction, abduction, rotation):
+def standard_rotation(retraction: float, abduction: float, rotation: float) -> Array:
     """The femur's axes in the pelvis's, both as the standard defines them."""
     paper = Rotation.from_euler(
         "ZYX", [retraction, abduction, rotation], degrees=True
@@ -69,13 +75,15 @@ def standard_rotation(retraction, abduction, rotation):
     return TO_PELVIS @ paper @ TO_FEMUR
 
 
-def paper_angles(rotation):
+def paper_angles(rotation: Array) -> Array:
     """Inverse of `standard_rotation`."""
     paper = TO_PELVIS.T @ rotation @ TO_FEMUR.T
     return Rotation.from_matrix(paper).as_euler("ZYX", degrees=True)
 
 
-def femur_transform(frames_, rotation, shift=(0.0, 0, 0)):
+def femur_transform(
+    frames_: Mapping[str, Array], rotation: Array, shift: ArrayLike = (0.0, 0, 0)
+) -> Array:
     """Study-frame matrix that poses the resting right femur.
 
     The femoral head's fitted centre goes to the socket's fitted centre plus
@@ -88,7 +96,9 @@ def femur_transform(frames_, rotation, shift=(0.0, 0, 0)):
     return UNMIRROR @ target @ np.linalg.inv(frames_["femur"]) @ UNMIRROR
 
 
-def hip_from(frames_, table, plane):
+def hip_from(
+    frames_: Mapping[str, Array], table: Array, plane: Mapping[str, Any]
+) -> Callable[[float, float], tuple[Array, Array]]:
     """`hip(sign, t)` for the deformation, from 21 rows of paper angles.
 
     The left femur is the right one half a loop later, mirrored in the
@@ -97,12 +107,14 @@ def hip_from(frames_, table, plane):
     spline = PchipInterpolator(np.linspace(0, 1, len(table)), table)
     s = plane["reflection"]
 
-    def right(t):
+    def right(t: float) -> Array:
         return femur_transform(frames_, standard_rotation(*spline(t)))
 
-    def hip(sign, t):
+    def hip(sign: float, t: float) -> tuple[Array, Array]:
         m = right(t) if sign < 0 else s @ right(1 - t) @ MIRROR_Y
         return m[:3, :3], m[:3, 3]
 
-    hip.angles = spline
+    # The spline rides on the function as an attribute, which a plain
+    # function type cannot describe. Callers read it as `hip.angles`.
+    hip.angles = spline  # type: ignore[attr-defined]
     return hip

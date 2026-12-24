@@ -5,13 +5,19 @@ units and gets back a sagittal plane, right-handed anatomical frames and the
 six joint coordinates between two of them.
 """
 
+from typing import Any
+
 import numpy as np
 import trimesh
+from numpy.typing import ArrayLike, NDArray
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
+# Every array here holds 64-bit floats. The annotations do not record shapes.
+Array = NDArray[np.float64]
 
-def reflection(normal, offset):
+
+def reflection(normal: ArrayLike, offset: float) -> Array:
     """4×4 mirror across the plane normal·x = offset."""
     n = np.asarray(normal, float)
     n = n / np.linalg.norm(n)
@@ -21,7 +27,9 @@ def reflection(normal, offset):
     return m
 
 
-def sagittal_plane(points, normal=(0, 1, 0), offset=0.0):
+def sagittal_plane(
+    points: ArrayLike, normal: ArrayLike = (0, 1, 0), offset: float = 0.0
+) -> dict[str, Any]:
     """Plane that best maps a bilateral bone onto itself.
 
     Mirror the points across a first guess, register the copy back onto the
@@ -55,7 +63,9 @@ def sagittal_plane(points, normal=(0, 1, 0), offset=0.0):
     }
 
 
-def frame(origin, primary, secondary, order="xyz"):
+def frame(
+    origin: ArrayLike, primary: ArrayLike, secondary: ArrayLike, order: str = "xyz"
+) -> Array:
     """Right-handed 4×4 frame, columns are the frame's axes in study coordinates.
 
     `primary` is kept exactly. `secondary` is made perpendicular to it. `order`
@@ -78,7 +88,9 @@ def frame(origin, primary, secondary, order="xyz"):
     return m
 
 
-def joint_coordinates(proximal, distal, sequence="ZYX"):
+def joint_coordinates(
+    proximal: Array, distal: Array, sequence: str = "ZYX"
+) -> tuple[Array, Array]:
     """Six joint coordinates of the distal frame relative to the proximal one.
 
     Angles are intrinsic Euler angles in degrees in the order given, so "ZYX"
@@ -90,7 +102,9 @@ def joint_coordinates(proximal, distal, sequence="ZYX"):
     return angles, rel[:3, 3].copy()
 
 
-def from_joint_coordinates(proximal, angles, translation, sequence="ZYX"):
+def from_joint_coordinates(
+    proximal: Array, angles: ArrayLike, translation: ArrayLike, sequence: str = "ZYX"
+) -> Array:
     """Distal frame for the given joint coordinates. Inverse of the above."""
     rel = np.eye(4)
     rel[:3, :3] = Rotation.from_euler(sequence, angles, degrees=True).as_matrix()
@@ -98,6 +112,6 @@ def from_joint_coordinates(proximal, angles, translation, sequence="ZYX"):
     return proximal @ rel
 
 
-def rigid(a, b):
+def rigid(a: Array, b: Array) -> Array:
     """Rigid transform carrying frame `a` onto frame `b`."""
     return b @ np.linalg.inv(a)

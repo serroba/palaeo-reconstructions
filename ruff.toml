@@ -1,0 +1,21 @@
+# Ruff's own defaults already cover pyflakes, pyupgrade, import sorting and
+# much of bugbear and simplify. This adds the rest of the bug-pattern groups.
+[lint]
+extend-select = [
+  "B",    # bugbear: likely bugs, such as zip() over lists of unequal length
+  "SIM",  # simpler equivalents
+  "RET",  # functions that return a value on some paths only
+  "PERF", # loops that build a list one item at a time
+  "NPY",  # deprecated NumPy calls
+]
+
+# Published studies. Their outputs are committed under docs/ and species/ and
+# cannot all be rebuilt here, so they are not edited to satisfy new rules.
+# New code, V6 and V7, the shared tools and the tests are held to the rules.
+[lint.per-file-ignores]
+"tools/alligator/*.py" = ["B", "SIM", "RET", "PERF"]
+"tools/alligator_v[2-5]/*.py" = ["B", "SIM", "RET", "PERF"]
+"tools/face_studio.py" = ["B", "SIM", "RET", "PERF"]
+"tools/lip_study.py" = ["B", "SIM", "RET", "PERF"]
+"tools/rex_lips.py" = ["B", "SIM", "RET", "PERF"]
+"tools/rex_v2.py" = ["B", "SIM", "RET", "PERF"]

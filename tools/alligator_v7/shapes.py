@@ -5,12 +5,18 @@ and cylinders fitted to articular surfaces. The sphere fit is trimesh's. The
 cylinder fit is SciPy's robust least squares on distance from an axis.
 """
 
+from typing import Any
+
 import numpy as np
 import trimesh
+from numpy.typing import ArrayLike, NDArray
 from scipy.optimize import least_squares
 
+# Every array here holds 64-bit floats. The annotations do not record shapes.
+Array = NDArray[np.float64]
 
-def fit_sphere(points):
+
+def fit_sphere(points: ArrayLike) -> dict[str, Any]:
     """Centre, radius and RMS distance of `points` from the fitted sphere."""
     points = np.asarray(points, float)
     centre, radius, _ = trimesh.nsphere.fit_nsphere(points)
@@ -23,7 +29,9 @@ def fit_sphere(points):
     }
 
 
-def fit_cylinder(points, axis, scale=0.5):
+def fit_cylinder(
+    points: ArrayLike, axis: ArrayLike, scale: float = 0.5
+) -> dict[str, Any]:
     """Axis, a point on it, radius and misfit of a cylinder through `points`.
 
     `axis` is a first guess and fixes the sign of the result. The returned
@@ -37,11 +45,11 @@ def fit_cylinder(points, axis, scale=0.5):
     e1 /= np.linalg.norm(e1)
     e2 = np.cross(axis, e1)
 
-    def unpack(p):
+    def unpack(p: Array) -> tuple[Array, Array, np.float64]:
         d = axis + p[0] * e1 + p[1] * e2
         return d / np.linalg.norm(d), start + p[2] * e1 + p[3] * e2, p[4]
 
-    def miss(p):
+    def miss(p: Array) -> Array:
         d, o, r = unpack(p)
         q = points - o
         return np.linalg.norm(q - np.outer(q @ d, d), axis=1) - r
@@ -62,7 +70,9 @@ def fit_cylinder(points, axis, scale=0.5):
     }
 
 
-def facing_patch(vertices, normals, centre, reach, facing):
+def facing_patch(
+    vertices: Array, normals: Array, centre: Array, reach: float, facing: float
+) -> NDArray[np.bool_]:
     """Mask of surface within `reach` of `centre` whose normals look at it."""
     to = centre - vertices
     distance = np.linalg.norm(to, axis=1)
@@ -70,7 +80,14 @@ def facing_patch(vertices, normals, centre, reach, facing):
     return (distance < reach) & (cosine > facing)
 
 
-def fit_socket(vertices, normals, start, reach, facing, rounds=1):
+def fit_socket(
+    vertices: Array,
+    normals: Array,
+    start: ArrayLike,
+    reach: float,
+    facing: float,
+    rounds: int = 1,
+) -> dict[str, Any]:
     """Sphere through the concave surface around `start`.
 
     More `rounds` reselect the surface around each new centre. On an open,
@@ -82,4 +99,5 @@ def fit_socket(vertices, normals, start, reach, facing, rounds=1):
         mask = facing_patch(vertices, normals, centre, reach, facing)
         fit = fit_sphere(vertices[mask])
         centre = fit["centre"]
-    return fit | {"mask": mask}
+    # `rounds=0` would leave `fit` and `mask` unset. No caller asks for that.
+    return fit | {"mask": mask}  # type: ignore[possibly-undefined]

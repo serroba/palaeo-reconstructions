@@ -33,5 +33,5 @@ class LipFitTests(unittest.TestCase):
             for shape in ("rest", "flex", "wide")
         ]
         for shape in roots[1:]:
-            for a, b in zip(roots[0], shape):
+            for a, b in zip(roots[0], shape, strict=True):
                 self.assertLess(math.dist(a, b), 1e-6)
