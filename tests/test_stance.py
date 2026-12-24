@@ -5,10 +5,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "tools/alligator_v7"), str(ROOT / "tools/alligator_v6")]
+sys.path.insert(0, str(ROOT / "tools"))
 try:
     import numpy as np
-    import stance
+    from gator import stance
 except ImportError:
     stance = None
 

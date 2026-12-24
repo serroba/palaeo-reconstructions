@@ -1,0 +1,48 @@
+{
+  "name": "American alligator • V5 and V6",
+  "blend": "alligator-v6.blend",
+  "control": {
+    "key": "v5",
+    "build": "../alligator-v5",
+    "group": "file mirror",
+    "title": "V5    /    Left femur mirrored in the file",
+    "film_title": "V5    /    Left femur mirrored in the file"
+  },
+  "study": {
+    "key": "v6",
+    "group": "pelvic mirror",
+    "title": "V6    /    Left femur mirrored in the pelvis",
+    "film_title": "V6    /    Left femur mirrored in the pelvis"
+  },
+  "anchors": "shared",
+  "credit": "Macaulay et al. 2023   ·   CC BY 4.0",
+  "markers": [
+    [1, "Right forward"],
+    [41, "Right back"],
+    [81, "Return"]
+  ],
+  "notes": [
+    "Both rows use the same tail bend and the same right hip. Frames 1 and 41",
+    "show the right femur forward and back. Frame 81 closes the loop. V5 is the",
+    "control. V6 mirrors the left femur across the plane fitted to the pelvis",
+    "instead of the file's Y = 0, and drops V5's 3.6 mm sideways offset. Each",
+    "row has two rigid femoral controls. Muscle surfaces use absolute shape keys",
+    "baked for these poses. Regenerate with build_v6.py after editing the motion.",
+    "These poses are illustrative, not a measured gait. No force calculation.",
+    "See docs/alligator-v6. Macaulay et al. 2023, CC BY 4.0 https://datacat.liverpool.ac.uk/2164/"
+  ],
+  "film": {
+    "camera": "head-on",
+    "cut": 0.027,
+    "midline": true,
+    "view": "From the head   /   Trunk cut away",
+    "right_edge": "Animal's left",
+    "readout": {
+      "label": "Left femur to pelvis, nearest",
+      "series": "femur_to_torso_clearance_mm",
+      "side": "L",
+      "format": "{:.1f} mm"
+    },
+    "still": 41
+  }
+}

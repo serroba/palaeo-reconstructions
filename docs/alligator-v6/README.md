@@ -38,7 +38,7 @@ The right femur keeps 2.02 to 2.89 mm from the pelvis in both versions, so V6's 
 
 ## How the plane was found
 
-[frames.py](../../tools/alligator_v6/frames.py) mirrors a bilateral bone across a first guess, registers the copy back onto the original with [trimesh](https://trimesh.org/)'s rigid ICP, and reads the plane from the combined transform. It names no species or bone. For the pelvis it used the 6,881 torso vertices behind x = −75 mm. The mismatch between the bone and its mirror image fell from 2.60 to 0.82 mm RMS. The remaining 0.82 mm is real asymmetry plus mesh sampling.
+[frames.py](../../tools/gator/frames.py) mirrors a bilateral bone across a first guess, registers the copy back onto the original with [trimesh](https://trimesh.org/)'s rigid ICP, and reads the plane from the combined transform. It names no species or bone. For the pelvis it used the 6,881 torso vertices behind x = −75 mm. The mismatch between the bone and its mirror image fell from 2.60 to 0.82 mm RMS. The remaining 0.82 mm is real asymmetry plus mesh sampling.
 
 The roll is not confined to the pelvis. About the long axis the same fit gives 5.2° at the chest, 7.3° at the lumbar spine, 7.9° at the pelvis and 9.9° at the tail base. The pelvis's 8.1° total includes 1.7° of yaw. The animal lay rolled in the scanner with a slight twist along its length. Mirroring across the file's Y = 0, as every version since V1 has done, therefore misplaces a copied limb more the further back it sits.
 
@@ -64,7 +64,7 @@ Three stand-ins replace the paper's fitted shapes. The hip centre is V5's estima
 
 ## First look at measured stance angles
 
-These numbers are measured, by [Iijima et al. 2021](https://doi.org/10.1242/jeb.242990). The summary is this study's. [measured.py](../../tools/alligator_v6/measured.py) checks the downloaded table against Figshare's checksum and averages its 63 hindlimb trials by size class. Each trial has 21 points from touchdown to toe-off. Zero is the limb pointing straight sideways.
+These numbers are measured, by [Iijima et al. 2021](https://doi.org/10.1242/jeb.242990). The summary is this study's. [measured.py](../../tools/gator/measured.py) checks the downloaded table against Figshare's checksum and averages its 63 hindlimb trials by size class. Each trial has 21 points from touchdown to toe-off. Zero is the limb pointing straight sideways.
 
 | Femur, mean of trials | Small, 22 trials, 3 animals | Medium, 21 trials, 3 animals | Large, 20 trials, 1 animal |
 | --- | ---: | ---: | ---: |
@@ -125,7 +125,7 @@ A research agent read the sources below on the web on 24 December 2026. One file
 
 - The two Iijima datasets measure the limb from the skin and cover stance only. Their zero pose has the limb pointing sideways, so a constant offset must be worked out before comparing with the convention above. They give no movement of the femoral head in its socket.
 - Tsai et al. report that the femoral head travels beyond the front of the bony socket. That supports some glide. No magnitude was verified, so V5's 1 mm remains a guess.
-- [MuSkeMo](https://github.com/PashavanBijlert/MuSkeMo) 0.9.86 builds anatomical frames from landmarks and fitted shapes and imports `.sto`, `.mot` and `.csv` trajectories. It has no joint-angle read-out and states no licence. [XROMM_BlenderTools](https://github.com/pfalkingham/XROMM_BlenderTools) has a `jcsRel.py` with the same rotation order under GPL-3.0-or-later. V6 copies neither. It uses [SciPy](https://scipy.org/)'s rotation decomposition in [frames.py](../../tools/alligator_v6/frames.py).
+- [MuSkeMo](https://github.com/PashavanBijlert/MuSkeMo) 0.9.86 builds anatomical frames from landmarks and fitted shapes and imports `.sto`, `.mot` and `.csv` trajectories. It has no joint-angle read-out and states no licence. [XROMM_BlenderTools](https://github.com/pfalkingham/XROMM_BlenderTools) has a `jcsRel.py` with the same rotation order under GPL-3.0-or-later. V6 copies neither. It uses [SciPy](https://scipy.org/)'s rotation decomposition in [frames.py](../../tools/gator/frames.py).
 - Unverified: the full texts of Tsai et al. 2020 and Manafzadeh & Gatesy 2021, the supplements to both Iijima papers, anything on XMAPortal or MorphoSource, and the positive directions in Iijima's tables, which are inferred above.
 
 
@@ -137,9 +137,9 @@ A research agent read the sources below on the web on 24 December 2026. One file
 
 ## Edit and verify
 
-In Blender each version hangs from one empty named **anatomical frame**. Mesh data stays in the study's millimetre coordinates, so earlier scripts and measurements still apply. The empty stands the pelvis upright and undoes the mirror. Select **Hip controls V6** and enter Pose Mode for **Femur.R** and **Femur.L**. Muscle and link surfaces are absolute shape keys baked for this loop. Change the motion in [motion.py](../../tools/alligator_v6/motion.py) and regenerate.
+In Blender each version hangs from one empty named **anatomical frame**. Mesh data stays in the study's millimetre coordinates, so earlier scripts and measurements still apply. The empty stands the pelvis upright and undoes the mirror. Select **Hip controls V6** and enter Pose Mode for **Femur.R** and **Femur.L**. Muscle and link surfaces are absolute shape keys baked for this loop. Change the motion in [swing.py](../../tools/gator/swing.py) and regenerate with [build_v6.py](../../tools/alligator_v6/build_v6.py).
 
-[studio.py](../../tools/alligator_v6/studio.py) reopened the saved scene with scripts disabled and evaluated all 81 frames for both versions before applying the display frame. It then asserted that V5's rows equal [V5's own audit](../alligator-v5/motion.json), applied the display frame, reopened the file again and rechecked five frames against the caches. [Frame audit](motion.json).
+[scene.py](../../tools/gator/scene.py) reopened the saved scene with scripts disabled and evaluated all 81 frames for both versions before applying the display frame. It then asserted that V5's rows equal [V5's own audit](../alligator-v5/motion.json), applied the display frame, reopened the file again and rechecked five frames against the caches. [Frame audit](motion.json).
 
 | Peak across the loop | V5 | V6 |
 | --- | ---: | ---: |
@@ -153,26 +153,33 @@ All 14 links stayed connected within 0.000031 mm. Eleven links touch at the bone
 
 ## Rebuild and handoff
 
-Keep the earlier build folders and [rebuild through V5 first](../alligator-v5/README.md#rebuild-and-handoff). Use a Python 3.12 environment with [the V1 requirements](../../tools/alligator/requirements.txt), Blender 5.2.3, macOS Arial Bold, FFmpeg with libx264, and Node with three 0.187.0, rolldown 1.2.19 and Playwright. Run from the repository root. The paths below assume the environment and Node modules live in `build/env`.
+V6 reads the V4 and V5 build folders, so [rebuild through V5 first](../alligator-v5/README.md#rebuild-and-handoff) from the tag `alligator-v5` and keep them. V6's own scripts are a few files in [tools/alligator_v6](../../tools/alligator_v6) on top of the shared package [tools/gator](../../tools/gator). The scripts as first published are at the tag [`alligator-v6`](https://github.com/serroba/palaeo-reconstructions/tree/alligator-v6). Use a Python 3.12 environment with [the pinned requirements](../../tools/gator/requirements.txt), Blender 5.2.3, macOS Arial Bold, FFmpeg with libx264, and Node with three 0.187.0, rolldown 1.2.19 and Playwright. Run from the repository root. The paths below assume the environment and Node modules live in `build/env`.
 
 ```sh
 mkdir -p build/alligator-v6
 cd build/alligator-v6
 tool=../../tools/alligator_v6
+shared=../../tools/gator
 py=../env/.venv/bin/python
-"$py" "$tool/motion.py"
-"$py" "$tool/sensitivity.py"
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$tool/studio.py"
-blender -b --factory-startup --disable-autoexec alligator-v6.blend --python-exit-code 1 -P "$tool/movie.py"
+"$py" "$tool/build_v6.py"
+"$py" "$tool/sensitivity_v6.py"
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$shared/scene.py" -- "$tool/scene.json"
+blender -b --factory-startup --disable-autoexec alligator-v6.blend --python-exit-code 1 -P "$shared/film.py" -- "$tool/scene.json"
 node="$PWD/../env/node_modules"
-THREE_DIR="$node/three" ROLLDOWN="$node/rolldown/bin/cli.mjs" "$py" "$tool/pack.py"
-NODE_PATH="$node" node "$tool/check.cjs" "file://$PWD/alligator.html"
-python3 "$tool/serve.py" "$(ipconfig getifaddr en0)"
+THREE_DIR="$node/three" ROLLDOWN="$node/rolldown/bin/cli.mjs" "$py" "$shared/pack.py" "$tool"
+NODE_PATH="$node" node "$shared/web/check.cjs" "$tool/expect.cjs" "file://$PWD/alligator.html"
+python3 -I "$shared/serve.py" "$(ipconfig getifaddr en0)"
 ```
 
-The server prints a private Wi-Fi URL on port 5265 and exits after four hours.
+The server prints a private Wi-Fi URL on port 5265 and exits after four hours. `--port` chooses another port.
+
+The packer now stores a surface once when V5 and V6 share it, so the offline file is 17.9 MB. V6's first packer wrote every surface in full, 20.4 MB. Add `--repeat` to the pack command for that layout. [The sizes](../alligator-v7/viewer-size.json).
+
+The summary of the measured angles needs only the standard library. From the repository root run `python3 -I tools/alligator_v6/measured_v6.py "path/to/Tables A3-12_limb joint angles.xlsx"`.
 
 ## Checks run
+
+The table names the scripts as first published, at the tag `alligator-v6`. On 24 December 2026 the build moved to the shared tools in [tools/gator](../../tools/gator). A full rebuild from them, with the scripts of V1 to V5 removed, reproduced every JSON file in this folder, both videos, both stills and all 41 mesh caches exactly. The viewer passed the same checks with the same readouts. After rendering, compare the two videos with the committed copies. In 3 of 9 renders made on a busy machine during this move, Blender drew the bones black for a run of frames, reported no error and still wrote both videos. A repeat render of the same scene file was clean and matched the committed videos byte for byte.
 
 Base `75fb0bf`, equal to `origin/main` on 24 December 2026. macOS, Blender 5.2.3 LTS, Python 3.12.12 for the study and 3.15.2 for the catalogue, Ruff 0.17.8, REUSE 6.3.0, Node 22.15.0, Chrome 159.0.8154.113.
 

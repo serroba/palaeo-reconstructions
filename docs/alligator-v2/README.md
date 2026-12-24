@@ -12,7 +12,7 @@
 
 Drag either model to rotate both. The pair stacks on a narrow portrait screen. Turn the phone sideways to see them next to each other. **V1 / V2** opens at the pelvis. **V1 / CT** and **V2 / CT** preserve the camera. **Muscles** shows the estimated muscle groups over the skeleton opposite the gold CT surface. **Wipe** aligns the models behind a movable divider. Use **Outer tail** to see the posture problem and **Reset** to return to the initial comparison. The numbers always refer to the two skin estimates against CT.
 
-The editable Blender 5.2.3 file opens with the same four groups as the detail plate. Select individual right and left muscles in collection 03. Toggle them to inspect deeper layers. Set the locations of two collections' mesh objects to the same XYZ to superimpose them. All objects share local coordinates, with display offsets in metres. Save edits separately. The skin is a snapshot. To regenerate it, change control points or radii in [model.py](../../tools/alligator_v2/model.py) and rebuild in a fresh output folder. Blender sculpt edits do not propagate automatically.
+The editable Blender 5.2.3 file opens with the same four groups as the detail plate. Select individual right and left muscles in collection 03. Toggle them to inspect deeper layers. Set the locations of two collections' mesh objects to the same XYZ to superimpose them. All objects share local coordinates, with display offsets in metres. Save edits separately. The skin is a snapshot. To regenerate it, change control points or radii in [model.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v2/tools/alligator_v2/model.py) and rebuild in a fresh output folder. Blender sculpt edits do not propagate automatically.
 
 ## Measurements
 
@@ -29,7 +29,7 @@ The editable Blender 5.2.3 file opens with the same four groups as the detail pl
 
 The whole-body unions measure **3.83 L, 4.18 L and 4.32 L** in the order shown. These differ from V1's original 3.77 L and 4.34 L because that report summed raw segments. Here both estimates use their final smooth shells. The reference uses the original full-resolution CT-derived body segments from [Macaulay et al. 2023](https://datacat.liverpool.ac.uk/2164/), before display reduction. Each occupied 1 mm cube counts once, even at joints. Right limbs are mirrored in all comparisons. The source is a segmented body surface, with no individual muscle labels.
 
-[Scoring](../../tools/alligator_v2/score.py) uses the [same grid](../../tools/alligator_v2/grid.py) for all three. Vertical rays accumulate oriented crossings. The audit records rejected unbalanced rays and compares voxel volume with mesh volume per part. One ray near a foredigit was rejected. Surface samples are occupied voxels with a free face. We average nearest surface distances in each direction and then average those two means. Each query uses the complete opposite surface to avoid artificial cut faces. Dice is twice shared occupancy divided by the sum of occupancies. Smaller distance and higher Dice indicate better agreement. Decimal places aid reproducibility and do not imply submillimetre anatomical precision.
+[Scoring](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v2/tools/alligator_v2/score.py) uses the [same grid](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v2/tools/alligator_v2/grid.py) for all three. Vertical rays accumulate oriented crossings. The audit records rejected unbalanced rays and compares voxel volume with mesh volume per part. One ray near a foredigit was rejected. Surface samples are occupied voxels with a free face. We average nearest surface distances in each direction and then average those two means. Each query uses the complete opposite surface to avoid artificial cut faces. Dice is twice shared occupancy divided by the sum of occupancies. Smaller distance and higher Dice indicate better agreement. Decimal places aid reproducibility and do not imply submillimetre anatomical precision.
 
 The fixed windows below use V1 millimetres. X increases from snout to tail, Y is lateral, and Z is dorsal. Windows can overlap and include adjacent tissues. They are neither independent samples nor isolated anatomical volumes.
 
@@ -54,6 +54,8 @@ The straight skeletal tail and curved CT tail have different poses. At X near 52
 ## Reproduce locally
 
 First [build V1](../alligator/README.md#reproduce-from-a-fresh-worktree) with both archives. The commands assume its Python environment, Node packages and macOS system fonts. Set BASELINE to a different V1 output directory if needed. Use a fresh destination for each experiment.
+
+The scripts for this version are no longer on the main branch. They are kept at the tag [`alligator-v2`](https://github.com/serroba/palaeo-reconstructions/tree/alligator-v2), together with every earlier version's. Check the tag out beside your working copy with `git worktree add ../palaeo-alligator-v2 alligator-v2` and run the commands there.
 
 ```sh
 mkdir -p build/alligator-v2

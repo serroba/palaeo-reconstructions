@@ -1,0 +1,50 @@
+{
+  "name": "American alligator • V6 and V7",
+  "blend": "alligator-v7.blend",
+  "control": {
+    "key": "v6",
+    "build": "../alligator-v6",
+    "group": "invented swing",
+    "title": "V6    /    Invented swing, femur held out sideways",
+    "film_title": "V6    /    Invented swing"
+  },
+  "study": {
+    "key": "v7",
+    "group": "measured stance",
+    "title": "V7    /    Measured stance angles, femur under the hip",
+    "film_title": "V7    /    Measured stance angles"
+  },
+  "anchors": "per row",
+  "credit": "Macaulay et al. 2023, Iijima et al. 2021   ·   CC BY 4.0",
+  "markers": [
+    [1, "Right touchdown"],
+    [41, "Right toe-off"],
+    [81, "Return"]
+  ],
+  "notes": [
+    "Both rows use V4's tail bend. V6 is the control: an invented hip swing",
+    "with the femur held out sideways. V7 plays the mean hip angles of one size",
+    "class through stance (Iijima et al. 2021), frames 1 to 41 on the right hip,",
+    "41 to 81 on the left. The other half of each limb's loop replays stance",
+    "backward and is not measured. The left limb is the right one mirrored in",
+    "the pelvis's plane. Muscle surfaces are baked for these poses. Regenerate",
+    "with build_v7.py. No force calculation. No muscle shape is measured.",
+    "See docs/alligator-v7. Macaulay et al. 2023, CC BY 4.0",
+    "https://datacat.liverpool.ac.uk/2164/ and Iijima et al. 2021, CC BY 4.0",
+    "https://doi.org/10.6084/m9.figshare.16669747"
+  ],
+  "film": {
+    "camera": "right side",
+    "cut": null,
+    "midline": false,
+    "view": "From the animal's right side",
+    "right_edge": "Head",
+    "readout": {
+      "label": "Right femur below horizontal",
+      "series": "right_femur_below_horizontal_deg",
+      "side": null,
+      "format": "{:.0f}°"
+    },
+    "still": 21
+  }
+}

@@ -11,7 +11,7 @@
 ## What exists
 
 - [V1](../alligator/README.md) compares a MuSkeMo estimate with the segmented CT body. [V2](../alligator-v2/README.md) adds regional muscle estimates. [V3](../alligator-v3/README.md) articulates the tail and maps attachments. [V4](../alligator-v4/README.md) wraps four muscle bellies. [V5](../alligator-v5/README.md) animates both femurs and shows sections in motion. [Watch V4 and V5](../alligator-v5/side-by-side.mp4).
-- The CT body provides an external reference. Muscle shapes and paths remain hypotheses. V5 holds the pelvis fixed, uses a ±22° sweep, 2–8° adduction, ±1 mm glide and a 3.6 mm lateral correction on the mirrored left femur. Its muscles are baked shape keys. Editing bones alone will break registration. Rebuild from [hip.py](../../tools/alligator_v5/hip.py).
+- The CT body provides an external reference. Muscle shapes and paths remain hypotheses. V5 holds the pelvis fixed, uses a ±22° sweep, 2–8° adduction, ±1 mm glide and a 3.6 mm lateral correction on the mirrored left femur. Its muscles are baked shape keys. Editing bones alone will break registration. Rebuild from [hip.py](https://github.com/serroba/palaeo-reconstructions/blob/alligator-v5/tools/alligator_v5/hip.py), kept at the tag `alligator-v5`.
 - T. rex has a separate [V6 face study](../../species/tyrannosaurus-rex/reviews/face-v6/README.md). Its animation rig is artistic. Preserve the exposed-teeth original, all lip studies, upstream files and adult master. See [existing reconstruction tools](../animal-reconstruction-tools.md) before adding software.
 
 ## Resume and verify

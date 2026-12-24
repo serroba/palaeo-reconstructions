@@ -51,7 +51,7 @@ A negative value means the femur points above horizontal. Both columns use the f
 
 [Iijima et al. 2021](https://doi.org/10.1242/jeb.242990) recorded alligators of 0.23 to 5.64 kg walking over ground and give each hip angle at 21 points of stance. The paper's Methods define the zero pose as the limb straight out to the side, with x along the femur, y pointing backward and z pointing down in the plane of the hip, knee and ankle markers. Rotations are taken in the order z, y, x with right-hand signs.
 
-The paper does not state which direction of each angle is positive, whether the angles are taken against the trunk or the ground, or whether the order is about moving axes. [stance.py](../../tools/alligator_v7/stance.py) reads it as follows.
+The paper does not state which direction of each angle is positive, whether the angles are taken against the trunk or the ground, or whether the order is about moving axes. [stance.py](../../tools/gator/stance.py) reads it as follows.
 
 | Angle | Reading | Follows from |
 | --- | --- | --- |
@@ -64,19 +64,19 @@ The paper does not state which direction of each angle is positive, whether the 
 
 Three things support the reading. None proves it.
 
-1. **The foot's path.** A stance foot rests on the ground while the hip passes over it. Seen from the hip, the ankle should travel backward along a level, straight line. [signs.py](../../tools/alligator_v7/signs.py) places the ankle from the mean femur and knee angles under all eight possible readings and scores each by its departure from a straight, steady path per unit of backward travel. The reading used scores best in all three size classes: 0.09, 0.11 and 0.17 against 0.18, 0.65 and 1.05 for the next best. The ankle sits 1.2 to 1.6 femur lengths below the hip and 86 % to 98 % of its travel is backward. The shin's length is assumed at 0.8, 0.9 and 1.0 femur lengths. The ranking is the same for all three. [signs.json](signs.json) has every reading.
+1. **The foot's path.** A stance foot rests on the ground while the hip passes over it. Seen from the hip, the ankle should travel backward along a level, straight line. [signs_v7.py](../../tools/alligator_v7/signs_v7.py) places the ankle from the mean femur and knee angles under all eight possible readings and scores each by its departure from a straight, steady path per unit of backward travel. The reading used scores best in all three size classes: 0.09, 0.11 and 0.17 against 0.18, 0.65 and 1.05 for the next best. The ankle sits 1.2 to 1.6 femur lengths below the hip and 86 % to 98 % of its travel is backward. The shin's length is assumed at 0.8, 0.9 and 1.0 femur lengths. The ranking is the same for all three. [signs.json](signs.json) has every reading.
 2. **An independent posture.** [Reilly et al. 2005](https://doi.org/10.1242/jeb.01473) report the femur 51° to 60° below horizontal at mid-stance in a high walk. The Large and Medium means here give 59° and 58°. The Small mean gives 45°. Reilly's animals weighed 247 to 333 g, at the small end of Iijima's range, so the agreement is with the larger animals and not with those nearest in size.
 3. **An independent convention.** In the [Gatesy et al. 2022](https://doi.org/10.1111/joa.13635) hip convention the played stroke has 24° to 44° of abduction. [Wiseman et al. 2021](https://doi.org/10.1111/joa.13431) report 27° to 38° for a Nile crocodile in a high walk and 72° to 99° in a sprawl.
 
 The paper's femur axis joins skin markers. V7's joins the fitted head and knee centres. The plane of hip, knee and ankle is taken as the plane the knee folds in, square to the fitted knee axis. The measured angles carry no sliding of the head in the socket, so the head's centre stays on the socket's centre.
 
-**Size class.** The scanned animal's mass is not recorded in this repository. V7 plays the Large class. Large and Medium agree closely at mid-stance and both differ from Small. The femur clears the pelvis in all three: nearest approach 1.09 mm (Small), 0.88 mm (Medium) and 0.36 mm (Large). Change `SIZE` in [pose.py](../../tools/alligator_v7/pose.py) to play another.
+**Size class.** The scanned animal's mass is not recorded in this repository. V7 plays the Large class. Large and Medium agree closely at mid-stance and both differ from Small. The femur clears the pelvis in all three: nearest approach 1.09 mm (Small), 0.88 mm (Medium) and 0.36 mm (Large). Change `SIZE` in [build_v7.py](../../tools/alligator_v7/build_v7.py) to play another.
 
 The scan pose itself, in the paper's angles, is 7° retracted, 19° above horizontal and 92° rotated, so the shin points along the tail. The stroke starts 63° protracted and 27° below.
 
 ## Fitted joint centres and axes
 
-[landmarks.py](../../tools/alligator_v7/landmarks.py) fits the shapes that the Gatesy convention asks for, with [trimesh](https://trimesh.org/)'s sphere fit and a robust cylinder fit in [SciPy](https://scipy.org/). [shapes.py](../../tools/alligator_v7/shapes.py) holds the fitters and has no alligator in it.
+[landmarks.py](../../tools/gator/landmarks.py) fits the shapes that the Gatesy convention asks for, with [trimesh](https://trimesh.org/)'s sphere fit and a robust cylinder fit in [SciPy](https://scipy.org/). [shapes.py](../../tools/gator/shapes.py) holds the fitters and has no alligator in it.
 
 | Shape | Fit | Surface points | RMS miss, mm | Moves by, when the selection rule changes |
 | --- | --- | ---: | ---: | --- |
@@ -94,7 +94,7 @@ Against V6's stand-ins the socket centre moved 0.54 mm, the knee axis turned 5.0
 
 ## Carrying the muscles
 
-V5 moved each belly's sections by the displacement of the muscle's insertion. The femur also turns. At a walking height the belly's end arrived inside the bone it attaches to, and V5 stopped. [carry.py](../../tools/alligator_v7/carry.py) changes three things and keeps V5's outline trimming and volume step.
+V5 moved each belly's sections by the displacement of the muscle's insertion. The femur also turns. At a walking height the belly's end arrived inside the bone it attaches to, and V5 stopped. [carry.py](../../tools/gator/carry.py) changes three things and keeps V5's outline trimming and volume step.
 
 - The belly's end rides rigidly with the femur. The sections between it and the tail follow in proportion, over V5's lengths.
 - A section squeezed to less than half its outline on one side is pushed sideways before trimming. The largest push was 4.7 mm.
@@ -138,16 +138,18 @@ Each tail plane fits its bone to about 0.8 mm RMS. The haemal arches are about a
 
 ## Viewer file size
 
-[pack.py](../../tools/alligator_v7/pack.py) writes a surface once when its samples and faces equal an earlier one's, and the viewer draws it in both rows.
+[pack.py](../../tools/gator/pack.py) writes a surface once when its samples and faces equal an earlier one's, and the viewer draws it in both rows.
 
 | Offline file | Every surface in full | Shared surfaces once | Surfaces stored once |
 | --- | ---: | ---: | ---: |
 | V5 and V6, repacked | 20,432,065 bytes | 17,948,863 bytes | 12 of 40 |
 | V6 and V7 | | 20,094,575 bytes | 3 of 40 |
 
-The repacked V5 and V6 file opens from `file://` and passes V6's unchanged [check.cjs](../../tools/alligator_v6/check.cjs) at all five sizes, with the same readouts. The saving is 12 %. Most of the file is the femur and the left side, which differ between versions. V6 and V7 share only three tail links. [viewer-size.json](viewer-size.json) has the numbers.
+The repacked V5 and V6 file opens from `file://` and passes V6's unchanged [assertions](../../tools/alligator_v6/expect.cjs) at all five sizes, with the same readouts. The saving is 12 %. Most of the file is the femur and the left side, which differ between versions. V6 and V7 share only three tail links. [viewer-size.json](viewer-size.json) has the numbers.
 
 ## Checks
+
+The table names the scripts as first published, at the tag `alligator-v7`. On 24 December 2026 the build moved to the shared tools in [tools/gator](../../tools/gator). A full rebuild from them, with the scripts of V1 to V5 removed, reproduced every JSON file in this folder, both videos, both stills, all 41 mesh caches and the offline viewer file exactly. After rendering, compare the two videos with the committed copies. In 3 of 9 renders made on a busy machine during this move, Blender drew the bones black for a run of frames, reported no error and still wrote both videos. A repeat render of the same scene file was clean and matched the committed videos byte for byte.
 
 Base `bbf62aa`. macOS, Blender 5.2.3 LTS, Python 3.12.12 for the study and 3.15.2 for the catalogue, Ruff 0.17.8, REUSE 6.3.0, Node 22.15.0, Chrome 159.0.8154.113.
 
@@ -189,7 +191,7 @@ Counts depend on mesh density and cover this loop only. A clean audit does not v
 | Source | Used for | Terms | Verified here |
 | --- | --- | --- | --- |
 | Macaulay et al. 2023, [Liverpool DataCat 2164](https://datacat.liverpool.ac.uk/2164/) | Bone surfaces | CC BY 4.0 | As in V1 to V6 |
-| Iijima, Munteanu, Elsey & Blob 2021, [J Exp Biol 224: jeb242990](https://doi.org/10.1242/jeb.242990), data on [Figshare](https://doi.org/10.6084/m9.figshare.16669747) | Hip and knee angles through stance. `Tables A3-12_limb joint angles.xlsx`, 195,032 bytes, MD5 `892d12fe3a817a72dbe74d699c6f01a7` | CC BY 4.0 per the DataCite record | Methods and results read. Table read by [measured.py](../../tools/alligator_v6/measured.py). The supplement, the appendix and Sullivan 2007, which the paper follows for its axes, were not read. The file is not in this repository. [stance.json](stance.json) holds the three classes' mean curves |
+| Iijima, Munteanu, Elsey & Blob 2021, [J Exp Biol 224: jeb242990](https://doi.org/10.1242/jeb.242990), data on [Figshare](https://doi.org/10.6084/m9.figshare.16669747) | Hip and knee angles through stance. `Tables A3-12_limb joint angles.xlsx`, 195,032 bytes, MD5 `892d12fe3a817a72dbe74d699c6f01a7` | CC BY 4.0 per the DataCite record | Methods and results read. Table read by [measured.py](../../tools/gator/measured.py). The supplement, the appendix and Sullivan 2007, which the paper follows for its axes, were not read. The file is not in this repository. [stance.json](stance.json) holds the three classes' mean curves |
 | Gatesy et al. 2022, [J Anat 241: 101](https://doi.org/10.1111/joa.13635) | Hip convention | Paper | As in V6 |
 | Reilly et al. 2005, [J Exp Biol 208: 993](https://doi.org/10.1242/jeb.01473) | Femur height at mid-stance | Paper | As in V6 |
 | Wiseman et al. 2021, [J Anat 239: 424](https://doi.org/10.1111/joa.13431) | Abduction ranges | Paper | As in V6 |
@@ -198,28 +200,24 @@ Counts depend on mesh density and cover this loop only. A clean audit does not v
 
 ## Rebuild
 
-Keep the earlier build folders and [rebuild through V6 first](../alligator-v6/README.md#rebuild-and-handoff). The environment is V6's. The angle table needs the maintainer's permission to download again and goes in an ignored folder of its own. Run from the repository root.
+V7 reads the V4 and V6 build folders, so [rebuild through V6 first](../alligator-v6/README.md#rebuild-and-handoff) and keep them. V7's own scripts are a few files in [tools/alligator_v7](../../tools/alligator_v7) on top of the shared package [tools/gator](../../tools/gator). The scripts as first published are at the tag [`alligator-v7`](https://github.com/serroba/palaeo-reconstructions/tree/alligator-v7). The environment is V6's. The angle table needs the maintainer's permission to download again and goes in an ignored folder of its own. Run from the repository root.
 
 ```sh
 mkdir -p build/alligator-v7
 cd build/alligator-v7
 tool=../../tools/alligator_v7
+shared=../../tools/gator
 py=../env/.venv/bin/python
 table="../sources/iijima-2021-figshare-16669747/Tables A3-12_limb joint angles.xlsx"
-"$py" -I "$tool/signs.py" "$table" signs.json
-"$py" "$tool/landmarks.py"
-"$py" "$tool/pose.py" "$table"
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$tool/studio.py"
-blender -b --factory-startup --disable-autoexec alligator-v7.blend --python-exit-code 1 -P "$tool/movie.py"
+"$py" -I "$tool/signs_v7.py" "$table" signs.json
+"$py" "$tool/landmarks_v7.py"
+"$py" "$tool/build_v7.py" "$table"
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$shared/scene.py" -- "$tool/scene.json"
+blender -b --factory-startup --disable-autoexec alligator-v7.blend --python-exit-code 1 -P "$shared/film.py" -- "$tool/scene.json"
 node="$PWD/../env/node_modules"
-THREE_DIR="$node/three" ROLLDOWN="$node/rolldown/bin/cli.mjs" "$py" "$tool/pack.py"
-NODE_PATH="$node" node "$tool/check.cjs" "file://$PWD/alligator.html"
-python3 ../../tools/alligator_v6/serve.py "$(ipconfig getifaddr en0)"
+THREE_DIR="$node/three" ROLLDOWN="$node/rolldown/bin/cli.mjs" "$py" "$shared/pack.py" "$tool"
+NODE_PATH="$node" node "$shared/web/check.cjs" "$tool/expect.cjs" "file://$PWD/alligator.html"
+python3 -I "$shared/serve.py" "$(ipconfig getifaddr en0)"
 ```
 
-`pose.py` takes about ten minutes. To repack V5 and V6 with shared surfaces stored once, run from `build/alligator-v6`:
-
-```sh
-THREE_DIR="$node/three" ROLLDOWN="$node/rolldown/bin/cli.mjs" "$py" ../../tools/alligator_v7/pack.py \
-  --versions v5 v6 --web ../../tools/alligator_v6/web --out ../alligator-v7/v6-once
-```
+`build_v7.py` takes about ten minutes. The same pack command with V6's folder, run from `build/alligator-v6`, packs V5 and V6 with shared surfaces stored once. Add `--repeat` to write every surface in full and `--out` to write somewhere else.
