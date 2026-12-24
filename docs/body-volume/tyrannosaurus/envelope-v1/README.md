@@ -180,9 +180,15 @@ The two files are those named in the [first estimate](../README.md#what-was-used
 just body-check
 ```
 
-This builds the made-up sample and needs only Blender.
+This builds the made-up sample, sets up its film without drawing it, and needs only Blender.
 
-The code is [`envelope.py`](../../../../tools/bodyvolume/envelope.py) for the rings and lofts, [`surface.py`](../../../../tools/bodyvolume/surface.py) for volume and closure, [`study.py`](../../../../tools/bodyvolume/study.py) for the plan, [`sample.py`](../../../../tools/bodyvolume/sample.py) for the made-up skeleton and [`body_study.py`](../../../../tools/body_study.py) for the Blender file.
+```bash
+just body-film
+```
+
+This films the built study as an MP4 a phone can play, under `build/body-volume/tyrannosaurus/envelope-v1/film/`. It holds each starting shape and blends from one to the next, widens the largest solid as a hand would, and turns the camera once round the animal. The two numbers on screen are the file's own live readout, and the command stops if they differ from the plan. A blend between two shapes is an illustration, and its caption says so. It needs ffmpeg and takes about eight minutes.
+
+The code is [`envelope.py`](../../../../tools/bodyvolume/envelope.py) for the rings and lofts, [`surface.py`](../../../../tools/bodyvolume/surface.py) for volume and closure, [`study.py`](../../../../tools/bodyvolume/study.py) for the plan, [`sample.py`](../../../../tools/bodyvolume/sample.py) for the made-up skeleton, [`body_study.py`](../../../../tools/body_study.py) for the Blender file and [`body_film.py`](../../../../tools/body_film.py) for the film.
 
 ## Sources
 
