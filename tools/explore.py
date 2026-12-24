@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Look at the project on this computer without learning Blender first.
 
-    python3 tools/explore.py          a numbered menu
-    python3 tools/explore.py face     open one entry by name
+    python3 tools/explore.py          a numbered menu (also: just explore)
+    python3 tools/explore.py face     open one entry by name (also: just explore face)
     python3 tools/explore.py --list   print the menu and exit
 
 Pages, movies and pictures open in the usual apps. A Blender entry opens a study
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = (ROOT / ".blender-version").read_text().strip()
 REX = "species/tyrannosaurus-rex"
 OUT = "build/tyrannosaurus-rex"
-# The same switches as the Makefile. A .blend from a contributor can carry code.
+# The same switches as the justfile. A .blend from a contributor can carry code.
 HEADLESS = ("-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", "1")
 PLAY = "Press Space to play and again to stop."
 
@@ -35,7 +35,7 @@ class Entry:
     title: str
     path: str
     tip: str = ""
-    make: str = ""  # the Makefile target that writes the same file
+    command: str = ""  # the just command that writes the same file
     recipe: tuple = ()  # generator script, then its arguments
     copy_of: str = ""  # tracked file to copy, so the original stays untouched
     guide: str = ""  # instructions for a longer build. Listed only once that is done
@@ -131,7 +131,7 @@ SECTIONS = (
                 PLAY + " To see the original teeth, click 01 | Face controls in the list"
                 " at the top right, then Object Properties (the orange square lower"
                 " down) and tick Original under Custom Properties.",
-                make="face-studio",
+                command="face-studio",
                 recipe=("tools/face_studio.py",),
             ),
             Entry(
@@ -139,7 +139,7 @@ SECTIONS = (
                 "Three jaw poses of the original: rest, bite and wide gape",
                 f"{OUT}/study.blend",
                 "Step through frames 1 to 3 with the Left and Right arrow keys.",
-                make="study",
+                command="study",
                 recipe=("tools/blender_rex.py", "study"),
             ),
             Entry(
@@ -147,7 +147,7 @@ SECTIONS = (
                 "Lip study v3, with the fitted chin and softened edges",
                 f"{OUT}/lips-v3.blend",
                 PLAY,
-                make="lips-v3",
+                command="lips-v3",
                 recipe=("tools/lip_motion.py", "--v3"),
             ),
             Entry(
@@ -155,7 +155,7 @@ SECTIONS = (
                 "Lip study v2, lips that flex as the jaw opens",
                 f"{OUT}/lips-v2.blend",
                 PLAY,
-                make="lips-v2",
+                command="lips-v2",
                 recipe=("tools/lip_motion.py",),
             ),
             Entry(
@@ -164,7 +164,7 @@ SECTIONS = (
                 f"{OUT}/lips-v1.blend",
                 "Step through frames 1 to 4 with the arrow keys: proposed rest,"
                 " original idle, parted jaws and gape.",
-                make="lips",
+                command="lips",
                 recipe=("tools/lip_study.py",),
             ),
             Entry(
@@ -264,7 +264,7 @@ def prepare(entry, blender, rebuild=False, root=ROOT):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
     elif entry.recipe and (rebuild or not target.is_file()):
-        print(f"  Building {entry.path} (a few seconds, same as make {entry.make}) ...")
+        print(f"  Building {entry.path} (a few seconds, same as just {entry.command}) ...")
         done = subprocess.run(
             build_command(blender, entry),
             cwd=root,

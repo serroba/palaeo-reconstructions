@@ -27,7 +27,7 @@ git status --short --branch
 git rev-parse HEAD
 ```
 
-4. Keep generated files in that worktree’s `build/`. Rebuild from source when needed. Save deliberate sculpt edits separately before rerunning generators. One editor owns a given Blender binary. For REX-03 use the face generator. For REX-08 use a separate measurement script. REX-07 and REX-09 can write independent inspection notes. Coordinate shared edits to generators, the Makefile, catalogue, master and evidence files.
+4. Keep generated files in that worktree’s `build/`. Rebuild from source when needed. Save deliberate sculpt edits separately before rerunning generators. One editor owns a given Blender binary. For REX-03 use the face generator. For REX-08 use a separate measurement script. REX-07 and REX-09 can write independent inspection notes. Coordinate shared edits to generators, the justfile, catalogue, master and evidence files.
 5. Each worker commits only their own files locally. Use an issue-specific review or inspection note for the handoff. If neither applies, use `docs/handoffs/REX-XX.md`. Return the branch and final commit in chat. Give the integrator a reproducible build command or a path to any local-only artifact. A commit alone cannot transfer ignored files.
 6. The integrator checks the diff and evidence, incorporates one branch at a time and reruns the combined tests. Only the integrator edits shared issue status and roadmap decisions during a parallel run. Keep conflicting Blender studies separate until a reviewer chooses one. Retain unresolved issues and rollback references.
 
