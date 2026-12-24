@@ -1,0 +1,44 @@
+# Alligator V7 · state and how to resume
+
+This file records what V7 left behind and how to pick it up. Next steps are tracked as [GitHub issues](https://github.com/serroba/palaeo-reconstructions/issues), not here. The [V6 handoff](alligator-v6.md) still applies for everything about frames, mirroring and the earlier versions.
+
+## What exists
+
+- [V1](../alligator/README.md) to [V6](../alligator-v6/README.md) are unchanged. [V7](../alligator-v7/README.md) plays the mean measured stance of one size class of walking alligators on the hip and carries the two tail muscles through it. [Watch V6 and V7](../alligator-v7/side-by-side.mp4).
+- Hip landmarks are now fitted shapes. Use [landmarks.py](../../tools/alligator_v7/landmarks.py) and [shapes.py](../../tools/alligator_v7/shapes.py) for joint centres and axes. [landmarks.json](../alligator-v7/landmarks.json) holds the fits, how far each moves when its selection rule changes, and V5's swing in both the old and the fitted frames.
+- [stance.py](../../tools/alligator_v7/stance.py) converts the paper's three angles to and from a pose. Its docstring lists every assumption. [signs.py](../../tools/alligator_v7/signs.py) tests the sign reading against the foot's path.
+- [carry.py](../../tools/alligator_v7/carry.py) replaces V5's `reshape` for walking poses. V5's and V6's tools are untouched and still build their own versions.
+- [pose.py](../../tools/alligator_v7/pose.py) builds V7. It also moves both right insertions, reseats the left muscles near the hip and reseeds five left origins. V7's anchors are in [anchors.json](../alligator-v7/anchors.json) beside V6's.
+- [pack.py](../../tools/alligator_v7/pack.py) and its viewer store a repeated surface once and take the two version names as arguments. They pack any pair of versions.
+
+## What is measured
+
+Only the right hip's three angles from foot-down to foot-off, as the mean of 20 strides of one animal. Everything else in the motion is copied, mirrored, replayed backward or illustrative. The [review's first table](../alligator-v7/README.md#what-is-measured-and-what-is-not) lists each part. Do not describe the loop as a stride.
+
+## Evidence state
+
+- The angle table is `Tables A3-12_limb joint angles.xlsx` from [Figshare 16669747](https://doi.org/10.6084/m9.figshare.16669747), CC BY 4.0, 195,032 bytes, MD5 `892d12fe3a817a72dbe74d699c6f01a7`. It is in the ignored `build/sources/iijima-2021-figshare-16669747/` on the original Mac and is not in the repository. Its ten sheets cover the humerus, elbow, wrist, femur, knee and ankle. V7 uses the three femur sheets and, for the sign test only, the knee sheet.
+- The paper states its axes, rotation order and right-hand rule. It does not state positive directions, moving or fixed axes, or the reference body. V7's reading is an assumption with three supports, set out in the [review](../alligator-v7/README.md#how-the-papers-angles-become-a-pose). The paper's supplement and Sullivan 2007, which it follows, have not been read.
+- The insertion sites rest on geometry and on one description of another species read through an automated summary. No figure or dissection has been checked.
+- The scanned animal's mass is not recorded here, so the choice of the Large class is not matched to the specimen.
+- No further dataset has been downloaded. Each download needs the user's permission.
+
+## Resume and verify
+
+1. On the original Mac the ignored builds are in `$HOME/projects/palaeo-alligator/build/alligator*` for V1 to V5 and in this worktree's `build/alligator-v6` and `build/alligator-v7`. V7 reads the earlier folders and never writes into them.
+2. Follow the [rebuild commands](../alligator-v7/README.md#rebuild). `pose.py` takes about ten minutes and stops if a section cannot be placed. `studio.py` asserts that V6's 81 audit rows equal `docs/alligator-v6/motion.json`, that nothing crosses in either version, and that volume holds.
+3. Compare `frames.json`, `stance.json`, `deformation.json` and `motion.json` with the copies in `docs/alligator-v7`.
+4. Run `ruff check tools tests` and `make test blender-check seed study`. `tests/test_frames.py`, `test_shapes.py` and `test_stance.py` need NumPy and SciPy and skip in the catalogue CI. Run them with `build/env/.venv/bin/python -m unittest tests.test_frames tests.test_shapes tests.test_stance`.
+5. Module names must stay unique across the `tools/alligator*` folders. Each version puts the earlier folders on its import path.
+
+## Known limits to carry forward
+
+- The return half of each limb's loop is the stance played backward. Swing was not recorded.
+- The femur comes within 0.36 mm of the pelvis on the left and 0.78 mm on the right at the Large class's extremes. Nothing crosses.
+- The short muscle lengthens by up to 42 % along its centre line. That depends on the insertion site and on blending lengths inherited from V5.
+- Medium and Small were checked for femur clearance only. No muscles were built for them.
+- The left limb, both left muscles near the hip and the left stroke are mirrored from the right. The left origins sit on real left bones.
+- The haemal arches are about as thick as the mirror planes' fitting error. The facing rule, not the plane, decides which face a mirrored origin lands on.
+- The knee, shin and foot are absent. The sign test assumes a shin length.
+- V6 and V7 share three surfaces, so their offline viewer is still 20 MB.
+- No physical phone, hosted CI or specialist has checked V7.

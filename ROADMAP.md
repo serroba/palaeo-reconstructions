@@ -8,7 +8,7 @@
 
 [Parent project](https://github.com/serroba/histeclipse) · [Start in Blender](species/tyrannosaurus-rex/README.md) · [First work package](docs/first-iteration.md) · [Delivery to HistEclipse](docs/histeclipse.md)
 
-**Whole-animal study** — [Alligator V5](docs/alligator-v5/README.md) compares fixed and moving hips in motion. [Alligator V6](docs/alligator-v6/README.md) seats the copied left hip in the pelvis's own midline, reports the swing in a published hip convention and shows that the scanned limb is a resting sprawl. Its [handoff](docs/handoffs/alligator-v6.md) records the state. Next steps are [GitHub issues](https://github.com/serroba/palaeo-reconstructions/issues).
+**Whole-animal study** — [Alligator V5](docs/alligator-v5/README.md) compares fixed and moving hips in motion. [Alligator V6](docs/alligator-v6/README.md) seats the copied left hip in the pelvis's own midline, reports the swing in a published hip convention and shows that the scanned limb is a resting sprawl. [Alligator V7](docs/alligator-v7/README.md) lowers the hip to walking height with stance angles measured from walking alligators and fits the hip's joint centres and axes to the bones. Its [handoff](docs/handoffs/alligator-v7.md) records the state. Next steps are [GitHub issues](https://github.com/serroba/palaeo-reconstructions/issues).
 
 ## What to do next
 
