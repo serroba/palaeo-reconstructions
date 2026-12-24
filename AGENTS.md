@@ -4,7 +4,7 @@ Build editable, evidence-based reconstructions for [HistEclipse](https://github.
 
 ## First five minutes
 
-1. Confirm you are in `palaeo-reconstructions`. Run `git status --short --branch`, `git rev-parse HEAD` and `git worktree list`. Start from current `origin/main` unless assigned a specific revision. For whole-body work, read the [alligator handoff](docs/handoffs/alligator-v5.md). Check that your checkout contains the assigned work before editing.
+1. Confirm you are in `palaeo-reconstructions`. Run `git status --short --branch`, `git rev-parse HEAD` and `git worktree list`. Start from current `origin/main` unless assigned a specific revision. For whole-body work, read the [alligator handoff](docs/handoffs/alligator-v6.md). Check that your checkout contains the assigned work before editing.
 2. Read the [roadmap](ROADMAP.md) for goals, the [local issue list](ISSUES.md) for current status and [parallel work guide](docs/parallel-work.md) for ownership and handoffs. Keep this project local unless the user asks otherwise.
 3. Read the [contributor workflow](CONTRIBUTING.md), [species notes](species/tyrannosaurus-rex/README.md) and the latest review linked from the issue. For anatomy, read the [specimen and rights guide](docs/tyrannosaurus-skull-sources.md). Verify local files before assuming access.
 4. Choose one question. Identify the baseline, files you own, evidence needed to decide and what must stay unchanged. Leave a usable [handoff](docs/parallel-work.md#handoff-to-the-next-agent) when you finish or encounter a blocker.
