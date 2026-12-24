@@ -1,0 +1,3073 @@
+{
+ "issue": "REX-08",
+ "status": "Measured on a licensed artistic model. No bone. Specialist review pending.",
+ "units": "File units of adult.blend. Angles in degrees. Not calibrated to a real length.",
+ "source": {
+  "file": "species/tyrannosaurus-rex/source/adult.blend",
+  "sha256": "6ba7a12547f0fd99d21e18154994bd48978d835668b02e8a9b52a4e49c224994",
+  "opened": "A copy under build/. The script saves no .blend.",
+  "blender": "5.2.3 LTS",
+  "skin_mesh": "Tirannosaurus_Rex_v3",
+  "rig": "TRex_Rig",
+  "tools": ["tools/rex_landmarks.py", "tools/rex_landmark_maths.py"]
+ },
+ "axes": {
+  "file": "+Z up. The body faces -Y. The animal's left is +X.",
+  "head": "Origin at the jaw pivot. +x to the animal's right, +y forward along DEF-head, +z up. It moves with the head.",
+  "jaw": "The same axes fixed to DEF-jaw. It lies on the head frame when the jaw is at the study rest.",
+  "head_frame_in_file_axes_stored_pose": [
+   [-0.917842, -0.394976, 0.0395, -0.0249],
+   [0.396946, -0.913287, 0.09133, -0.3503],
+   [1e-06, 0.099506, 0.995037, 0.284602],
+   [0.0, 0.0, 0.0, 1.0]
+  ],
+  "stored_pose_head_turn_to_right_deg": 23.387378,
+  "stored_pose_head_pitch_up_deg": 5.710706
+ },
+ "found_vocabulary": {
+  "rig": "Read from the armature.",
+  "mesh": "Measured on the skin or eyeball mesh.",
+  "mesh and texture": "Measured on the skin, using the artist's base colour to tell tooth from gum.",
+  "rig and mesh": "A rig line or pose applied to the skin.",
+  "proxy_for": "What a visible point stands in for. It is not that structure."
+ },
+ "jaw": {
+  "found": "rig",
+  "bones": {
+   "moves_the_lower_jaw": "DEF-jaw",
+   "parent": "DEF-head",
+   "children": ["DEF-tongue.01", "DEF-tongue.02", "DEF-tongue.03"],
+   "children_note": "The tongue bones deform TRex_Tongue only. No skin vertex is weighted to them."
+  },
+  "pivot": {
+   "head": [0.0, 0.0, 0.0],
+   "file_stored_pose": [-0.0249, -0.3503, 0.284602],
+   "in_head_bone_axes": [-3.7e-05, 0.024367, -0.05771],
+   "largest_drift_in_any_clip": 0.0
+  },
+  "axis": {
+   "head": [1.0, 5.3e-05, -4e-06],
+   "file_stored_pose": [-0.917863, 0.396897, 2e-06],
+   "sense": "A positive turn about this axis lifts the front of the jaw. Angles grow as the jaw closes.",
+   "largest_turn_off_this_axis_in_any_clip_deg": 7e-06,
+   "angle_to_head_mirror_normal_deg": 1.554117,
+   "exits": {
+    "right": {
+     "point": [0.052429, 3e-06, 0.0],
+     "from_pivot": 0.052429,
+     "jaw_weight_here": 0.884427,
+     "head_weight_here": 0.115573
+    },
+    "left": {
+     "point": [-0.054588, -3e-06, 0.0],
+     "from_pivot": 0.054588,
+     "jaw_weight_here": 0.892513,
+     "head_weight_here": 0.107487
+    }
+   },
+   "width_between_exits": 0.107018
+  },
+  "angle_convention": "X rotation of DEF-jaw relative to DEF-head, as the lip tools measure it. Opening is the study rest minus this angle.",
+  "study_rest_deg": 11.2,
+  "stored_pose_deg": -28.082321,
+  "skin_weights": {
+   "welded_vertices_fully_on_jaw": 1422,
+   "welded_vertices_shared_with_other_bones": 1857,
+   "note": "Shared vertices lie between the two jaws at the cheek and throat. They stretch as the jaw turns."
+  },
+  "source_clips": {
+   "01_Idle": {
+    "frames": [0, 192],
+    "most_open": {
+     "frame": 0,
+     "angle_deg": 7.917694
+    },
+    "most_closed": {
+     "frame": 81,
+     "angle_deg": 9.417549
+    },
+    "samples": [7.917694, 7.918467, 7.920509, 7.923842, 7.928397, 7.93435, 7.941448, 7.949692, 7.959056, 7.969638, 7.981247, 7.993867, 8.007453, 8.022136, 8.037695, 8.054124, 8.071421, 8.089624, 8.10859, 8.128309, 8.148733, 8.169919, 8.191751, 8.214172, 8.237186, 8.260829, 8.284979, 8.309577, 8.33463, 8.360162, 8.386051, 8.412288, 8.438836, 8.465716, 8.492801, 8.520133, 8.547606, 8.57528, 8.603023, 8.630864, 8.658761, 8.686653, 8.714521, 8.74235, 8.770074, 8.797667, 8.8251, 8.852354, 8.879386, 8.906116, 8.932573, 8.958686, 8.984482, 9.009794, 9.034707, 9.059153, 9.083132, 9.106514, 9.129328, 9.151572, 9.17319, 9.194074, 9.214247, 9.233712, 9.252439, 9.270243, 9.287242, 9.303404, 9.318676, 9.332889, 9.346147, 9.358436, 9.369727, 9.379781, 9.388766, 9.396638, 9.403355, 9.408722, 9.412869, 9.415768, 9.417418, 9.417549, 9.416533, 9.414436, 9.411272, 9.406907, 9.401583, 9.395259, 9.387971, 9.379651, 9.37043, 9.360358, 9.349459, 9.337624, 9.325017, 9.31166, 9.297599, 9.282727, 9.267194, 9.251041, 9.23428, 9.216833, 9.19886, 9.180362, 9.161379, 9.141844, 9.121901, 9.101519, 9.080776, 9.05965, 9.038184, 9.016439, 8.994405, 8.972114, 8.949621, 8.926942, 8.904123, 8.881147, 8.858096, 8.834968, 8.811775, 8.788621, 8.765473, 8.742367, 8.719334, 8.69642, 8.673637, 8.651044, 8.628616, 8.606448, 8.58453, 8.562889, 8.541531, 8.520588, 8.499983, 8.479769, 8.459965, 8.440701, 8.421903, 8.403594, 8.385823, 8.368707, 8.352172, 8.336247, 8.320968, 8.306467, 8.292667, 8.279607, 8.267279, 8.255869, 8.245182, 8.23471, 8.224148, 8.213478, 8.202737, 8.191964, 8.181134, 8.170318, 8.159491, 8.148668, 8.1379, 8.127165, 8.116513, 8.105956, 8.095502, 8.085173, 8.074983, 8.064951, 8.055073, 8.045434, 8.036, 8.026804, 8.017804, 8.009129, 8.000713, 7.992609, 7.984768, 7.977334, 7.970227, 7.963487, 7.957107, 7.951197, 7.945691, 7.940611, 7.935969, 7.931856, 7.928223, 7.925079, 7.922451, 7.92041, 7.918937, 7.918023, 7.917694]
+   },
+   "02_Walk": {
+    "frames": [0, 72],
+    "most_open": {
+     "frame": 18,
+     "angle_deg": 5.51825
+    },
+    "most_closed": {
+     "frame": 54,
+     "angle_deg": 7.31713
+    },
+    "samples": [6.417679, 6.339296, 6.261508, 6.184843, 6.109882, 6.037509, 5.967961, 5.901699, 5.839186, 5.781588, 5.728662, 5.680783, 5.638256, 5.602382, 5.572481, 5.548736, 5.531373, 5.521522, 5.51825, 5.521519, 5.531376, 5.548745, 5.572479, 5.602382, 5.638257, 5.680793, 5.728662, 5.781587, 5.839189, 5.901693, 5.967955, 6.03752, 6.109879, 6.184836, 6.261494, 6.339291, 6.417692, 6.496087, 6.57386, 6.650523, 6.725499, 6.797868, 6.867415, 6.933674, 6.996194, 7.053789, 7.106703, 7.154594, 7.197098, 7.232992, 7.262897, 7.286626, 7.304006, 7.313849, 7.31713, 7.313847, 7.30401, 7.286623, 7.262894, 7.232991, 7.197089, 7.154586, 7.106708, 7.053789, 6.99619, 6.933672, 6.867408, 6.797862, 6.725502, 6.650535, 6.57387, 6.496088, 6.417679]
+   },
+   "03_Run": {
+    "frames": [0, 28],
+    "most_open": {
+     "frame": 7,
+     "angle_deg": -1.076617
+    },
+    "most_closed": {
+     "frame": 22,
+     "angle_deg": 1.906296
+    },
+    "samples": [0.417689, 0.094076, -0.213816, -0.492956, -0.731367, -0.908963, -1.025691, -1.076617, -1.059539, -0.964229, -0.806362, -0.592717, -0.332307, -0.032202, 0.287453, 0.613039, 0.930723, 1.221228, 1.474304, 1.679225, 1.827217, 1.900599, 1.906296, 1.844138, 1.716719, 1.520527, 1.274769, 0.989959, 0.678156]
+   },
+   "04_Attack": {
+    "frames": [0, 96],
+    "most_open": {
+     "frame": 34,
+     "angle_deg": -47.582311
+    },
+    "most_closed": {
+     "frame": 47,
+     "angle_deg": 14.417693
+    },
+    "samples": [7.917694, 7.872638, 7.751594, 7.556465, 7.289082, 6.939853, 6.522636, 6.039214, 5.491488, 4.871209, 4.190856, 3.452257, 2.657254, 1.799017, 0.888599, -0.072093, -1.081222, -2.144385, -3.251751, -4.401457, -5.591645, -6.826618, -8.299678, -10.650332, -13.984157, -18.158719, -22.791581, -27.652965, -32.513002, -37.065411, -41.091719, -44.362085, -46.646849, -47.522424, -47.582311, -45.987667, -31.508247, -6.936361, 10.50546, 14.417676, 14.417676, 14.417674, 14.417684, 14.417672, 14.41767, 14.417679, 14.417674, 14.417693, 14.417682, 14.417684, 14.417684, 14.417689, 14.417681, 14.417682, 14.417682, 14.417681, 14.417688, 14.417669, 14.417679, 14.417681, 14.417688, 14.417677, 14.417688, 14.073668, 12.707291, 10.279709, 7.315643, 4.141652, 1.084357, -1.401545, -3.024492, -3.546097, -3.505126, -3.324644, -3.057138, -2.710574, -2.292889, -1.802854, -1.259877, -0.671935, -0.04694, 0.610657, 1.287087, 1.974426, 2.664714, 3.347878, 4.015796, 4.660537, 5.274169, 5.840902, 6.358294, 6.818461, 7.213417, 7.521705, 7.746601, 7.880182, 7.917694]
+   }
+  },
+  "face_loop": {
+   "source": "lip_motion.opening on 01_Idle, as face_studio builds it",
+   "frames_in_loop": [0, 191],
+   "most_open": {
+    "frame": 96,
+    "angle_deg": -9.702396
+   },
+   "most_closed_angle_deg": 11.2
+  },
+  "manual_dial": {
+   "opening_deg": [0.0, 24.0],
+   "angle_deg": [11.2, -12.8]
+  },
+  "held_poses": {
+   "body": "Held at 01_Idle frame 0. Only the jaw turns.",
+   "poses": {
+    "rest_reference": {
+     "used_by": "Jaw study frame 1, Rest reference.",
+     "jaw_angle_deg": 7.917694,
+     "opening_from_study_rest_deg": 3.282306,
+     "crossing_triangle_pairs": {
+      "rear": 0,
+      "middle": 0,
+      "front": 0
+     },
+     "crowns_through_opposing_skin": [],
+     "closest_crown_to_opposing_skin": "LL5",
+     "stations": {
+      "rear_right": {
+       "tip_gap_vertical": 0.015481,
+       "lower_row_inside_upper_by": 0.003579,
+       "least_tip_to_opposing_skin": 0.015891,
+       "crowns_through_opposing_skin": 0
+      },
+      "rear_left": {
+       "tip_gap_vertical": 0.014385,
+       "lower_row_inside_upper_by": 0.003038,
+       "least_tip_to_opposing_skin": 0.015623,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_right": {
+       "tip_gap_vertical": -0.006746,
+       "lower_row_inside_upper_by": 0.013448,
+       "least_tip_to_opposing_skin": 0.009444,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_left": {
+       "tip_gap_vertical": -0.007169,
+       "lower_row_inside_upper_by": 0.005886,
+       "least_tip_to_opposing_skin": 0.002971,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_right": {
+       "least_tip_to_opposing_skin": 0.021137,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_left": {
+       "tip_gap_vertical": 0.000921,
+       "lower_row_inside_upper_by": 0.007777,
+       "least_tip_to_opposing_skin": 0.01244,
+       "crowns_through_opposing_skin": 0
+      }
+     },
+     "largest_departure_from_rigid_hinge": {
+      "distance": 0.00323,
+      "crown": "LR10"
+     }
+    },
+    "bite_sample": {
+     "used_by": "Jaw study frame 2, Bite sample.",
+     "jaw_angle_deg": 14.417682,
+     "opening_from_study_rest_deg": -3.217682,
+     "crossing_triangle_pairs": {
+      "rear": 0,
+      "middle": 21,
+      "front": 0
+     },
+     "crowns_through_opposing_skin": ["UL7"],
+     "closest_crown_to_opposing_skin": "UL7",
+     "stations": {
+      "rear_right": {
+       "tip_gap_vertical": 0.007935,
+       "lower_row_inside_upper_by": 0.003498,
+       "least_tip_to_opposing_skin": 0.010741,
+       "crowns_through_opposing_skin": 0
+      },
+      "rear_left": {
+       "tip_gap_vertical": 0.008098,
+       "lower_row_inside_upper_by": 0.003117,
+       "least_tip_to_opposing_skin": 0.00961,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_right": {
+       "tip_gap_vertical": -0.019626,
+       "lower_row_inside_upper_by": 0.013364,
+       "least_tip_to_opposing_skin": 0.003561,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_left": {
+       "tip_gap_vertical": -0.018003,
+       "lower_row_inside_upper_by": 0.005969,
+       "least_tip_to_opposing_skin": 0.000814,
+       "crowns_through_opposing_skin": 1
+      },
+      "front_right": {
+       "least_tip_to_opposing_skin": 0.015302,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_left": {
+       "tip_gap_vertical": -0.013983,
+       "lower_row_inside_upper_by": 0.007863,
+       "least_tip_to_opposing_skin": 0.008393,
+       "crowns_through_opposing_skin": 0
+      }
+     },
+     "largest_departure_from_rigid_hinge": {
+      "distance": 0.003788,
+      "crown": "LR10"
+     }
+    },
+    "wide_gape": {
+     "used_by": "Jaw study frame 3, Wide gape.",
+     "jaw_angle_deg": -47.582311,
+     "opening_from_study_rest_deg": 58.782311,
+     "crossing_triangle_pairs": {
+      "rear": 0,
+      "middle": 0,
+      "front": 0
+     },
+     "crowns_through_opposing_skin": [],
+     "closest_crown_to_opposing_skin": "LR10",
+     "stations": {
+      "rear_right": {
+       "tip_gap_vertical": 0.068267,
+       "lower_row_inside_upper_by": 0.003353,
+       "least_tip_to_opposing_skin": 0.062395,
+       "crowns_through_opposing_skin": 0
+      },
+      "rear_left": {
+       "tip_gap_vertical": 0.070914,
+       "lower_row_inside_upper_by": 0.00331,
+       "least_tip_to_opposing_skin": 0.065346,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_right": {
+       "tip_gap_vertical": 0.075975,
+       "lower_row_inside_upper_by": 0.012607,
+       "least_tip_to_opposing_skin": 0.068558,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_left": {
+       "tip_gap_vertical": 0.076984,
+       "lower_row_inside_upper_by": 0.006657,
+       "least_tip_to_opposing_skin": 0.069388,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_right": {
+       "least_tip_to_opposing_skin": 0.105265,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_left": {
+       "tip_gap_vertical": 0.117019,
+       "lower_row_inside_upper_by": 0.00887,
+       "least_tip_to_opposing_skin": 0.095107,
+       "crowns_through_opposing_skin": 0
+      }
+     },
+     "largest_departure_from_rigid_hinge": {
+      "distance": 0.00177,
+      "crown": "LR10"
+     }
+    },
+    "proposed_rest": {
+     "used_by": "Lip study, Proposed rest. Face loop frame 151.",
+     "jaw_angle_deg": 11.2,
+     "opening_from_study_rest_deg": 0.0,
+     "crossing_triangle_pairs": {
+      "rear": 0,
+      "middle": 0,
+      "front": 0
+     },
+     "crowns_through_opposing_skin": [],
+     "closest_crown_to_opposing_skin": "UL7",
+     "stations": {
+      "rear_right": {
+       "tip_gap_vertical": 0.011941,
+       "lower_row_inside_upper_by": 0.00354,
+       "least_tip_to_opposing_skin": 0.013564,
+       "crowns_through_opposing_skin": 0
+      },
+      "rear_left": {
+       "tip_gap_vertical": 0.011169,
+       "lower_row_inside_upper_by": 0.003075,
+       "least_tip_to_opposing_skin": 0.012597,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_right": {
+       "tip_gap_vertical": -0.013297,
+       "lower_row_inside_upper_by": 0.013411,
+       "least_tip_to_opposing_skin": 0.008296,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_left": {
+       "tip_gap_vertical": -0.012685,
+       "lower_row_inside_upper_by": 0.005924,
+       "least_tip_to_opposing_skin": 0.000335,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_right": {
+       "least_tip_to_opposing_skin": 0.01788,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_left": {
+       "tip_gap_vertical": -0.006643,
+       "lower_row_inside_upper_by": 0.007815,
+       "least_tip_to_opposing_skin": 0.01038,
+       "crowns_through_opposing_skin": 0
+      }
+     },
+     "largest_departure_from_rigid_hinge": {
+      "distance": 0.003513,
+      "crown": "LR10"
+     }
+    },
+    "parted": {
+     "used_by": "Lip study, Parted.",
+     "jaw_angle_deg": 0.0,
+     "opening_from_study_rest_deg": 11.2,
+     "crossing_triangle_pairs": {
+      "rear": 0,
+      "middle": 0,
+      "front": 0
+     },
+     "crowns_through_opposing_skin": [],
+     "closest_crown_to_opposing_skin": "LL3",
+     "stations": {
+      "rear_right": {
+       "tip_gap_vertical": 0.022935,
+       "lower_row_inside_upper_by": 0.003647,
+       "least_tip_to_opposing_skin": 0.02363,
+       "crowns_through_opposing_skin": 0
+      },
+      "rear_left": {
+       "tip_gap_vertical": 0.022424,
+       "lower_row_inside_upper_by": 0.002973,
+       "least_tip_to_opposing_skin": 0.022492,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_right": {
+       "tip_gap_vertical": 0.009316,
+       "lower_row_inside_upper_by": 0.013499,
+       "least_tip_to_opposing_skin": 0.016661,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_left": {
+       "tip_gap_vertical": 0.006406,
+       "lower_row_inside_upper_by": 0.005835,
+       "least_tip_to_opposing_skin": 0.015992,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_right": {
+       "least_tip_to_opposing_skin": 0.032187,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_left": {
+       "tip_gap_vertical": 0.01933,
+       "lower_row_inside_upper_by": 0.007734,
+       "least_tip_to_opposing_skin": 0.02264,
+       "crowns_through_opposing_skin": 0
+      }
+     },
+     "largest_departure_from_rigid_hinge": {
+      "distance": 0.002536,
+      "crown": "LR10"
+     }
+    },
+    "dial_fully_open": {
+     "used_by": "The face studio's jaw dial at its limit.",
+     "jaw_angle_deg": -12.8,
+     "opening_from_study_rest_deg": 24.0,
+     "crossing_triangle_pairs": {
+      "rear": 0,
+      "middle": 0,
+      "front": 0
+     },
+     "crowns_through_opposing_skin": [],
+     "closest_crown_to_opposing_skin": "LR10",
+     "stations": {
+      "rear_right": {
+       "tip_gap_vertical": 0.035497,
+       "lower_row_inside_upper_by": 0.003687,
+       "least_tip_to_opposing_skin": 0.034156,
+       "crowns_through_opposing_skin": 0
+      },
+      "rear_left": {
+       "tip_gap_vertical": 0.035931,
+       "lower_row_inside_upper_by": 0.002941,
+       "least_tip_to_opposing_skin": 0.034224,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_right": {
+       "tip_gap_vertical": 0.030237,
+       "lower_row_inside_upper_by": 0.013456,
+       "least_tip_to_opposing_skin": 0.037259,
+       "crowns_through_opposing_skin": 0
+      },
+      "middle_left": {
+       "tip_gap_vertical": 0.028597,
+       "lower_row_inside_upper_by": 0.005869,
+       "least_tip_to_opposing_skin": 0.036336,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_right": {
+       "least_tip_to_opposing_skin": 0.054272,
+       "crowns_through_opposing_skin": 0
+      },
+      "front_left": {
+       "tip_gap_vertical": 0.048836,
+       "lower_row_inside_upper_by": 0.007811,
+       "least_tip_to_opposing_skin": 0.044935,
+       "crowns_through_opposing_skin": 0
+      }
+     },
+     "largest_departure_from_rigid_hinge": {
+      "distance": 0.00139,
+      "crown": "LR10"
+     }
+    }
+   },
+   "first_crossing_while_closing": {
+    "step_deg": 0.1,
+    "searched_deg": [0.0, 16.0],
+    "angle_deg_by_station": {
+     "rear": null,
+     "middle": 11.9,
+     "front": null
+    }
+   }
+  }
+ },
+ "landmarks": {
+  "jaw_pivot": {
+   "found": "rig",
+   "proxy_for": "The pair of jaw joints. The rig has one point on the midline, not two joints.",
+   "how": "Head of DEF-jaw. It is the origin of both frames.",
+   "head": [0.0, 0.0, 0.0],
+   "file_stored_pose": [-0.0249, -0.3503, 0.284602]
+  },
+  "hinge_exit_right": {
+   "found": "rig and mesh",
+   "proxy_for": "Where a right jaw joint would sit if the rig's hinge line were kept.",
+   "how": "First skin crossed by the hinge line, coming from outside.",
+   "head": [0.052429, 3e-06, 0.0]
+  },
+  "hinge_exit_left": {
+   "found": "rig and mesh",
+   "proxy_for": "Where a left jaw joint would sit if the rig's hinge line were kept.",
+   "how": "First skin crossed by the hinge line, coming from outside.",
+   "head": [-0.054588, -3e-06, 0.0]
+  },
+  "head_neck_joint": {
+   "found": "rig",
+   "proxy_for": "The back of the skull where it meets the neck.",
+   "how": "Head of DEF-head, where it turns on DEF-neck.04.",
+   "head": [3.7e-05, -0.024367, 0.05771]
+  },
+  "snout_tip": {
+   "found": "mesh",
+   "proxy_for": "The front of the upper jaw bone. This is skin.",
+   "how": "Foremost vertex of the skin that moves only with the head, teeth excluded. The snout is blunt, so only its fore and aft position is meaningful.",
+   "head": [-0.000675, 0.166814, 0.054057]
+  },
+  "lower_jaw_front": {
+   "found": "mesh",
+   "proxy_for": "The front of the joint between the two halves of the lower jaw. This is skin.",
+   "how": "Foremost vertex of the skin that moves only with the jaw, teeth excluded. The chin is blunt, so only its fore and aft position is meaningful.",
+   "jaw": [-0.000328, 0.142146, 0.006539]
+  },
+  "eye_left": {
+   "found": "mesh",
+   "proxy_for": "The left eye socket. Its rim is not modelled.",
+   "how": "Centre of the bounding box of the eyeball mesh Eye.L.",
+   "head": [-0.030687, 0.054383, 0.089838],
+   "radius": 0.008134
+  },
+  "eye_right": {
+   "found": "mesh",
+   "proxy_for": "The right eye socket. Its rim is not modelled.",
+   "how": "Centre of the bounding box of the eyeball mesh Eye.R.",
+   "head": [0.030618, 0.054411, 0.090119],
+   "radius": 0.008133
+  },
+  "upper_right_first_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown UR1, the first of 10 from the front.",
+   "head": [0.008208, 0.159307, 0.034746]
+  },
+  "upper_right_middle_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown UR5, the middle of 10 from the front.",
+   "head": [0.029506, 0.127098, 0.015719]
+  },
+  "upper_right_last_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown UR10, the last of 10 from the front.",
+   "head": [0.024374, 0.075486, 0.036014]
+  },
+  "upper_left_first_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown UL1, the first of 9 from the front.",
+   "head": [-0.003196, 0.158917, 0.039116]
+  },
+  "upper_left_middle_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown UL5, the middle of 9 from the front.",
+   "head": [-0.027921, 0.119809, 0.015332]
+  },
+  "upper_left_last_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown UL9, the last of 9 from the front.",
+   "head": [-0.023875, 0.07699, 0.036385]
+  },
+  "lower_right_first_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown LR1, the first of 10 from the front.",
+   "jaw": [0.003491, 0.129916, 0.023677]
+  },
+  "lower_right_middle_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown LR5, the middle of 10 from the front.",
+   "jaw": [0.018226, 0.105155, 0.021474]
+  },
+  "lower_right_last_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown LR10, the last of 10 from the front.",
+   "jaw": [0.021673, 0.055979, 0.027002]
+  },
+  "lower_left_first_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown LL1, the first of 9 from the front.",
+   "jaw": [-0.007564, 0.131428, 0.023381]
+  },
+  "lower_left_middle_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown LL5, the middle of 9 from the front.",
+   "jaw": [-0.020444, 0.095539, 0.028017]
+  },
+  "lower_left_last_tooth": {
+   "found": "mesh and texture",
+   "proxy_for": "A tooth position in the jaw bone. Only the painted crown is modelled.",
+   "how": "Tip of crown LL9, the last of 9 from the front.",
+   "jaw": [-0.023738, 0.056869, 0.026275]
+  }
+ },
+ "unknown": [
+  {
+   "landmark": "Jaw joints, left and right",
+   "reason": "No bone is modelled. The rig turns the jaw about one line through a point on the midline."
+  },
+  {
+   "landmark": "Back of the skull",
+   "reason": "The skin runs unbroken into the neck. Only the rig's head and neck joint and the rear edge of head-only skin can be given."
+  },
+  {
+   "landmark": "Rims of the eye sockets",
+   "reason": "The skin shows eyelids around an eyeball. No bony rim can be told from them."
+  },
+  {
+   "landmark": "Joint between the two halves of the lower jaw",
+   "reason": "The chin is one continuous skin. Only its foremost point is given."
+  },
+  {
+   "landmark": "Tooth sockets and the bone edge that holds them",
+   "reason": "Crowns rise from painted gum. Where gum ends and bone begins is not modelled."
+  },
+  {
+   "landmark": "Tooth positions hidden by gum or missing crowns",
+   "reason": "Only crowns that stand clear and are painted ivory can be counted."
+  },
+  {
+   "landmark": "Corner of the mouth",
+   "reason": "The cheek is a band of blended weights with no marked corner. It was not measured."
+  },
+  {
+   "landmark": "Scale",
+   "reason": "File units only. The animal is about one unit long. No cited measurement has calibrated it."
+  }
+ ],
+ "head_extent": {
+  "found": "mesh",
+  "how": "Bounding box of skin that moves only with the head, in the head frame.",
+  "low": [-0.061454, -0.020057, 0.015332],
+  "high": [0.060809, 0.166814, 0.131521],
+  "rear_edge_proxy_for": "Nothing anatomical. It is where the artist's head weights begin to share with the neck."
+ },
+ "spans": {
+  "found": "Straight distances between the landmarks above, for choosing a scale.",
+  "snout_tip_to_head_neck_joint": {
+   "length": 0.191218,
+   "proxy_for": "Skull length from the front of the upper jaw to the joint with the neck."
+  },
+  "snout_tip_to_jaw_pivot": {
+   "length": 0.175356,
+   "proxy_for": "Front of the upper jaw to the jaw joints."
+  },
+  "lower_jaw_front_to_jaw_pivot": {
+   "length": 0.142297,
+   "proxy_for": "Lower jaw length from its front to its joint."
+  },
+  "hinge_exit_to_hinge_exit": {
+   "length": 0.107018,
+   "proxy_for": "Width across the jaw joints, with the cheeks included."
+  },
+  "eye_to_eye": {
+   "length": 0.061306,
+   "proxy_for": "Distance between the centres of the eye sockets."
+  }
+ },
+ "teeth": {
+  "found": "mesh and texture",
+  "how": "The skin is one welded surface with no separate tooth objects. A crown is a tip that stands at least 0.001 clear of the dip to its neighbour and is ivory in trex_v3_head_basecolor. Upper tips are low points of skin with jaw weight up to 0.1. Lower tips are high points of skin with jaw weight from 0.9.",
+  "colour_rule": {
+   "brightest_channel_at_least": 0.6,
+   "green_over_red_at_least": 0.78
+  },
+  "texture": {
+   "image": "trex_v3_head_basecolor",
+   "pixels": [4096, 4096]
+  },
+  "counted": {
+   "upper": {
+    "region_vertices": 4792,
+    "crown_triangles": 721
+   },
+   "lower": {
+    "region_vertices": 1650,
+    "crown_triangles": 795
+   }
+  },
+  "rows": {
+   "upper_right": {
+    "order": ["UR1", "UR2", "UR3", "UR4", "UR5", "UR6", "UR7", "UR8", "UR9", "UR10"],
+    "count": 10,
+    "first": "UR1",
+    "middle": "UR5",
+    "last": "UR10",
+    "length_along_tips": 0.108306,
+    "length_straight": 0.085375,
+    "length_fore_aft": 0.083821,
+    "length_along_gum_line": 0.097909
+   },
+   "upper_left": {
+    "order": ["UL1", "UL2", "UL3", "UL4", "UL5", "UL6", "UL7", "UL8", "UL9"],
+    "count": 9,
+    "first": "UL1",
+    "middle": "UL5",
+    "last": "UL9",
+    "length_along_tips": 0.107974,
+    "length_straight": 0.084541,
+    "length_fore_aft": 0.081927,
+    "length_along_gum_line": 0.095413
+   },
+   "lower_right": {
+    "order": ["LR1", "LR2", "LR3", "LR4", "LR5", "LR6", "LR7", "LR8", "LR9", "LR10"],
+    "count": 10,
+    "first": "LR1",
+    "middle": "LR5",
+    "last": "LR10",
+    "length_along_tips": 0.08768,
+    "length_straight": 0.076213,
+    "length_fore_aft": 0.073937,
+    "length_along_gum_line": 0.082312
+   },
+   "lower_left": {
+    "order": ["LL1", "LL2", "LL3", "LL4", "LL5", "LL6", "LL7", "LL8", "LL9"],
+    "count": 9,
+    "first": "LL1",
+    "middle": "LL5",
+    "last": "LL9",
+    "length_along_tips": 0.087989,
+    "length_straight": 0.076348,
+    "length_fore_aft": 0.074559,
+    "length_along_gum_line": 0.080152
+   }
+  },
+  "stations": {
+   "found": "The fore and aft bands of the lips-v1 contact table.",
+   "starts_at_y": {
+    "rear": 0.055,
+    "middle": 0.08,
+    "front": 0.13
+   },
+   "membership": "By where a crown sits in its own frame, so it holds in every pose.",
+   "first_lower_crown_behind_front_station_by": {
+    "right": 8.4e-05,
+    "left": -0.001428
+   },
+   "crowns": {
+    "rear_right": ["UR10", "LR8", "LR9", "LR10"],
+    "rear_left": ["UL9", "LL7", "LL8", "LL9"],
+    "middle_right": ["UR5", "UR6", "UR7", "UR8", "UR9", "LR1", "LR2", "LR3", "LR4", "LR5", "LR6", "LR7"],
+    "middle_left": ["UL5", "UL6", "UL7", "UL8", "LL2", "LL3", "LL4", "LL5", "LL6"],
+    "front_right": ["UR1", "UR2", "UR3", "UR4"],
+    "front_left": ["UL1", "UL2", "UL3", "UL4", "LL1"]
+   }
+  },
+  "crowns": {
+   "UR1": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "front",
+    "tip": [0.008208, 0.159307, 0.034746],
+    "gum_line": [0.008323, 0.159976, 0.046137],
+    "crown_height": 0.011411,
+    "from_midline": 0.004518,
+    "prominence": 0.012419,
+    "tip_colour": [0.75817, 0.692974, 0.579575],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 43,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 27115,
+    "mirror_partner": "UL1",
+    "mirror_distance": 0.005021
+   },
+   "UR2": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "front",
+    "tip": [0.016079, 0.157325, 0.033861],
+    "gum_line": [0.015645, 0.157237, 0.04268],
+    "crown_height": 0.00883,
+    "from_midline": 0.012439,
+    "prominence": 0.009784,
+    "tip_colour": [0.706127, 0.601593, 0.503431],
+    "ivory_faces_at_tip": [6, 8],
+    "crown_triangles": 54,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 18483,
+    "mirror_partner": "UL2",
+    "mirror_distance": 0.004427
+   },
+   "UR3": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "front",
+    "tip": [0.019364, 0.150175, 0.024813],
+    "gum_line": [0.02159, 0.150031, 0.037772],
+    "crown_height": 0.01315,
+    "from_midline": 0.015907,
+    "prominence": 0.015279,
+    "tip_colour": [0.714216, 0.603595, 0.464052],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 48,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 27755,
+    "mirror_partner": "UL3",
+    "mirror_distance": 0.006014
+   },
+   "UR4": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "front",
+    "tip": [0.02571, 0.13855, 0.028679],
+    "gum_line": [0.026761, 0.139412, 0.036063],
+    "crown_height": 0.007509,
+    "from_midline": 0.022569,
+    "prominence": 0.00843,
+    "tip_colour": [0.739216, 0.624706, 0.449608],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 25,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 27111,
+    "mirror_partner": "UL3",
+    "mirror_distance": 0.009736
+   },
+   "UR5": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.029506, 0.127098, 0.015719],
+    "gum_line": [0.031084, 0.129777, 0.033655],
+    "crown_height": 0.018204,
+    "from_midline": 0.026662,
+    "prominence": 0.027498,
+    "tip_colour": [0.733039, 0.627941, 0.470882],
+    "ivory_faces_at_tip": [10, 10],
+    "crown_triangles": 74,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 21350,
+    "mirror_partner": "UL4",
+    "mirror_distance": 0.005297
+   },
+   "UR6": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.027997, 0.1131, 0.018191],
+    "gum_line": [0.029796, 0.115706, 0.031684],
+    "crown_height": 0.01386,
+    "from_midline": 0.025534,
+    "prominence": 0.014411,
+    "tip_colour": [0.783824, 0.728922, 0.633824],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 49,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 22333,
+    "mirror_partner": "UL5",
+    "mirror_distance": 0.007745
+   },
+   "UR7": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.026901, 0.102524, 0.023576],
+    "gum_line": [0.027464, 0.105191, 0.031197],
+    "crown_height": 0.008094,
+    "from_midline": 0.024729,
+    "prominence": 0.010249,
+    "tip_colour": [0.771936, 0.704534, 0.583701],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 45,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 26732,
+    "mirror_partner": "UL7",
+    "mirror_distance": 0.005856
+   },
+   "UR8": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.025658, 0.093268, 0.025035],
+    "gum_line": [0.026507, 0.094936, 0.032168],
+    "crown_height": 0.007375,
+    "from_midline": 0.023739,
+    "prominence": 0.009663,
+    "tip_colour": [0.729657, 0.621569, 0.460049],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 23,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 28229,
+    "mirror_partner": "UL7",
+    "mirror_distance": 0.004115
+   },
+   "UR9": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.025552, 0.083172, 0.030915],
+    "gum_line": [0.025493, 0.08469, 0.03456],
+    "crown_height": 0.003948,
+    "from_midline": 0.023911,
+    "prominence": 0.004677,
+    "tip_colour": [0.660621, 0.52598, 0.365523],
+    "ivory_faces_at_tip": [4, 6],
+    "crown_triangles": 22,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 17661,
+    "mirror_partner": "UL8",
+    "mirror_distance": 0.001031
+   },
+   "UR10": {
+    "jaw": "upper",
+    "side": "right",
+    "station": "rear",
+    "tip": [0.024374, 0.075486, 0.036014],
+    "gum_line": [0.025068, 0.076061, 0.039752],
+    "crown_height": 0.003845,
+    "from_midline": 0.022947,
+    "prominence": 0.002795,
+    "tip_colour": [0.784477, 0.708824, 0.573529],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 16,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 26783,
+    "mirror_partner": "UL9",
+    "mirror_distance": 0.002422
+   },
+   "UL1": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "front",
+    "tip": [-0.003196, 0.158917, 0.039116],
+    "gum_line": [-0.00299, 0.15898, 0.042318],
+    "crown_height": 0.003209,
+    "from_midline": -0.006867,
+    "prominence": 0.005342,
+    "tip_colour": [0.706471, 0.594706, 0.478627],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 16,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 27764,
+    "mirror_partner": "UR1",
+    "mirror_distance": 0.005021
+   },
+   "UL2": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "front",
+    "tip": [-0.012749, 0.156025, 0.033977],
+    "gum_line": [-0.01228, 0.15501, 0.040539],
+    "crown_height": 0.006656,
+    "from_midline": -0.016344,
+    "prominence": 0.009205,
+    "tip_colour": [0.759804, 0.658824, 0.492745],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 32,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 22390,
+    "mirror_partner": "UR2",
+    "mirror_distance": 0.004427
+   },
+   "UL3": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "front",
+    "tip": [-0.017253, 0.1477, 0.023415],
+    "gum_line": [-0.017462, 0.147868, 0.037069],
+    "crown_height": 0.013656,
+    "from_midline": -0.02063,
+    "prominence": 0.014169,
+    "tip_colour": [0.756005, 0.68125, 0.565074],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 58,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 18909,
+    "mirror_partner": "UR3",
+    "mirror_distance": 0.006014
+   },
+   "UL4": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "front",
+    "tip": [-0.02648, 0.132981, 0.016738],
+    "gum_line": [-0.024061, 0.135152, 0.033524],
+    "crown_height": 0.017098,
+    "from_midline": -0.029463,
+    "prominence": 0.0167,
+    "tip_colour": [0.771569, 0.710224, 0.594258],
+    "ivory_faces_at_tip": [7, 7],
+    "crown_triangles": 58,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 19202,
+    "mirror_partner": "UR5",
+    "mirror_distance": 0.005297
+   },
+   "UL5": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.027921, 0.119809, 0.015332],
+    "gum_line": [-0.026896, 0.12228, 0.031603],
+    "crown_height": 0.016489,
+    "from_midline": -0.030548,
+    "prominence": 0.117967,
+    "tip_colour": [0.806618, 0.74902, 0.641054],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 61,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 27549,
+    "mirror_partner": "UR6",
+    "mirror_distance": 0.007745
+   },
+   "UL6": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.022716, 0.109981, 0.024441],
+    "gum_line": [-0.023045, 0.110512, 0.031687],
+    "crown_height": 0.007272,
+    "from_midline": -0.02507,
+    "prominence": 0.008617,
+    "tip_colour": [0.764828, 0.671201, 0.514951],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 25,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 21279,
+    "mirror_partner": "UR7",
+    "mirror_distance": 0.006189
+   },
+   "UL7": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.020691, 0.098514, 0.025036],
+    "gum_line": [-0.020847, 0.10046, 0.032335],
+    "crown_height": 0.007555,
+    "from_midline": -0.022736,
+    "prominence": 0.009698,
+    "tip_colour": [0.764706, 0.69134, 0.565686],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 27,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 26226,
+    "mirror_partner": "UR8",
+    "mirror_distance": 0.004115
+   },
+   "UL8": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.022912, 0.085168, 0.031238],
+    "gum_line": [-0.024062, 0.084728, 0.037787],
+    "crown_height": 0.006664,
+    "from_midline": -0.024588,
+    "prominence": 0.004391,
+    "tip_colour": [0.782493, 0.721569, 0.612465],
+    "ivory_faces_at_tip": [7, 7],
+    "crown_triangles": 28,
+    "crowns_sharing_its_ivory_patch": 2,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 10918,
+    "mirror_partner": "UR9",
+    "mirror_distance": 0.001031
+   },
+   "UL9": {
+    "jaw": "upper",
+    "side": "left",
+    "station": "rear",
+    "tip": [-0.023875, 0.07699, 0.036385],
+    "gum_line": [-0.023634, 0.077467, 0.040985],
+    "crown_height": 0.004631,
+    "from_midline": -0.025325,
+    "prominence": 0.002837,
+    "tip_colour": [0.753922, 0.662353, 0.528627],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 17,
+    "crowns_sharing_its_ivory_patch": 2,
+    "least_jaw_weight": 0.0,
+    "most_jaw_weight": 0.0,
+    "vertex": 28431,
+    "mirror_partner": "UR10",
+    "mirror_distance": 0.002422
+   },
+   "LR1": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.003491, 0.129916, 0.023677],
+    "gum_line": [0.003921, 0.131025, 0.014912],
+    "crown_height": 0.008845,
+    "from_midline": 0.003559,
+    "prominence": 0.010113,
+    "tip_colour": [0.766527, 0.691036, 0.566387],
+    "ivory_faces_at_tip": [7, 7],
+    "crown_triangles": 51,
+    "crowns_sharing_its_ivory_patch": 4,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 27839,
+    "mirror_partner": "LL1",
+    "mirror_distance": 0.004208
+   },
+   "LR2": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.010932, 0.12887, 0.023633],
+    "gum_line": [0.010166, 0.129073, 0.013968],
+    "crown_height": 0.009698,
+    "from_midline": 0.011006,
+    "prominence": 0.003217,
+    "tip_colour": [0.846079, 0.780882, 0.681127],
+    "ivory_faces_at_tip": [4, 4],
+    "crown_triangles": 42,
+    "crowns_sharing_its_ivory_patch": 4,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 26817,
+    "mirror_partner": "LL1",
+    "mirror_distance": 0.004266
+   },
+   "LR3": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.013569, 0.123431, 0.023258],
+    "gum_line": [0.012514, 0.121893, 0.01373],
+    "crown_height": 0.009708,
+    "from_midline": 0.013675,
+    "prominence": 0.008439,
+    "tip_colour": [0.767843, 0.688039, 0.56098],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 51,
+    "crowns_sharing_its_ivory_patch": 4,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 27810,
+    "mirror_partner": "LL2",
+    "mirror_distance": 0.001056
+   },
+   "LR4": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.016911, 0.113576, 0.029016],
+    "gum_line": [0.016314, 0.113769, 0.014066],
+    "crown_height": 0.014963,
+    "from_midline": 0.017128,
+    "prominence": 0.069924,
+    "tip_colour": [0.796732, 0.741068, 0.634749],
+    "ivory_faces_at_tip": [9, 9],
+    "crown_triangles": 72,
+    "crowns_sharing_its_ivory_patch": 4,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 13281,
+    "mirror_partner": "LL3",
+    "mirror_distance": 0.004049
+   },
+   "LR5": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.018226, 0.105155, 0.021474],
+    "gum_line": [0.017401, 0.105344, 0.013465],
+    "crown_height": 0.008054,
+    "from_midline": 0.018436,
+    "prominence": 0.007938,
+    "tip_colour": [0.760084, 0.694818, 0.588375],
+    "ivory_faces_at_tip": [7, 7],
+    "crown_triangles": 33,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 21999,
+    "mirror_partner": "LL4",
+    "mirror_distance": 0.002829
+   },
+   "LR6": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.016337, 0.094718, 0.022956],
+    "gum_line": [0.016898, 0.095893, 0.012841],
+    "crown_height": 0.010198,
+    "from_midline": 0.016628,
+    "prominence": 0.01102,
+    "tip_colour": [0.773039, 0.704902, 0.581536],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 47,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 24904,
+    "mirror_partner": "LL5",
+    "mirror_distance": 0.00642
+   },
+   "LR7": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "middle",
+    "tip": [0.01793, 0.083303, 0.021197],
+    "gum_line": [0.018112, 0.081564, 0.013916],
+    "crown_height": 0.007489,
+    "from_midline": 0.01828,
+    "prominence": 0.006397,
+    "tip_colour": [0.791569, 0.733137, 0.613529],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 33,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 19722,
+    "mirror_partner": "LL6",
+    "mirror_distance": 0.0015
+   },
+   "LR8": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "rear",
+    "tip": [0.018945, 0.072037, 0.024073],
+    "gum_line": [0.018037, 0.070889, 0.019781],
+    "crown_height": 0.004535,
+    "from_midline": 0.019392,
+    "prominence": 0.005076,
+    "tip_colour": [0.71, 0.611961, 0.474902],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 23,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 23822,
+    "mirror_partner": "LL7",
+    "mirror_distance": 0.003513
+   },
+   "LR9": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "rear",
+    "tip": [0.021019, 0.064521, 0.024259],
+    "gum_line": [0.020798, 0.065067, 0.020929],
+    "crown_height": 0.003382,
+    "from_midline": 0.021516,
+    "prominence": 0.001645,
+    "tip_colour": [0.76902, 0.671373, 0.505686],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 25,
+    "crowns_sharing_its_ivory_patch": 2,
+    "least_jaw_weight": 0.926564,
+    "most_jaw_weight": 1.0,
+    "vertex": 25263,
+    "mirror_partner": "LL8",
+    "mirror_distance": 0.002844
+   },
+   "LR10": {
+    "jaw": "lower",
+    "side": "right",
+    "station": "rear",
+    "tip": [0.021673, 0.055979, 0.027002],
+    "gum_line": [0.022413, 0.058016, 0.024398],
+    "crown_height": 0.003388,
+    "from_midline": 0.022247,
+    "prominence": 0.015267,
+    "tip_colour": [0.735098, 0.637843, 0.481373],
+    "ivory_faces_at_tip": [3, 5],
+    "crown_triangles": 10,
+    "crowns_sharing_its_ivory_patch": 2,
+    "least_jaw_weight": 0.911746,
+    "most_jaw_weight": 0.960699,
+    "vertex": 21656,
+    "mirror_partner": "LL9",
+    "mirror_distance": 0.001158
+   },
+   "LL1": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "front",
+    "tip": [-0.007564, 0.131428, 0.023381],
+    "gum_line": [-0.006218, 0.131222, 0.014124],
+    "crown_height": 0.009357,
+    "from_midline": -0.007507,
+    "prominence": 0.008417,
+    "tip_colour": [0.791877, 0.731653, 0.615546],
+    "ivory_faces_at_tip": [7, 7],
+    "crown_triangles": 61,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 25130,
+    "mirror_partner": "LR1",
+    "mirror_distance": 0.004208
+   },
+   "LL2": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.014417, 0.124423, 0.023254],
+    "gum_line": [-0.013054, 0.125423, 0.01485],
+    "crown_height": 0.008573,
+    "from_midline": -0.014315,
+    "prominence": 0.009547,
+    "tip_colour": [0.738113, 0.654167, 0.51152],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 56,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 28014,
+    "mirror_partner": "LR3",
+    "mirror_distance": 0.001056
+   },
+   "LL3": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.018929, 0.11451, 0.025083],
+    "gum_line": [-0.016636, 0.115405, 0.013075],
+    "crown_height": 0.012258,
+    "from_midline": -0.018748,
+    "prominence": 0.013672,
+    "tip_colour": [0.81122, 0.761656, 0.661547],
+    "ivory_faces_at_tip": [9, 9],
+    "crown_triangles": 66,
+    "crowns_sharing_its_ivory_patch": 3,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 16867,
+    "mirror_partner": "LR4",
+    "mirror_distance": 0.004049
+   },
+   "LL4": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.016277, 0.106845, 0.020636],
+    "gum_line": [-0.016573, 0.105407, 0.01239],
+    "crown_height": 0.008375,
+    "from_midline": -0.016082,
+    "prominence": 0.008246,
+    "tip_colour": [0.771961, 0.706078, 0.59549],
+    "ivory_faces_at_tip": [5, 5],
+    "crown_triangles": 53,
+    "crowns_sharing_its_ivory_patch": 3,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 27681,
+    "mirror_partner": "LR5",
+    "mirror_distance": 0.002829
+   },
+   "LL5": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.020444, 0.095539, 0.028017],
+    "gum_line": [-0.019436, 0.097526, 0.012753],
+    "crown_height": 0.015426,
+    "from_midline": -0.020116,
+    "prominence": 0.016938,
+    "tip_colour": [0.746569, 0.680025, 0.582353],
+    "ivory_faces_at_tip": [8, 8],
+    "crown_triangles": 80,
+    "crowns_sharing_its_ivory_patch": 3,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 22317,
+    "mirror_partner": "LR6",
+    "mirror_distance": 0.00642
+   },
+   "LL6": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "middle",
+    "tip": [-0.017844, 0.084046, 0.019729],
+    "gum_line": [-0.019852, 0.084299, 0.01324],
+    "crown_height": 0.006797,
+    "from_midline": -0.017508,
+    "prominence": 0.005333,
+    "tip_colour": [0.780719, 0.723203, 0.605392],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 35,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 23458,
+    "mirror_partner": "LR7",
+    "mirror_distance": 0.0015
+   },
+   "LL7": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "rear",
+    "tip": [-0.019666, 0.074911, 0.021428],
+    "gum_line": [-0.0227, 0.075692, 0.017503],
+    "crown_height": 0.005022,
+    "from_midline": -0.019257,
+    "prominence": 0.002714,
+    "tip_colour": [0.75915, 0.66634, 0.499673],
+    "ivory_faces_at_tip": [6, 6],
+    "crown_triangles": 32,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 22689,
+    "mirror_partner": "LR8",
+    "mirror_distance": 0.003513
+   },
+   "LL8": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "rear",
+    "tip": [-0.019922, 0.062997, 0.023224],
+    "gum_line": [-0.022073, 0.066336, 0.021297],
+    "crown_height": 0.004415,
+    "from_midline": -0.019421,
+    "prominence": 0.001089,
+    "tip_colour": [0.6493, 0.488235, 0.406583],
+    "ivory_faces_at_tip": [3, 7],
+    "crown_triangles": 12,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 1.0,
+    "most_jaw_weight": 1.0,
+    "vertex": 14898,
+    "mirror_partner": "LR9",
+    "mirror_distance": 0.002844
+   },
+   "LL9": {
+    "jaw": "lower",
+    "side": "left",
+    "station": "rear",
+    "tip": [-0.023738, 0.056869, 0.026275],
+    "gum_line": [-0.023596, 0.058421, 0.024244],
+    "crown_height": 0.00256,
+    "from_midline": -0.023172,
+    "prominence": 0.012919,
+    "tip_colour": [0.695588, 0.574183, 0.438399],
+    "ivory_faces_at_tip": [4, 6],
+    "crown_triangles": 13,
+    "crowns_sharing_its_ivory_patch": 1,
+    "least_jaw_weight": 0.950531,
+    "most_jaw_weight": 1.0,
+    "vertex": 21395,
+    "mirror_partner": "LR10",
+    "mirror_distance": 0.001158
+   }
+  },
+  "frame_note": "Upper crowns are in the head frame. Lower crowns are in the jaw frame, which is where they sit at the study rest.",
+  "peaks_not_counted": [
+   {
+    "jaw": "upper",
+    "frame": "head",
+    "position": [-0.024144, 0.093146, 0.027736],
+    "prominence": 0.004455,
+    "colour": [0.589804, 0.357843, 0.311765],
+    "ivory_faces_at_tip": [0, 5],
+    "why": "No ivory at the tip.",
+    "vertex": 27305
+   }
+  ]
+ },
+ "frames": {
+  "0": {
+   "jaw_angle_deg": 7.917697,
+   "opening_from_study_rest_deg": 3.282303,
+   "crossing_triangle_pairs": {
+    "rear": 0,
+    "middle": 0,
+    "front": 0
+   },
+   "crowns_through_opposing_skin": [],
+   "closest_crown_to_opposing_skin": "LL5",
+   "stations": {
+    "rear_right": {
+     "tip_gap_vertical": 0.015481,
+     "lower_row_inside_upper_by": 0.003579,
+     "least_tip_to_opposing_skin": 0.015891,
+     "crowns_through_opposing_skin": 0
+    },
+    "rear_left": {
+     "tip_gap_vertical": 0.014385,
+     "lower_row_inside_upper_by": 0.003038,
+     "least_tip_to_opposing_skin": 0.015623,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_right": {
+     "tip_gap_vertical": -0.006746,
+     "lower_row_inside_upper_by": 0.013448,
+     "least_tip_to_opposing_skin": 0.009444,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_left": {
+     "tip_gap_vertical": -0.007169,
+     "lower_row_inside_upper_by": 0.005886,
+     "least_tip_to_opposing_skin": 0.002971,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_right": {
+     "least_tip_to_opposing_skin": 0.021137,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_left": {
+     "tip_gap_vertical": 0.000921,
+     "lower_row_inside_upper_by": 0.007777,
+     "least_tip_to_opposing_skin": 0.01244,
+     "crowns_through_opposing_skin": 0
+    }
+   },
+   "tips": {
+    "UR1": {
+     "tip": [0.008208, 0.159307, 0.034746],
+     "gum_line": [0.008323, 0.159976, 0.046137],
+     "to_opposing_skin": 0.033562,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.034121
+    },
+    "UR2": {
+     "tip": [0.016079, 0.157325, 0.033861],
+     "gum_line": [0.015645, 0.157237, 0.04268],
+     "to_opposing_skin": 0.032485,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.032923
+    },
+    "UR3": {
+     "tip": [0.019364, 0.150175, 0.024813],
+     "gum_line": [0.02159, 0.15003, 0.037772],
+     "to_opposing_skin": 0.022943,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.023487
+    },
+    "UR4": {
+     "tip": [0.02571, 0.138549, 0.028679],
+     "gum_line": [0.026761, 0.139412, 0.036064],
+     "to_opposing_skin": 0.021137,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021137
+    },
+    "UR5": {
+     "tip": [0.029506, 0.127098, 0.015719],
+     "gum_line": [0.031084, 0.129777, 0.033656],
+     "to_opposing_skin": 0.013643,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.01615
+    },
+    "UR6": {
+     "tip": [0.027997, 0.1131, 0.018191],
+     "gum_line": [0.029796, 0.115706, 0.031684],
+     "to_opposing_skin": 0.009444,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012046
+    },
+    "UR7": {
+     "tip": [0.026901, 0.102524, 0.023576],
+     "gum_line": [0.027464, 0.105191, 0.031198],
+     "to_opposing_skin": 0.011851,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.01247
+    },
+    "UR8": {
+     "tip": [0.025658, 0.093267, 0.025035],
+     "gum_line": [0.026507, 0.094936, 0.032168],
+     "to_opposing_skin": 0.011674,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012274
+    },
+    "UR9": {
+     "tip": [0.025552, 0.083172, 0.030915],
+     "gum_line": [0.025493, 0.084689, 0.03456],
+     "to_opposing_skin": 0.016196,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.016196
+    },
+    "UR10": {
+     "tip": [0.024374, 0.075486, 0.036014],
+     "gum_line": [0.025069, 0.076061, 0.039752],
+     "to_opposing_skin": 0.017137,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.017137
+    },
+    "UL1": {
+     "tip": [-0.003196, 0.158917, 0.039117],
+     "gum_line": [-0.00299, 0.15898, 0.042318],
+     "to_opposing_skin": 0.035217,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.035456
+    },
+    "UL2": {
+     "tip": [-0.012749, 0.156024, 0.033978],
+     "gum_line": [-0.01228, 0.155009, 0.040539],
+     "to_opposing_skin": 0.029841,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.030127
+    },
+    "UL3": {
+     "tip": [-0.017253, 0.1477, 0.023415],
+     "gum_line": [-0.017462, 0.147868, 0.037069],
+     "to_opposing_skin": 0.018889,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.019518
+    },
+    "UL4": {
+     "tip": [-0.02648, 0.132981, 0.016738],
+     "gum_line": [-0.02406, 0.135152, 0.033524],
+     "to_opposing_skin": 0.01244,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014178
+    },
+    "UL5": {
+     "tip": [-0.027921, 0.119809, 0.015332],
+     "gum_line": [-0.026896, 0.12228, 0.031603],
+     "to_opposing_skin": 0.007914,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.01035
+    },
+    "UL6": {
+     "tip": [-0.022715, 0.109981, 0.024441],
+     "gum_line": [-0.023045, 0.110511, 0.031687],
+     "to_opposing_skin": 0.00911,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.009118
+    },
+    "UL7": {
+     "tip": [-0.020691, 0.098514, 0.025037],
+     "gum_line": [-0.020847, 0.10046, 0.032335],
+     "to_opposing_skin": 0.002971,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.002971
+    },
+    "UL8": {
+     "tip": [-0.022911, 0.085168, 0.031238],
+     "gum_line": [-0.024062, 0.084727, 0.037787],
+     "to_opposing_skin": 0.014901,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014901
+    },
+    "UL9": {
+     "tip": [-0.023875, 0.07699, 0.036386],
+     "gum_line": [-0.023634, 0.077467, 0.040986],
+     "to_opposing_skin": 0.019759,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.019759
+    },
+    "LR1": {
+     "tip": [0.003484, 0.131059, 0.0162],
+     "gum_line": [0.003915, 0.131663, 0.007385],
+     "to_opposing_skin": 0.025243,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.026302,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR2": {
+     "tip": [0.010926, 0.130012, 0.016216],
+     "gum_line": [0.010159, 0.129661, 0.006555],
+     "to_opposing_skin": 0.017974,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018814,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR3": {
+     "tip": [0.013562, 0.124561, 0.016152],
+     "gum_line": [0.012508, 0.122479, 0.006728],
+     "to_opposing_skin": 0.015791,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.01615,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR4": {
+     "tip": [0.016905, 0.115052, 0.022466],
+     "gum_line": [0.016308, 0.114389, 0.007529],
+     "to_opposing_skin": 0.010133,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012046,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR5": {
+     "tip": [0.01822, 0.106213, 0.015418],
+     "gum_line": [0.017396, 0.105943, 0.007411],
+     "to_opposing_skin": 0.012207,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012276,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR6": {
+     "tip": [0.016332, 0.095878, 0.017495],
+     "gum_line": [0.016893, 0.096472, 0.007329],
+     "to_opposing_skin": 0.012274,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012274,
+     "off_rigid_hinge": 5e-06
+    },
+    "LR7": {
+     "tip": [0.017926, 0.084381, 0.016393],
+     "gum_line": [0.018108, 0.082228, 0.009223],
+     "to_opposing_skin": 0.01461,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.01461,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR8": {
+     "tip": [0.018941, 0.073298, 0.019909],
+     "gum_line": [0.018033, 0.071906, 0.01569],
+     "to_opposing_skin": 0.015891,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.016196,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR9": {
+     "tip": [0.021016, 0.065785, 0.018832],
+     "gum_line": [0.020795, 0.06612, 0.016301],
+     "to_opposing_skin": 0.020015,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.020015,
+     "off_rigid_hinge": 0.001693
+    },
+    "LR10": {
+     "tip": [0.02167, 0.057686, 0.020533],
+     "gum_line": [0.02241, 0.059399, 0.018768],
+     "to_opposing_skin": 0.016667,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.023745,
+     "off_rigid_hinge": 0.00323
+    },
+    "LL1": {
+     "tip": [-0.007571, 0.132551, 0.015817],
+     "gum_line": [-0.006225, 0.131815, 0.006587],
+     "to_opposing_skin": 0.016961,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018937,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL2": {
+     "tip": [-0.014423, 0.125549, 0.016092],
+     "gum_line": [-0.013061, 0.126067, 0.007644],
+     "to_opposing_skin": 0.012188,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014178,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL3": {
+     "tip": [-0.018934, 0.115757, 0.018486],
+     "gum_line": [-0.016642, 0.115963, 0.006446],
+     "to_opposing_skin": 0.008492,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.009118,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL4": {
+     "tip": [-0.016282, 0.10785, 0.014484],
+     "gum_line": [-0.016579, 0.105942, 0.006335],
+     "to_opposing_skin": 0.012044,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012044,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL5": {
+     "tip": [-0.020449, 0.096985, 0.022501],
+     "gum_line": [-0.019441, 0.098094, 0.007148],
+     "to_opposing_skin": 0.002971,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.002971,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL6": {
+     "tip": [-0.017848, 0.085036, 0.014884],
+     "gum_line": [-0.019856, 0.084918, 0.008392],
+     "to_opposing_skin": 0.016449,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.017111,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL7": {
+     "tip": [-0.019669, 0.076014, 0.017104],
+     "gum_line": [-0.022704, 0.076568, 0.013141],
+     "to_opposing_skin": 0.016919,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.017148,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL8": {
+     "tip": [-0.019925, 0.064222, 0.019579],
+     "gum_line": [-0.022076, 0.067446, 0.017464],
+     "to_opposing_skin": 0.021344,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021472,
+     "off_rigid_hinge": 3e-06
+    },
+    "LL9": {
+     "tip": [-0.023741, 0.058339, 0.022001],
+     "gum_line": [-0.023599, 0.059737, 0.019974],
+     "to_opposing_skin": 0.015623,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.023554,
+     "off_rigid_hinge": 0.000977
+    }
+   },
+   "largest_departure_from_rigid_hinge": {
+    "distance": 0.00323,
+    "crown": "LR10"
+   },
+   "chin": [-0.000328, 0.142288, -0.00161],
+   "head_frame_in_file_axes": [
+    [-0.914684, -0.402164, 0.040219, -0.027566],
+    [0.40417, -0.910145, 0.091016, -0.348831],
+    [2e-06, 0.099506, 0.995037, 0.278601],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "eyes": {
+    "left": [-0.030687, 0.054383, 0.089839],
+    "right": [0.030619, 0.054411, 0.09012]
+   }
+  },
+  "67": {
+   "jaw_angle_deg": 1.140668,
+   "opening_from_study_rest_deg": 10.059332,
+   "crossing_triangle_pairs": {
+    "rear": 0,
+    "middle": 0,
+    "front": 0
+   },
+   "crowns_through_opposing_skin": [],
+   "closest_crown_to_opposing_skin": "LL5",
+   "stations": {
+    "rear_right": {
+     "tip_gap_vertical": 0.021841,
+     "lower_row_inside_upper_by": 0.003639,
+     "least_tip_to_opposing_skin": 0.022363,
+     "crowns_through_opposing_skin": 0
+    },
+    "rear_left": {
+     "tip_gap_vertical": 0.021246,
+     "lower_row_inside_upper_by": 0.00298,
+     "least_tip_to_opposing_skin": 0.021455,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_right": {
+     "tip_gap_vertical": 0.006988,
+     "lower_row_inside_upper_by": 0.013495,
+     "least_tip_to_opposing_skin": 0.015064,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_left": {
+     "tip_gap_vertical": 0.004433,
+     "lower_row_inside_upper_by": 0.005839,
+     "least_tip_to_opposing_skin": 0.014147,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_right": {
+     "least_tip_to_opposing_skin": 0.030721,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_left": {
+     "tip_gap_vertical": 0.016673,
+     "lower_row_inside_upper_by": 0.007736,
+     "least_tip_to_opposing_skin": 0.020709,
+     "crowns_through_opposing_skin": 0
+    }
+   },
+   "tips": {
+    "UR1": {
+     "tip": [0.008208, 0.159307, 0.034746],
+     "gum_line": [0.008323, 0.159976, 0.046137],
+     "to_opposing_skin": 0.043926,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.043926
+    },
+    "UR2": {
+     "tip": [0.016079, 0.157325, 0.033861],
+     "gum_line": [0.015645, 0.157237, 0.04268],
+     "to_opposing_skin": 0.042595,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.042595
+    },
+    "UR3": {
+     "tip": [0.019364, 0.150175, 0.024813],
+     "gum_line": [0.02159, 0.15003, 0.037772],
+     "to_opposing_skin": 0.031886,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.031886
+    },
+    "UR4": {
+     "tip": [0.02571, 0.138549, 0.028679],
+     "gum_line": [0.026761, 0.139412, 0.036064],
+     "to_opposing_skin": 0.030721,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.030727
+    },
+    "UR5": {
+     "tip": [0.029506, 0.127098, 0.015719],
+     "gum_line": [0.031084, 0.129777, 0.033656],
+     "to_opposing_skin": 0.017293,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.017653
+    },
+    "UR6": {
+     "tip": [0.027997, 0.1131, 0.018191],
+     "gum_line": [0.029796, 0.115706, 0.031684],
+     "to_opposing_skin": 0.015064,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.015064
+    },
+    "UR7": {
+     "tip": [0.026901, 0.102524, 0.023576],
+     "gum_line": [0.027464, 0.105191, 0.031198],
+     "to_opposing_skin": 0.020937,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021122
+    },
+    "UR8": {
+     "tip": [0.025658, 0.093267, 0.025035],
+     "gum_line": [0.026507, 0.094936, 0.032168],
+     "to_opposing_skin": 0.021276,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.02152
+    },
+    "UR9": {
+     "tip": [0.025552, 0.083172, 0.030915],
+     "gum_line": [0.025493, 0.084689, 0.03456],
+     "to_opposing_skin": 0.022363,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.022363
+    },
+    "UR10": {
+     "tip": [0.024374, 0.075486, 0.036014],
+     "gum_line": [0.025069, 0.076061, 0.039752],
+     "to_opposing_skin": 0.025338,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.025482
+    },
+    "UL1": {
+     "tip": [-0.003196, 0.158917, 0.039117],
+     "gum_line": [-0.00299, 0.15898, 0.042318],
+     "to_opposing_skin": 0.046804,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.046804
+    },
+    "UL2": {
+     "tip": [-0.012749, 0.156024, 0.033978],
+     "gum_line": [-0.01228, 0.155009, 0.040539],
+     "to_opposing_skin": 0.041044,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.041044
+    },
+    "UL3": {
+     "tip": [-0.017253, 0.1477, 0.023415],
+     "gum_line": [-0.017462, 0.147868, 0.037069],
+     "to_opposing_skin": 0.028998,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.028998
+    },
+    "UL4": {
+     "tip": [-0.02648, 0.132981, 0.016738],
+     "gum_line": [-0.024061, 0.135152, 0.033524],
+     "to_opposing_skin": 0.020709,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.020712
+    },
+    "UL5": {
+     "tip": [-0.027921, 0.119809, 0.015332],
+     "gum_line": [-0.026896, 0.12228, 0.031603],
+     "to_opposing_skin": 0.014179,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014179
+    },
+    "UL6": {
+     "tip": [-0.022715, 0.109981, 0.024441],
+     "gum_line": [-0.023045, 0.110511, 0.031687],
+     "to_opposing_skin": 0.017605,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.017605
+    },
+    "UL7": {
+     "tip": [-0.020691, 0.098514, 0.025037],
+     "gum_line": [-0.020847, 0.10046, 0.032335],
+     "to_opposing_skin": 0.014147,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014147
+    },
+    "UL8": {
+     "tip": [-0.022911, 0.085168, 0.031238],
+     "gum_line": [-0.024062, 0.084727, 0.037787],
+     "to_opposing_skin": 0.02467,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.02467
+    },
+    "UL9": {
+     "tip": [-0.023875, 0.07699, 0.036386],
+     "gum_line": [-0.023634, 0.077467, 0.040986],
+     "to_opposing_skin": 0.02608,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.026842
+    },
+    "LR1": {
+     "tip": [0.003484, 0.132055, 0.000621],
+     "gum_line": [0.003915, 0.131615, -0.008204],
+     "to_opposing_skin": 0.030491,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.030491,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR2": {
+     "tip": [0.010926, 0.131018, 0.00076],
+     "gum_line": [0.010159, 0.129529, -0.008792],
+     "to_opposing_skin": 0.024174,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.024174,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR3": {
+     "tip": [0.013562, 0.125597, 0.00134],
+     "gum_line": [0.012508, 0.122417, -0.007772],
+     "to_opposing_skin": 0.021523,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021523,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR4": {
+     "tip": [0.016905, 0.116899, 0.008732],
+     "gum_line": [0.016308, 0.114478, -0.006022],
+     "to_opposing_skin": 0.015064,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.015064,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR5": {
+     "tip": [0.01822, 0.10729, 0.002776],
+     "gum_line": [0.017396, 0.106077, -0.005143],
+     "to_opposing_skin": 0.019156,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.019156,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR6": {
+     "tip": [0.016332, 0.097273, 0.006058],
+     "gum_line": [0.016893, 0.096663, -0.004106],
+     "to_opposing_skin": 0.021122,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021122,
+     "off_rigid_hinge": 5e-06
+    },
+    "LR7": {
+     "tip": [0.017926, 0.085726, 0.006321],
+     "gum_line": [0.018108, 0.082742, -0.000545],
+     "to_opposing_skin": 0.021607,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021607,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR8": {
+     "tip": [0.018941, 0.075136, 0.01112],
+     "gum_line": [0.018033, 0.073255, 0.007095],
+     "to_opposing_skin": 0.022363,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.022363,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR9": {
+     "tip": [0.021015, 0.067669, 0.011238],
+     "gum_line": [0.020795, 0.067649, 0.008536],
+     "to_opposing_skin": 0.025373,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.025458,
+     "off_rigid_hinge": 0.001382
+    },
+    "LR10": {
+     "tip": [0.02167, 0.059885, 0.014173],
+     "gum_line": [0.02241, 0.061343, 0.012037],
+     "to_opposing_skin": 0.022841,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.026976,
+     "off_rigid_hinge": 0.002637
+    },
+    "LL1": {
+     "tip": [-0.007571, 0.133491, 6.5e-05],
+     "gum_line": [-0.006225, 0.131671, -0.009014],
+     "to_opposing_skin": 0.025215,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.025215,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL2": {
+     "tip": [-0.014423, 0.126571, 0.001164],
+     "gum_line": [-0.013061, 0.126088, -0.007286],
+     "to_opposing_skin": 0.020704,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.020704,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL3": {
+     "tip": [-0.018935, 0.11713, 0.004696],
+     "gum_line": [-0.016643, 0.115913, -0.007284],
+     "to_opposing_skin": 0.014179,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014179,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL4": {
+     "tip": [-0.016283, 0.108806, 0.001656],
+     "gum_line": [-0.016579, 0.105949, -0.006212],
+     "to_opposing_skin": 0.021061,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.021061,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL5": {
+     "tip": [-0.020449, 0.098962, 0.010899],
+     "gum_line": [-0.019441, 0.098253, -0.004478],
+     "to_opposing_skin": 0.014147,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014147,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL6": {
+     "tip": [-0.017848, 0.086199, 0.004745],
+     "gum_line": [-0.019856, 0.085315, -0.001688],
+     "to_opposing_skin": 0.023906,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.023906,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL7": {
+     "tip": [-0.01967, 0.077501, 0.008014],
+     "gum_line": [-0.022704, 0.077584, 0.004013],
+     "to_opposing_skin": 0.02467,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.02467,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL8": {
+     "tip": [-0.019925, 0.066084, 0.011864],
+     "gum_line": [-0.022076, 0.069035, 0.009383],
+     "to_opposing_skin": 0.02675,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.027127,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL9": {
+     "tip": [-0.023741, 0.060585, 0.01514],
+     "gum_line": [-0.023599, 0.061734, 0.012945],
+     "to_opposing_skin": 0.021455,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.026842,
+     "off_rigid_hinge": 0.000797
+    }
+   },
+   "largest_departure_from_rigid_hinge": {
+    "distance": 0.002637,
+    "crown": "LR10"
+   },
+   "chin": [-0.000328, 0.141103, -0.01839],
+   "head_frame_in_file_axes": [
+    [-0.966445, -0.256674, -0.010086, -0.002712],
+    [0.254231, -0.961386, 0.105373, -0.352793],
+    [-0.036743, 0.099274, 0.994382, 0.282402],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "eyes": {
+    "left": [-0.030704, 0.054372, 0.089845],
+    "right": [0.030608, 0.054424, 0.090118]
+   }
+  },
+  "92": {
+   "jaw_angle_deg": -9.650537,
+   "opening_from_study_rest_deg": 20.850537,
+   "crossing_triangle_pairs": {
+    "rear": 0,
+    "middle": 0,
+    "front": 0
+   },
+   "crowns_through_opposing_skin": [],
+   "closest_crown_to_opposing_skin": "LL9",
+   "stations": {
+    "rear_right": {
+     "tip_gap_vertical": 0.032374,
+     "lower_row_inside_upper_by": 0.003685,
+     "least_tip_to_opposing_skin": 0.031615,
+     "crowns_through_opposing_skin": 0
+    },
+    "rear_left": {
+     "tip_gap_vertical": 0.032577,
+     "lower_row_inside_upper_by": 0.00294,
+     "least_tip_to_opposing_skin": 0.031311,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_right": {
+     "tip_gap_vertical": 0.025561,
+     "lower_row_inside_upper_by": 0.01348,
+     "least_tip_to_opposing_skin": 0.033384,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_left": {
+     "tip_gap_vertical": 0.023155,
+     "lower_row_inside_upper_by": 0.005848,
+     "least_tip_to_opposing_skin": 0.031852,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_right": {
+     "least_tip_to_opposing_skin": 0.048252,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_left": {
+     "tip_gap_vertical": 0.041668,
+     "lower_row_inside_upper_by": 0.007776,
+     "least_tip_to_opposing_skin": 0.038822,
+     "crowns_through_opposing_skin": 0
+    }
+   },
+   "tips": {
+    "UR1": {
+     "tip": [0.008208, 0.159307, 0.034746],
+     "gum_line": [0.008323, 0.159976, 0.046137],
+     "to_opposing_skin": 0.064964,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.064964
+    },
+    "UR2": {
+     "tip": [0.016079, 0.157325, 0.033861],
+     "gum_line": [0.015645, 0.157237, 0.04268],
+     "to_opposing_skin": 0.062412,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.062412
+    },
+    "UR3": {
+     "tip": [0.019364, 0.150175, 0.024813],
+     "gum_line": [0.02159, 0.15003, 0.037772],
+     "to_opposing_skin": 0.050947,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.050947
+    },
+    "UR4": {
+     "tip": [0.02571, 0.138549, 0.028679],
+     "gum_line": [0.026761, 0.139412, 0.036063],
+     "to_opposing_skin": 0.048252,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.048252
+    },
+    "UR5": {
+     "tip": [0.029506, 0.127098, 0.015719],
+     "gum_line": [0.031084, 0.129777, 0.033656],
+     "to_opposing_skin": 0.033384,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.033384
+    },
+    "UR6": {
+     "tip": [0.027997, 0.1131, 0.018191],
+     "gum_line": [0.029796, 0.115706, 0.031684],
+     "to_opposing_skin": 0.033566,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.033566
+    },
+    "UR7": {
+     "tip": [0.026901, 0.102524, 0.023576],
+     "gum_line": [0.027464, 0.105191, 0.031198],
+     "to_opposing_skin": 0.037726,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.037816
+    },
+    "UR8": {
+     "tip": [0.025658, 0.093267, 0.025035],
+     "gum_line": [0.026507, 0.094936, 0.032168],
+     "to_opposing_skin": 0.033781,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.033781
+    },
+    "UR9": {
+     "tip": [0.025552, 0.083172, 0.030915],
+     "gum_line": [0.025493, 0.084689, 0.03456],
+     "to_opposing_skin": 0.034868,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.034868
+    },
+    "UR10": {
+     "tip": [0.024374, 0.075486, 0.036014],
+     "gum_line": [0.025069, 0.076061, 0.039752],
+     "to_opposing_skin": 0.035252,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.035252
+    },
+    "UL1": {
+     "tip": [-0.003196, 0.158917, 0.039117],
+     "gum_line": [-0.00299, 0.15898, 0.042318],
+     "to_opposing_skin": 0.069919,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.069919
+    },
+    "UL2": {
+     "tip": [-0.012749, 0.156024, 0.033978],
+     "gum_line": [-0.01228, 0.155009, 0.040539],
+     "to_opposing_skin": 0.064156,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.064156
+    },
+    "UL3": {
+     "tip": [-0.017253, 0.1477, 0.023415],
+     "gum_line": [-0.017462, 0.147868, 0.037069],
+     "to_opposing_skin": 0.051537,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.051548
+    },
+    "UL4": {
+     "tip": [-0.02648, 0.132981, 0.016738],
+     "gum_line": [-0.024061, 0.135152, 0.033524],
+     "to_opposing_skin": 0.038822,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.038822
+    },
+    "UL5": {
+     "tip": [-0.027921, 0.119809, 0.015332],
+     "gum_line": [-0.026896, 0.12228, 0.031603],
+     "to_opposing_skin": 0.031852,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.031852
+    },
+    "UL6": {
+     "tip": [-0.022716, 0.109981, 0.024441],
+     "gum_line": [-0.023045, 0.110511, 0.031687],
+     "to_opposing_skin": 0.034076,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.034076
+    },
+    "UL7": {
+     "tip": [-0.020691, 0.098514, 0.025037],
+     "gum_line": [-0.020847, 0.10046, 0.032335],
+     "to_opposing_skin": 0.032869,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.032869
+    },
+    "UL8": {
+     "tip": [-0.022912, 0.085168, 0.031238],
+     "gum_line": [-0.024062, 0.084727, 0.037787],
+     "to_opposing_skin": 0.035115,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.035626
+    },
+    "UL9": {
+     "tip": [-0.023875, 0.07699, 0.036386],
+     "gum_line": [-0.023634, 0.077467, 0.040986],
+     "to_opposing_skin": 0.035647,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.035675
+    },
+    "LR1": {
+     "tip": [0.003484, 0.129836, -0.024115],
+     "gum_line": [0.003915, 0.127752, -0.032701],
+     "to_opposing_skin": 0.04766,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.04766,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR2": {
+     "tip": [0.010925, 0.128843, -0.023784],
+     "gum_line": [0.010159, 0.125592, -0.032888],
+     "to_opposing_skin": 0.04369,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.04369,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR3": {
+     "tip": [0.013562, 0.123627, -0.022199],
+     "gum_line": [0.012508, 0.118797, -0.030555],
+     "to_opposing_skin": 0.041281,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.041281,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR4": {
+     "tip": [0.016905, 0.116466, -0.01331],
+     "gum_line": [0.016308, 0.111326, -0.02735],
+     "to_opposing_skin": 0.033384,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.033384,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR5": {
+     "tip": [0.01822, 0.105912, -0.017361],
+     "gum_line": [0.017396, 0.103239, -0.024913],
+     "to_opposing_skin": 0.037565,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.037565,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR6": {
+     "tip": [0.016332, 0.096687, -0.012261],
+     "gum_line": [0.016893, 0.094185, -0.022132],
+     "to_opposing_skin": 0.036507,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.036507,
+     "off_rigid_hinge": 5e-06
+    },
+    "LR7": {
+     "tip": [0.017926, 0.085394, -0.009841],
+     "gum_line": [0.018108, 0.081177, -0.016027],
+     "to_opposing_skin": 0.036581,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.036581,
+     "off_rigid_hinge": 5e-06
+    },
+    "LR8": {
+     "tip": [0.018941, 0.075889, -0.003144],
+     "gum_line": [0.018033, 0.073288, -0.006746],
+     "to_opposing_skin": 0.033781,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.033781,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR9": {
+     "tip": [0.021015, 0.068787, -0.00116],
+     "gum_line": [0.020795, 0.068167, -0.004043],
+     "to_opposing_skin": 0.035445,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.035445,
+     "off_rigid_hinge": 0.000878
+    },
+    "LR10": {
+     "tip": [0.02167, 0.061799, 0.00364],
+     "gum_line": [0.02241, 0.062763, 0.000982],
+     "to_opposing_skin": 0.031615,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.034868,
+     "off_rigid_hinge": 0.001674
+    },
+    "LL1": {
+     "tip": [-0.007571, 0.131143, -0.02493],
+     "gum_line": [-0.006225, 0.127655, -0.033508],
+     "to_opposing_skin": 0.045795,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.045795,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL2": {
+     "tip": [-0.014423, 0.124551, -0.022555],
+     "gum_line": [-0.013061, 0.122494, -0.030765],
+     "to_opposing_skin": 0.040498,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.040498,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL3": {
+     "tip": [-0.018935, 0.115938, -0.017317],
+     "gum_line": [-0.016642, 0.1125, -0.028858],
+     "to_opposing_skin": 0.034084,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.034084,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL4": {
+     "tip": [-0.016283, 0.107191, -0.018746],
+     "gum_line": [-0.016579, 0.102913, -0.025939],
+     "to_opposing_skin": 0.038157,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.038157,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL5": {
+     "tip": [-0.020449, 0.099253, -0.007823],
+     "gum_line": [-0.019441, 0.095677, -0.022795],
+     "to_opposing_skin": 0.031852,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.031852,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL6": {
+     "tip": [-0.017848, 0.085563, -0.011478],
+     "gum_line": [-0.019856, 0.08349, -0.017632],
+     "to_opposing_skin": 0.038848,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.038848,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL7": {
+     "tip": [-0.01967, 0.077631, -0.006638],
+     "gum_line": [-0.022704, 0.076963, -0.010584],
+     "to_opposing_skin": 0.037953,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.037953,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL8": {
+     "tip": [-0.019925, 0.067136, -0.000719],
+     "gum_line": [-0.022076, 0.069571, -0.003709],
+     "to_opposing_skin": 0.036655,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.036815,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL9": {
+     "tip": [-0.023741, 0.062449, 0.003808],
+     "gum_line": [-0.023599, 0.063166, 0.001407],
+     "to_opposing_skin": 0.031311,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.035626,
+     "off_rigid_hinge": 0.000507
+    }
+   },
+   "largest_departure_from_rigid_hinge": {
+    "distance": 0.001674,
+    "crown": "LR10"
+   },
+   "chin": [-0.000328, 0.135165, -0.044483],
+   "head_frame_in_file_axes": [
+    [-0.980595, -0.19298, -0.034544, 0.000476],
+    [0.188682, -0.976831, 0.101003, -0.353963],
+    [-0.053235, 0.092525, 0.994286, 0.282368],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "eyes": {
+    "left": [-0.030691, 0.054379, 0.089841],
+    "right": [0.030615, 0.054419, 0.090119]
+   }
+  },
+  "151": {
+   "jaw_angle_deg": 11.2,
+   "opening_from_study_rest_deg": 0.0,
+   "crossing_triangle_pairs": {
+    "rear": 0,
+    "middle": 0,
+    "front": 0
+   },
+   "crowns_through_opposing_skin": [],
+   "closest_crown_to_opposing_skin": "UL7",
+   "stations": {
+    "rear_right": {
+     "tip_gap_vertical": 0.011941,
+     "lower_row_inside_upper_by": 0.003541,
+     "least_tip_to_opposing_skin": 0.013564,
+     "crowns_through_opposing_skin": 0
+    },
+    "rear_left": {
+     "tip_gap_vertical": 0.011169,
+     "lower_row_inside_upper_by": 0.003075,
+     "least_tip_to_opposing_skin": 0.012597,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_right": {
+     "tip_gap_vertical": -0.013297,
+     "lower_row_inside_upper_by": 0.013411,
+     "least_tip_to_opposing_skin": 0.008296,
+     "crowns_through_opposing_skin": 0
+    },
+    "middle_left": {
+     "tip_gap_vertical": -0.012685,
+     "lower_row_inside_upper_by": 0.005924,
+     "least_tip_to_opposing_skin": 0.000335,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_right": {
+     "least_tip_to_opposing_skin": 0.01788,
+     "crowns_through_opposing_skin": 0
+    },
+    "front_left": {
+     "tip_gap_vertical": -0.006643,
+     "lower_row_inside_upper_by": 0.007815,
+     "least_tip_to_opposing_skin": 0.01038,
+     "crowns_through_opposing_skin": 0
+    }
+   },
+   "tips": {
+    "UR1": {
+     "tip": [0.008208, 0.159307, 0.034746],
+     "gum_line": [0.008323, 0.159976, 0.046137],
+     "to_opposing_skin": 0.029497,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.031759
+    },
+    "UR2": {
+     "tip": [0.016079, 0.157325, 0.033861],
+     "gum_line": [0.015645, 0.157237, 0.04268],
+     "to_opposing_skin": 0.029358,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.030673
+    },
+    "UR3": {
+     "tip": [0.019364, 0.150175, 0.024813],
+     "gum_line": [0.02159, 0.15003, 0.037772],
+     "to_opposing_skin": 0.020686,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.022945
+    },
+    "UR4": {
+     "tip": [0.02571, 0.13855, 0.028679],
+     "gum_line": [0.026761, 0.139412, 0.036063],
+     "to_opposing_skin": 0.01788,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018377
+    },
+    "UR5": {
+     "tip": [0.029506, 0.127098, 0.015719],
+     "gum_line": [0.031084, 0.129777, 0.033656],
+     "to_opposing_skin": 0.010485,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018013
+    },
+    "UR6": {
+     "tip": [0.027997, 0.1131, 0.018191],
+     "gum_line": [0.029796, 0.115706, 0.031684],
+     "to_opposing_skin": 0.008296,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.013018
+    },
+    "UR7": {
+     "tip": [0.026901, 0.102524, 0.023576],
+     "gum_line": [0.027464, 0.105191, 0.031198],
+     "to_opposing_skin": 0.008481,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.009311
+    },
+    "UR8": {
+     "tip": [0.025658, 0.093268, 0.025035],
+     "gum_line": [0.026507, 0.094936, 0.032168],
+     "to_opposing_skin": 0.008595,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.009664
+    },
+    "UR9": {
+     "tip": [0.025552, 0.083172, 0.030915],
+     "gum_line": [0.025493, 0.08469, 0.03456],
+     "to_opposing_skin": 0.012354,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012354
+    },
+    "UR10": {
+     "tip": [0.024374, 0.075486, 0.036014],
+     "gum_line": [0.025069, 0.076061, 0.039752],
+     "to_opposing_skin": 0.013564,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.013564
+    },
+    "UL1": {
+     "tip": [-0.003196, 0.158917, 0.039117],
+     "gum_line": [-0.00299, 0.15898, 0.042318],
+     "to_opposing_skin": 0.031164,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.031975
+    },
+    "UL2": {
+     "tip": [-0.012749, 0.156024, 0.033978],
+     "gum_line": [-0.01228, 0.155009, 0.040539],
+     "to_opposing_skin": 0.026347,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.027278
+    },
+    "UL3": {
+     "tip": [-0.017253, 0.1477, 0.023415],
+     "gum_line": [-0.017462, 0.147868, 0.037069],
+     "to_opposing_skin": 0.016919,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018935
+    },
+    "UL4": {
+     "tip": [-0.02648, 0.132981, 0.016738],
+     "gum_line": [-0.024061, 0.135152, 0.033524],
+     "to_opposing_skin": 0.01038,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.016159
+    },
+    "UL5": {
+     "tip": [-0.027921, 0.119809, 0.015332],
+     "gum_line": [-0.026896, 0.12228, 0.031603],
+     "to_opposing_skin": 0.007596,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014281
+    },
+    "UL6": {
+     "tip": [-0.022715, 0.109981, 0.024441],
+     "gum_line": [-0.023045, 0.110512, 0.031687],
+     "to_opposing_skin": 0.004683,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.005934
+    },
+    "UL7": {
+     "tip": [-0.020691, 0.098514, 0.025037],
+     "gum_line": [-0.020847, 0.10046, 0.032335],
+     "to_opposing_skin": 0.000335,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.004219
+    },
+    "UL8": {
+     "tip": [-0.022911, 0.085168, 0.031238],
+     "gum_line": [-0.024062, 0.084727, 0.037787],
+     "to_opposing_skin": 0.010945,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.011134
+    },
+    "UL9": {
+     "tip": [-0.023875, 0.07699, 0.036386],
+     "gum_line": [-0.023634, 0.077467, 0.040985],
+     "to_opposing_skin": 0.015676,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.015676
+    },
+    "LR1": {
+     "tip": [0.003484, 0.129916, 0.023677],
+     "gum_line": [0.003915, 0.131025, 0.014912],
+     "to_opposing_skin": 0.02335,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.024362,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR2": {
+     "tip": [0.010926, 0.128871, 0.023633],
+     "gum_line": [0.010159, 0.129073, 0.013968],
+     "to_opposing_skin": 0.016293,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018377,
+     "off_rigid_hinge": 7e-06
+    },
+    "LR3": {
+     "tip": [0.013562, 0.123432, 0.023257],
+     "gum_line": [0.012508, 0.121893, 0.01373],
+     "to_opposing_skin": 0.014962,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018013,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR4": {
+     "tip": [0.016905, 0.113577, 0.029016],
+     "gum_line": [0.016308, 0.11377, 0.014066],
+     "to_opposing_skin": 0.009767,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.015506,
+     "off_rigid_hinge": 6e-06
+    },
+    "LR5": {
+     "tip": [0.018221, 0.105156, 0.021474],
+     "gum_line": [0.017396, 0.105345, 0.013464],
+     "to_opposing_skin": 0.008483,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.009311,
+     "off_rigid_hinge": 5e-06
+    },
+    "LR6": {
+     "tip": [0.016333, 0.094719, 0.022956],
+     "gum_line": [0.016893, 0.095894, 0.012841],
+     "to_opposing_skin": 0.00939,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.009664,
+     "off_rigid_hinge": 5e-06
+    },
+    "LR7": {
+     "tip": [0.017926, 0.083304, 0.021197],
+     "gum_line": [0.018108, 0.081565, 0.013916],
+     "to_opposing_skin": 0.011586,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012354,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR8": {
+     "tip": [0.018941, 0.072038, 0.024073],
+     "gum_line": [0.018033, 0.07089, 0.019781],
+     "to_opposing_skin": 0.013564,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.013564,
+     "off_rigid_hinge": 4e-06
+    },
+    "LR9": {
+     "tip": [0.021016, 0.064553, 0.022418],
+     "gum_line": [0.020795, 0.065052, 0.019983],
+     "to_opposing_skin": 0.017767,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.017767,
+     "off_rigid_hinge": 0.001842
+    },
+    "LR10": {
+     "tip": [0.02167, 0.056354, 0.023509],
+     "gum_line": [0.02241, 0.058175, 0.021934],
+     "to_opposing_skin": 0.013669,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.023016,
+     "off_rigid_hinge": 0.003513
+    },
+    "LL1": {
+     "tip": [-0.00757, 0.131428, 0.023381],
+     "gum_line": [-0.006225, 0.131221, 0.014124],
+     "to_opposing_skin": 0.014897,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.018935,
+     "off_rigid_hinge": 7e-06
+    },
+    "LL2": {
+     "tip": [-0.014423, 0.124422, 0.023254],
+     "gum_line": [-0.01306, 0.125422, 0.014849],
+     "to_opposing_skin": 0.009505,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.016159,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL3": {
+     "tip": [-0.018934, 0.114509, 0.025083],
+     "gum_line": [-0.016642, 0.115404, 0.013075],
+     "to_opposing_skin": 0.004567,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.005934,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL4": {
+     "tip": [-0.016282, 0.106844, 0.020635],
+     "gum_line": [-0.016578, 0.105406, 0.01239],
+     "to_opposing_skin": 0.008106,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.008106,
+     "off_rigid_hinge": 6e-06
+    },
+    "LL5": {
+     "tip": [-0.020448, 0.095537, 0.028017],
+     "gum_line": [-0.019441, 0.097524, 0.012753],
+     "to_opposing_skin": 0.001571,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.004219,
+     "off_rigid_hinge": 5e-06
+    },
+    "LL6": {
+     "tip": [-0.017848, 0.084045, 0.019729],
+     "gum_line": [-0.019856, 0.084298, 0.01324],
+     "to_opposing_skin": 0.012624,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.012624,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL7": {
+     "tip": [-0.019669, 0.07491, 0.021429],
+     "gum_line": [-0.022704, 0.07569, 0.017503],
+     "to_opposing_skin": 0.013943,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.014559,
+     "off_rigid_hinge": 4e-06
+    },
+    "LL8": {
+     "tip": [-0.019925, 0.062996, 0.023224],
+     "gum_line": [-0.022076, 0.066335, 0.021297],
+     "to_opposing_skin": 0.018496,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.019612,
+     "off_rigid_hinge": 3e-06
+    },
+    "LL9": {
+     "tip": [-0.023741, 0.056963, 0.025216],
+     "gum_line": [-0.023599, 0.058474, 0.023283],
+     "to_opposing_skin": 0.012597,
+     "passes_through_opposing_skin": false,
+     "to_nearest_opposing_tip": 0.022931,
+     "off_rigid_hinge": 0.001063
+    }
+   },
+   "largest_departure_from_rigid_hinge": {
+    "distance": 0.003513,
+    "crown": "LR10"
+   },
+   "chin": [-0.000328, 0.142146, 0.006539],
+   "head_frame_in_file_axes": [
+    [-0.836158, -0.5417, 0.086036, -0.048569],
+    [0.546028, -0.836945, 0.037107, -0.344281],
+    [0.051907, 0.078005, 0.995601, 0.278901],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "eyes": {
+    "left": [-0.030685, 0.054385, 0.089838],
+    "right": [0.03062, 0.054407, 0.09012]
+   }
+  }
+ },
+ "symmetry": {
+  "found": "mesh",
+  "how": "Mirror each vertex across a plane and measure to the nearest skin. Move the plane until the fit stops improving.",
+  "planes": {
+   "head": {
+    "normal": [0.999634, -0.027052, 0.000956],
+    "offset": -0.000589,
+    "yaw_to_right_deg": 1.550129,
+    "roll_deg": 0.054768,
+    "midline_x_by_y": {
+     "0.000": -0.000589,
+     "0.075": 0.00144,
+     "0.150": 0.00347
+    },
+    "vertices": 4145,
+    "mismatch_about_frame_x": {
+     "count": 4145,
+     "rms": 0.002925,
+     "median": 0.001492,
+     "p95": 0.005589,
+     "max": 0.018109
+    },
+    "mismatch": {
+     "count": 4145,
+     "rms": 0.002249,
+     "median": 0.000709,
+     "p95": 0.003945,
+     "max": 0.020603
+    },
+    "frame": "head"
+   },
+   "head_snout": {
+    "normal": [0.999297, -0.037436, -0.001998],
+    "offset": -0.001894,
+    "yaw_to_right_deg": 2.145412,
+    "roll_deg": -0.114486,
+    "midline_x_by_y": {
+     "0.000": -0.001895,
+     "0.075": 0.000915,
+     "0.150": 0.003724
+    },
+    "vertices": 1971,
+    "mismatch_about_frame_x": {
+     "count": 1971,
+     "rms": 0.003371,
+     "median": 0.002754,
+     "p95": 0.005793,
+     "max": 0.00811
+    },
+    "mismatch": {
+     "count": 1971,
+     "rms": 0.001443,
+     "median": 0.000556,
+     "p95": 0.003329,
+     "max": 0.007038
+    },
+    "frame": "head",
+    "part": "y above 0.08"
+   },
+   "head_rear": {
+    "normal": [0.999895, -0.014483, 0.000858],
+    "offset": -0.000113,
+    "yaw_to_right_deg": 0.829867,
+    "roll_deg": 0.049164,
+    "midline_x_by_y": {
+     "0.000": -0.000113,
+     "0.075": 0.000973,
+     "0.150": 0.00206
+    },
+    "vertices": 2174,
+    "mismatch_about_frame_x": {
+     "count": 2174,
+     "rms": 0.002451,
+     "median": 0.000943,
+     "p95": 0.004285,
+     "max": 0.018109
+    },
+    "mismatch": {
+     "count": 2174,
+     "rms": 0.002613,
+     "median": 0.000692,
+     "p95": 0.004832,
+     "max": 0.019428
+    },
+    "frame": "head",
+    "part": "y up to 0.08"
+   },
+   "jaw": {
+    "normal": [0.999946, -0.006502, 0.008069],
+    "offset": -0.000722,
+    "yaw_to_right_deg": 0.372551,
+    "roll_deg": 0.462329,
+    "midline_x_by_y": {
+     "0.000": -0.000722,
+     "0.075": -0.000234,
+     "0.150": 0.000253
+    },
+    "vertices": 1422,
+    "mismatch_about_frame_x": {
+     "count": 1422,
+     "rms": 0.001434,
+     "median": 0.00073,
+     "p95": 0.002899,
+     "max": 0.010052
+    },
+    "mismatch": {
+     "count": 1422,
+     "rms": 0.001337,
+     "median": 0.000626,
+     "p95": 0.002784,
+     "max": 0.00985
+    },
+    "frame": "jaw"
+   }
+  },
+  "jaw_plane_to_head_plane_deg": 1.246098,
+  "eyes": {
+   "left_mirrored_to_right_distance": 0.002377,
+   "left_mirrored": [0.032234, 0.05268, 0.089898],
+   "left_mirrored_about_frame_x_to_right_distance": 0.000291,
+   "apart": 0.061306,
+   "eye_bones": {
+    "left": [-0.030527, 0.054236, 0.089869],
+    "right": [0.030455, 0.054265, 0.090156]
+   },
+   "radius_range": {
+    "left": [0.006404, 0.008172],
+    "right": [0.006431, 0.008166]
+   }
+  },
+  "snout_tip_from_midline": -0.004547,
+  "lower_jaw_front_from_midline": -0.000477,
+  "blunt_fronts": {
+   "how": "Width of the skin within 0.002 behind its foremost point.",
+   "snout": 0.016367,
+   "lower_jaw": 0.012541
+  },
+  "hinge_exits_from_midline": {
+   "right": 0.052999,
+   "left": -0.053979
+  },
+  "tooth_counts": {
+   "upper_right": 10,
+   "upper_left": 9,
+   "lower_right": 10,
+   "lower_left": 9
+  }
+ },
+ "skin": {
+  "vertices": 28633,
+  "welded_vertices": 14680,
+  "triangles": 29356,
+  "head_material_triangles": 18925
+ },
+ "views": {
+  "left": {
+   "camera": "Orthographic, fixed to the head frame.",
+   "centre": [0.0, 0.075, 0.03],
+   "right": [0.0, -1.0, 0.0],
+   "up": [0.0, 0.0, 1.0],
+   "toward_camera": [-1.0, 0.0, 0.0],
+   "width": 0.36,
+   "pixels": [1400, 1000],
+   "pixels_per_file_unit": 3888.888889,
+   "pivot_pixel": [991.666678, 616.666664],
+   "files": ["views/67-left.webp", "views/92-left.webp", "views/151-left.webp"]
+  },
+  "right": {
+   "camera": "Orthographic, fixed to the head frame.",
+   "centre": [0.0, 0.075, 0.03],
+   "right": [0.0, 1.0, 0.0],
+   "up": [0.0, 0.0, 1.0],
+   "toward_camera": [1.0, 0.0, 0.0],
+   "width": 0.36,
+   "pixels": [1400, 1000],
+   "pixels_per_file_unit": 3888.888889,
+   "pivot_pixel": [408.333322, 616.666664],
+   "files": ["views/67-right.webp", "views/92-right.webp", "views/151-right.webp"]
+  },
+  "front": {
+   "camera": "Orthographic, fixed to the head frame.",
+   "centre": [0.0, 0.075, 0.03],
+   "right": [-1.0, 0.0, 0.0],
+   "up": [0.0, 0.0, 1.0],
+   "toward_camera": [0.0, 1.0, 0.0],
+   "width": 0.26,
+   "pixels": [1400, 1000],
+   "pixels_per_file_unit": 5384.615385,
+   "pivot_pixel": [700.0, 661.538458],
+   "files": ["views/67-front.webp", "views/92-front.webp", "views/151-front.webp"]
+  }
+ }
+}
