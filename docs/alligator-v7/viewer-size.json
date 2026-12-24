@@ -1,0 +1,20 @@
+{
+  "issue": 11,
+  "v5_and_v6": {
+    "offline_html_bytes_every_surface_in_full": 20432065,
+    "offline_html_bytes_shared_stored_once": 17948863,
+    "shapes_bin_bytes": [
+      11498668,
+      9636244
+    ],
+    "surfaces": 40,
+    "stored_once": 12,
+    "v6_check_cjs_on_repacked_file": "PASS at 320x568, 568x320, 844x390, 1280x760, 390x844"
+  },
+  "v6_and_v7": {
+    "offline_html_bytes": 20094575,
+    "shapes_bin_bytes": 11412952,
+    "surfaces": 40,
+    "stored_once": 3
+  }
+}

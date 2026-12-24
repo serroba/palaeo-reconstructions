@@ -27,7 +27,9 @@ The attribution above applies to the animal and its derivatives. Research articl
 
 [Alligator thigh comparison](docs/alligator-thigh.png) adapted from the bones, convex hull and body volume in Macaulay et al. (2023), [University of Liverpool DataCat 2164](https://doi.org/10.17638/datacat.liverpool.ac.uk/2164), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Blender rendering, hull face orientation, colours, lighting, labels and layout by this project. [Sources and measurements](docs/animal-reconstruction-tools.md).
 
-The [alligator studies](docs/alligator-v5/README.md) use the same Macaulay et al. data under CC BY 4.0. Changes include alignment, mirroring, simplification, muscle reconstruction, animation, measurements and rendering. Each review records the methods and limitations.
+The [alligator studies](docs/alligator-v7/README.md) use the same Macaulay et al. data under CC BY 4.0. Changes include alignment, mirroring, simplification, muscle reconstruction, animation, measurements and rendering. Each review records the methods and limitations.
+
+[Alligator V7](docs/alligator-v7/README.md) also uses hip and knee angles from Iijima, Munteanu, Elsey & Blob (2021), [Figshare 16669747](https://doi.org/10.6084/m9.figshare.16669747), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include averaging the trials of each size class, an interpretation of the angles' signs, conversion to another hip convention and application to a different animal's bones. The published table is not in this repository.
 
 ## Licences
 

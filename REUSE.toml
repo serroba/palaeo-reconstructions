@@ -47,3 +47,15 @@ path = [
 ]
 SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# Alligator V7. The Macaulay et al. bones posed with hip angles from
+# Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
+[[annotations]]
+path = [
+  "docs/alligator-v7/*.png", "docs/alligator-v7/*.mp4",
+  "docs/alligator-v7/stance.json", "docs/alligator-v7/signs.json",
+  "docs/alligator-v7/hip.json", "docs/alligator-v7/frames.json",
+  "docs/alligator-v7/deformation.json", "docs/alligator-v7/motion.json",
+]
+SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2021 Iijima et al.", "2026 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
