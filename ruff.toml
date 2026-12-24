@@ -19,3 +19,5 @@ extend-select = [
 "tools/lip_study.py" = ["B", "SIM", "RET", "PERF"]
 "tools/rex_lips.py" = ["B", "SIM", "RET", "PERF"]
 "tools/rex_v2.py" = ["B", "SIM", "RET", "PERF"]
+# Windows spells this variable ProgramFiles. The rule wants it in capitals.
+"tools/explore.py" = ["SIM112"]

@@ -52,7 +52,7 @@ All paths below are relative to the HistEclipse worktree. The stable find ID is 
 Run from the Palaeo Reconstructions root after setting `HISTECLIPSE`. The following reads the parent files without changing them. Both comparisons should be silent for reference 0.1.0. A difference merits investigation before replacing anything.
 
 ```sh
-make test package
+just test package
 bundle="build/tyrannosaurus-rex/reference-0.1.0"
 assets="${HISTECLIPSE:?Set HISTECLIPSE to the viewer worktree}/public/models/dinosaurs"
 cmp "$bundle/tyrannosaurus.glb" "$assets/tyrannosaurus.glb"
@@ -105,7 +105,7 @@ Open the printed URL on the phone. Other devices that can reach that address may
 
 ## Deliver or roll back a candidate
 
-The edited-master exporter is planned for [milestone 2](../ROADMAP.md). Today `make package` copies the original reference. Never use that output as proof that Blender edits reached the browser.
+The edited-master exporter is planned for [milestone 2](../ROADMAP.md). Today `just package` copies the original reference. Never use that output as proof that Blender edits reached the browser.
 
 1. Give the candidate a distinct version and file paths. Record its source commit, evidence, scale, attribution, checksums and deviations in a [review record](review-template.md).
 2. In a separate parent change, add the candidate and matching poster beside the prior pair. Update the asset selection, caption, size and credits together. Retain the old pair for rollback.

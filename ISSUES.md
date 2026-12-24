@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | REX-01 | Done | [Nine matched baseline views and camera settings](species/tyrannosaurus-rex/reviews/lips-v1/README.md). |
 | REX-02 | Provisional | The [resting angle](species/tyrannosaurus-rex/reviews/lips-v1/README.md) uses an animation proxy. Record front, middle and rear clearances and reassess against REX-10 before claiming anatomical alignment. |
-| REX-03 | Ready | [V6](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower margin. Use `make face-folds` to isolate the [16 upper faces](docs/2026-12-24-morning.md). Repair that strip, compare the same poses and rerun all 192 frames. Target zero upper self-crossings while preserving lower clearance. Leave a new review alongside V6. |
+| REX-03 | Ready | [V6](species/tyrannosaurus-rex/reviews/face-v6/README.md) clears the outer lower margin. Use `just face-folds` to isolate the [16 upper faces](docs/2026-12-24-morning.md). Repair that strip, compare the same poses and rerun all 192 frames. Target zero upper self-crossings while preserving lower clearance. Leave a new review alongside V6. |
 | REX-04 | Needs 03 | Resolve the rear corner and scale transition. Check both sides, inner gum, tongue and teeth during opening and closing. Separate skin contact from tooth collision and document remaining uncertainty. |
 | REX-05 | Needs 02 and 04 | Check full idle and walk, including loop boundaries. Record any corrected poses separately from the source clips. |
 | REX-06 | Needs 05 | Update the [evidence record](species/tyrannosaurus-rex/evidence.json) and [review](docs/review-template.md). Record what changed, why and whether to retain the reference or propose an export. |

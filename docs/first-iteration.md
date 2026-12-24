@@ -10,7 +10,7 @@ This original work package defines the mouth deliverables. See [open issues](../
 
 | Task | Work | Review output |
 | --- | --- | --- |
-| REX-01 | Run `make study`. Check the original mesh, opposing tooth rows, gum lines and hinge. | Left profile, front and three-quarter views of each of the three poses. Name the camera, focal length and frame. |
+| REX-01 | Run `just study`. Check the original mesh, opposing tooth rows, gum lines and hinge. | Left profile, front and three-quarter views of each of the three poses. Name the camera, focal length and frame. |
 | REX-02 | Establish a plausible closed pose and measure remaining gaps and collisions at the front, mid-row and corner. | An annotated side view, pose settings and unresolved anatomy questions. Use file units until specimen scale is calibrated. |
 | REX-03 | On a branch, sculpt one side with a slim scaly margin. Match the existing skin at the join. | A matched pair of close-ups. Decide whether a separate patch or local retopology gives the cleaner result. |
 | REX-04 | Finish both sides, transfer weights and test the original jaw range. Add corrective shapes only if necessary. | A short motion review of both sides, teeth, gums and tongue at rest and through opening. |
