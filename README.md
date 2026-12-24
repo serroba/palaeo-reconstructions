@@ -6,6 +6,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 
 | I want to… | Start here |
 | --- | --- |
+| Look around on my laptop, new to Blender | [Run `make explore` and pick from the menu](#look-around-first) |
 | Continue the alligator study | [Prompt for the next agent and V5 baseline](docs/handoffs/alligator-v5.md) |
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
@@ -49,6 +50,12 @@ Run `make lips-v2` to create `build/tyrannosaurus-rex/lips-v2.blend` with jaw-dr
 
 Open the comparison in a browser. It works from disk with the accompanying frames. To inspect the editable geometry, run `make lips` and open `build/tyrannosaurus-rex/lips-v1.blend`. The master and the HistEclipse model remain unchanged.
 
+## Look around first
+
+Run `make explore` from the repository root, or `python3 tools/explore.py` without Make. A numbered menu lists the comparison pages, movies and Blender studies. Type a number to open one. The pages, movies and pictures need only Python 3.10+ and a browser.
+
+For a Blender entry the script finds Blender, including a Mac install in Applications that is absent from PATH. It builds a missing study in a few seconds, opens it and prints the keys for looking around and playing the animation. Without Blender it explains how to install it. The adult opens as a copy under `build/`, so saving by accident leaves the master unchanged. Open one entry directly with `make explore SHOW=face`. `python3 tools/explore.py --help` lists the names and options.
+
 ## Run locally
 
 Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and press Space to play the idle. The file includes the original textures, a deformation rig and baked animations. The lip studies are separate. The anatomical skeleton and individual muscles are planned.
@@ -59,6 +66,7 @@ From the repository root, use Python 3.10+ and Make. Blender tasks were tested w
 
 | Command | Result |
 | --- | --- |
+| `make explore` | Open pages, movies and Blender studies from a menu |
 | `make test` | Verify every species reference, then exercise the evidence and bundle checks |
 | `make blender-check` | Open the T. rex master in background Blender and check the rig, clips and packed images |
 | `make study` | Write `build/tyrannosaurus-rex/study.blend` for jaw inspection |
