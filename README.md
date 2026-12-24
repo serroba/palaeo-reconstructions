@@ -6,6 +6,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 
 | I want to… | Start here |
 | --- | --- |
+| Look around on my laptop, new to Blender | [Run `just explore` and pick from the menu](#look-around-first) |
 | Continue the alligator study | [Prompt for the next agent and V5 baseline](docs/handoffs/alligator-v5.md) |
 | Start a fresh session or assign another agent | [Start here](AGENTS.md) · [Parallel work and example prompt](docs/parallel-work.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
@@ -35,19 +36,25 @@ Reference by [AnimalAnimator.com](https://animalanimator.com/free-3d-animated-t-
 
 **[V4 · Original and integrated face in motion](species/tyrannosaurus-rex/reviews/face-v4/comparison.mp4)** · [Blender controls, matched stills and current issues](species/tyrannosaurus-rex/reviews/face-v4/README.md)
 
-Run `make face-studio` to open up the mouth geometry for editing. The generated file at `build/tyrannosaurus-rex/face-studio.blend` has both interpretations on the same rig. Select **01 | Face controls** and toggle **Original** in Object Properties → Custom Properties.
+Run `just face-studio` to open up the mouth geometry for editing. The generated file at `build/tyrannosaurus-rex/face-studio.blend` has both interpretations on the same rig. Select **01 | Face controls** and toggle **Original** in Object Properties → Custom Properties.
 
 **[Compare the original and three lip studies](species/tyrannosaurus-rex/reviews/lips-v3/index.html?frame=92)** · [V3 notes and phone setup](species/tyrannosaurus-rex/reviews/lips-v3/README.md)
 
-Run `make lips-v3` to rebuild the editable chin and snout study. Select Open jaw in the viewer to compare each version at the same point in the motion.
+Run `just lips-v3` to rebuild the editable chin and snout study. Select Open jaw in the viewer to compare each version at the same point in the motion.
 
 **[Watch v1 and v2 in motion](species/tyrannosaurus-rex/reviews/lips-v2/index.html)** · [Motion notes and phone setup](species/tyrannosaurus-rex/reviews/lips-v2/README.md)
 
-Run `make lips-v2` to create `build/tyrannosaurus-rex/lips-v2.blend` with jaw-driven corrective shapes and an eight-second opening study.
+Run `just lips-v2` to create `build/tyrannosaurus-rex/lips-v2.blend` with jaw-driven corrective shapes and an eight-second opening study.
 
 [Compare the current model and v1](species/tyrannosaurus-rex/reviews/lips-v1/index.html) · [Findings and matched renders](species/tyrannosaurus-rex/reviews/lips-v1/README.md)
 
-Open the comparison in a browser. It works from disk with the accompanying frames. To inspect the editable geometry, run `make lips` and open `build/tyrannosaurus-rex/lips-v1.blend`. The master and the HistEclipse model remain unchanged.
+Open the comparison in a browser. It works from disk with the accompanying frames. To inspect the editable geometry, run `just lips` and open `build/tyrannosaurus-rex/lips-v1.blend`. The master and the HistEclipse model remain unchanged.
+
+## Look around first
+
+Run `just explore` from the repository root, or `python3 tools/explore.py` without [just](https://just.systems/). A numbered menu lists the comparison pages, movies and Blender studies. Type a number to open one. The pages, movies and pictures need only Python 3.10+ and a browser.
+
+For a Blender entry the script finds Blender, including a Mac install in Applications that is absent from PATH. It builds a missing study in a few seconds, opens it and prints the keys for looking around and playing the animation. Without Blender it explains how to install it. The adult opens as a copy under `build/`, so saving by accident leaves the master unchanged. Open one entry directly with `just explore face`. `python3 tools/explore.py --help` lists the names and options.
 
 ## Run locally
 
@@ -55,19 +62,20 @@ Open [the Blender master](species/tyrannosaurus-rex/source/adult.blend) and pres
 
 The [first iteration](docs/first-iteration.md) is in the mouth study phase. The next step is to review the moving comparison on a physical phone and refine the cheek attachment. Use a branch for each revision and treat files in `build/` as disposable.
 
-From the repository root, use Python 3.10+ and Make. Blender tasks were tested with Blender 5.2.3, the version pinned in `.blender-version` and used by [the CI workflow](.github/workflows/ci.yml). No Python packages, network access or HistEclipse checkout are required.
+From the repository root, use Python 3.10+ and [just](https://just.systems/man/en/packages.html), for example `brew install just`. Run `just` alone to list every command. `make <command>` forwards to just, so earlier notes still work. Blender tasks were tested with Blender 5.2.3, the version pinned in `.blender-version` and used by [the CI workflow](.github/workflows/ci.yml). No Python packages, network access or HistEclipse checkout are required.
 
 | Command | Result |
 | --- | --- |
-| `make test` | Verify every species reference, then exercise the evidence and bundle checks |
-| `make blender-check` | Open the T. rex master in background Blender and check the rig, clips and packed images |
-| `make study` | Write `build/tyrannosaurus-rex/study.blend` for jaw inspection |
-| `make seed` | Recreate a starting file from the upstream GLB at `build/tyrannosaurus-rex/seed.blend` |
-| `make package` | Assemble a review copy of each existing web reference with credits, evidence and checksums |
+| `just explore` | Open pages, movies and Blender studies from a menu |
+| `just test` | Verify every species reference, then exercise the evidence and bundle checks |
+| `just blender-check` | Open the T. rex master in background Blender and check the rig, clips and packed images |
+| `just study` | Write `build/tyrannosaurus-rex/study.blend` for jaw inspection |
+| `just seed` | Recreate a starting file from the upstream GLB at `build/tyrannosaurus-rex/seed.blend` |
+| `just package` | Assemble a review copy of each existing web reference with credits, evidence and checksums |
 
-For macOS without a Blender command on PATH, run `make study BLENDER=/Applications/Blender.app/Contents/MacOS/Blender`. Without Make, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
+For macOS without a Blender command on PATH, run `just BLENDER=/Applications/Blender.app/Contents/MacOS/Blender study`. Without just, run `python3 tools/catalogue.py` and `python3 -m unittest discover -s tests`.
 
-The Blender tools generate disposable studies. Packaging copies the existing web reference. Editing the master and running `make package` leaves the model on the globe unchanged. The exporter for edited candidates is planned for milestone 2.
+The Blender tools generate disposable studies. Packaging copies the existing web reference. Editing the master and running `just package` leaves the model on the globe unchanged. The exporter for edited candidates is planned for milestone 2.
 
 ## What belongs where
 

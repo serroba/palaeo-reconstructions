@@ -1,0 +1,76 @@
+# Commands for checking, building and looking at the reconstructions.
+# Run `just` for the list. Choose programs with `just BLENDER=/path/to/blender study`.
+
+PYTHON := env("PYTHON", "python3")
+BLENDER := env("BLENDER", "blender")
+# A .blend from a contributor can carry code, so nothing in it runs by itself.
+HEADLESS := quote(BLENDER) + " -b --factory-startup --disable-autoexec --python-exit-code 1 --python"
+
+# List the commands
+[private]
+default:
+    @just --list --unsorted
+
+# Open pages, movies and Blender studies from a menu, or one entry: just explore face
+explore *ENTRY:
+    @{{ PYTHON }} tools/explore.py {{ if BLENDER == "blender" { "" } else { "--blender " + quote(BLENDER) } }} {{ ENTRY }}
+
+# Verify every species reference
+check:
+    {{ PYTHON }} tools/catalogue.py
+
+# Run the catalogue checks and unit tests
+test: check
+    {{ PYTHON }} -m unittest discover -s tests -v
+
+# Assemble a review copy of each web reference under build/
+package:
+    {{ PYTHON }} tools/catalogue.py --package
+
+# Check the T. rex master's rig, clips and packed images
+blender-check: check
+    {{ HEADLESS }} tools/blender_rex.py -- check
+
+# Recreate the starting file from the upstream GLB
+seed: check
+    {{ HEADLESS }} tools/blender_rex.py -- seed
+
+# Write the three-pose jaw study
+study: check
+    {{ HEADLESS }} tools/blender_rex.py -- study
+
+# Write lip study v1
+lips: check
+    {{ HEADLESS }} tools/lip_study.py
+
+# Write lip study v2
+lips-v2: check
+    {{ HEADLESS }} tools/lip_motion.py
+
+# Write lip study v3
+lips-v3: check
+    {{ HEADLESS }} tools/lip_motion.py -- --v3
+
+# Write the face studio with the original and the lips on one rig
+face-studio: check
+    {{ HEADLESS }} tools/face_studio.py --
+
+# Rebuild the face studio and render its matched review views
+face-review: check
+    {{ HEADLESS }} tools/face_studio.py -- --review
+
+# Rebuild the face studio and render the motion comparison
+face-motion: check
+    {{ HEADLESS }} tools/face_studio.py -- --motion
+
+# Report candidate crossings of the lips at the review poses
+face-contacts: face-studio
+    {{ HEADLESS }} tools/face_contacts.py
+
+# Report candidate crossings over the whole opening loop
+face-sweep: face-studio
+    {{ HEADLESS }} tools/face_contacts.py -- --sweep
+
+# Mark where the upper lip folds through itself
+face-folds: face-studio
+    {{ HEADLESS }} tools/face_contacts.py -- --folds
