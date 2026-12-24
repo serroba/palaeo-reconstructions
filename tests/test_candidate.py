@@ -277,6 +277,10 @@ class RepairTests(unittest.TestCase):
     def test_spread_of_a_list(self):
         self.assertEqual(candidate.summarise([3, 1, 2, 4]), {"max": 4, "mean": 2.5, "p99": 4, "count": 4})
         self.assertEqual(candidate.summarise(range(1, 201))["p99"], 198)
+        self.assertEqual(candidate.share_over([0.2, 0.9, 1.0, 1.1, 30], 1.0), 0.4)
+        self.assertEqual(candidate.share_over(iter([0, 0]), 1.0), 0)
+        with self.assertRaisesRegex(ValueError, "Nothing"):
+            candidate.share_over([], 1.0)
         with self.assertRaisesRegex(ValueError, "Nothing"):
             candidate.summarise([])
 

@@ -293,6 +293,13 @@ def normal_change(doc, binary, other, other_binary, material):
     return angles
 
 
+def share_over(values, limit):
+    """Fraction of a list of deviations that is larger than a limit."""
+    values = list(values)
+    require(values, "Nothing was measured")
+    return sum(value > limit for value in values) / len(values)
+
+
 def normals_carried(doc, binary, material, corners):
     """Angles in degrees between a source's corner normals and the stored ones.
 
