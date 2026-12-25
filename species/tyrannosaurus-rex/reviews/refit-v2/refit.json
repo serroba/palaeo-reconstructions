@@ -1,0 +1,1249 @@
+{
+ "about": {
+  "units": "metres and cubic metres, at the scale that makes the model's trunk as long as the skeleton's",
+  "animals": "original is the artist's. lengths is the first refit, built again unchanged. body has the same lengths with one factor for both sides, its widths fitted and its feet replanted",
+  "length_factor": "how many times longer each part of the body animal was made. The first refit gave each side its own factor. The rig's joints are not mirror images inside skin that is, so here both sides take the factor that fits their mean length",
+  "skin_left_over_right": "the area of a part's skin on the left over the right, by the bones the skin follows. Near one on the original",
+  "fitted_to": "whose volumes the body animal is fitted to. mixed is the published mix of factors by region: birds' for the neck, shank, metatarsus and foot, the non-avian sauropsids' for the tail, the mean of the two for the rest. estimated_m3 gives what each set asks",
+  "closer": "how many times as far apart sideways the hip joints and the shoulder joints are, to be as far apart as the skeleton's. The skin that follows a shoulder blade goes inward with the shoulder joint",
+  "trunk": "the trunk's skin is narrowed towards the width at which the solid round the trunk's bones still just lies inside the animal's outline from above, and held_by_the_bones says if it stopped short of that. narrowed_by_its_outline_alone is that width. That solid is the published hull of the trunk's bones, made solid_wider times wider to hold the volume estimated from it. narrowed is how many times as wide the skin of the pelvis and the spine was made, and the tail's and the base of the neck's with it. at is how far from the hips to the shoulders each place is. The half widths are from the middle of the back, of the bones' hull, of that solid and of each animal's outline without its arms. From the hips to the middle of the trunk the outline is the thighs'. The trunk's depth is the artist's",
+  "segments_m3": "what the skin of a limb segment holds between its two joints, measured straight out from the line between them, for one side: half of what the two sides hold together. Each is fitted to the estimate, or to the hull of its own bones where the estimate is smaller. The thigh's includes the skin of the helper bones at its two ends. Neck and tail are read on the skin of the rig's neck and tail bones and are not fitted: those bones do not start where the dataset's regions do. They are narrowed with the trunk",
+  "girth": "how many times as thick each fitted segment's skin was made, the same on both sides. girth_by_volume is what makes the skin hold the estimate with nothing held back; a segment in held_by_the_bones was given the girth there instead, and the others were fitted again round it",
+  "held_by_the_bones": "the trunk, if it could not be narrowed until its outline holds the solid, and the segments that could not be narrowed to their estimates, each with the least factor it was given. Narrower, and the published hull of the trunk or of some fitted segment would stand farther out of the skin, or more of the hull would, than before anything was narrowed, by more than thinning_may_leave_the_bones. The trunk was narrowed first and then the segments from the hip and the shoulder outward, each with those before it as they end and those after it not yet narrowed",
+  "bones_of_fitted_segments": "how far the published hull of the trunk, and on each side of a fitted segment, stands outside the skin and what share of its corners does: before anything is narrowed, with everything narrowed as far as was asked, and as fitted. Read only when the hulls are given",
+  "skin_volume_m3": "what the whole closed skin holds",
+  "estimated_m3": "each set of factors on the published hulls, by region with one side for the limbs, and for the whole body. No region is taken to hold less than its hull",
+  "legs": "in each clip every foot is put back where the artist's is, under the narrower hips, with its lowest point as high as the original's. The metatarsus and toes keep the artist's angles. The pelvis is moved up or down so each leg is as nearly as straight as it was, and the thigh and shank are turned to meet at the knee",
+  "times_a_leg_was_held_back": "keys at which the pelvis came down to keep a leg under 0.995 of its full length",
+  "planted_foot_left_hanging_m": "the most a foot that the original has on the ground is left above it. A foot is its toes and the pad under the end of its metatarsus",
+  "outside_share": "the share of a bone hull's corners that lie outside the skin at rest"
+ },
+ "version": "refit-v2",
+ "source": {
+  "model": "species/tyrannosaurus-rex/source/adult.blend",
+  "model_sha256": "6ba7a12547f0fd99d21e18154994bd48978d835668b02e8a9b52a4e49c224994",
+  "skeleton": {
+   "archive_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a",
+   "file": "Tyrannosaurus.obj",
+   "doi": "10.6084/m9.figshare.27283401.v2",
+   "licence": "CC-BY-4.0"
+  },
+  "skeleton_animal": "Tyrannosaurus",
+  "estimate": "docs/body-volume/tyrannosaurus/results.json",
+  "factors": {
+   "file": "docs/body-volume/results.json",
+   "preset": "Macaulay 2023 Mixed (Bird and Non-Avian Sauropsid)",
+   "from": "10.1038/s41467-023-37317-y",
+   "as_shipped_in": "MuSkeMo 0.9.86"
+  }
+ },
+ "fitted_to": "mixed",
+ "metres_for_one_file_unit": 10.798,
+ "skeleton_m": {
+  "thigh": 1.338,
+  "shank": 1.184,
+  "metatarsus": 0.7062,
+  "toe": 0.6689,
+  "upper_arm": 0.3166,
+  "forearm": 0.2028,
+  "hand": 0.2982,
+  "trunk": 2.286,
+  "neck": 1.111,
+  "tail": 6.947,
+  "head_length": 1.297,
+  "head_width": 0.8575,
+  "head_height": 0.9579,
+  "whole": 11.52
+ },
+ "skeleton_widths_m": {
+  "hip_apart": 0.7247,
+  "shoulder_apart": 0.6406,
+  "trunk_width": 1.335,
+  "trunk_depth": 2.032
+ },
+ "measured_m": {
+  "original": {
+   "trunk": 2.286,
+   "head_length": 2.0643,
+   "head_width": 1.3201,
+   "head_height": 2.4421,
+   "whole": 10.783,
+   "hip_apart": 1.2525,
+   "shoulder_apart": 1.4472,
+   "trunk_width": 2.3198,
+   "trunk_depth": 2.4674,
+   "neck": 1.2964,
+   "tail": 5.7789,
+   "thigh.L": 1.2317,
+   "shank.L": 1.1296,
+   "metatarsus.L": 0.97858,
+   "upper_arm.L": 0.37406,
+   "forearm.L": 0.42711,
+   "toe.L": 0.92525,
+   "hand.L": 0.24511,
+   "thigh.R": 1.2022,
+   "shank.R": 1.1284,
+   "metatarsus.R": 0.98952,
+   "upper_arm.R": 0.38671,
+   "forearm.R": 0.36914,
+   "toe.R": 0.77624,
+   "hand.R": 0.22705
+  },
+  "lengths": {
+   "trunk": 2.286,
+   "head_length": 1.4866,
+   "head_width": 0.95073,
+   "head_height": 1.7587,
+   "whole": 11.184,
+   "hip_apart": 1.2525,
+   "shoulder_apart": 1.4472,
+   "trunk_width": 2.3202,
+   "trunk_depth": 2.4674,
+   "neck": 1.1112,
+   "tail": 6.9477,
+   "thigh.L": 1.338,
+   "shank.L": 1.184,
+   "metatarsus.L": 0.7062,
+   "upper_arm.L": 0.3166,
+   "forearm.L": 0.2028,
+   "toe.L": 0.6689,
+   "hand.L": 0.2982,
+   "thigh.R": 1.338,
+   "shank.R": 1.184,
+   "metatarsus.R": 0.7062,
+   "upper_arm.R": 0.3166,
+   "forearm.R": 0.2028,
+   "toe.R": 0.6689,
+   "hand.R": 0.2982
+  },
+  "body": {
+   "trunk": 2.2843,
+   "head_length": 1.4866,
+   "head_width": 0.95073,
+   "head_height": 1.7587,
+   "whole": 11.184,
+   "hip_apart": 0.7247,
+   "shoulder_apart": 0.6406,
+   "trunk_width": 1.9665,
+   "trunk_depth": 2.4674,
+   "neck": 1.1106,
+   "tail": 6.9477,
+   "thigh.L": 1.3542,
+   "shank.L": 1.1846,
+   "metatarsus.L": 0.70228,
+   "upper_arm.L": 0.31133,
+   "forearm.L": 0.21757,
+   "toe.L": 0.72748,
+   "hand.L": 0.30961,
+   "thigh.R": 1.3218,
+   "shank.R": 1.1834,
+   "metatarsus.R": 0.71012,
+   "upper_arm.R": 0.32187,
+   "forearm.R": 0.18803,
+   "toe.R": 0.61032,
+   "hand.R": 0.28679
+  }
+ },
+ "length_factor": {
+  "thigh.L": 1.0994,
+  "shank.L": 1.0487,
+  "metatarsus.L": 0.71764,
+  "upper_arm.L": 0.83232,
+  "forearm.L": 0.50939,
+  "toe.L": 0.78625,
+  "hand.L": 1.2631,
+  "thigh.R": 1.0994,
+  "shank.R": 1.0487,
+  "metatarsus.R": 0.71764,
+  "upper_arm.R": 0.83232,
+  "forearm.R": 0.50939,
+  "toe.R": 0.78625,
+  "hand.R": 1.2631,
+  "head": 0.72017,
+  "neck": 0.89303,
+  "tail": 1.2344
+ },
+ "skin_left_over_right": {
+  "original": {
+   "foot": 1.0211,
+   "below_knee": 1.0533,
+   "hand": 0.89559,
+   "arm": 1.0204
+  },
+  "lengths": {
+   "foot": 0.8813,
+   "below_knee": 0.98397,
+   "hand": 0.78714,
+   "arm": 0.95789
+  },
+  "body": {
+   "foot": 1.0364,
+   "below_knee": 1.0688,
+   "hand": 0.91448,
+   "arm": 1.0075
+  }
+ },
+ "closer": {
+  "hips": 0.5786,
+  "shoulders": 0.44225
+ },
+ "trunk": {
+  "solid_wider": {
+   "mixed": 1.1524,
+   "bird": 1.1756,
+   "crocodilian": 1.1651
+  },
+  "narrowed": 0.86786,
+  "narrowed_by_its_outline_alone": 0.78316,
+  "at": [
+   0.03125,
+   0.09375,
+   0.15625,
+   0.21875,
+   0.28125,
+   0.34375,
+   0.40625,
+   0.46875,
+   0.53125,
+   0.59375,
+   0.65625,
+   0.71875,
+   0.78125,
+   0.84375,
+   0.90625,
+   0.96875
+  ],
+  "bones_half_width_m": [
+   0.41904,
+   0.4448,
+   0.47057,
+   0.49633,
+   0.52209,
+   0.54785,
+   0.57361,
+   0.59937,
+   0.62514,
+   0.6509,
+   0.67263,
+   0.66623,
+   0.63838,
+   0.60503,
+   0.55885,
+   0.46775
+  ],
+  "solid_half_width_m": [
+   0.4829,
+   0.51259,
+   0.54228,
+   0.57196,
+   0.60165,
+   0.63134,
+   0.66102,
+   0.69071,
+   0.7204,
+   0.75009,
+   0.77513,
+   0.76775,
+   0.73566,
+   0.69723,
+   0.64401,
+   0.53903
+  ],
+  "outline_half_width_m": {
+   "original": [
+    1.2291,
+    1.2337,
+    1.2164,
+    1.241,
+    1.2362,
+    1.2337,
+    1.2543,
+    1.4033,
+    1.4657,
+    1.5315,
+    1.1693,
+    1.1622,
+    1.1633,
+    0.9269,
+    0.93214,
+    0.92704
+   ],
+   "lengths": [
+    1.2502,
+    1.2407,
+    1.2173,
+    1.2398,
+    1.2408,
+    1.2458,
+    1.2637,
+    1.3412,
+    1.0926,
+    1.0683,
+    1.0591,
+    0.97925,
+    0.95967,
+    0.90936,
+    0.9018,
+    0.89141
+   ],
+   "body": [
+    1.0158,
+    1.0292,
+    1.0235,
+    1.0255,
+    1.0441,
+    1.0262,
+    1.0031,
+    1.0863,
+    1.1526,
+    0.83731,
+    0.85088,
+    0.85036,
+    0.83125,
+    0.76248,
+    0.76492,
+    0.75258
+   ]
+  }
+ },
+ "girth": {
+  "Thigh": 1.0933,
+  "Shank": 0.99945,
+  "MT": 0.94351,
+  "Humeral": 0.96154,
+  "Forearm": 0.99803
+ },
+ "girth_by_volume": {
+  "Thigh": 1.0744,
+  "Shank": 0.67648,
+  "MT": 0.67918,
+  "Humeral": 0.43689,
+  "Forearm": 0.76894
+ },
+ "held_by_the_bones": {
+  "trunk": 0.86786,
+  "Shank": 0.99945,
+  "MT": 0.94351,
+  "Humeral": 0.96154,
+  "Forearm": 0.99803
+ },
+ "thinning_may_leave_the_bones": {
+  "farther_outside_by_m": 0.005,
+  "more_of_them_outside_by": 0.02
+ },
+ "bones_of_fitted_segments": {
+  "Torso": {
+   "before_narrowing": {
+    "middle": {
+     "farthest_outside_m": 0.12803,
+     "outside_share": 0.18898
+    }
+   },
+   "narrowed_as_asked": {
+    "middle": {
+     "farthest_outside_m": 0.12765,
+     "outside_share": 0.22064
+    }
+   },
+   "as_fitted": {
+    "middle": {
+     "farthest_outside_m": 0.12779,
+     "outside_share": 0.20924
+    }
+   }
+  },
+  "Thigh": {
+   "before_narrowing": {
+    "L": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   },
+   "narrowed_as_asked": {
+    "L": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   },
+   "as_fitted": {
+    "L": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   }
+  },
+  "Shank": {
+   "before_narrowing": {
+    "L": {
+     "farthest_outside_m": 0.0070464,
+     "outside_share": 0.043631
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   },
+   "narrowed_as_asked": {
+    "L": {
+     "farthest_outside_m": 0.069765,
+     "outside_share": 0.3651
+    },
+    "R": {
+     "farthest_outside_m": 0.046526,
+     "outside_share": 0.19575
+    }
+   },
+   "as_fitted": {
+    "L": {
+     "farthest_outside_m": 0.0099465,
+     "outside_share": 0.063357
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   }
+  },
+  "MT": {
+   "before_narrowing": {
+    "L": {
+     "farthest_outside_m": 0.0042572,
+     "outside_share": 0.013817
+    },
+    "R": {
+     "farthest_outside_m": 0.025489,
+     "outside_share": 0.060449
+    }
+   },
+   "narrowed_as_asked": {
+    "L": {
+     "farthest_outside_m": 0.033357,
+     "outside_share": 0.21848
+    },
+    "R": {
+     "farthest_outside_m": 0.053125,
+     "outside_share": 0.2772
+    }
+   },
+   "as_fitted": {
+    "L": {
+     "farthest_outside_m": 0.0042572,
+     "outside_share": 0.013817
+    },
+    "R": {
+     "farthest_outside_m": 0.030489,
+     "outside_share": 0.060449
+    }
+   }
+  },
+  "Humeral": {
+   "before_narrowing": {
+    "L": {
+     "farthest_outside_m": 0.003339,
+     "outside_share": 0.052743
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   },
+   "narrowed_as_asked": {
+    "L": {
+     "farthest_outside_m": 0.025109,
+     "outside_share": 0.22996
+    },
+    "R": {
+     "farthest_outside_m": 0.0041752,
+     "outside_share": 0.045359
+    }
+   },
+   "as_fitted": {
+    "L": {
+     "farthest_outside_m": 0.0044881,
+     "outside_share": 0.07173
+    },
+    "R": {
+     "farthest_outside_m": 0.0,
+     "outside_share": 0.0
+    }
+   }
+  },
+  "Forearm": {
+   "before_narrowing": {
+    "L": {
+     "farthest_outside_m": 0.011063,
+     "outside_share": 0.10849
+    },
+    "R": {
+     "farthest_outside_m": 0.024875,
+     "outside_share": 0.28487
+    }
+   },
+   "narrowed_as_asked": {
+    "L": {
+     "farthest_outside_m": 0.014518,
+     "outside_share": 0.41033
+    },
+    "R": {
+     "farthest_outside_m": 0.025132,
+     "outside_share": 0.32251
+    }
+   },
+   "as_fitted": {
+    "L": {
+     "farthest_outside_m": 0.011093,
+     "outside_share": 0.10849
+    },
+    "R": {
+     "farthest_outside_m": 0.024877,
+     "outside_share": 0.28487
+    }
+   }
+  }
+ },
+ "segments_wanted_m3": {
+  "Thigh": 0.54707,
+  "Shank": 0.14565,
+  "MT": 0.0371,
+  "Humeral": 0.0034984,
+  "Forearm": 0.0015546
+ },
+ "segments_m3": {
+  "hull": {
+   "Thigh": 0.1135,
+   "Shank": 0.08424,
+   "MT": 0.0371,
+   "Humeral": 0.001451,
+   "Forearm": 0.0006756,
+   "Neck": 0.202,
+   "Tail": 0.3731
+  },
+  "original": {
+   "Thigh": 0.43174,
+   "Shank": 0.27538,
+   "MT": 0.10812,
+   "Humeral": 0.026489,
+   "Forearm": 0.005213,
+   "Neck": 2.6982,
+   "Tail": 1.0847
+  },
+  "lengths": {
+   "Thigh": 0.50299,
+   "Shank": 0.29055,
+   "MT": 0.073858,
+   "Humeral": 0.024343,
+   "Forearm": 0.0023645,
+   "Neck": 1.8894,
+   "Tail": 1.4013
+  },
+  "body": {
+   "Thigh": 0.54706,
+   "Shank": 0.28995,
+   "MT": 0.066896,
+   "Humeral": 0.016335,
+   "Forearm": 0.0023782,
+   "Neck": 1.6387,
+   "Tail": 1.2161
+  }
+ },
+ "skin_volume_m3": {
+  "original": 16.835,
+  "lengths": 15.079,
+  "body": 13.154
+ },
+ "estimated_m3": {
+  "mixed": {
+   "regions": {
+    "Head": 0.52347,
+    "Neck": 0.77265,
+    "Torso": 4.9694,
+    "Tail": 1.257,
+    "Humeral": 0.0034984,
+    "Forearm": 0.0015546,
+    "Hand": 0.00089352,
+    "Thigh": 0.54707,
+    "Shank": 0.14565,
+    "MT": 0.0371,
+    "Pes": 0.026341
+   },
+   "body": 9.0467
+  },
+  "bird": {
+   "regions": {
+    "Head": 0.4643,
+    "Neck": 0.6694,
+    "Torso": 5.172,
+    "Tail": 1.091,
+    "Humeral": 0.002505,
+    "Forearm": 0.001076,
+    "Hand": 0.0004066,
+    "Thigh": 0.429,
+    "Shank": 0.1374,
+    "MT": 0.0371,
+    "Pes": 0.02407
+   },
+   "body": 8.6598
+  },
+  "crocodilian": {
+   "regions": {
+    "Head": 0.4604,
+    "Neck": 1.466,
+    "Torso": 5.08,
+    "Tail": 1.169,
+    "Humeral": 0.00522,
+    "Forearm": 0.001902,
+    "Hand": 0.001902,
+    "Thigh": 0.5444,
+    "Shank": 0.2586,
+    "MT": 0.1159,
+    "Pes": 0.04787
+   },
+   "body": 10.127
+  }
+ },
+ "ground": {
+  "lengths": {
+   "01_Idle": {
+    "lowest_points_apart_m": 5.0514e-07,
+    "planted_foot_left_hanging_m": 0.045176
+   },
+   "02_Walk": {
+    "lowest_points_apart_m": 4.0167e-07,
+    "planted_foot_left_hanging_m": 0.16226
+   },
+   "03_Run": {
+    "lowest_points_apart_m": 4.8473e-07,
+    "planted_foot_left_hanging_m": 0.19732
+   },
+   "04_Attack": {
+    "lowest_points_apart_m": 6.4749e-07,
+    "planted_foot_left_hanging_m": 0.045034
+   }
+  },
+  "body": {
+   "01_Idle": {
+    "lowest_points_apart_m": 6.2196e-07,
+    "planted_foot_left_hanging_m": 7.3619e-07
+   },
+   "02_Walk": {
+    "lowest_points_apart_m": 1.0746e-06,
+    "planted_foot_left_hanging_m": 2.9068e-07
+   },
+   "03_Run": {
+    "lowest_points_apart_m": 1.0438e-06,
+    "planted_foot_left_hanging_m": 2.3883e-07
+   },
+   "04_Attack": {
+    "lowest_points_apart_m": 8.2338e-07,
+    "planted_foot_left_hanging_m": 7.4823e-07
+   }
+  }
+ },
+ "legs": {
+  "01_Idle": {
+   "pelvis_raised_m": {
+    "least": -0.15854,
+    "most": -0.15449
+   },
+   "straightest_leg": 0.8417,
+   "times_a_leg_was_held_back": 0,
+   "thigh_turned_deg": 3.2302,
+   "shank_turned_deg": 1.9268,
+   "feet_lowest_points_from_the_originals_m": 9.2433e-07,
+   "ground_m": 1.2155e-05
+  },
+  "02_Walk": {
+   "pelvis_raised_m": {
+    "least": -0.15413,
+    "most": -0.055773
+   },
+   "straightest_leg": 0.97008,
+   "times_a_leg_was_held_back": 0,
+   "thigh_turned_deg": 7.842,
+   "shank_turned_deg": 7.5266,
+   "feet_lowest_points_from_the_originals_m": 1.0746e-06,
+   "ground_m": -0.0023195
+  },
+  "03_Run": {
+   "pelvis_raised_m": {
+    "least": -0.12081,
+    "most": -0.047439
+   },
+   "straightest_leg": 0.97701,
+   "times_a_leg_was_held_back": 0,
+   "thigh_turned_deg": 10.338,
+   "shank_turned_deg": 10.441,
+   "feet_lowest_points_from_the_originals_m": 1.1131e-06,
+   "ground_m": -0.026419
+  },
+  "04_Attack": {
+   "pelvis_raised_m": {
+    "least": -0.18406,
+    "most": -0.12454
+   },
+   "straightest_leg": 0.84805,
+   "times_a_leg_was_held_back": 0,
+   "thigh_turned_deg": 6.7673,
+   "shank_turned_deg": 4.4354,
+   "feet_lowest_points_from_the_originals_m": 8.2338e-07,
+   "ground_m": -0.00026383
+  }
+ },
+ "bones": {
+  "original": {
+   "by_region": {
+    "Torso": {
+     "outside_share": 0.16429,
+     "farthest_outside_m": 0.12803
+    },
+    "Neck": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail": {
+     "outside_share": 0.81758,
+     "farthest_outside_m": 1.1709
+    },
+    "Thigh": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank": {
+     "outside_share": 0.00033434,
+     "farthest_outside_m": 0.049221
+    },
+    "MT": {
+     "outside_share": 0.035406,
+     "farthest_outside_m": 0.017915
+    },
+    "Humeral": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Forearm": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Hand": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.10141
+    },
+    "Pes": {
+     "outside_share": 0.65586,
+     "farthest_outside_m": 0.09143
+    },
+    "Head": {
+     "outside_share": 0.31055,
+     "farthest_outside_m": 0.16399
+    }
+   },
+   "by_hull": {
+    "Torso 1": {
+     "outside_share": 0.16429,
+     "farthest_outside_m": 0.12803
+    },
+    "Neck 1": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Neck 2": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 1": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 2": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 3": {
+     "outside_share": 0.093079,
+     "farthest_outside_m": 0.030084
+    },
+    "Tail 4": {
+     "outside_share": 0.81758,
+     "farthest_outside_m": 1.1709
+    },
+    "Thigh 1 L": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank 1 L": {
+     "outside_share": 0.00033434,
+     "farthest_outside_m": 0.049221
+    },
+    "MT 1 L": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Humeral 1 L": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Forearm 1 L": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Hand 1 L": {
+     "outside_share": 0.71188,
+     "farthest_outside_m": 0.10088
+    },
+    "Hand 2 L": {
+     "outside_share": 0.7678,
+     "farthest_outside_m": 0.066253
+    },
+    "Hand 3 L": {
+     "outside_share": 0.46561,
+     "farthest_outside_m": 0.02381
+    },
+    "Pes I L": {
+     "outside_share": 0.50078,
+     "farthest_outside_m": 0.050509
+    },
+    "Pes II L": {
+     "outside_share": 0.12794,
+     "farthest_outside_m": 0.018794
+    },
+    "Pes III L": {
+     "outside_share": 0.11456,
+     "farthest_outside_m": 0.02059
+    },
+    "Pes IV L": {
+     "outside_share": 0.38429,
+     "farthest_outside_m": 0.06445
+    },
+    "Thigh 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "MT 1 R": {
+     "outside_share": 0.035406,
+     "farthest_outside_m": 0.017915
+    },
+    "Humeral 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Forearm 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Hand 1 R": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.10141
+    },
+    "Hand 2 R": {
+     "outside_share": 0.87134,
+     "farthest_outside_m": 0.077841
+    },
+    "Hand 3 R": {
+     "outside_share": 0.8193,
+     "farthest_outside_m": 0.036036
+    },
+    "Pes I R": {
+     "outside_share": 0.15439,
+     "farthest_outside_m": 0.019087
+    },
+    "Pes II R": {
+     "outside_share": 0.30377,
+     "farthest_outside_m": 0.073376
+    },
+    "Pes III R": {
+     "outside_share": 0.11382,
+     "farthest_outside_m": 0.014832
+    },
+    "Pes IV R": {
+     "outside_share": 0.65586,
+     "farthest_outside_m": 0.09143
+    },
+    "Head 1": {
+     "outside_share": 0.31055,
+     "farthest_outside_m": 0.16399,
+     "room_inside_outline_m": 0.21845,
+     "slid_forward_m": 0.20018,
+     "raised_m": 0.22528
+    }
+   }
+  },
+  "lengths": {
+   "by_region": {
+    "Torso": {
+     "outside_share": 0.16429,
+     "farthest_outside_m": 0.12803
+    },
+    "Neck": {
+     "outside_share": 0.0079051,
+     "farthest_outside_m": 0.0012273
+    },
+    "Tail": {
+     "outside_share": 0.45934,
+     "farthest_outside_m": 0.073682
+    },
+    "Thigh": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank": {
+     "outside_share": 0.042461,
+     "farthest_outside_m": 0.0069629
+    },
+    "MT": {
+     "outside_share": 0.064767,
+     "farthest_outside_m": 0.025727
+    },
+    "Humeral": {
+     "outside_share": 0.0084388,
+     "farthest_outside_m": 0.00042898
+    },
+    "Forearm": {
+     "outside_share": 0.25314,
+     "farthest_outside_m": 0.02968
+    },
+    "Hand": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.080606
+    },
+    "Pes": {
+     "outside_share": 0.78654,
+     "farthest_outside_m": 0.14156
+    },
+    "Head": {
+     "outside_share": 0.56641,
+     "farthest_outside_m": 0.22098
+    }
+   },
+   "by_hull": {
+    "Torso 1": {
+     "outside_share": 0.16429,
+     "farthest_outside_m": 0.12803
+    },
+    "Neck 1": {
+     "outside_share": 0.0079051,
+     "farthest_outside_m": 0.0012273
+    },
+    "Neck 2": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 1": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 2": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 3": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 4": {
+     "outside_share": 0.45934,
+     "farthest_outside_m": 0.073682
+    },
+    "Thigh 1 L": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank 1 L": {
+     "outside_share": 0.042461,
+     "farthest_outside_m": 0.0069629
+    },
+    "MT 1 L": {
+     "outside_share": 0.034542,
+     "farthest_outside_m": 0.0099634
+    },
+    "Humeral 1 L": {
+     "outside_share": 0.0084388,
+     "farthest_outside_m": 0.00042898
+    },
+    "Forearm 1 L": {
+     "outside_share": 0.24428,
+     "farthest_outside_m": 0.014195
+    },
+    "Hand 1 L": {
+     "outside_share": 0.75601,
+     "farthest_outside_m": 0.07471
+    },
+    "Hand 2 L": {
+     "outside_share": 0.96635,
+     "farthest_outside_m": 0.039138
+    },
+    "Hand 3 L": {
+     "outside_share": 0.46253,
+     "farthest_outside_m": 0.034266
+    },
+    "Pes I L": {
+     "outside_share": 0.43579,
+     "farthest_outside_m": 0.043964
+    },
+    "Pes II L": {
+     "outside_share": 0.43681,
+     "farthest_outside_m": 0.10228
+    },
+    "Pes III L": {
+     "outside_share": 0.43692,
+     "farthest_outside_m": 0.055777
+    },
+    "Pes IV L": {
+     "outside_share": 0.53857,
+     "farthest_outside_m": 0.14156
+    },
+    "Thigh 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "MT 1 R": {
+     "outside_share": 0.064767,
+     "farthest_outside_m": 0.025727
+    },
+    "Humeral 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Forearm 1 R": {
+     "outside_share": 0.25314,
+     "farthest_outside_m": 0.02968
+    },
+    "Hand 1 R": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.080606
+    },
+    "Hand 2 R": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.075453
+    },
+    "Hand 3 R": {
+     "outside_share": 0.77105,
+     "farthest_outside_m": 0.039145
+    },
+    "Pes I R": {
+     "outside_share": 0.27993,
+     "farthest_outside_m": 0.038186
+    },
+    "Pes II R": {
+     "outside_share": 0.42111,
+     "farthest_outside_m": 0.10589
+    },
+    "Pes III R": {
+     "outside_share": 0.29203,
+     "farthest_outside_m": 0.03337
+    },
+    "Pes IV R": {
+     "outside_share": 0.78654,
+     "farthest_outside_m": 0.13108
+    },
+    "Head 1": {
+     "outside_share": 0.56641,
+     "farthest_outside_m": 0.22098,
+     "room_inside_outline_m": 0.0,
+     "slid_forward_m": 0.15099,
+     "raised_m": 0.048793
+    }
+   }
+  },
+  "body": {
+   "by_region": {
+    "Torso": {
+     "outside_share": 0.20703,
+     "farthest_outside_m": 0.12755
+    },
+    "Neck": {
+     "outside_share": 0.021739,
+     "farthest_outside_m": 0.0063311
+    },
+    "Tail": {
+     "outside_share": 0.45934,
+     "farthest_outside_m": 0.073466
+    },
+    "Thigh": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank": {
+     "outside_share": 0.063357,
+     "farthest_outside_m": 0.0099466
+    },
+    "MT": {
+     "outside_share": 0.060449,
+     "farthest_outside_m": 0.030489
+    },
+    "Humeral": {
+     "outside_share": 0.07173,
+     "farthest_outside_m": 0.0044881
+    },
+    "Forearm": {
+     "outside_share": 0.28487,
+     "farthest_outside_m": 0.024877
+    },
+    "Hand": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.073802
+    },
+    "Pes": {
+     "outside_share": 0.85241,
+     "farthest_outside_m": 0.15933
+    },
+    "Head": {
+     "outside_share": 0.56641,
+     "farthest_outside_m": 0.22098
+    }
+   },
+   "by_hull": {
+    "Torso 1": {
+     "outside_share": 0.20703,
+     "farthest_outside_m": 0.12755
+    },
+    "Neck 1": {
+     "outside_share": 0.021739,
+     "farthest_outside_m": 0.0063311
+    },
+    "Neck 2": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 1": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 2": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 3": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Tail 4": {
+     "outside_share": 0.45934,
+     "farthest_outside_m": 0.073466
+    },
+    "Thigh 1 L": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank 1 L": {
+     "outside_share": 0.063357,
+     "farthest_outside_m": 0.0099466
+    },
+    "MT 1 L": {
+     "outside_share": 0.013817,
+     "farthest_outside_m": 0.0042572
+    },
+    "Humeral 1 L": {
+     "outside_share": 0.07173,
+     "farthest_outside_m": 0.0044881
+    },
+    "Forearm 1 L": {
+     "outside_share": 0.10849,
+     "farthest_outside_m": 0.011093
+    },
+    "Hand 1 L": {
+     "outside_share": 0.76317,
+     "farthest_outside_m": 0.070042
+    },
+    "Hand 2 L": {
+     "outside_share": 0.97437,
+     "farthest_outside_m": 0.035469
+    },
+    "Hand 3 L": {
+     "outside_share": 0.46509,
+     "farthest_outside_m": 0.035644
+    },
+    "Pes I L": {
+     "outside_share": 0.44386,
+     "farthest_outside_m": 0.045907
+    },
+    "Pes II L": {
+     "outside_share": 0.39521,
+     "farthest_outside_m": 0.088764
+    },
+    "Pes III L": {
+     "outside_share": 0.29839,
+     "farthest_outside_m": 0.035426
+    },
+    "Pes IV L": {
+     "outside_share": 0.52448,
+     "farthest_outside_m": 0.12326
+    },
+    "Thigh 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Shank 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "MT 1 R": {
+     "outside_share": 0.060449,
+     "farthest_outside_m": 0.030489
+    },
+    "Humeral 1 R": {
+     "outside_share": 0.0,
+     "farthest_outside_m": 0.0
+    },
+    "Forearm 1 R": {
+     "outside_share": 0.28487,
+     "farthest_outside_m": 0.024877
+    },
+    "Hand 1 R": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.048886
+    },
+    "Hand 2 R": {
+     "outside_share": 1.0,
+     "farthest_outside_m": 0.073802
+    },
+    "Hand 3 R": {
+     "outside_share": 0.76335,
+     "farthest_outside_m": 0.037453
+    },
+    "Pes I R": {
+     "outside_share": 0.36135,
+     "farthest_outside_m": 0.036893
+    },
+    "Pes II R": {
+     "outside_share": 0.43721,
+     "farthest_outside_m": 0.12461
+    },
+    "Pes III R": {
+     "outside_share": 0.46911,
+     "farthest_outside_m": 0.087478
+    },
+    "Pes IV R": {
+     "outside_share": 0.85241,
+     "farthest_outside_m": 0.15933
+    },
+    "Head 1": {
+     "outside_share": 0.56641,
+     "farthest_outside_m": 0.22098,
+     "room_inside_outline_m": 0.0,
+     "slid_forward_m": 0.15099,
+     "raised_m": 0.048793
+    }
+   }
+  }
+ }
+}

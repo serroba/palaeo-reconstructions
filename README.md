@@ -13,6 +13,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | See a Tyrannosaurus body estimated from published bone hulls | [Estimate, its range and the licensed adult beside it](docs/body-volume/tyrannosaurus/README.md) |
 | Reshape a Tyrannosaurus body round its bones in Blender | [Solids round the bone hulls, with their volume shown as they change](docs/body-volume/tyrannosaurus/envelope-v1/README.md) |
 | See the licensed adult with a published skeleton's lengths | [Original and refitted copy at the same pose, with the bones inside](species/tyrannosaurus-rex/reviews/refit-v1/README.md) |
+| See that copy narrowed towards its bones with its feet replanted | [Three animals at the same camera, and what the bones would not allow](species/tyrannosaurus-rex/reviews/refit-v2/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
@@ -90,6 +91,8 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just body-study` | Build the editable Blender body study from the same two files. Needs NumPy, SciPy, trimesh and Blender. See the [study](docs/body-volume/tyrannosaurus/envelope-v1/README.md#reproduce) |
 | `just rex-refit` | Refit a copy of the licensed adult to one published skeleton's lengths and draw both with the bones inside. Needs NumPy, SciPy, Blender and the archive named in the [study](species/tyrannosaurus-rex/reviews/refit-v1/README.md#reproduce) |
 | `just refit-check` | Refit the adult again from the saved lengths and compare every number. Needs only Blender |
+| `just rex-body` | Narrow the refitted copy towards its bones, replant its feet in every clip and draw it beside the other two. Needs Blender and the hulls `just rex-refit` writes under `build/`. See the [study](species/tyrannosaurus-rex/reviews/refit-v2/README.md#reproduce) |
+| `just rex-body-check` | Build the narrowed copy again from the saved numbers and compare them. Needs only Blender |
 | `just body-check` | Build the body study from a made-up skeleton, check its volumes and set up its film without drawing it. Needs only Blender |
 | `just body-film` | Film the built body study as an MP4 for a phone: each shape in turn, one solid widened by hand and a turn round the animal. Needs Blender and ffmpeg |
 

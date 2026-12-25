@@ -2,7 +2,7 @@
 
 25 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](refit.json) · [The skeleton's lengths](skeleton.json) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](refit.json) · [The skeleton's lengths](skeleton.json) · [Second refit: widths and feet](../refit-v2/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Question** — The [body estimate](../../../../docs/body-volume/tyrannosaurus/README.md#the-licensed-adult-beside-it) found that no single scale fits the licensed adult to a published skeleton. Can a copy of the adult be given that skeleton's lengths, segment by segment, and still stand, walk and keep its skin?
 
@@ -10,7 +10,7 @@
 
 1. **The lengths fit.** Sixteen lengths of the copy are within 0.02% of the skeleton's: neck, tail, and on each side thigh, shank, metatarsus, longest toe, upper arm, forearm and hand. No bone was turned, so every clip plays with the artist's joint angles. The skin follows without tearing in idle and walk.
 2. **The widths do not.** Only lengths were changed. The copy's hips are 1.25 m apart against 0.72 m in the skeleton, its shoulders 1.45 m against 0.64 m, and its trunk is 2.32 m wide against a trunk hull 1.34 m wide. It holds 15.1 m³, down from 16.8 m³, against 8.6 to 10.1 m³ estimated from the same bones.
-3. **The walk is not right.** With longer thighs and shorter feet at the same joint angles, a foot the artist planted is left hanging: up to 4.5 cm in idle, 16.2 cm in the walk and 19.7 cm in the run. Keeping both feet down needs the legs solved again, which this study does not do.
+3. **The walk is not right.** With longer thighs and shorter feet at the same joint angles, a foot the artist planted is left hanging: up to 4.5 cm in idle, 16.2 cm in the walk and 19.7 cm in the run. Keeping both feet down needs the legs solved again, which this study does not do. The [second refit](../refit-v2/README.md) does.
 4. **The head is still not a skull's shape.** Scaled evenly, the head must stay at 0.72 of the artist's for its outline to hold the skull's hull at all. At that size 57% of the hull's corners are still outside the skin itself, by up to 22 cm, through the cheeks and the top of the head.
 
 This is a measured comparison and an editable file. It is not a corrected Tyrannosaurus.
@@ -93,13 +93,15 @@ The published hulls are set on each rig at rest: the trunk's between the hip and
 
 The tail is where the refit helps most. The artist's tail is 1.17 m too short to hold its bones, and the refitted tail holds them to within 7 cm. The head got worse by this measure: the artist's large head has room round the skull, and the smaller head does not. The mouth is open in the stored pose and the hull is one convex solid round the whole head, so part of it always spans the gap between the jaws.
 
+This table was worked out again when the [second refit](../refit-v2/README.md#the-bones-inside-the-skin) corrected the test for a corner being inside the skin. The first test called corners outside where the skin overlaps itself, and a ray that grazed an edge could miscount. The cells for the feet, forearm, shank, neck, thigh and upper arm changed, none by more than 5 cm or by a whole point. No other number on this page changed.
+
 ## Limits
 
 - **Lengths only.** Girth, the distance between the hips and between the shoulders, the depth of the chest and the shape of the head are the artist's. The pictures from above show the thigh hulls well outside the trunk hull for that reason.
 - **Pivots are not joints.** The rig's 84 bones were placed to animate a skin. This study treats their pivots as joint centres because nothing else is available. The trunk's hull stands 13 cm outside the skin at those pivots in both animals.
 - **One skeleton.** The lengths come from one composite model. Another specimen would give other factors. The hulls are convex and overstate every bone.
 - **The feet.** A planted foot is left up to 16 cm off the ground in the walk and 20 cm in the run. The joint angles were made for other proportions.
-- **Left and right.** The rig's joints are not mirror images of each other and the artist's skin is. Fitting each side's joints exactly made the left toes 0.72 and the right 0.86 of the artist's, so the skin of the left foot is 0.88 times the right's and of the left hand 0.79 times, where the artist's are 1.02 and 0.90.
+- **Left and right.** The rig's joints are not mirror images of each other and the artist's skin is. Fitting each side's joints exactly made the left toes 0.72 and the right 0.86 of the artist's, so the skin of the left foot is 0.88 times the right's and of the left hand 0.79 times, where the artist's are 1.02 and 0.90. The [second refit](../refit-v2/README.md) uses one factor for both sides.
 - **Choices of this study.** The neck's taper, sizing the head by its outline, no allowance for skin over the skull, even scaling of hands and toes, and fitting left and right separately.
 - **Not checked.** No specialist has seen this. It has not been viewed on a phone. The copy has not been exported to the web format, and HistEclipse is unchanged.
 
