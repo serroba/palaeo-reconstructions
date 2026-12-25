@@ -154,6 +154,18 @@ rex-seat *FLAGS:
 rex-seat-check:
     {{ HEADLESS }} tools/rex_seat.py -- --self-test
 
+# Play that adult through its four clips and measure what was only fitted at rest: where its skin passes through itself, what it holds twice, whether its bones stay inside. From the study rex-seat built: just rex-motion --film
+rex-motion *FLAGS:
+    {{ HEADLESS }} tools/rex_motion.py -- {{ FLAGS }}
+
+# Check rex-motion's crossing test on made-up solids, and its space held twice against Blender's own Boolean modifier, with no study and no hulls
+rex-motion-check:
+    {{ HEADLESS }} tools/rex_motion.py -- --self-test
+
+# Draw rex-motion's chart again from its saved numbers. Needs no Blender
+rex-motion-chart:
+    {{ PYTHON }} tools/refit_motion_chart.py
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
