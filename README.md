@@ -15,6 +15,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | See the licensed adult with a published skeleton's lengths | [Original and refitted copy at the same pose, with the bones inside](species/tyrannosaurus-rex/reviews/refit-v1/README.md) |
 | See that copy narrowed towards its bones with its feet replanted | [Three animals at the same camera, and what the bones would not allow](species/tyrannosaurus-rex/reviews/refit-v2/README.md) |
 | See its skin brought towards its bones until it holds the estimated volume | [Shrinkwrap kept as shape keys, and where the shape is not yet right](species/tyrannosaurus-rex/reviews/refit-v3/README.md) |
+| See its neck, tail and hips each fitted to its own published volume | [Where the volume lies along the body, and what the hips still lack](species/tyrannosaurus-rex/reviews/refit-v4/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
@@ -96,6 +97,8 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just rex-body-check` | Build the narrowed copy again from the saved numbers and compare them. Needs only Blender |
 | `just rex-wrap` | Bring the narrowed copy's skin towards its bones with Blender's Shrinkwrap, kept as shape keys, until it holds the estimated volumes. Needs Blender and the study `just rex-body` builds with its hulls. See the [study](species/tyrannosaurus-rex/reviews/refit-v3/README.md#reproduce) |
 | `just rex-wrap-check` | Wrap a made-up ball round a made-up box and check each step that study leaves to Blender. Needs only Blender |
+| `just rex-parts` | Fit the wrapped copy's neck, tail and hips one by one, each to its own published volume, and draw it beside the wrapped copy. Needs Blender and the study `just rex-wrap` builds. See the [study](species/tyrannosaurus-rex/reviews/refit-v4/README.md#reproduce) |
+| `just rex-parts-check` | Join and cut made-up solids and check each step that study leaves to Blender. Needs only Blender |
 | `just body-check` | Build the body study from a made-up skeleton, check its volumes and set up its film without drawing it. Needs only Blender |
 | `just body-film` | Film the built body study as an MP4 for a phone: each shape in turn, one solid widened by hand and a turn round the animal. Needs Blender and ffmpeg |
 

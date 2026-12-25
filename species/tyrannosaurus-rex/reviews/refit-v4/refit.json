@@ -1,0 +1,519 @@
+{
+ "about": {
+  "units": "metres and cubic metres, at the second refit's scale",
+  "animals": "wrap is the third refit's animal, unchanged. parts is a copy of it with the third refit's keys taken off and its own made: it starts from the second refit's skin, as the third did",
+  "method": "as the third refit: Blender's Shrinkwrap modifier takes each point of the skin to the nearest point of a solid, leaves a point already inside the solid where it is, and is weighted by how much of the point the region's bones hold in the artist's skinning. Each move is kept as a shape key",
+  "along_the_spine": "the skin that the spine's bones hold is shared among three keys by where it lies along the body at rest: the neck's stretch and all ahead of it, the trunk's, the tail's. One key gives way to the next over ramp_m, centred on the cut between them, easing in and out",
+  "amount": "the value of a region's keys: how far along its move the skin is taken. Nothing leaves the second refit's skin, one puts it on the solid. A value is never more than one. Both sides of a limb segment take the same value",
+  "solids": "the neck's, the trunk's and the tail's keys go towards the third refit's envelope. A shank, metatarsus, upper arm or forearm is wrapped towards the published hull of its own bones. A thigh is wrapped towards the bones of the hips as one solid: the envelope and both thigh bones' hulls, made one closed surface with Remesh at cells of voxel_m",
+  "cuts_m": "where the animal is cut straight across its length: half way between the hindmost point of one published region's hulls and the foremost point of the next one's, along the rig's Y at rest, in metres from the rig's origin. The head is at the low end",
+  "along_m3": "what the closed skin holds in each stretch between those cuts. The tail's stretch is measured without the legs' skin, and the trunk's is everything the other three do not hold: the trunk with both legs, wherever they stand, and what hangs of the arms behind the neck's last cut. See limb_skin. estimated is from the bones, with both legs' and both arms' estimates given apart, second is the second refit's skin, third is the third refit's, after is this one's, on_the_bones is with every value at one",
+  "limb_skin": "a cut across the body takes no account of limbs. For the legs and for the arms: how many points of this skin follow their bones most, and how many of those lie ahead of the trunk's stretch, which is in the neck's, or behind it, which is in the tail's. behind_it_m3 is what the legs' skin holds behind the last cut for each of the three skins: it is left out of the tail's stretch. The arms' skin ahead of the trunk's stretch is not left out of the neck's",
+  "fitted_to": "the set of factors the study is left at. The neck's value is set where the neck's stretch holds the neck's estimate and the tail's where the tail's stretch holds the tail's. The trunk's is set where the whole skin holds the whole body's. The head's stretch is not fitted",
+  "thigh_m3": "one thigh, two ways. with_its_hip is what is fitted here: what the thigh's keys hold over the bones of the hips, with the part of its own bone's hull that stands out of the envelope, which is hull_outside_the_envelope. between_its_joints is the second and third refits' measure, which stops at the hip joint",
+  "segments_m3": "what the skin of the other limb segments holds between its two joints for one side, as the third refit measures it: wanted is the estimate from its bones, before is the second refit's skin, after is this one's, on_the_bones is with that segment's value at one",
+  "skin_volume_m3": "what the whole closed skin holds: the second refit's, the third's, this one's, and the estimate it was fitted to",
+  "for_each_estimate": "every value fitted again for each published set of factors, what each fitted measure then holds and what it was fitted to. A value at nothing means the second refit's skin already holds less than that estimate: skin is never pushed outward",
+  "missed_by": "by what share a fitted volume misses what it was fitted to. Nothing where it was reached or where the value stopped at nothing or at one",
+  "steps": "how sharply a skin's move from the second refit's changes from one point to the next: over every edge of the skin, counting points that lie in the same place as one, the largest change and how many edges change by more than 5 and 10 cm. third is the third refit's move, after is this one's",
+  "moved": "how far points of the skin went from the second refit's, and how many of the skin's triangles face the other way afterwards",
+  "across_the_hips_m": "side to side at rest, how far apart the outermost skin of the two thighs is for the second refit's skin, the third's and this one's, how wide the envelope round the spine's bones is at its widest over the same length of the body, and how far apart the outermost corners of the two thigh bones' published hulls are. A thigh's skin is the points its bones hold most",
+  "bones": "by region, the largest share of a published hull's corners outside the skin at rest and the farthest any reaches, for the second refit's skin, the third's and this one's",
+  "points_stood_on": "points of the skin that come within planted_within_m of the animal's lowest point in some frame of some clip of the second refit. They are left where they are",
+  "ground": "over each clip, the most this animal's lowest point parts from the third refit's, and the most a foot that the third refit has on the ground is left above it. A foot is its toes and the skin of its metatarsus, and it is on the ground when its lowest point is within planted_within_m of the animal's"
+ },
+ "version": "refit-v4",
+ "source": {
+  "model": "species/tyrannosaurus-rex/source/adult.blend",
+  "model_sha256": "6ba7a12547f0fd99d21e18154994bd48978d835668b02e8a9b52a4e49c224994",
+  "skeleton": {
+   "archive_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a",
+   "file": "Tyrannosaurus.obj",
+   "doi": "10.6084/m9.figshare.27283401.v2",
+   "licence": "CC-BY-4.0"
+  },
+  "built_on": "refit-v3",
+  "numbers_of_that": "species/tyrannosaurus-rex/reviews/refit-v3/refit.json",
+  "numbers_sha256": "df6af667ac65d16ff004d76343bfbcff177f40cfb531955a7a52a46f887d7e83",
+  "estimates_from": "species/tyrannosaurus-rex/reviews/refit-v2/refit.json",
+  "estimates_sha256": "402c246023d1e05053fd0d7b5a6cc0b6da8f2797ab469d880c829d249123b96d",
+  "factors": {
+   "file": "docs/body-volume/results.json",
+   "preset": "Macaulay 2023 Mixed (Bird and Non-Avian Sauropsid)",
+   "from": "10.1038/s41467-023-37317-y",
+   "as_shipped_in": "MuSkeMo 0.9.86"
+  }
+ },
+ "fitted_to": "mixed",
+ "metres_for_one_file_unit": 10.798,
+ "settings": {
+  "wrap_method": "NEAREST_SURFACEPOINT",
+  "snap_mode": "INSIDE",
+  "voxel_m": 0.04,
+  "spine_bones": [
+   "DEF-pelvis",
+   "DEF-spine",
+   "DEF-scapula",
+   "DEF-neck",
+   "DEF-tail"
+  ],
+  "keys_along_the_spine": {
+   "Neck": "Neck",
+   "Tail": "Tail",
+   "Trunk": "Torso"
+  },
+  "ramp_m": 0.6,
+  "thigh_bones": [
+   "DEF-thigh",
+   "DEF-hip_helper",
+   "DEF-knee_helper"
+  ],
+  "cut_across": "Y"
+ },
+ "envelope_m3": 6.3421,
+ "hips_m3": 6.4638,
+ "cuts_m": {
+  "Head | Neck": -3.3798,
+  "Neck | Torso": -2.3957,
+  "Torso | Tail": 0.69403
+ },
+ "amount": {
+  "Thigh": 0.10252,
+  "Shank": 0.65066,
+  "MT": 0.81153,
+  "Humeral": 0.80375,
+  "Forearm": 0.38921,
+  "Neck": 0.25145,
+  "Tail": 0.70369,
+  "Trunk": 0.87127
+ },
+ "rounds_to_settle": 5,
+ "along_m3": {
+  "estimated": {
+   "Head": 0.52347,
+   "Neck": 0.77265,
+   "Torso": 4.9694,
+   "Tail": 1.257,
+   "legs": 1.5123,
+   "arms": 0.011893
+  },
+  "second": {
+   "Head": 0.66226,
+   "Neck": 0.90257,
+   "Torso": 9.4725,
+   "Tail": 2.1166
+  },
+  "third": {
+   "Head": 0.65859,
+   "Neck": 0.51489,
+   "Torso": 6.1125,
+   "Tail": 1.7607
+  },
+  "after": {
+   "Head": 0.66123,
+   "Neck": 0.77265,
+   "Torso": 6.3558,
+   "Tail": 1.257
+  },
+  "on_the_bones": {
+   "Head": 0.65848,
+   "Neck": 0.50334,
+   "Torso": 4.8874,
+   "Tail": 0.95809
+  }
+ },
+ "limb_skin": {
+  "legs": {
+   "points": 4669,
+   "ahead_of_the_trunks_stretch": 0,
+   "behind_it": 800,
+   "behind_it_m3": {
+    "second": 0.14985,
+    "third": 0.096511,
+    "after": 0.096463
+   }
+  },
+  "arms": {
+   "points": 1041,
+   "ahead_of_the_trunks_stretch": 143,
+   "behind_it": 0
+  }
+ },
+ "thigh_m3": {
+  "wanted": 0.54707,
+  "hull_outside_the_envelope": 0.060854,
+  "with_its_hip": {
+   "before": 0.60563,
+   "after": 0.54707,
+   "on_the_bones": 0.060854
+  },
+  "between_its_joints": {
+   "second": 0.54706,
+   "third": 0.54707,
+   "after": 0.54227
+  }
+ },
+ "segments_m3": {
+  "wanted": {
+   "Shank": 0.14565,
+   "MT": 0.0371,
+   "Humeral": 0.0034984,
+   "Forearm": 0.0015546
+  },
+  "before": {
+   "Shank": 0.28995,
+   "MT": 0.066896,
+   "Humeral": 0.016335,
+   "Forearm": 0.0023782
+  },
+  "after": {
+   "Shank": 0.14565,
+   "MT": 0.0371,
+   "Humeral": 0.0034984,
+   "Forearm": 0.0015546
+  },
+  "on_the_bones": {
+   "Shank": 0.090198,
+   "MT": 0.032089,
+   "Humeral": 0.0017423,
+   "Forearm": 0.00055919
+  }
+ },
+ "skin_volume_m3": {
+  "before": 13.154,
+  "third": 9.0467,
+  "after": 9.0467,
+  "estimated": 9.0467
+ },
+ "missed_by": {
+  "Thigh": 7.915e-09,
+  "Shank": 1.8566e-12,
+  "MT": 3.7237e-13,
+  "Humeral": 1.346e-07,
+  "Forearm": 2.7134e-13,
+  "Neck": 1.6177e-08,
+  "Tail": 1.2152e-08,
+  "Trunk": 8.4599e-14
+ },
+ "for_each_estimate": {
+  "mixed": {
+   "amount": {
+    "Thigh": 0.10252,
+    "Shank": 0.65066,
+    "MT": 0.81153,
+    "Humeral": 0.80375,
+    "Forearm": 0.38921,
+    "Neck": 0.25145,
+    "Tail": 0.70369,
+    "Trunk": 0.87127
+   },
+   "rounds_to_settle": 5,
+   "holds_m3": {
+    "Thigh": 0.54707,
+    "Shank": 0.14565,
+    "MT": 0.0371,
+    "Humeral": 0.0034984,
+    "Forearm": 0.0015546,
+    "Neck": 0.77265,
+    "Tail": 1.257,
+    "Trunk": 9.0467
+   },
+   "estimated_m3": {
+    "Thigh": 0.54707,
+    "Shank": 0.14565,
+    "MT": 0.0371,
+    "Humeral": 0.0034984,
+    "Forearm": 0.0015546,
+    "Neck": 0.77265,
+    "Tail": 1.257,
+    "Trunk": 9.0467
+   },
+   "missed_by": {
+    "Thigh": 7.915e-09,
+    "Shank": 1.8566e-12,
+    "MT": 3.7237e-13,
+    "Humeral": 1.346e-07,
+    "Forearm": 2.7134e-13,
+    "Neck": 1.6177e-08,
+    "Tail": 1.2152e-08,
+    "Trunk": 8.4599e-14
+   }
+  },
+  "bird": {
+   "amount": {
+    "Thigh": 0.30965,
+    "Shank": 0.69978,
+    "MT": 0.80901,
+    "Humeral": 0.91091,
+    "Forearm": 0.63794,
+    "Neck": 0.52972,
+    "Tail": 0.86794,
+    "Trunk": 0.80349
+   },
+   "rounds_to_settle": 5,
+   "holds_m3": {
+    "Thigh": 0.429,
+    "Shank": 0.1374,
+    "MT": 0.0371,
+    "Humeral": 0.002505,
+    "Forearm": 0.001076,
+    "Neck": 0.6694,
+    "Tail": 1.091,
+    "Trunk": 8.6598
+   },
+   "estimated_m3": {
+    "Thigh": 0.429,
+    "Shank": 0.1374,
+    "MT": 0.0371,
+    "Humeral": 0.002505,
+    "Forearm": 0.001076,
+    "Neck": 0.6694,
+    "Tail": 1.091,
+    "Trunk": 8.6598
+   },
+   "missed_by": {
+    "Thigh": 4.0406e-09,
+    "Shank": 7.6739e-13,
+    "MT": 8.3045e-14,
+    "Humeral": 2.7814e-08,
+    "Forearm": 1.8563e-13,
+    "Neck": 8.2053e-09,
+    "Tail": 6.5491e-09,
+    "Trunk": 8.5931e-14
+   }
+  },
+  "crocodilian": {
+   "amount": {
+    "Thigh": 0.10041,
+    "Shank": 0.12628,
+    "MT": 0.0,
+    "Humeral": 0.64126,
+    "Forearm": 0.23086,
+    "Neck": 0.0,
+    "Tail": 0.79617,
+    "Trunk": 0.59348
+   },
+   "rounds_to_settle": 4,
+   "holds_m3": {
+    "Thigh": 0.5444,
+    "Shank": 0.2586,
+    "MT": 0.066268,
+    "Humeral": 0.00522,
+    "Forearm": 0.001902,
+    "Neck": 0.87889,
+    "Tail": 1.169,
+    "Trunk": 10.127
+   },
+   "estimated_m3": {
+    "Thigh": 0.5444,
+    "Shank": 0.2586,
+    "MT": 0.1159,
+    "Humeral": 0.00522,
+    "Forearm": 0.001902,
+    "Neck": 1.466,
+    "Tail": 1.169,
+    "Trunk": 10.127
+   },
+   "missed_by": {
+    "Thigh": 3.4431e-08,
+    "Shank": 5.7598e-13,
+    "MT": 0.0,
+    "Humeral": 5.3799e-08,
+    "Forearm": 3.6005e-13,
+    "Neck": 0.0,
+    "Tail": 5.6379e-08,
+    "Trunk": 6.0285e-14
+   }
+  }
+ },
+ "steps": {
+  "third": {
+   "largest_m": 0.24044,
+   "over_5cm": 2654,
+   "over_10cm": 397
+  },
+  "edges": 44033,
+  "after": {
+   "largest_m": 0.20451,
+   "over_5cm": 2072,
+   "over_10cm": 213
+  }
+ },
+ "across_the_hips_m": {
+  "envelope_between_them": 1.2931,
+  "thigh_bones": 1.5486,
+  "second": 2.0821,
+  "third": 2.0147,
+  "after": 1.9841
+ },
+ "moved": {
+  "points": 28633,
+  "points_moved_over_1cm": 10208,
+  "farthest_m": 0.53651,
+  "triangles": 29356,
+  "triangles_turned_over": {
+   "third": 82,
+   "after": 26
+  }
+ },
+ "bones": {
+  "second": {
+   "Forearm": {
+    "outside_share": 0.28487,
+    "farthest_outside_m": 0.024878
+   },
+   "Hand": {
+    "outside_share": 1.0,
+    "farthest_outside_m": 0.073801
+   },
+   "Head": {
+    "outside_share": 0.56641,
+    "farthest_outside_m": 0.22098
+   },
+   "Humeral": {
+    "outside_share": 0.07173,
+    "farthest_outside_m": 0.0044875
+   },
+   "MT": {
+    "outside_share": 0.060449,
+    "farthest_outside_m": 0.030489
+   },
+   "Neck": {
+    "outside_share": 0.021739,
+    "farthest_outside_m": 0.0063332
+   },
+   "Pes": {
+    "outside_share": 0.85241,
+    "farthest_outside_m": 0.15933
+   },
+   "Shank": {
+    "outside_share": 0.063357,
+    "farthest_outside_m": 0.0099474
+   },
+   "Tail": {
+    "outside_share": 0.45934,
+    "farthest_outside_m": 0.073466
+   },
+   "Thigh": {
+    "outside_share": 0.0,
+    "farthest_outside_m": 0.0
+   },
+   "Torso": {
+    "outside_share": 0.20703,
+    "farthest_outside_m": 0.12755
+   }
+  },
+  "third": {
+   "Forearm": {
+    "outside_share": 0.49225,
+    "farthest_outside_m": 0.024558
+   },
+   "Hand": {
+    "outside_share": 1.0,
+    "farthest_outside_m": 0.079832
+   },
+   "Head": {
+    "outside_share": 0.56641,
+    "farthest_outside_m": 0.22098
+   },
+   "Humeral": {
+    "outside_share": 0.15717,
+    "farthest_outside_m": 0.010425
+   },
+   "MT": {
+    "outside_share": 0.1399,
+    "farthest_outside_m": 0.030805
+   },
+   "Neck": {
+    "outside_share": 0.14327,
+    "farthest_outside_m": 0.0079161
+   },
+   "Pes": {
+    "outside_share": 0.85805,
+    "farthest_outside_m": 0.15933
+   },
+   "Shank": {
+    "outside_share": 0.17737,
+    "farthest_outside_m": 0.023048
+   },
+   "Tail": {
+    "outside_share": 0.45934,
+    "farthest_outside_m": 0.073466
+   },
+   "Thigh": {
+    "outside_share": 0.0,
+    "farthest_outside_m": 0.0
+   },
+   "Torso": {
+    "outside_share": 0.43147,
+    "farthest_outside_m": 0.12755
+   }
+  },
+  "after": {
+   "Forearm": {
+    "outside_share": 0.47749,
+    "farthest_outside_m": 0.024558
+   },
+   "Hand": {
+    "outside_share": 1.0,
+    "farthest_outside_m": 0.079832
+   },
+   "Head": {
+    "outside_share": 0.56641,
+    "farthest_outside_m": 0.22098
+   },
+   "Humeral": {
+    "outside_share": 0.15612,
+    "farthest_outside_m": 0.010316
+   },
+   "MT": {
+    "outside_share": 0.1399,
+    "farthest_outside_m": 0.030805
+   },
+   "Neck": {
+    "outside_share": 0.021739,
+    "farthest_outside_m": 0.0067954
+   },
+   "Pes": {
+    "outside_share": 0.85805,
+    "farthest_outside_m": 0.15933
+   },
+   "Shank": {
+    "outside_share": 0.17737,
+    "farthest_outside_m": 0.023058
+   },
+   "Tail": {
+    "outside_share": 0.47253,
+    "farthest_outside_m": 0.054616
+   },
+   "Thigh": {
+    "outside_share": 0.0,
+    "farthest_outside_m": 0.0
+   },
+   "Torso": {
+    "outside_share": 0.24438,
+    "farthest_outside_m": 0.12755
+   }
+  }
+ },
+ "planted_within_m": 0.021595,
+ "points_stood_on": 148,
+ "ground": {
+  "01_Idle \u00b7 body": {
+   "lowest_points_apart_m": 0.0,
+   "planted_foot_left_hanging_m": 2.0112e-08
+  },
+  "02_Walk \u00b7 body": {
+   "lowest_points_apart_m": 1.609e-07,
+   "planted_foot_left_hanging_m": 1.2067e-07
+  },
+  "03_Run \u00b7 body": {
+   "lowest_points_apart_m": 1.2067e-07,
+   "planted_foot_left_hanging_m": 2.8157e-07
+  },
+  "04_Attack \u00b7 body": {
+   "lowest_points_apart_m": 0.0,
+   "planted_foot_left_hanging_m": 0.0
+  }
+ }
+}

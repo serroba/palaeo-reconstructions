@@ -138,6 +138,14 @@ rex-wrap *FLAGS:
 rex-wrap-check:
     {{ HEADLESS }} tools/rex_wrap.py -- --self-test
 
+# Fit the wrapped adult's neck, tail and hips one by one to their own volumes, from the study rex-wrap built: just rex-parts --film
+rex-parts *FLAGS:
+    {{ HEADLESS }} tools/rex_parts.py -- {{ FLAGS }}
+
+# Join and cut made-up solids and check every step rex-parts leaves to Blender, with no study and no hulls
+rex-parts-check:
+    {{ HEADLESS }} tools/rex_parts.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
