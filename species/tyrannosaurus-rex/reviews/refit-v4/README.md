@@ -2,7 +2,7 @@
 
 25 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](refit.json) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](refit.json) · [Fifth refit: thighs seated on the hips](../refit-v5/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Question** — The [third refit](../refit-v3/README.md) brought the whole skin to the volume estimated from its bones with one shape key for the spine. It left a ledge at each hip and a hump with creases at the root of the tail, and its limits said it could not tell where along the body the volume lay. Where does it lie, and does fitting the neck, the tail and the hips each to its own published volume mend the hips?
 

@@ -19,6 +19,13 @@ too, where those are closed off by the cut, and `wound` says which way the
 whole skin faces. `handed_over` shares points among the stretches between
 such planes, each stretch giving way smoothly to the next. `steps` is how
 sharply a move changes from one point of a skin to the next.
+
+`tools/rex_seat.py` seats the thighs on the hips. `beside` is how much of a
+point goes with something a distance away, easing out to nothing at a
+reach. `evened` takes each point's move part of the way to the mean of its
+neighbours' and repeats that: the arithmetic of Blender's Smooth modifier,
+done to a move and not to a skin. `welded` is the skin both `steps` and
+`evened` work on: points that lie in one place counted as one.
 """
 
 from collections.abc import Callable, Mapping, Sequence
@@ -131,21 +138,83 @@ def handed_over(along: Array, cuts: Sequence[float], ramp: float) -> Array:
     return shares
 
 
+def welded(rest: Array, faces: Faces, places: int = 5) -> tuple[Faces, Faces]:
+    """A skin with points that lie in one place counted as one: a place for each point, and each edge once.
+
+    Points are in one place where they agree at rest to `places` decimals.
+    A skin made of many loose parts whose rims meet is one surface here.
+    Returns the number of each point's place, and the edges as pairs of
+    those numbers, an edge two parts share given once.
+    """
+    _, found = np.unique(np.round(rest, places), axis=0, return_inverse=True)
+    place: Faces = np.asarray(found, dtype=np.int64).reshape(-1)
+    pairs = np.vstack([place[faces[:, [first, second]]] for first, second in ((0, 1), (1, 2), (2, 0))])
+    edges: Faces = np.unique(np.sort(pairs[pairs[:, 0] != pairs[:, 1]], axis=1), axis=0)
+    return place, edges
+
+
 def steps(rest: Array, move: Array, faces: Faces, places: int = 5) -> Array:
-    """How much a move changes along each edge of a skin: one length for each edge.
+    """How much a move changes along each edge of a skin: one length for each edge of `welded`.
 
     Points that lie in the same place at rest, to `places` decimals, count
     as one. A skin made of many loose parts whose rims meet is one surface
     here, and an edge two parts share is counted once.
     """
-    _, found = np.unique(np.round(rest, places), axis=0, return_inverse=True)
-    welded = np.asarray(found, dtype=np.int64).reshape(-1)
-    pairs = np.vstack([welded[faces[:, [first, second]]] for first, second in ((0, 1), (1, 2), (2, 0))])
-    pairs = np.unique(np.sort(pairs[pairs[:, 0] != pairs[:, 1]], axis=1), axis=0)
-    went = np.zeros((int(welded.max()) + 1, 3))
-    went[welded] = move
-    apart: Array = np.linalg.norm(went[pairs[:, 0]] - went[pairs[:, 1]], axis=1)
+    place, edges = welded(rest, faces, places)
+    went = np.zeros((int(place.max()) + 1, 3))
+    went[place] = move
+    apart: Array = np.linalg.norm(went[edges[:, 0]] - went[edges[:, 1]], axis=1)
     return apart
+
+
+def beside(distance: Array, reach: float) -> Array:
+    """How much of a point goes with something that lies `distance` from it.
+
+    All of it at nothing, none of it at `reach` and beyond, and easing in
+    and out between: the ease `handed_over` uses, and the one Blender calls
+    Smooth in its Vertex Weight Proximity modifier.
+    """
+    if reach <= 0:
+        raise ValueError("a reach must have some length")
+    part: Array = np.clip(np.asarray(distance, dtype=np.float64) / reach, 0.0, 1.0)
+    share: Array = 1.0 - part * part * (3.0 - 2.0 * part)
+    return share
+
+
+def evened(rest: Array, move: Array, faces: Faces, free: npt.NDArray[np.bool_], passes: int, by: float = 0.5, places: int = 5) -> Array:
+    """A move made more even: each free point's move taken part of the way to the mean of its neighbours', `passes` times.
+
+    `by` is how far it is taken in one pass. Neighbours are the points an
+    edge of `welded` joins, so points in one place at rest move as one, by
+    the mean of their moves. A point that is not `free` keeps its move, and
+    its neighbours are still evened against it. A place is free only where
+    every point in it is.
+
+    What is evened is the move and not the skin. Where a move is the same
+    at a point and all round it nothing changes, whatever shape the skin
+    has. One pass at `by` is what Blender's Smooth modifier does to a skin
+    at a factor of twice `by`, and as that is the same sum for every
+    point, evening a move is smoothing the moved skin and taking away the
+    smoothed skin it started from.
+    """
+    if passes < 0 or not 0.0 <= by <= 1.0:
+        raise ValueError("a move is evened a whole number of times, by a share between nothing and one")
+    place, edges = welded(rest, faces, places)
+    count = int(place.max()) + 1
+    together = np.bincount(place, minlength=count).astype(np.float64)
+    loose = np.bincount(place, weights=free.astype(np.float64), minlength=count) >= together
+    went = np.zeros((count, 3))
+    np.add.at(went, place, move)
+    went /= together[:, None]
+    joined = np.bincount(edges.ravel(), minlength=count).astype(np.float64)
+    takes = by * (loose & (joined > 0))
+    for _ in range(passes):
+        round_about = np.zeros_like(went)
+        np.add.at(round_about, edges[:, 0], went[edges[:, 1]])
+        np.add.at(round_about, edges[:, 1], went[edges[:, 0]])
+        went = went + takes[:, None] * (round_about / np.maximum(joined, 1.0)[:, None] - went)
+    after: Array = np.where(loose[place][:, None], went[place], move)
+    return after
 
 
 def reached(measure: Callable[[float], float], wanted: float, halvings: int = HALVINGS) -> float:
