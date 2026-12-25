@@ -2,7 +2,7 @@
 
 25 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](refit.json) · [First refit, lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](refit.json) · [First refit, lengths only](../refit-v1/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Question** — The [first refit](../refit-v1/README.md) gave a copy of the licensed adult one published skeleton's lengths. It left the copy as wide as the artist made it, and a planted foot hung up to 20 cm off the ground. Can the copy also be brought to the skeleton's widths and to the volumes estimated from its bones, with its legs solved again so both feet stay down?
 
