@@ -130,6 +130,14 @@ rex-body *FLAGS:
 rex-body-check:
     {{ HEADLESS }} tools/rex_body.py -- --verify --no-views
 
+# Bring the narrowed adult's skin towards its bones with Shrinkwrap, from the study rex-body built with its hulls: just rex-wrap --film
+rex-wrap *FLAGS:
+    {{ HEADLESS }} tools/rex_wrap.py -- {{ FLAGS }}
+
+# Wrap a made-up ball round a made-up box and check every step rex-wrap leaves to Blender, with no study and no hulls
+rex-wrap-check:
+    {{ HEADLESS }} tools/rex_wrap.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}

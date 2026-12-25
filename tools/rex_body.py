@@ -1156,8 +1156,8 @@ def main():
     print(f"body: study saved as {made / 'adult-body.blend'} and reopened")
 
 
-def film(args, scene, studio, show, pose, stands, idle, walk, close, with_bones, made):
-    """The walk, the feet and a turn, the three animals one above another, as frames and an MP4."""
+def film(args, scene, studio, show, pose, stands, idle, walk, close, with_bones, made, keys=KEYS, name="tyrannosaurus-body.mp4"):
+    """The walk, the feet and a turn, the animals in `keys` one above another, as frames and an MP4."""
     out = made / "film"
     loop = round(walk.frame_range[1] - walk.frame_range[0])
     turn = 6 * base.FPS
@@ -1172,7 +1172,7 @@ def film(args, scene, studio, show, pose, stands, idle, walk, close, with_bones,
     if with_bones:
         steps += [("Published bone hulls · seen from all round", idle, 0, True, eased(own / (turn - 1)), None) for own in range(turn)]
     kept = steps[:: args.every]
-    frames = {key: out / key for key in KEYS}
+    frames = {key: out / key for key in keys}
     if not args.no_frames:
         for folder in frames.values():
             folder.mkdir(parents=True, exist_ok=True)
@@ -1182,7 +1182,7 @@ def film(args, scene, studio, show, pose, stands, idle, walk, close, with_bones,
         pose(clip, frame)
         studio.caption.data.body = caption
         rise = eased(min(1.0, 4 * round_, 4 * (1 - round_))) if 0 < round_ < 1 else 0.0
-        for key in KEYS:
+        for key in keys:
             if args.no_frames:
                 continue
             path = frames[key] / f"{count:04d}.png"
@@ -1198,15 +1198,15 @@ def film(args, scene, studio, show, pose, stands, idle, walk, close, with_bones,
     if args.no_frames:
         print(f"body: film set up and not drawn: {len(kept)} frames, {seconds:.1f} seconds")
         return
-    movie = out / "tyrannosaurus-body.mp4"
+    movie = out / name
     rate = f"{base.FPS}/{args.every}"
     feeds = []
-    for key in KEYS:
+    for key in keys:
         feeds += ["-framerate", rate, "-i", str(frames[key] / "%04d.png")]
     subprocess.run(
         [
             "ffmpeg", "-loglevel", "error", "-y", *feeds,
-            "-filter_complex", f"{''.join(f'[{at}:v]' for at in range(len(KEYS)))}vstack=inputs={len(KEYS)}",
+            "-filter_complex", f"{''.join(f'[{at}:v]' for at in range(len(keys)))}vstack=inputs={len(keys)}",
             "-frames:v", str(len(kept)),
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-crf", "21",
             str(movie),
