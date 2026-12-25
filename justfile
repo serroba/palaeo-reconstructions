@@ -146,6 +146,14 @@ rex-parts *FLAGS:
 rex-parts-check:
     {{ HEADLESS }} tools/rex_parts.py -- --self-test
 
+# Seat that adult's thighs on its hips: the skin beside a thigh goes with the thigh, from the study rex-parts built: just rex-seat --film
+rex-seat *FLAGS:
+    {{ HEADLESS }} tools/rex_seat.py -- {{ FLAGS }}
+
+# Check rex-seat's arithmetic against Blender's own Smooth and Vertex Weight Proximity modifiers, with no study and no hulls
+rex-seat-check:
+    {{ HEADLESS }} tools/rex_seat.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
