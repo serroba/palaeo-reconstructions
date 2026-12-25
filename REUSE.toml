@@ -84,6 +84,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The adult refitted to one skeleton's lengths. The numbers are read from, and
+# four of the pictures show, the convex hulls in Dinosaur Convex Hull Volumes,
+# Figshare 27283401 version 2. Overrides the entries for reviews above.
+[[annotations]]
+path = [
+  "species/tyrannosaurus-rex/reviews/refit-v1/*.json",
+  "species/tyrannosaurus-rex/reviews/refit-v1/*.webp",
+]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

@@ -2,7 +2,7 @@
 
 **Status** — Artistic baseline 0.1.0. No anatomy review has been recorded. This is a general adult comparison for the Hell Creek story. It does not portray either debated juvenile fossil.
 
-**Proportions** — Set beside the published bone hulls of one composite skeleton, no single scale fits this model. Its head is about 1.65 times as long for its body, and at the skeleton's length it holds about twice the volume estimated from the bones. See the [body estimate](../../docs/body-volume/tyrannosaurus/README.md#the-licensed-adult-beside-it) before quoting a size for it.
+**Proportions** — Set beside the published bone hulls of one composite skeleton, no single scale fits this model. Its head is about 1.65 times as long for its body, and at the skeleton's length it holds about twice the volume estimated from the bones. See the [body estimate](../../docs/body-volume/tyrannosaurus/README.md#the-licensed-adult-beside-it) before quoting a size for it. A [copy refitted to that skeleton's lengths](reviews/refit-v1/README.md) shows what changes and what still does not fit: its widths, its head and its footfalls.
 
 [Editable master](source/adult.blend) · [Web reference](reference/tyrannosaurus.glb) · [Evidence](evidence.json) · [Asset record](manifest.json) · [First iteration](../../docs/first-iteration.md) · [Skull and mandible sources](../../docs/tyrannosaurus-skull-sources.md)
 

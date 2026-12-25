@@ -113,6 +113,15 @@ body-check:
     {{ HEADLESS }} tools/body_study.py -- --sample --no-views
     {{ HEADLESS }} tools/body_film.py -- --sample --no-frames
 
+# Read one skeleton's lengths and refit a copy of the licensed adult to them: just rex-refit Theropods.zip --film
+rex-refit HULLS *FLAGS:
+    {{ PYTHON }} -I tools/bodyvolume/lengths.py {{ quote(HULLS) }} --animal Tyrannosaurus --build build/tyrannosaurus-rex/refit-v1 --out species/tyrannosaurus-rex/reviews/refit-v1/skeleton.json
+    {{ HEADLESS }} tools/rex_refit.py -- --hulls build/tyrannosaurus-rex/refit-v1/hulls.npz {{ FLAGS }}
+
+# Refit the adult again from the saved lengths and compare every number, with no download and no pictures
+refit-check:
+    {{ HEADLESS }} tools/rex_refit.py -- --verify --no-views
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}

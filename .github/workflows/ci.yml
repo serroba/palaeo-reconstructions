@@ -153,6 +153,8 @@ jobs:
         run: just PYTHON=python3 BLENDER="$HOME/blender/blender" blender-check seed study
       - name: Build the body study from a made-up skeleton and check its volumes
         run: just BLENDER="$HOME/blender/blender" body-check
+      - name: Refit the adult to the saved skeleton lengths and compare every number
+        run: just BLENDER="$HOME/blender/blender" refit-check
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

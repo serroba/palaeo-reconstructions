@@ -1,0 +1,10 @@
+{
+ "about": {"units": "metres, in the skeleton's own axes: X fore and aft, Y up, Z across with the limbs on +Z", "trunk": "straight line from the hip to the shoulder", "neck": "fore and aft from the shoulder to the back of the head's hull", "tail": "fore and aft from the hip to the tip of the tail", "head": "the box round the head's hull: its length, width and height", "limb": "top to bottom between two joints of a limb that hangs straight", "joint": "half way between the end of one hull and the start of the next; the hip and shoulder are the tops of their hulls", "whole": "fore and aft from the snout to the tip of the tail", "widths": "across the body: between the two hips and the two shoulders, taking the given limb as one of a mirrored pair, and the box round the trunk's hull", "long_side": "a hull is a little larger than its bone, so every length errs long by a few per cent"},
+ "animal": "Tyrannosaurus",
+ "version": "refit-v1",
+ "source": {"archive_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a", "file": "Tyrannosaurus.obj", "doi": "10.6084/m9.figshare.27283401.v2", "licence": "CC-BY-4.0"},
+ "faces": "+x",
+ "lengths": {"thigh": 1.338, "shank": 1.184, "metatarsus": 0.7062, "toe": 0.6689, "upper_arm": 0.3166, "forearm": 0.2028, "hand": 0.2982, "trunk": 2.286, "neck": 1.111, "tail": 6.947, "head_length": 1.297, "head_width": 0.8575, "head_height": 0.9579, "whole": 11.52},
+ "widths": {"hip_apart": 0.7247, "shoulder_apart": 0.6406, "trunk_width": 1.335, "trunk_depth": 2.032},
+ "joints": {"hip": [-0.03587, 0.1405, 0.3623], "knee": [-0.02119, -1.197, 0.4145], "ankle": [-0.03995, -2.381, 0.377], "toe_base": [-0.02925, -3.087, 0.3729], "toe_tip": [-0.02925, -3.756, 0.3729], "shoulder": [2.132, -0.5844, 0.3203], "elbow": [2.117, -0.901, 0.3198], "wrist": [2.127, -1.104, 0.3041], "finger_tip": [2.127, -1.402, 0.3041], "head_back": [3.242, -0.1337, 0.0], "snout": [4.54, -0.1337, 0.0], "tail_tip": [-6.983, 0.03539, 0.0]}
+}
