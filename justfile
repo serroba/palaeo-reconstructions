@@ -122,6 +122,14 @@ rex-refit HULLS *FLAGS:
 refit-check:
     {{ HEADLESS }} tools/rex_refit.py -- --verify --no-views
 
+# Narrow the refitted adult towards its bones and replant its feet, from the hulls rex-refit wrote: just rex-body --film
+rex-body *FLAGS:
+    {{ HEADLESS }} tools/rex_body.py -- --hulls build/tyrannosaurus-rex/refit-v1/hulls.npz {{ FLAGS }}
+
+# Build the narrowed adult again from the saved numbers and compare them, with no download and no pictures
+rex-body-check:
+    {{ HEADLESS }} tools/rex_body.py -- --verify --no-views
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}

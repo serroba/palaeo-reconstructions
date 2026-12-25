@@ -97,6 +97,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The same adult narrowed towards its bones. As above, with volumes worked out
+# from the factors in Macaulay et al. (2023). Five of the pictures show the hulls.
+[[annotations]]
+path = [
+  "species/tyrannosaurus-rex/reviews/refit-v2/*.json",
+  "species/tyrannosaurus-rex/reviews/refit-v2/*.webp",
+]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
