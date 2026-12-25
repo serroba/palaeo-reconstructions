@@ -2,7 +2,7 @@
 
 25 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](refit.json) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](refit.json) · [Fourth refit: neck, tail and hips one by one](../refit-v4/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Question** — The [second refit](../refit-v2/README.md) could only narrow a whole trunk or a whole limb segment by one factor. That left the copy holding 13.2 m³ against 8.7 to 10.1 m³ estimated from its bones, and its lower legs and arms at 1.5 to 4.7 times their estimates. Its limits named what was not tried: bringing the skin towards the bones, more where it stands farther off. Is there a standard tool for that, and does the copy then hold the published volumes with its feet still on the ground?
 
