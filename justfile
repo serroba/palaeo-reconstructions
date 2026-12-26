@@ -272,6 +272,14 @@ knee-turn *FLAGS:
 knee-turn-check:
     {{ HEADLESS }} tools/knee_turn.py -- --self-test
 
+# Say what the knees turned with the thighs held ask of each joint, beside the knees turned freely, and the least a turn would leave the ankle off a hinge were the knee to take what it can of it. Reads the leg bones of the thirteenth refit's study and changes no animal. `--verify` measures again and compares
+knee-turn-held *FLAGS:
+    {{ HEADLESS }} tools/knee_turn_held.py -- {{ FLAGS }}
+
+# Turn a made-up knee as the searches do, spin its shank in Blender by the spin found and check the ankle and the knee against the arithmetic, with no study
+knee-turn-held-check:
+    {{ HEADLESS }} tools/knee_turn_held.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

@@ -22,6 +22,12 @@ for an ankle keyed as a hinge.
 The artist's animal keeps the colour it has in every refit's chart, the
 animal with no knee turned takes the one the animal before has there,
 and the twelfth refit keeps its own.
+
+`HELD` is the same figure for `tools/knee_turn_held.py`, which measures
+the thirteenth refit's animal beside those three. The three keep their
+colours and the thirteenth takes a fourth, the red the by-direction
+charts draw a caiman in. The four were checked together, every pair, for
+readers with and without colour vision deficiency.
 """
 
 from typing import Any
@@ -57,13 +63,43 @@ DRAWN: dict[str, Any] = {
 }
 
 
-def shaped(numbers: dict[str, Any]) -> dict[str, Any]:
-    """The saved numbers as the figure takes them: for each animal drawn, the right leg's series, none of them less than nothing."""
+# The second study's figure: the same three animals and rows, and the thirteenth refit's animal beside them.
+FOURTH = "#ec4647"
+HELD_FROM = {**FROM, "held": "shared"}
+HELD: dict[str, Any] = {
+    # The same three animals under shorter names, so that four fit on one line of a phone-width figure.
+    "series": (
+        ("original", "As the artist made it", "artist's", COLOURS[0]),
+        ("shared", "No knee turned", "no turn", COLOURS[2]),
+        ("third", "Twelfth refit: knees free", "twelfth", COLOURS[1]),
+        ("held", "Thirteenth refit: thighs held", "thirteenth", FOURTH),
+    ),
+    "title": "How far the right thigh stands out and is rotated, and how far the right ankle is from a hinge, with the knees turned freely and with the thighs held",
+    "heading": "The right leg's hip and ankle, with the knees turned freely and with the thighs held",
+    "described": (
+        "For each of the four clips, frame by frame, for the artist's animal, a refit with no knee turned, the twelfth refit and the"
+        " thirteenth: how far the right thigh stands out sideways from the body, how far that thigh is rotated outward about its own"
+        " length from the most inward it stands with no knee turned, and how far the line a hinge at the right ankle would turn about"
+        " lies from its mean place on the shank, each in degrees. The numbers are in turn.json beside this file and summed up in the"
+        " review's tables."
+    ),
+    "rows": DRAWN["rows"],
+}
+
+
+def shaped(numbers: dict[str, Any], figure: dict[str, Any] | None = None, beside: dict[str, str] | None = None) -> dict[str, Any]:
+    """The saved numbers as a figure takes them: for each animal drawn, the right leg's series, none of them less than nothing.
+
+    `figure` is `DRAWN` unless given, and `beside` says, for each animal
+    drawn, which animal with no knee turned its rotation is drawn from:
+    `FROM` unless given.
+    """
     frames = numbers["by_frame"]
-    drawn = [key for key, *_ in DRAWN["series"]]
-    whats = [what for what, *_ in DRAWN["rows"]]
+    figure, beside = figure or DRAWN, beside or FROM
+    drawn = [key for key, *_ in figure["series"]]
+    whats = [what for what, *_ in figure["rows"]]
     # The most inward the thigh stands with no knee turned, which the second row is drawn from.
-    inward = {key: min(value for one in frames.values() for value in one[FROM[key]][ROTATION][SIDE]) for key in drawn}
+    inward = {key: min(value for one in frames.values() for value in one[beside[key]][ROTATION][SIDE]) for key in drawn}
     out: dict[str, Any] = {"by_frame": {}}
     for clip, one in frames.items():
         out["by_frame"][clip] = {"frames": one["frames"]}

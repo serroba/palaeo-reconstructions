@@ -38,6 +38,21 @@ used here to check the first.
 from the singular value decomposition, which is in every text on
 matrices. A rig holds a bone's axes to single precision, so a bone's
 stance is read through it.
+
+**How far a joint is from a hinge** follows from what a hinge is: its
+axis is one line in both the bones it joins. Let each bone carry the
+axis from where it lay before a turn. A joint that has only flexed has
+both bones still agreeing on where it lies, and one that has turned any
+other way has them `off_its_axis` by the angle between the two places,
+which is the swing of the joint's turn about its hinge, by the same
+split as above. A bone spun about its own length carries the axis round
+a circle across that length, so the nearest a spin can bring the two
+places is the angle by which one of them leans out of that circle's
+plane, and `least_off_its_axis` gives it with the spin that reaches it.
+Where the bone above was turned about a known line and the bone below
+stayed, Rodrigues' formula for a turned line gives that lean from the
+turn alone, and `least_foretold` is that: a second way to the same
+number, which reads no stance.
 """
 
 from __future__ import annotations
@@ -51,6 +66,8 @@ Array = npt.NDArray[np.float64]
 
 # How far from one a bone's stretch may be and its stance still be read as a turn.
 SLACK = 1e-3
+# A bone's own length, in its own axes: the second of the three.
+LENGTH = (0.0, 1.0, 0.0)
 
 
 def unit(line: Array) -> Array:
@@ -252,3 +269,74 @@ def foretold(given: float, between: float) -> tuple[float, float]:
     """
     half, lean = math.radians(given) / 2, math.radians(between)
     return math.degrees(2 * math.atan(math.tan(half) * math.cos(lean))), math.degrees(2 * math.asin(math.sin(half) * math.sin(lean)))
+
+
+def carried(before: Array, after: Array, line: Array, spin: float = 0.0) -> Array:
+    """Where a bone carries a line, once it has gone from one stance to another and been spun about its own length.
+
+    `before` and `after` are the bone's stances in one space, its three
+    axes as columns with its length second, and `line` is a direction in
+    that space that the bone takes with it. `spin` is a further turn of
+    the bone about its own length, in degrees by the right hand, made
+    once it stands as `after`. The line comes back with a length of one.
+    """
+    out: Array = turn_of(after) @ _about(np.array(LENGTH), spin) @ turn_of(before).T @ unit(line)
+    return out
+
+
+def off_its_axis(above: tuple[Array, Array], below: tuple[Array, Array], axis: Array, spin: float = 0.0) -> float:
+    """How far a joint is from having turned as a hinge about an axis, in degrees: nothing for one that has only flexed.
+
+    `above` and `below` are the two bones the joint joins, each as its
+    stance before and after. `axis` is where the hinge's line lay before.
+    A hinge's line is fixed in both bones, so each bone is let carry it,
+    and the answer is the angle between the two places it then lies.
+    `spin` is a further turn of the bone above about its own length.
+    """
+    return between(carried(*above, axis, spin), carried(*below, axis))
+
+
+def least_off_its_axis(above: tuple[Array, Array], below: tuple[Array, Array], axis: Array) -> tuple[float, float]:
+    """The spin of the bone above about its own length that leaves a joint nearest a hinge, and how far from one it is then: both in degrees.
+
+    The spin is by the right hand about the bone above's length as it
+    stands after, and is the one `off_its_axis` takes. As that bone
+    spins it carries the axis round a cone about its own length, and the
+    bone below holds the axis in one place. The two come nearest where
+    they lie to one side of that length, and are then apart by the
+    difference of the angles by which each leans out of the plane
+    across it. No spin brings them nearer. An axis that either bone
+    carries along the bone above's length has no side to lie to, and is
+    refused.
+    """
+    length: Array = turn_of(above[1])[:, 1]
+    mine, wanted = carried(*above, axis), carried(*below, axis)
+    flat = [line - float(np.dot(line, length)) * length for line in (mine, wanted)]
+    if min(float(np.linalg.norm(line)) for line in flat) < 1e-9:
+        raise ValueError("the axis lies along the bone above, and no spin of that bone moves it")
+    return about_an_axis(mine, wanted, length), abs(off_the_hinge(length, wanted) - off_the_hinge(length, mine))
+
+
+def least_foretold(given: float, line: Array, length: Array, axis: Array) -> float:
+    """The least a joint can be left off its axis by a turn of the bone above it, foretold from the turn alone: in degrees.
+
+    The bone above is turned by `given` degrees about `line`, by the
+    right hand, and the bone below stays. `length` is the way the bone
+    above runs before the turn and `axis` the joint's axis then. Spinning
+    the bone above about its own length cannot change how far the axis
+    the bone below holds leans out of the plane across it, so that lean
+    is the least, and Rodrigues' formula for a turned line gives it with
+    no stance read. For an axis square to the bone, and a line in the
+    plane through the bone square to the axis, its sine is the turn's
+    sine times the sine of the angle between bone and line: a bone that
+    runs along the line it is turned about asks nothing of the joint
+    below, and one that leans from it asks more the farther it leans.
+    """
+    about, bone, held = unit(line), unit(length), unit(axis)
+    turn = math.radians(given)
+    lean = (
+        math.cos(turn) * float(np.dot(held, bone))
+        + math.sin(turn) * float(np.dot(held, np.cross(about, bone)))
+        + (1.0 - math.cos(turn)) * float(np.dot(about, bone)) * float(np.dot(about, held))
+    )
+    return abs(math.degrees(math.asin(max(-1.0, min(1.0, lean)))))

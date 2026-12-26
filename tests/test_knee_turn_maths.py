@@ -370,5 +370,158 @@ class LegTest(unittest.TestCase):
         self.assertAlmostEqual(float(np.linalg.norm(whole[:3, :3] @ joint + whole[:3, 3] - hip)), float(np.linalg.norm(joint - hip)))
 
 
+def standing(length, across):
+    """A bone's stance: its three axes as columns, with its length second and its first axis as near `across` as lies square to the length."""
+    second = turning.unit(length)
+    first = turning.unit(np.asarray(across, dtype=float) - float(np.dot(across, second)) * second)
+    return np.column_stack([first, second, np.cross(first, second)])
+
+
+@unittest.skipUnless(HAVE, NEEDS)
+class HingeAxisTest(unittest.TestCase):
+    """How far a joint is from having turned as a hinge: a made-up shank and foot, and the ankle between them."""
+
+    def setUp(self):
+        self.shank = standing(np.asarray(ANKLE, dtype=float) - KNEE, RIGHT)
+        self.foot = standing(np.asarray(TOE, dtype=float) - ANKLE, RIGHT)
+        self.axis = turning.hinge(np.asarray(KNEE, dtype=float) - ANKLE, np.asarray(TOE, dtype=float) - ANKLE)
+        self.length = self.shank[:, 1]
+
+    def turned(self, degrees):
+        """The shank once the knee is turned out about the line from hip to ankle, as the searches turn one. The foot stays."""
+        hip, ankle, joint, other = (np.asarray(point, dtype=float) for point in (HIP, ANKLE, KNEE, OTHER))
+        way = knee.outward(hip, ankle, joint, hip - other)
+        return knee.about(hip, ankle, way * math.radians(degrees))[:3, :3] @ self.shank
+
+    def test_a_bone_carries_a_line_as_it_turns(self):
+        turn = about((0.3, -0.5, 0.8), 37.0)
+        np.testing.assert_allclose(turning.carried(self.shank, turn @ self.shank, self.axis), turn @ self.axis, atol=1e-12)
+        np.testing.assert_allclose(turning.carried(self.shank, self.shank, (0.0, 0.0, 5.0)), (0.0, 0.0, 1.0), atol=1e-12)
+
+    def test_a_spin_turns_the_line_about_the_bones_own_length_by_the_right_hand(self):
+        for spin in (-40.0, 10.0, 75.0):
+            np.testing.assert_allclose(turning.carried(self.shank, self.shank, self.axis, spin), about(self.length, spin) @ self.axis, atol=1e-12)
+        turn = about((0.3, -0.5, 0.8), 37.0)
+        np.testing.assert_allclose(turning.carried(self.shank, turn @ self.shank, self.axis, 25.0), about(turn @ self.length, 25.0) @ turn @ self.axis, atol=1e-12)
+
+    def test_a_joint_that_only_flexes_is_on_its_axis(self):
+        for flexed in (-50.0, 12.0, 35.0):
+            self.assertAlmostEqual(turning.off_its_axis((self.shank, self.shank), (self.foot, about(self.axis, flexed) @ self.foot), self.axis), 0.0, places=5)
+        # Whichever bone does the flexing, and wherever the two have been carried together.
+        both = about((0.2, 0.9, -0.4), 63.0)
+        self.assertAlmostEqual(turning.off_its_axis((self.shank, both @ about(self.axis, -20.0) @ self.shank), (self.foot, both @ self.foot), self.axis), 0.0, places=5)
+
+    def test_a_foot_turned_about_the_shank_is_off_by_the_turn(self):
+        for degrees in (5.0, 20.0, 60.0):
+            self.assertAlmostEqual(turning.off_its_axis((self.shank, self.shank), (self.foot, about(self.length, degrees) @ self.foot), self.axis), degrees)
+
+    def test_a_foot_leaned_sideways_is_off_by_the_lean(self):
+        across = np.cross(self.axis, self.length)
+        for degrees in (5.0, 20.0, 60.0):
+            self.assertAlmostEqual(turning.off_its_axis((self.shank, self.shank), (self.foot, about(across, degrees) @ self.foot), self.axis), degrees)
+
+    def test_how_far_off_is_the_swing_of_the_joints_turn_about_its_axis(self):
+        # The joint's turn as the shank sees it, split about the hinge: the twist is flexion and the swing is the rest.
+        after = self.turned(24.0)
+        seen = (after.T @ self.foot) @ (self.shank.T @ self.foot).T
+        _, swing = turning.swing_twist(seen, self.shank.T @ self.axis)
+        self.assertAlmostEqual(turning.off_its_axis((self.shank, after), (self.foot, self.foot), self.axis), swing)
+
+    def test_a_turned_knee_takes_the_ankle_off_its_axis_and_no_turn_does_not(self):
+        self.assertAlmostEqual(turning.off_its_axis((self.shank, self.turned(0.0)), (self.foot, self.foot), self.axis), 0.0, places=5)
+        last = 0.0
+        for degrees in (8.0, 16.0, 24.0, 40.0):
+            now = turning.off_its_axis((self.shank, self.turned(degrees)), (self.foot, self.foot), self.axis)
+            self.assertGreater(now, last + 1.0)
+            last = now
+
+    def test_a_foot_turned_about_the_shank_is_put_back_by_spinning_the_shank_as_far(self):
+        for degrees in (-30.0, 8.0, 45.0):
+            spin, least = turning.least_off_its_axis((self.shank, self.shank), (self.foot, about(self.length, degrees) @ self.foot), self.axis)
+            self.assertAlmostEqual(spin, degrees)
+            self.assertAlmostEqual(least, 0.0, places=5)
+
+    def test_no_spin_undoes_a_lean(self):
+        across = np.cross(self.axis, self.length)
+        for degrees in (5.0, 20.0):
+            spin, least = turning.least_off_its_axis((self.shank, self.shank), (self.foot, about(across, degrees) @ self.foot), self.axis)
+            self.assertAlmostEqual(spin, 0.0, places=5)
+            self.assertAlmostEqual(least, degrees)
+
+    def test_the_spin_found_reaches_the_least_and_no_other_spin_does_better(self):
+        for degrees in (8.0, 24.0, 40.0):
+            bones = ((self.shank, self.turned(degrees)), (self.foot, self.foot))
+            spin, least = turning.least_off_its_axis(*bones, self.axis)
+            self.assertAlmostEqual(turning.off_its_axis(*bones, self.axis, spin), least)
+            self.assertLess(least, turning.off_its_axis(*bones, self.axis) - 1.0)
+            tried = [turning.off_its_axis(*bones, self.axis, other) for other in np.linspace(-90.0, 90.0, 3601)]
+            self.assertGreaterEqual(min(tried), least - 1e-9)
+            self.assertAlmostEqual(min(tried), least, places=4)
+
+    def test_the_least_is_how_far_the_axis_leans_out_of_the_plane_across_the_turned_shank(self):
+        for degrees in (8.0, 24.0, 40.0):
+            after = self.turned(degrees)
+            _, least = turning.least_off_its_axis((self.shank, after), (self.foot, self.foot), self.axis)
+            self.assertAlmostEqual(least, abs(turning.off_the_hinge(after[:, 1], self.axis)))
+
+    def test_the_spin_turns_a_right_shanks_front_inward(self):
+        for degrees in (8.0, 24.0, 40.0):
+            spin, _ = turning.least_off_its_axis((self.shank, self.turned(degrees)), (self.foot, self.foot), self.axis)
+            self.assertLess(turning.turns_front_out(self.length, FRONT, RIGHT) * spin, -1.0)
+
+    def test_the_answer_is_the_same_whichever_space_the_leg_is_seen_in(self):
+        after = self.turned(24.0)
+        here = turning.least_off_its_axis((self.shank, after), (self.foot, self.foot), self.axis)
+        seen = about((0.6, 0.1, -0.7), 111.0)
+        there = turning.least_off_its_axis((seen @ self.shank, seen @ after), (seen @ self.foot, seen @ self.foot), seen @ self.axis)
+        np.testing.assert_allclose(there, here, atol=1e-9)
+        self.assertAlmostEqual(
+            turning.off_its_axis((seen @ self.shank, seen @ after), (seen @ self.foot, seen @ self.foot), seen @ self.axis),
+            turning.off_its_axis((self.shank, after), (self.foot, self.foot), self.axis),
+        )
+
+    def test_the_turn_alone_foretells_the_least(self):
+        hip, ankle, joint, other = (np.asarray(point, dtype=float) for point in (HIP, ANKLE, KNEE, OTHER))
+        way = knee.outward(hip, ankle, joint, hip - other)
+        for degrees in (8.0, 24.0, 40.0):
+            _, least = turning.least_off_its_axis((self.shank, self.turned(degrees)), (self.foot, self.foot), self.axis)
+            self.assertAlmostEqual(turning.least_foretold(way * degrees, ankle - hip, ankle - joint, self.axis), least)
+        self.assertAlmostEqual(turning.least_foretold(0.0, ankle - hip, ankle - joint, self.axis), 0.0)
+
+    def test_in_a_flat_leg_the_sine_of_the_least_is_the_turns_sine_times_the_sine_of_the_shanks_lean(self):
+        # Hip, knee, ankle and toe in one plane, so the line from hip to ankle lies in the plane square to the ankle's axis.
+        hip, joint, ankle, toe = (np.array(point) for point in ((0.0, 0.0, 2.0), (0.0, -0.5, 1.2), (0.0, 0.2, 0.5), (0.0, -0.2, 0.1)))
+        axis = turning.hinge(joint - ankle, toe - ankle)
+        lean = turning.between(ankle - joint, ankle - hip)
+        self.assertGreater(lean, 10.0)
+        for degrees in (-30.0, 8.0, 24.0):
+            wanted = math.degrees(math.asin(abs(math.sin(math.radians(degrees))) * math.sin(math.radians(lean))))
+            self.assertAlmostEqual(turning.least_foretold(degrees, ankle - hip, ankle - joint, axis), wanted)
+
+    def test_the_turn_alone_foretells_the_least_of_a_leg_that_is_not_flat_and_which_way_it_is_turned_matters(self):
+        # A toe out to the side, so the line from hip to ankle lies out of the plane square to the ankle's axis.
+        hip, joint, ankle, toe = (np.array(point) for point in ((0.0, 0.0, 2.0), (0.1, -0.5, 1.2), (0.0, 0.2, 0.5), (0.3, -0.2, 0.1)))
+        axis = turning.hinge(joint - ankle, toe - ankle)
+        self.assertGreater(abs(float(np.dot(turning.unit(ankle - hip), axis))), 0.05)
+        shank, foot = standing(ankle - joint, RIGHT), standing(toe - ankle, RIGHT)
+        for degrees in (-24.0, 24.0):
+            after = knee.about(hip, ankle, math.radians(degrees))[:3, :3] @ shank
+            _, least = turning.least_off_its_axis((shank, after), (foot, foot), axis)
+            self.assertAlmostEqual(turning.least_foretold(degrees, ankle - hip, ankle - joint, axis), least)
+        self.assertGreater(abs(turning.least_foretold(24.0, ankle - hip, ankle - joint, axis) - turning.least_foretold(-24.0, ankle - hip, ankle - joint, axis)), 0.5)
+
+    def test_a_shank_along_the_line_it_is_turned_about_asks_nothing_of_the_ankle(self):
+        for degrees in (8.0, 24.0, 90.0):
+            self.assertAlmostEqual(turning.least_foretold(degrees, self.length, self.length, self.axis), 0.0)
+
+    def test_an_axis_along_the_bone_above_is_refused(self):
+        with self.assertRaises(ValueError):
+            turning.least_off_its_axis((self.shank, self.shank), (self.foot, self.foot), self.length)
+
+    def test_a_stretched_bone_is_refused(self):
+        with self.assertRaises(ValueError):
+            turning.off_its_axis((self.shank, 1.01 * self.shank), (self.foot, self.foot), self.axis)
+
+
 if __name__ == "__main__":
     unittest.main()

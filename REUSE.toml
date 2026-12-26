@@ -324,6 +324,8 @@ path = [
   "species/tyrannosaurus-rex/reviews/crossing-recount-v1/*.svg",
   "species/tyrannosaurus-rex/reviews/knee-turn-v1/*.json",
   "species/tyrannosaurus-rex/reviews/knee-turn-v1/*.svg",
+  "species/tyrannosaurus-rex/reviews/knee-turn-v2/*.json",
+  "species/tyrannosaurus-rex/reviews/knee-turn-v2/*.svg",
 ]
 SPDX-FileCopyrightText = [
   "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
