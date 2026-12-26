@@ -19,6 +19,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | See its thighs seated on its hips | [The skin beside a thigh goes with the thigh, and what that choice costs](species/tyrannosaurus-rex/reviews/refit-v5/README.md) |
 | See whether that refit holds in motion | [Every frame of four clips: where the skin passes through itself, and how little that is](species/tyrannosaurus-rex/reviews/refit-motion-v1/README.md) |
 | See the folds beside its limbs parted | [No part of the body passes through another at rest: each fold is moved with the space round it](species/tyrannosaurus-rex/reviews/refit-v6/README.md) |
+| See its weights shared across the folds its poses make | [Two sheets of a fold held alike cross in 860 pairs over 389 frames where they crossed in 3,601, and a knee against the flank is left](species/tyrannosaurus-rex/reviews/refit-v7/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
@@ -109,6 +110,8 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just rex-motion-chart` | Draw that study's chart again from its saved numbers. Needs only Python |
 | `just rex-folds` | Part that copy's skin where narrowing it passed it through itself: near each such fold the skin takes the mean move of the skin round it, over the shortest reach that parts the fold, and every shape key is fitted again. Measures it in every frame of four clips and draws it beside the copy before. Needs Blender and the study `just rex-seat` builds. See the [study](species/tyrannosaurus-rex/reviews/refit-v6/README.md#reproduce) |
 | `just rex-folds-check` | Push one made-up solid into another, part them, and check that study's arithmetic against Blender's own search, areas, cuts and Boolean modifier. Needs only Blender |
+| `just rex-weights` | Share that copy's bone weights across the folds its poses make: every frame of four clips is played, the crossings between a limb and skin of the body that lies beside it at rest are found, and near them each point takes the mean of the weights of the skin round it and keeps four bones. No shape key and no clip is changed. Measures it in every frame and draws it beside the copy before. Needs Blender and the study `just rex-folds` builds. See the [study](species/tyrannosaurus-rex/reviews/refit-v7/README.md#reproduce) |
+| `just rex-weights-check` | Swing a made-up limb into a made-up body, share their weights, and check that study's arithmetic against Blender's own rig, Boolean modifier, weight tools and rays. Needs only Blender |
 | `just body-check` | Build the body study from a made-up skeleton, check its volumes and set up its film without drawing it. Needs only Blender |
 | `just body-film` | Film the built body study as an MP4 for a phone: each shape in turn, one solid widened by hand and a turn round the animal. Needs Blender and ffmpeg |
 
