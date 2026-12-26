@@ -1,0 +1,2147 @@
+{
+  "about": "Which crossing pairs of the twelfth refit's skin a file, a thirty-key file, the study on its stand and the study with every point jostled have that the study where the export counts it has not, and the length of the line each pair shares",
+  "version": "crossing-depth-v1",
+  "blender": "5.2.3 LTS",
+  "study": "build/tyrannosaurus-rex/refit-v12/adult-knees-flank.blend",
+  "study_numbers_sha256": "c44cb5542e3526e3bc5e450dba1bb669b42d7ff5e987e1ac2779c7ab8a208806",
+  "file_sha256": "0d1079432daa3ae3b18330ff8e31b1b8467ae50d36789bb29c9d07acb6ee0405",
+  "metres_for_one_file_unit": 10.798,
+  "rule": {
+    "sharing_no_corner": "a pair wherever the two triangles meet",
+    "sharing_one_corner_floor_mm": 3.1623,
+    "sharing_two_corners": "never a pair",
+    "read": "the length of the line two triangles share, by Möller's interval test in double precision on the single floats Blender's tree is given"
+  },
+  "frames": 389,
+  "mapped": {
+    "clip": "04_Attack",
+    "frame": 30,
+    "pairs_on_a_corner_by_the_lengths": 31,
+    "of_them_the_tree_has": 19
+  },
+  "the_study_where_the_export_counts_it": {
+    "frames": 389,
+    "pairs": 23558,
+    "in_one_plane": 0,
+    "planes_leaning_under_5_degrees": 157,
+    "sharing_none": {
+      "pairs": 17093,
+      "a_pair_by_the_length_too": 17093,
+      "length_mm_half_under": 9.6348,
+      "by_length_mm": {
+        "nothing": 0,
+        "under 0.001": 290,
+        "0.001 to 0.01": 49,
+        "0.01 to 0.1": 140,
+        "0.1 to 1": 1431,
+        "1 to 3.16": 2615,
+        "3.16 to 10": 4292,
+        "10 to 30": 5462,
+        "over 30": 2814
+      },
+      "searched_with_no_tree": {
+        "pairs_by_the_lengths": 17115,
+        "of_them_the_tree_has": 17093,
+        "the_tree_has_that_the_lengths_do_not": 0,
+        "by_length_mm": {
+          "nothing": 0,
+          "under 0.001": 312,
+          "0.001 to 0.01": 49,
+          "0.01 to 0.1": 140,
+          "0.1 to 1": 1431,
+          "1 to 3.16": 2615,
+          "3.16 to 10": 4292,
+          "10 to 30": 5462,
+          "over 30": 2814
+        },
+        "by_length_mm_of_those_the_tree_has_not": {
+          "nothing": 0,
+          "under 0.001": 22,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "longest_mm_the_tree_has_not": 0.00024342
+      }
+    },
+    "sharing_one": {
+      "pairs": 6465,
+      "a_pair_by_the_length_too": 6465,
+      "length_mm_half_under": 30.619,
+      "by_length_mm": {
+        "nothing": 0,
+        "under 0.001": 0,
+        "0.001 to 0.01": 0,
+        "0.01 to 0.1": 0,
+        "0.1 to 1": 0,
+        "1 to 3.16": 0,
+        "3.16 to 10": 485,
+        "10 to 30": 2701,
+        "over 30": 3279
+      },
+      "read_one_by_one": {
+        "pairs_by_the_lengths": 11138,
+        "of_them_the_tree_has": 6465,
+        "share_the_tree_has": 0.58045,
+        "the_tree_has_that_the_lengths_do_not": 0,
+        "by_length_mm": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 1062,
+          "10 to 30": 4270,
+          "over 30": 5806
+        },
+        "by_length_mm_of_those_the_tree_has": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 485,
+          "10 to 30": 2701,
+          "over 30": 3279
+        },
+        "by_length_mm_of_those_the_tree_has_not": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 577,
+          "10 to 30": 1569,
+          "over 30": 2527
+        },
+        "length_mm_half_under_of_those_the_tree_has": 30.619,
+        "length_mm_half_under_of_those_the_tree_has_not": 32.17,
+        "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+          "nothing": 18,
+          "under 0.001": 678,
+          "0.001 to 0.01": 22,
+          "0.01 to 0.1": 607,
+          "0.1 to 1": 1907,
+          "1 to 3.16": 5064,
+          "3.16 to 10": 1998,
+          "10 to 30": 756,
+          "over 30": 88
+        },
+        "of_those_the_tree_has": {
+          "nothing": 0,
+          "under 0.001": 453,
+          "0.001 to 0.01": 20,
+          "0.01 to 0.1": 510,
+          "0.1 to 1": 1378,
+          "1 to 3.16": 2327,
+          "3.16 to 10": 1195,
+          "10 to 30": 545,
+          "over 30": 37
+        },
+        "of_those_the_tree_has_not": {
+          "nothing": 18,
+          "under 0.001": 225,
+          "0.001 to 0.01": 2,
+          "0.01 to 0.1": 97,
+          "0.1 to 1": 529,
+          "1 to 3.16": 2737,
+          "3.16 to 10": 803,
+          "10 to 30": 211,
+          "over 30": 51
+        },
+        "lying_side_along_side": {
+          "about": "pairs in which a side of one triangle from the corner in common runs along a side of the other: the sine of the angle between the two is under 0.001. They touch along that side and pass through nothing",
+          "pairs": 690,
+          "of_them_the_tree_has": 449,
+          "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+            "nothing": 18,
+            "under 0.001": 672,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          }
+        },
+        "with_a_far_corner_under_a_thousandth_of_a_millimetre_off_the_other_plane": {
+          "pairs": 696,
+          "of_them_lying_side_along_side": 690,
+          "of_them_the_tree_has": 453,
+          "pairs_farther_off_that_lie_side_along_side": 0
+        }
+      }
+    },
+    "by_the_lengths": 28253,
+    "by_clip": {
+      "01_Idle": {
+        "frames": 192,
+        "pairs_the_tree_has": 8105,
+        "pairs_by_the_lengths": 10126,
+        "on_a_corner_by_the_lengths": 4740,
+        "of_them_the_tree_has": 2732,
+        "pairs_by_the_lengths_with_a_floor_mm": {
+          "0": 10126,
+          "0.001": 9652,
+          "0.01": 9634,
+          "0.1": 9312,
+          "1": 7977
+        }
+      },
+      "02_Walk": {
+        "frames": 72,
+        "pairs_the_tree_has": 4656,
+        "pairs_by_the_lengths": 5590,
+        "on_a_corner_by_the_lengths": 2281,
+        "of_them_the_tree_has": 1349,
+        "pairs_by_the_lengths_with_a_floor_mm": {
+          "0": 5590,
+          "0.001": 5390,
+          "0.01": 5373,
+          "0.1": 5281,
+          "1": 4407
+        }
+      },
+      "03_Run": {
+        "frames": 29,
+        "pairs_the_tree_has": 2656,
+        "pairs_by_the_lengths": 3100,
+        "on_a_corner_by_the_lengths": 1109,
+        "of_them_the_tree_has": 667,
+        "pairs_by_the_lengths_with_a_floor_mm": {
+          "0": 3100,
+          "0.001": 3019,
+          "0.01": 3012,
+          "0.1": 2908,
+          "1": 2569
+        }
+      },
+      "04_Attack": {
+        "frames": 96,
+        "pairs_the_tree_has": 8141,
+        "pairs_by_the_lengths": 9437,
+        "on_a_corner_by_the_lengths": 3008,
+        "of_them_the_tree_has": 1717,
+        "pairs_by_the_lengths_with_a_floor_mm": {
+          "0": 9437,
+          "0.001": 9184,
+          "0.01": 9155,
+          "0.1": 8926,
+          "1": 8136
+        }
+      }
+    },
+    "by_the_lengths_with_a_floor_mm": {
+      "0": 28253,
+      "0.001": 27245,
+      "0.01": 27174,
+      "0.1": 26427,
+      "1": 23089
+    }
+  },
+  "the_study_on_its_stand": {
+    "pairs": 23204,
+    "pairs_of_the_study": 23558,
+    "frames": 389,
+    "frames_with_the_same_pairs": 0,
+    "frames_with_the_same_count": 57,
+    "largest_difference_in_a_frame": 10,
+    "farthest_from_the_study_mm": 0.0041415,
+    "from_the_study_on_average_mm": 0.001911,
+    "only_here": 1302,
+    "only_in_the_study": 1656,
+    "in_both": 21902,
+    "that_differ": {
+      "pairs": 2958,
+      "planes_leaning_under_5_degrees": 66,
+      "sharing_none": {
+        "pairs": 214,
+        "by_what_the_lengths_say": {
+          "it is a pair in both": 74,
+          "it is a pair in neither": 0,
+          "it is a pair in the one that has it only": 140,
+          "it is a pair in the other only": 0
+        },
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 164,
+          "0.001 to 0.01": 17,
+          "0.01 to 0.1": 29,
+          "0.1 to 1": 4,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 140,
+          "under 0.001": 72,
+          "0.001 to 0.01": 2,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "length_mm_half_under_where_it_is_a_pair": 0.00036721,
+        "lengths_mm_apart_half_under": 0.00021792,
+        "lengths_mm_apart_most": 0.38979
+      },
+      "sharing_one": {
+        "pairs": 2744,
+        "by_what_the_lengths_say": {
+          "it is a pair in both": 2552,
+          "it is a pair in neither": 0,
+          "it is a pair in the one that has it only": 192,
+          "it is a pair in the other only": 0
+        },
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 455,
+          "10 to 30": 1091,
+          "over 30": 1198
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 192,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 456,
+          "10 to 30": 918,
+          "over 30": 1178
+        },
+        "length_mm_half_under_where_it_is_a_pair": 29.493,
+        "lengths_mm_apart_half_under": 0.0021837,
+        "lengths_mm_apart_most": 62.813
+      }
+    },
+    "on_a_corner_read_one_by_one": {
+      "pairs_by_the_lengths": 11048,
+      "of_them_the_tree_has": 6251,
+      "the_tree_has_that_the_lengths_do_not": 0
+    },
+    "with_no_corner_searched_with_no_tree": {
+      "pairs_by_the_lengths": 17042,
+      "of_them_the_tree_has": 16953,
+      "the_tree_has_that_the_lengths_do_not": 0
+    },
+    "with_a_floor_mm": {
+      "0.01": {
+        "pairs": 23109,
+        "pairs_of_the_study": 23219,
+        "only_here": 1374,
+        "only_in_the_study": 1484,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 61
+      },
+      "0.1": {
+        "pairs": 22860,
+        "pairs_of_the_study": 23079,
+        "only_here": 1267,
+        "only_in_the_study": 1486,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 66
+      },
+      "1": {
+        "pairs": 21435,
+        "pairs_of_the_study": 21648,
+        "only_here": 1267,
+        "only_in_the_study": 1480,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 65
+      }
+    },
+    "by_the_lengths_with_a_floor_mm": {
+      "0": {
+        "pairs": 28090,
+        "pairs_of_the_study": 28253,
+        "only_here": 175,
+        "only_in_the_study": 338,
+        "frames_with_the_same_pairs": 224,
+        "frames_with_the_same_count": 228
+      },
+      "0.001": {
+        "pairs": 27537,
+        "pairs_of_the_study": 27245,
+        "only_here": 318,
+        "only_in_the_study": 26,
+        "frames_with_the_same_pairs": 261,
+        "frames_with_the_same_count": 262
+      },
+      "0.01": {
+        "pairs": 27280,
+        "pairs_of_the_study": 27174,
+        "only_here": 111,
+        "only_in_the_study": 5,
+        "frames_with_the_same_pairs": 277,
+        "frames_with_the_same_count": 278
+      },
+      "0.1": {
+        "pairs": 26413,
+        "pairs_of_the_study": 26427,
+        "only_here": 5,
+        "only_in_the_study": 19,
+        "frames_with_the_same_pairs": 373,
+        "frames_with_the_same_count": 374
+      },
+      "1": {
+        "pairs": 23090,
+        "pairs_of_the_study": 23089,
+        "only_here": 4,
+        "only_in_the_study": 3,
+        "frames_with_the_same_pairs": 382,
+        "frames_with_the_same_count": 382
+      }
+    },
+    "by_the_lengths_that_differ": {
+      "pairs": 513,
+      "sharing_none": {
+        "pairs": 153,
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 107,
+          "0.001 to 0.01": 17,
+          "0.01 to 0.1": 25,
+          "0.1 to 1": 4,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "length_mm_half_under": 0.00051013,
+        "longest_mm": 0.38979
+      },
+      "sharing_one": {
+        "pairs": 360,
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 298,
+          "over 30": 62
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 357,
+          "under 0.001": 3,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "within_a_tenth_of_a_millimetre_of_the_floor_in_both": 0,
+        "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+          "nothing": 69,
+          "under 0.001": 236,
+          "0.001 to 0.01": 54,
+          "0.01 to 0.1": 1,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "a_far_corner_stands_off_mm_half_under": 7.2028e-05,
+        "a_far_corner_stands_off_mm_most": 0.013318,
+        "lying_side_along_side": 352,
+        "sharing_nothing_where_it_is_not": 357
+      }
+    },
+    "by_clip": {
+      "01_Idle": {
+        "frames": 192,
+        "by_the_tree": {
+          "pairs": 8008,
+          "pairs_of_the_study": 8105,
+          "only_here": 574,
+          "only_in_the_study": 671,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 36
+        },
+        "by_the_lengths": {
+          "pairs": 10075,
+          "pairs_of_the_study": 10126,
+          "only_here": 95,
+          "only_in_the_study": 146,
+          "frames_with_the_same_pairs": 115,
+          "frames_with_the_same_count": 118
+        }
+      },
+      "02_Walk": {
+        "frames": 72,
+        "by_the_tree": {
+          "pairs": 4517,
+          "pairs_of_the_study": 4656,
+          "only_here": 256,
+          "only_in_the_study": 395,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 5
+        },
+        "by_the_lengths": {
+          "pairs": 5533,
+          "pairs_of_the_study": 5590,
+          "only_here": 35,
+          "only_in_the_study": 92,
+          "frames_with_the_same_pairs": 32,
+          "frames_with_the_same_count": 33
+        }
+      },
+      "03_Run": {
+        "frames": 29,
+        "by_the_tree": {
+          "pairs": 2603,
+          "pairs_of_the_study": 2656,
+          "only_here": 118,
+          "only_in_the_study": 171,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 4
+        },
+        "by_the_lengths": {
+          "pairs": 3092,
+          "pairs_of_the_study": 3100,
+          "only_here": 16,
+          "only_in_the_study": 24,
+          "frames_with_the_same_pairs": 14,
+          "frames_with_the_same_count": 14
+        }
+      },
+      "04_Attack": {
+        "frames": 96,
+        "by_the_tree": {
+          "pairs": 8076,
+          "pairs_of_the_study": 8141,
+          "only_here": 354,
+          "only_in_the_study": 419,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 12
+        },
+        "by_the_lengths": {
+          "pairs": 9390,
+          "pairs_of_the_study": 9437,
+          "only_here": 29,
+          "only_in_the_study": 76,
+          "frames_with_the_same_pairs": 63,
+          "frames_with_the_same_count": 63
+        }
+      }
+    },
+    "frames_with_the_count_the_refit_saved": 61,
+    "pairs_the_refit_saved": 23257,
+    "largest_difference_from_the_count_the_refit_saved": 9
+  },
+  "the_file": {
+    "pairs": 23618,
+    "pairs_of_the_study": 23558,
+    "frames": 389,
+    "frames_with_the_same_pairs": 0,
+    "frames_with_the_same_count": 63,
+    "largest_difference_in_a_frame": 9,
+    "farthest_from_the_study_mm": 0.24773,
+    "from_the_study_on_average_mm": 0.013332,
+    "only_here": 1453,
+    "only_in_the_study": 1393,
+    "in_both": 22165,
+    "that_differ": {
+      "pairs": 2846,
+      "planes_leaning_under_5_degrees": 53,
+      "sharing_none": {
+        "pairs": 206,
+        "by_what_the_lengths_say": {
+          "it is a pair in both": 22,
+          "it is a pair in neither": 0,
+          "it is a pair in the one that has it only": 184,
+          "it is a pair in the other only": 0
+        },
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 200,
+          "0.001 to 0.01": 6,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 184,
+          "under 0.001": 22,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "length_mm_half_under_where_it_is_a_pair": 0.00025513,
+        "lengths_mm_apart_half_under": 0.00025249,
+        "lengths_mm_apart_most": 0.0013836
+      },
+      "sharing_one": {
+        "pairs": 2640,
+        "by_what_the_lengths_say": {
+          "it is a pair in both": 2399,
+          "it is a pair in neither": 0,
+          "it is a pair in the one that has it only": 241,
+          "it is a pair in the other only": 0
+        },
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 435,
+          "10 to 30": 1176,
+          "over 30": 1029
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 241,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 435,
+          "10 to 30": 970,
+          "over 30": 994
+        },
+        "length_mm_half_under_where_it_is_a_pair": 19.904,
+        "lengths_mm_apart_half_under": 0.00017272,
+        "lengths_mm_apart_most": 50.519
+      }
+    },
+    "on_a_corner_read_one_by_one": {
+      "pairs_by_the_lengths": 11308,
+      "of_them_the_tree_has": 6493,
+      "the_tree_has_that_the_lengths_do_not": 0
+    },
+    "with_no_corner_searched_with_no_tree": {
+      "pairs_by_the_lengths": 17142,
+      "of_them_the_tree_has": 17125,
+      "the_tree_has_that_the_lengths_do_not": 0
+    },
+    "with_a_floor_mm": {
+      "0.01": {
+        "pairs": 23246,
+        "pairs_of_the_study": 23219,
+        "only_here": 1335,
+        "only_in_the_study": 1308,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 63
+      },
+      "0.1": {
+        "pairs": 23108,
+        "pairs_of_the_study": 23079,
+        "only_here": 1335,
+        "only_in_the_study": 1306,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 61
+      },
+      "1": {
+        "pairs": 21677,
+        "pairs_of_the_study": 21648,
+        "only_here": 1335,
+        "only_in_the_study": 1306,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 62
+      }
+    },
+    "by_the_lengths_with_a_floor_mm": {
+      "0": {
+        "pairs": 28450,
+        "pairs_of_the_study": 28253,
+        "only_here": 435,
+        "only_in_the_study": 238,
+        "frames_with_the_same_pairs": 180,
+        "frames_with_the_same_count": 190
+      },
+      "0.001": {
+        "pairs": 27210,
+        "pairs_of_the_study": 27245,
+        "only_here": 4,
+        "only_in_the_study": 39,
+        "frames_with_the_same_pairs": 346,
+        "frames_with_the_same_count": 346
+      },
+      "0.01": {
+        "pairs": 27173,
+        "pairs_of_the_study": 27174,
+        "only_here": 1,
+        "only_in_the_study": 2,
+        "frames_with_the_same_pairs": 386,
+        "frames_with_the_same_count": 386
+      },
+      "0.1": {
+        "pairs": 26427,
+        "pairs_of_the_study": 26427,
+        "only_here": 1,
+        "only_in_the_study": 1,
+        "frames_with_the_same_pairs": 387,
+        "frames_with_the_same_count": 387
+      },
+      "1": {
+        "pairs": 23090,
+        "pairs_of_the_study": 23089,
+        "only_here": 1,
+        "only_in_the_study": 0,
+        "frames_with_the_same_pairs": 388,
+        "frames_with_the_same_count": 388
+      }
+    },
+    "by_the_lengths_that_differ": {
+      "pairs": 673,
+      "sharing_none": {
+        "pairs": 199,
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 196,
+          "0.001 to 0.01": 3,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "length_mm_half_under": 0.00020553,
+        "longest_mm": 0.0013836
+      },
+      "sharing_one": {
+        "pairs": 474,
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 402,
+          "over 30": 72
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 469,
+          "under 0.001": 5,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "within_a_tenth_of_a_millimetre_of_the_floor_in_both": 0,
+        "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+          "nothing": 80,
+          "under 0.001": 394,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "a_far_corner_stands_off_mm_half_under": 1.9051e-05,
+        "a_far_corner_stands_off_mm_most": 0.00034033,
+        "lying_side_along_side": 474,
+        "sharing_nothing_where_it_is_not": 469
+      }
+    },
+    "by_clip": {
+      "01_Idle": {
+        "frames": 192,
+        "by_the_tree": {
+          "pairs": 8135,
+          "pairs_of_the_study": 8105,
+          "only_here": 616,
+          "only_in_the_study": 586,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 35
+        },
+        "by_the_lengths": {
+          "pairs": 10233,
+          "pairs_of_the_study": 10126,
+          "only_here": 220,
+          "only_in_the_study": 113,
+          "frames_with_the_same_pairs": 92,
+          "frames_with_the_same_count": 96
+        }
+      },
+      "02_Walk": {
+        "frames": 72,
+        "by_the_tree": {
+          "pairs": 4664,
+          "pairs_of_the_study": 4656,
+          "only_here": 301,
+          "only_in_the_study": 293,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 10
+        },
+        "by_the_lengths": {
+          "pairs": 5625,
+          "pairs_of_the_study": 5590,
+          "only_here": 88,
+          "only_in_the_study": 53,
+          "frames_with_the_same_pairs": 32,
+          "frames_with_the_same_count": 33
+        }
+      },
+      "03_Run": {
+        "frames": 29,
+        "by_the_tree": {
+          "pairs": 2646,
+          "pairs_of_the_study": 2656,
+          "only_here": 123,
+          "only_in_the_study": 133,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 6
+        },
+        "by_the_lengths": {
+          "pairs": 3115,
+          "pairs_of_the_study": 3100,
+          "only_here": 29,
+          "only_in_the_study": 14,
+          "frames_with_the_same_pairs": 15,
+          "frames_with_the_same_count": 16
+        }
+      },
+      "04_Attack": {
+        "frames": 96,
+        "by_the_tree": {
+          "pairs": 8173,
+          "pairs_of_the_study": 8141,
+          "only_here": 413,
+          "only_in_the_study": 381,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 12
+        },
+        "by_the_lengths": {
+          "pairs": 9477,
+          "pairs_of_the_study": 9437,
+          "only_here": 98,
+          "only_in_the_study": 58,
+          "frames_with_the_same_pairs": 41,
+          "frames_with_the_same_count": 45
+        }
+      }
+    }
+  },
+  "the_thirty_key_file": {
+    "pairs": 23598,
+    "pairs_of_the_study": 23558,
+    "frames": 389,
+    "frames_with_the_same_pairs": 0,
+    "frames_with_the_same_count": 54,
+    "largest_difference_in_a_frame": 9,
+    "farthest_from_the_study_mm": 20.696,
+    "from_the_study_on_average_mm": 0.080515,
+    "only_here": 1504,
+    "only_in_the_study": 1464,
+    "in_both": 22094,
+    "that_differ": {
+      "pairs": 2968,
+      "planes_leaning_under_5_degrees": 49,
+      "sharing_none": {
+        "pairs": 266,
+        "by_what_the_lengths_say": {
+          "it is a pair in both": 25,
+          "it is a pair in neither": 0,
+          "it is a pair in the one that has it only": 241,
+          "it is a pair in the other only": 0
+        },
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 211,
+          "0.001 to 0.01": 9,
+          "0.01 to 0.1": 3,
+          "0.1 to 1": 20,
+          "1 to 3.16": 12,
+          "3.16 to 10": 9,
+          "10 to 30": 2,
+          "over 30": 0
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 241,
+          "under 0.001": 25,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "length_mm_half_under_where_it_is_a_pair": 0.00029868,
+        "lengths_mm_apart_half_under": 0.00029634,
+        "lengths_mm_apart_most": 14.641
+      },
+      "sharing_one": {
+        "pairs": 2702,
+        "by_what_the_lengths_say": {
+          "it is a pair in both": 2438,
+          "it is a pair in neither": 3,
+          "it is a pair in the one that has it only": 261,
+          "it is a pair in the other only": 0
+        },
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 3,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 457,
+          "10 to 30": 1182,
+          "over 30": 1060
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 261,
+          "under 0.001": 3,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 457,
+          "10 to 30": 961,
+          "over 30": 1020
+        },
+        "length_mm_half_under_where_it_is_a_pair": 19.932,
+        "lengths_mm_apart_half_under": 0.00016391,
+        "lengths_mm_apart_most": 50.519
+      }
+    },
+    "on_a_corner_read_one_by_one": {
+      "pairs_by_the_lengths": 11321,
+      "of_them_the_tree_has": 6466,
+      "the_tree_has_that_the_lengths_do_not": 3
+    },
+    "with_no_corner_searched_with_no_tree": {
+      "pairs_by_the_lengths": 17143,
+      "of_them_the_tree_has": 17129,
+      "the_tree_has_that_the_lengths_do_not": 0
+    },
+    "with_a_floor_mm": {
+      "0.01": {
+        "pairs": 23214,
+        "pairs_of_the_study": 23219,
+        "only_here": 1371,
+        "only_in_the_study": 1376,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 53
+      },
+      "0.1": {
+        "pairs": 23077,
+        "pairs_of_the_study": 23079,
+        "only_here": 1371,
+        "only_in_the_study": 1373,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 53
+      },
+      "1": {
+        "pairs": 21649,
+        "pairs_of_the_study": 21648,
+        "only_here": 1370,
+        "only_in_the_study": 1369,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 52
+      }
+    },
+    "by_the_lengths_with_a_floor_mm": {
+      "0": {
+        "pairs": 28464,
+        "pairs_of_the_study": 28253,
+        "only_here": 481,
+        "only_in_the_study": 270,
+        "frames_with_the_same_pairs": 169,
+        "frames_with_the_same_count": 180
+      },
+      "0.001": {
+        "pairs": 27206,
+        "pairs_of_the_study": 27245,
+        "only_here": 28,
+        "only_in_the_study": 67,
+        "frames_with_the_same_pairs": 338,
+        "frames_with_the_same_count": 341
+      },
+      "0.01": {
+        "pairs": 27173,
+        "pairs_of_the_study": 27174,
+        "only_here": 27,
+        "only_in_the_study": 28,
+        "frames_with_the_same_pairs": 374,
+        "frames_with_the_same_count": 377
+      },
+      "0.1": {
+        "pairs": 26428,
+        "pairs_of_the_study": 26427,
+        "only_here": 27,
+        "only_in_the_study": 26,
+        "frames_with_the_same_pairs": 374,
+        "frames_with_the_same_count": 376
+      },
+      "1": {
+        "pairs": 23092,
+        "pairs_of_the_study": 23089,
+        "only_here": 24,
+        "only_in_the_study": 21,
+        "frames_with_the_same_pairs": 373,
+        "frames_with_the_same_count": 373
+      }
+    },
+    "by_the_lengths_that_differ": {
+      "pairs": 751,
+      "sharing_none": {
+        "pairs": 252,
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 200,
+          "0.001 to 0.01": 6,
+          "0.01 to 0.1": 3,
+          "0.1 to 1": 20,
+          "1 to 3.16": 12,
+          "3.16 to 10": 9,
+          "10 to 30": 2,
+          "over 30": 0
+        },
+        "length_mm_half_under": 0.00026763,
+        "longest_mm": 14.641
+      },
+      "sharing_one": {
+        "pairs": 499,
+        "by_length_mm_where_it_is_a_pair": {
+          "nothing": 0,
+          "under 0.001": 0,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 418,
+          "over 30": 81
+        },
+        "by_length_mm_where_it_is_not": {
+          "nothing": 493,
+          "under 0.001": 6,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 0,
+          "1 to 3.16": 0,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "within_a_tenth_of_a_millimetre_of_the_floor_in_both": 0,
+        "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+          "nothing": 75,
+          "under 0.001": 418,
+          "0.001 to 0.01": 0,
+          "0.01 to 0.1": 0,
+          "0.1 to 1": 2,
+          "1 to 3.16": 4,
+          "3.16 to 10": 0,
+          "10 to 30": 0,
+          "over 30": 0
+        },
+        "a_far_corner_stands_off_mm_half_under": 3.7745e-05,
+        "a_far_corner_stands_off_mm_most": 2.1406,
+        "lying_side_along_side": 493,
+        "sharing_nothing_where_it_is_not": 493
+      }
+    },
+    "by_clip": {
+      "01_Idle": {
+        "frames": 192,
+        "by_the_tree": {
+          "pairs": 8192,
+          "pairs_of_the_study": 8105,
+          "only_here": 685,
+          "only_in_the_study": 598,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 26
+        },
+        "by_the_lengths": {
+          "pairs": 10273,
+          "pairs_of_the_study": 10126,
+          "only_here": 256,
+          "only_in_the_study": 109,
+          "frames_with_the_same_pairs": 81,
+          "frames_with_the_same_count": 87
+        }
+      },
+      "02_Walk": {
+        "frames": 72,
+        "by_the_tree": {
+          "pairs": 4643,
+          "pairs_of_the_study": 4656,
+          "only_here": 286,
+          "only_in_the_study": 299,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 9
+        },
+        "by_the_lengths": {
+          "pairs": 5627,
+          "pairs_of_the_study": 5590,
+          "only_here": 95,
+          "only_in_the_study": 58,
+          "frames_with_the_same_pairs": 30,
+          "frames_with_the_same_count": 31
+        }
+      },
+      "03_Run": {
+        "frames": 29,
+        "by_the_tree": {
+          "pairs": 2642,
+          "pairs_of_the_study": 2656,
+          "only_here": 135,
+          "only_in_the_study": 149,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 6
+        },
+        "by_the_lengths": {
+          "pairs": 3115,
+          "pairs_of_the_study": 3100,
+          "only_here": 40,
+          "only_in_the_study": 25,
+          "frames_with_the_same_pairs": 13,
+          "frames_with_the_same_count": 14
+        }
+      },
+      "04_Attack": {
+        "frames": 96,
+        "by_the_tree": {
+          "pairs": 8121,
+          "pairs_of_the_study": 8141,
+          "only_here": 398,
+          "only_in_the_study": 418,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 13
+        },
+        "by_the_lengths": {
+          "pairs": 9449,
+          "pairs_of_the_study": 9437,
+          "only_here": 90,
+          "only_in_the_study": 78,
+          "frames_with_the_same_pairs": 45,
+          "frames_with_the_same_count": 48
+        }
+      }
+    }
+  },
+  "the_study_jostled_mm": {
+    "0.001": {
+      "pairs": 23477,
+      "pairs_of_the_study": 23558,
+      "frames": 389,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 47,
+      "largest_difference_in_a_frame": 11,
+      "farthest_from_the_study_mm": 0.0055634,
+      "from_the_study_on_average_mm": 0.0015991,
+      "only_here": 1555,
+      "only_in_the_study": 1636,
+      "in_both": 21922,
+      "that_differ": {
+        "pairs": 3191,
+        "planes_leaning_under_5_degrees": 60,
+        "sharing_none": {
+          "pairs": 432,
+          "by_what_the_lengths_say": {
+            "it is a pair in both": 15,
+            "it is a pair in neither": 0,
+            "it is a pair in the one that has it only": 417,
+            "it is a pair in the other only": 0
+          },
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 270,
+            "0.001 to 0.01": 158,
+            "0.01 to 0.1": 2,
+            "0.1 to 1": 2,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 417,
+            "under 0.001": 15,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "length_mm_half_under_where_it_is_a_pair": 0.0007051,
+          "lengths_mm_apart_half_under": 0.0007051,
+          "lengths_mm_apart_most": 0.29074
+        },
+        "sharing_one": {
+          "pairs": 2759,
+          "by_what_the_lengths_say": {
+            "it is a pair in both": 2323,
+            "it is a pair in neither": 0,
+            "it is a pair in the one that has it only": 436,
+            "it is a pair in the other only": 0
+          },
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 0,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 488,
+            "10 to 30": 1214,
+            "over 30": 1057
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 433,
+            "under 0.001": 3,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 488,
+            "10 to 30": 817,
+            "over 30": 1018
+          },
+          "length_mm_half_under_where_it_is_a_pair": 19.635,
+          "lengths_mm_apart_half_under": 0.0017696,
+          "lengths_mm_apart_most": 50.519
+        }
+      },
+      "on_a_corner_read_one_by_one": {
+        "pairs_by_the_lengths": 11076,
+        "of_them_the_tree_has": 6332,
+        "the_tree_has_that_the_lengths_do_not": 0
+      },
+      "with_no_corner_searched_with_no_tree": {
+        "pairs_by_the_lengths": 17149,
+        "of_them_the_tree_has": 17145,
+        "the_tree_has_that_the_lengths_do_not": 0
+      },
+      "with_a_floor_mm": {
+        "0.01": {
+          "pairs": 23099,
+          "pairs_of_the_study": 23219,
+          "only_here": 1329,
+          "only_in_the_study": 1449,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 53
+        },
+        "0.1": {
+          "pairs": 22943,
+          "pairs_of_the_study": 23079,
+          "only_here": 1315,
+          "only_in_the_study": 1451,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 55
+        },
+        "1": {
+          "pairs": 21514,
+          "pairs_of_the_study": 21648,
+          "only_here": 1315,
+          "only_in_the_study": 1449,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 56
+        }
+      },
+      "by_the_lengths_with_a_floor_mm": {
+        "0": {
+          "pairs": 28225,
+          "pairs_of_the_study": 28253,
+          "only_here": 585,
+          "only_in_the_study": 613,
+          "frames_with_the_same_pairs": 82,
+          "frames_with_the_same_count": 99
+        },
+        "0.001": {
+          "pairs": 27675,
+          "pairs_of_the_study": 27245,
+          "only_here": 457,
+          "only_in_the_study": 27,
+          "frames_with_the_same_pairs": 172,
+          "frames_with_the_same_count": 176
+        },
+        "0.01": {
+          "pairs": 27188,
+          "pairs_of_the_study": 27174,
+          "only_here": 18,
+          "only_in_the_study": 4,
+          "frames_with_the_same_pairs": 368,
+          "frames_with_the_same_count": 369
+        },
+        "0.1": {
+          "pairs": 26418,
+          "pairs_of_the_study": 26427,
+          "only_here": 3,
+          "only_in_the_study": 12,
+          "frames_with_the_same_pairs": 378,
+          "frames_with_the_same_count": 379
+        },
+        "1": {
+          "pairs": 23088,
+          "pairs_of_the_study": 23089,
+          "only_here": 2,
+          "only_in_the_study": 3,
+          "frames_with_the_same_pairs": 384,
+          "frames_with_the_same_count": 384
+        }
+      },
+      "by_the_lengths_that_differ": {
+        "pairs": 1198,
+        "sharing_none": {
+          "pairs": 428,
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 275,
+            "0.001 to 0.01": 149,
+            "0.01 to 0.1": 2,
+            "0.1 to 1": 2,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "length_mm_half_under": 0.00066029,
+          "longest_mm": 0.29074
+        },
+        "sharing_one": {
+          "pairs": 770,
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 0,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 690,
+            "over 30": 80
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 765,
+            "under 0.001": 5,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "within_a_tenth_of_a_millimetre_of_the_floor_in_both": 0,
+          "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+            "nothing": 16,
+            "under 0.001": 657,
+            "0.001 to 0.01": 97,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "a_far_corner_stands_off_mm_half_under": 0.00013942,
+          "a_far_corner_stands_off_mm_most": 0.0031249,
+          "lying_side_along_side": 768,
+          "sharing_nothing_where_it_is_not": 765
+        }
+      },
+      "by_clip": {
+        "01_Idle": {
+          "frames": 192,
+          "by_the_tree": {
+            "pairs": 8105,
+            "pairs_of_the_study": 8105,
+            "only_here": 691,
+            "only_in_the_study": 691,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 26
+          },
+          "by_the_lengths": {
+            "pairs": 10124,
+            "pairs_of_the_study": 10126,
+            "only_here": 299,
+            "only_in_the_study": 301,
+            "frames_with_the_same_pairs": 40,
+            "frames_with_the_same_count": 45
+          }
+        },
+        "02_Walk": {
+          "frames": 72,
+          "by_the_tree": {
+            "pairs": 4609,
+            "pairs_of_the_study": 4656,
+            "only_here": 287,
+            "only_in_the_study": 334,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 3
+          },
+          "by_the_lengths": {
+            "pairs": 5557,
+            "pairs_of_the_study": 5590,
+            "only_here": 89,
+            "only_in_the_study": 122,
+            "frames_with_the_same_pairs": 15,
+            "frames_with_the_same_count": 16
+          }
+        },
+        "03_Run": {
+          "frames": 29,
+          "by_the_tree": {
+            "pairs": 2639,
+            "pairs_of_the_study": 2656,
+            "only_here": 145,
+            "only_in_the_study": 162,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 4
+          },
+          "by_the_lengths": {
+            "pairs": 3116,
+            "pairs_of_the_study": 3100,
+            "only_here": 50,
+            "only_in_the_study": 34,
+            "frames_with_the_same_pairs": 7,
+            "frames_with_the_same_count": 8
+          }
+        },
+        "04_Attack": {
+          "frames": 96,
+          "by_the_tree": {
+            "pairs": 8124,
+            "pairs_of_the_study": 8141,
+            "only_here": 432,
+            "only_in_the_study": 449,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 14
+          },
+          "by_the_lengths": {
+            "pairs": 9428,
+            "pairs_of_the_study": 9437,
+            "only_here": 147,
+            "only_in_the_study": 156,
+            "frames_with_the_same_pairs": 20,
+            "frames_with_the_same_count": 30
+          }
+        }
+      }
+    },
+    "0.01": {
+      "pairs": 23612,
+      "pairs_of_the_study": 23558,
+      "frames": 389,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 52,
+      "largest_difference_in_a_frame": 12,
+      "farthest_from_the_study_mm": 0.0593,
+      "from_the_study_on_average_mm": 0.015956,
+      "only_here": 1762,
+      "only_in_the_study": 1708,
+      "in_both": 21850,
+      "that_differ": {
+        "pairs": 3470,
+        "planes_leaning_under_5_degrees": 101,
+        "sharing_none": {
+          "pairs": 507,
+          "by_what_the_lengths_say": {
+            "it is a pair in both": 8,
+            "it is a pair in neither": 0,
+            "it is a pair in the one that has it only": 499,
+            "it is a pair in the other only": 0
+          },
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 196,
+            "0.001 to 0.01": 142,
+            "0.01 to 0.1": 146,
+            "0.1 to 1": 9,
+            "1 to 3.16": 4,
+            "3.16 to 10": 8,
+            "10 to 30": 0,
+            "over 30": 2
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 499,
+            "under 0.001": 8,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "length_mm_half_under_where_it_is_a_pair": 0.0030697,
+          "lengths_mm_apart_half_under": 0.0030697,
+          "lengths_mm_apart_most": 46.793
+        },
+        "sharing_one": {
+          "pairs": 2963,
+          "by_what_the_lengths_say": {
+            "it is a pair in both": 2316,
+            "it is a pair in neither": 0,
+            "it is a pair in the one that has it only": 647,
+            "it is a pair in the other only": 0
+          },
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 0,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 449,
+            "10 to 30": 1455,
+            "over 30": 1059
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 643,
+            "under 0.001": 3,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 1,
+            "3.16 to 10": 447,
+            "10 to 30": 865,
+            "over 30": 1004
+          },
+          "length_mm_half_under_where_it_is_a_pair": 25.834,
+          "lengths_mm_apart_half_under": 0.020605,
+          "lengths_mm_apart_most": 89.185
+        }
+      },
+      "on_a_corner_read_one_by_one": {
+        "pairs_by_the_lengths": 11294,
+        "of_them_the_tree_has": 6438,
+        "the_tree_has_that_the_lengths_do_not": 0
+      },
+      "with_no_corner_searched_with_no_tree": {
+        "pairs_by_the_lengths": 17174,
+        "of_them_the_tree_has": 17174,
+        "the_tree_has_that_the_lengths_do_not": 0
+      },
+      "with_a_floor_mm": {
+        "0.01": {
+          "pairs": 23438,
+          "pairs_of_the_study": 23219,
+          "only_here": 1737,
+          "only_in_the_study": 1518,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 43
+        },
+        "0.1": {
+          "pairs": 23067,
+          "pairs_of_the_study": 23079,
+          "only_here": 1512,
+          "only_in_the_study": 1524,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 50
+        },
+        "1": {
+          "pairs": 21641,
+          "pairs_of_the_study": 21648,
+          "only_here": 1499,
+          "only_in_the_study": 1506,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 54
+        }
+      },
+      "by_the_lengths_with_a_floor_mm": {
+        "0": {
+          "pairs": 28468,
+          "pairs_of_the_study": 28253,
+          "only_here": 908,
+          "only_in_the_study": 693,
+          "frames_with_the_same_pairs": 55,
+          "frames_with_the_same_count": 72
+        },
+        "0.001": {
+          "pairs": 28310,
+          "pairs_of_the_study": 27245,
+          "only_here": 1127,
+          "only_in_the_study": 62,
+          "frames_with_the_same_pairs": 88,
+          "frames_with_the_same_count": 91
+        },
+        "0.01": {
+          "pairs": 27615,
+          "pairs_of_the_study": 27174,
+          "only_here": 479,
+          "only_in_the_study": 38,
+          "frames_with_the_same_pairs": 176,
+          "frames_with_the_same_count": 181
+        },
+        "0.1": {
+          "pairs": 26419,
+          "pairs_of_the_study": 26427,
+          "only_here": 79,
+          "only_in_the_study": 87,
+          "frames_with_the_same_pairs": 295,
+          "frames_with_the_same_count": 298
+        },
+        "1": {
+          "pairs": 23121,
+          "pairs_of_the_study": 23089,
+          "only_here": 56,
+          "only_in_the_study": 24,
+          "frames_with_the_same_pairs": 332,
+          "frames_with_the_same_count": 335
+        }
+      },
+      "by_the_lengths_that_differ": {
+        "pairs": 1601,
+        "sharing_none": {
+          "pairs": 513,
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 210,
+            "0.001 to 0.01": 140,
+            "0.01 to 0.1": 140,
+            "0.1 to 1": 9,
+            "1 to 3.16": 4,
+            "3.16 to 10": 8,
+            "10 to 30": 0,
+            "over 30": 2
+          },
+          "length_mm_half_under": 0.0025419,
+          "longest_mm": 46.793
+        },
+        "sharing_one": {
+          "pairs": 1088,
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 0,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 5,
+            "10 to 30": 978,
+            "over 30": 105
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 1076,
+            "under 0.001": 11,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 1,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "within_a_tenth_of_a_millimetre_of_the_floor_in_both": 0,
+          "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+            "nothing": 16,
+            "under 0.001": 545,
+            "0.001 to 0.01": 409,
+            "0.01 to 0.1": 117,
+            "0.1 to 1": 1,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "a_far_corner_stands_off_mm_half_under": 0.0008296,
+          "a_far_corner_stands_off_mm_most": 0.27409,
+          "lying_side_along_side": 948,
+          "sharing_nothing_where_it_is_not": 1076
+        }
+      },
+      "by_clip": {
+        "01_Idle": {
+          "frames": 192,
+          "by_the_tree": {
+            "pairs": 8194,
+            "pairs_of_the_study": 8105,
+            "only_here": 797,
+            "only_in_the_study": 708,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 26
+          },
+          "by_the_lengths": {
+            "pairs": 10274,
+            "pairs_of_the_study": 10126,
+            "only_here": 462,
+            "only_in_the_study": 314,
+            "frames_with_the_same_pairs": 25,
+            "frames_with_the_same_count": 31
+          }
+        },
+        "02_Walk": {
+          "frames": 72,
+          "by_the_tree": {
+            "pairs": 4668,
+            "pairs_of_the_study": 4656,
+            "only_here": 384,
+            "only_in_the_study": 372,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 4
+          },
+          "by_the_lengths": {
+            "pairs": 5636,
+            "pairs_of_the_study": 5590,
+            "only_here": 185,
+            "only_in_the_study": 139,
+            "frames_with_the_same_pairs": 7,
+            "frames_with_the_same_count": 15
+          }
+        },
+        "03_Run": {
+          "frames": 29,
+          "by_the_tree": {
+            "pairs": 2638,
+            "pairs_of_the_study": 2656,
+            "only_here": 166,
+            "only_in_the_study": 184,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 5
+          },
+          "by_the_lengths": {
+            "pairs": 3119,
+            "pairs_of_the_study": 3100,
+            "only_here": 82,
+            "only_in_the_study": 63,
+            "frames_with_the_same_pairs": 6,
+            "frames_with_the_same_count": 8
+          }
+        },
+        "04_Attack": {
+          "frames": 96,
+          "by_the_tree": {
+            "pairs": 8112,
+            "pairs_of_the_study": 8141,
+            "only_here": 415,
+            "only_in_the_study": 444,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 17
+          },
+          "by_the_lengths": {
+            "pairs": 9439,
+            "pairs_of_the_study": 9437,
+            "only_here": 179,
+            "only_in_the_study": 177,
+            "frames_with_the_same_pairs": 17,
+            "frames_with_the_same_count": 18
+          }
+        }
+      }
+    },
+    "0.1": {
+      "pairs": 24459,
+      "pairs_of_the_study": 23558,
+      "frames": 389,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 38,
+      "largest_difference_in_a_frame": 22,
+      "farthest_from_the_study_mm": 0.59578,
+      "from_the_study_on_average_mm": 0.15957,
+      "only_here": 3243,
+      "only_in_the_study": 2342,
+      "in_both": 21216,
+      "that_differ": {
+        "pairs": 5585,
+        "planes_leaning_under_5_degrees": 546,
+        "sharing_none": {
+          "pairs": 1762,
+          "by_what_the_lengths_say": {
+            "it is a pair in both": 13,
+            "it is a pair in neither": 0,
+            "it is a pair in the one that has it only": 1749,
+            "it is a pair in the other only": 0
+          },
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 174,
+            "0.001 to 0.01": 43,
+            "0.01 to 0.1": 232,
+            "0.1 to 1": 553,
+            "1 to 3.16": 244,
+            "3.16 to 10": 184,
+            "10 to 30": 221,
+            "over 30": 111
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 1749,
+            "under 0.001": 13,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "length_mm_half_under_where_it_is_a_pair": 0.45299,
+          "lengths_mm_apart_half_under": 0.45299,
+          "lengths_mm_apart_most": 48.618
+        },
+        "sharing_one": {
+          "pairs": 3823,
+          "by_what_the_lengths_say": {
+            "it is a pair in both": 2365,
+            "it is a pair in neither": 0,
+            "it is a pair in the one that has it only": 1458,
+            "it is a pair in the other only": 0
+          },
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 0,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 477,
+            "10 to 30": 1881,
+            "over 30": 1465
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 1435,
+            "under 0.001": 22,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 1,
+            "3.16 to 10": 465,
+            "10 to 30": 907,
+            "over 30": 993
+          },
+          "length_mm_half_under_where_it_is_a_pair": 26.039,
+          "lengths_mm_apart_half_under": 0.35338,
+          "lengths_mm_apart_most": 108.14
+        }
+      },
+      "on_a_corner_read_one_by_one": {
+        "pairs_by_the_lengths": 11725,
+        "of_them_the_tree_has": 6718,
+        "the_tree_has_that_the_lengths_do_not": 0
+      },
+      "with_no_corner_searched_with_no_tree": {
+        "pairs_by_the_lengths": 17741,
+        "of_them_the_tree_has": 17741,
+        "the_tree_has_that_the_lengths_do_not": 0
+      },
+      "with_a_floor_mm": {
+        "0.01": {
+          "pairs": 24422,
+          "pairs_of_the_study": 23219,
+          "only_here": 3361,
+          "only_in_the_study": 2158,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 28
+        },
+        "0.1": {
+          "pairs": 24111,
+          "pairs_of_the_study": 23079,
+          "only_here": 3215,
+          "only_in_the_study": 2183,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 38
+        },
+        "1": {
+          "pairs": 22419,
+          "pairs_of_the_study": 21648,
+          "only_here": 2838,
+          "only_in_the_study": 2067,
+          "frames_with_the_same_pairs": 0,
+          "frames_with_the_same_count": 46
+        }
+      },
+      "by_the_lengths_with_a_floor_mm": {
+        "0": {
+          "pairs": 29466,
+          "pairs_of_the_study": 28253,
+          "only_here": 2600,
+          "only_in_the_study": 1387,
+          "frames_with_the_same_pairs": 5,
+          "frames_with_the_same_count": 37
+        },
+        "0.001": {
+          "pairs": 29443,
+          "pairs_of_the_study": 27245,
+          "only_here": 2987,
+          "only_in_the_study": 789,
+          "frames_with_the_same_pairs": 11,
+          "frames_with_the_same_count": 31
+        },
+        "0.01": {
+          "pairs": 29255,
+          "pairs_of_the_study": 27174,
+          "only_here": 2867,
+          "only_in_the_study": 786,
+          "frames_with_the_same_pairs": 14,
+          "frames_with_the_same_count": 41
+        },
+        "0.1": {
+          "pairs": 27570,
+          "pairs_of_the_study": 26427,
+          "only_here": 1959,
+          "only_in_the_study": 816,
+          "frames_with_the_same_pairs": 8,
+          "frames_with_the_same_count": 34
+        },
+        "1": {
+          "pairs": 23469,
+          "pairs_of_the_study": 23089,
+          "only_here": 929,
+          "only_in_the_study": 549,
+          "frames_with_the_same_pairs": 26,
+          "frames_with_the_same_count": 64
+        }
+      },
+      "by_the_lengths_that_differ": {
+        "pairs": 3987,
+        "sharing_none": {
+          "pairs": 1758,
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 183,
+            "0.001 to 0.01": 42,
+            "0.01 to 0.1": 229,
+            "0.1 to 1": 544,
+            "1 to 3.16": 244,
+            "3.16 to 10": 184,
+            "10 to 30": 221,
+            "over 30": 111
+          },
+          "length_mm_half_under": 0.45005,
+          "longest_mm": 48.618
+        },
+        "sharing_one": {
+          "pairs": 2229,
+          "by_length_mm_where_it_is_a_pair": {
+            "nothing": 0,
+            "under 0.001": 0,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 0,
+            "3.16 to 10": 28,
+            "10 to 30": 1474,
+            "over 30": 727
+          },
+          "by_length_mm_where_it_is_not": {
+            "nothing": 2189,
+            "under 0.001": 39,
+            "0.001 to 0.01": 0,
+            "0.01 to 0.1": 0,
+            "0.1 to 1": 0,
+            "1 to 3.16": 1,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "within_a_tenth_of_a_millimetre_of_the_floor_in_both": 0,
+          "by_how_near_a_far_corner_stands_to_the_other_plane_mm": {
+            "nothing": 18,
+            "under 0.001": 419,
+            "0.001 to 0.01": 127,
+            "0.01 to 0.1": 1048,
+            "0.1 to 1": 603,
+            "1 to 3.16": 14,
+            "3.16 to 10": 0,
+            "10 to 30": 0,
+            "over 30": 0
+          },
+          "a_far_corner_stands_off_mm_half_under": 0.048756,
+          "a_far_corner_stands_off_mm_most": 2.395,
+          "lying_side_along_side": 431,
+          "sharing_nothing_where_it_is_not": 2189
+        }
+      },
+      "by_clip": {
+        "01_Idle": {
+          "frames": 192,
+          "by_the_tree": {
+            "pairs": 8690,
+            "pairs_of_the_study": 8105,
+            "only_here": 1525,
+            "only_in_the_study": 940,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 19
+          },
+          "by_the_lengths": {
+            "pairs": 10756,
+            "pairs_of_the_study": 10126,
+            "only_here": 1237,
+            "only_in_the_study": 607,
+            "frames_with_the_same_pairs": 4,
+            "frames_with_the_same_count": 20
+          }
+        },
+        "02_Walk": {
+          "frames": 72,
+          "by_the_tree": {
+            "pairs": 4768,
+            "pairs_of_the_study": 4656,
+            "only_here": 604,
+            "only_in_the_study": 492,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 7
+          },
+          "by_the_lengths": {
+            "pairs": 5813,
+            "pairs_of_the_study": 5590,
+            "only_here": 493,
+            "only_in_the_study": 270,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 5
+          }
+        },
+        "03_Run": {
+          "frames": 29,
+          "by_the_tree": {
+            "pairs": 2675,
+            "pairs_of_the_study": 2656,
+            "only_here": 255,
+            "only_in_the_study": 236,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 2
+          },
+          "by_the_lengths": {
+            "pairs": 3139,
+            "pairs_of_the_study": 3100,
+            "only_here": 175,
+            "only_in_the_study": 136,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 1
+          }
+        },
+        "04_Attack": {
+          "frames": 96,
+          "by_the_tree": {
+            "pairs": 8326,
+            "pairs_of_the_study": 8141,
+            "only_here": 859,
+            "only_in_the_study": 674,
+            "frames_with_the_same_pairs": 0,
+            "frames_with_the_same_count": 10
+          },
+          "by_the_lengths": {
+            "pairs": 9758,
+            "pairs_of_the_study": 9437,
+            "only_here": 695,
+            "only_in_the_study": 374,
+            "frames_with_the_same_pairs": 1,
+            "frames_with_the_same_count": 11
+          }
+        }
+      }
+    }
+  },
+  "jostled_with_seed": 20261227,
+  "two_triangles_alone": {
+    "about": "each pair on a corner that the lengths name in the study, asked of a tree that holds only its two triangles: as they stand, a metre along, and listed in each of eighteen ways that leave both triangles where they are and as they face",
+    "pairs": 11138,
+    "the_whole_skins_tree_has": 6465,
+    "a_tree_of_the_two_has": 6465,
+    "both_trees_answer_alike": 11138,
+    "a_metre_along_the_tree_of_the_two_has": 6469,
+    "the_tree_of_the_two_answers_alike_a_metre_along": 9350,
+    "foretold": {
+      "about": "what the arithmetic of crossing_maths.lost_on_a_corner foretells for each listing: no pair where the corner in common is second in a triangle's list and its height off the other triangle's plane, worked as Blender's source works it, is exactly nothing; a pair otherwise",
+      "listings": 200484,
+      "the_tree_answers_as_foretold": 200330,
+      "a_pair_foretold": 126418,
+      "a_pair_foretold_and_the_tree_has_none": 154,
+      "none_foretold_and_the_tree_has_one": 0,
+      "the_whole_skins_tree_answers_as_foretold": 11125,
+      "a_metre_along_the_tree_of_the_two_answers_as_foretold": 11095,
+      "of_pairs_lying_side_along_side": {
+        "pairs": 690,
+        "listings": 12420,
+        "the_tree_answers_as_foretold": 12266
+      },
+      "of_the_other_pairs": {
+        "pairs": 10448,
+        "listings": 188064,
+        "the_tree_answers_as_foretold": 188064
+      }
+    },
+    "pairs_by_how_many_of_18_listings_have_them": {
+      "0": 2,
+      "2": 10,
+      "4": 5,
+      "8": 1920,
+      "10": 3080,
+      "12": 3547,
+      "14": 1842,
+      "16": 732
+    },
+    "had_in_every_listing": 0,
+    "had_in_no_listing": 2,
+    "had_in_some_and_not_others": 11136,
+    "by_where_the_corner_in_common_stands": {
+      "about": "rows: its place in the first triangle's list of three. Columns: its place in the second's. Each cell: listings the tree called a pair, of listings asked",
+      "had": [
+        [
+          22244,
+          9261,
+          22252
+        ],
+        [
+          9261,
+          0,
+          9373
+        ],
+        [
+          22252,
+          9373,
+          22248
+        ]
+      ],
+      "asked": [
+        [
+          22276,
+          22276,
+          22276
+        ],
+        [
+          22276,
+          22276,
+          22276
+        ],
+        [
+          22276,
+          22276,
+          22276
+        ]
+      ]
+    }
+  },
+  "triangles_with_just_one_corner_in_common": 139148,
+  "of_them_lying_side_along_side": {
+    "about": "pairs of the skin's triangles with one corner in common in which a side of one from that corner runs along a side of the other, the sine of the angle between the two under 0.001, whether or not the lengths name them as a pair: the fewest and the most in a frame of the study",
+    "fewest_in_a_frame": 16,
+    "most_in_a_frame": 18
+  }
+}
