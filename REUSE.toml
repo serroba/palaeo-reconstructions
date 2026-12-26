@@ -255,6 +255,21 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The same adult with the fore part of its trunk made wider over the hull of
+# its bones, by the factor for the sides learned from the same scanned
+# animals. Three pictures show the hulls in a ghost of the skin.
+[[annotations]]
+path = [
+  "species/tyrannosaurus-rex/reviews/refit-v11/*.json",
+  "species/tyrannosaurus-rex/reviews/refit-v11/*.svg",
+  "species/tyrannosaurus-rex/reviews/refit-v11/*.webp",
+]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # The refitted adult exported to glTF. Numbers and pictures of the model as
 # the eighth refit left it and, in the second export, as the tenth did, and
 # of the reference beside each. The tenth's belly is shaped by factors learned
