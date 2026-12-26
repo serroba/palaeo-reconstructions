@@ -232,6 +232,14 @@ refit-export *FLAGS:
 refit-export-check:
     {{ ONE_THREAD }} tools/export_refit.py -- --self-test
 
+# Ask how that file should be keyed: write the tenth refit's adult with 30, 60, 120 and 240 keys a second, thin the keys of the 120 two ways at six tolerances, and compare every file with the study at each thirtieth and 120th of a second and between them. One thinned file is kept under build/. Local only, nothing is published: just export-keys --film
+export-keys *FLAGS:
+    {{ ONE_THREAD }} tools/export_keys.py -- {{ FLAGS }}
+
+# Write a made-up rig with a key on every frame, thin its keys both ways, and check the thinned file against the whole one and against Blender's importer, with no study
+export-keys-check:
+    {{ ONE_THREAD }} tools/export_keys.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

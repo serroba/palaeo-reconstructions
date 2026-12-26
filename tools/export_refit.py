@@ -94,6 +94,8 @@ PARTS = (SKIN, TONGUE, *RIGID)
 FPS = face.FPS
 # Part of the way from one key to the next. Half-way, a straight blend of two rotations and an arc agree, so half-way would show nothing.
 BETWEEN = 0.25
+# Part of the way from one key of the finer file to its next, at a moment that is a key at no rate tried. `export_keys.py` asks for these.
+OFF = 0.3
 # The frames of each clip in which the refit measured its animal, filled from its saved numbers. Its scene plays twenty-four a second.
 FRAMES = {}
 KINDS = ("keys", "between", "frames")
@@ -220,10 +222,18 @@ def alone(found):
 
 
 def moments(clip, kind):
-    """The moments of a clip that are compared, in seconds: its keys, part of the way from each to the next, or the frames the study measured."""
+    """The moments of a clip that are compared, in seconds: its keys, part of the way from each to the next, or the frames the study measured.
+
+    Two finer kinds are compared only where they are asked for: `fine`
+    is every key of the file with every key on a frame, and `off` is
+    part of the way from each of those to the next.
+    """
     many = round(REFERENCE["clips_seconds"][clip] * FPS)
     if kind == "frames":
         return [frame / base.FPS for frame in FRAMES[clip]]
+    if kind in ("fine", "off"):
+        finer = round(REFERENCE["clips_seconds"][clip] * FINE)
+        return [key / FINE for key in range(finer + 1)] if kind == "fine" else [(key + OFF) / FINE for key in range(finer)]
     return [key / FPS for key in range(many + 1)] if kind == "keys" else [(key + BETWEEN) / FPS for key in range(many)]
 
 
@@ -233,14 +243,14 @@ def seen(rig, things):
     return np.concatenate([base.drawn(thing) @ back[:3, :3].T + back[:3, 3] for thing in things]).astype(np.float32)
 
 
-def sampled(scene, rig, things, clips):
+def sampled(scene, rig, things, clips, kinds=KINDS):
     """Where the animal has each point at every compared moment of every clip, before anything is changed for the export."""
     rate = scene.render.fps / scene.render.fps_base
     truth = {}
     for clip, action in clips.items():
         base.play(rig, action)
         truth[clip] = {}
-        for kind in KINDS:
+        for kind in kinds:
             times = moments(clip, kind)
             held = np.empty((len(times), sum(len(thing.data.vertices) for thing in things), 3), dtype=np.float32)
             for at, seconds in enumerate(times):
@@ -349,6 +359,15 @@ def written(path):
     return candidate.split_glb(Path(path).read_bytes())
 
 
+def tidied(doc, binary, job):
+    """A written file tidied as the model is: its skinned meshes at the top of the scene, no white colours, no unused bytes, and stamped."""
+    candidate.lift_skinned_meshes(doc)
+    candidate.drop_white_colours(doc, binary)
+    binary = candidate.compact(doc, binary)
+    candidate.stamp(doc, META["provenance"], job.changes, job.version)
+    return doc, binary
+
+
 def exported(scene, found, clips, build, job, keep):
     """Change the opened study into what the reference is, write it to `keep`, and say what was done. The study on disk is untouched."""
     rig, stand = found[RIG], found[RIG].parent
@@ -400,12 +419,7 @@ def exported(scene, found, clips, build, job, keep):
     # The same animal with every key of both kinds on a frame. It is measured and not kept as the model.
     _, left = retimed(scene, FINE)
     need(not any(left.values()), "a key of the study is on no frame even at the finer rate")
-    fine, fine_binary = written(work / "raw-fine.glb")
-    candidate.lift_skinned_meshes(fine)
-    candidate.drop_white_colours(fine, fine_binary)
-    fine_binary = candidate.compact(fine, fine_binary)
-    candidate.stamp(fine, META["provenance"], job.changes, job.version)
-    return data, record, rest, (fine, fine_binary)
+    return data, record, rest, tidied(*written(work / "raw-fine.glb"), job)
 
 
 # --- asking the file what it draws ------------------------------------------------
@@ -466,12 +480,12 @@ def played(model, glb, name, clip, seconds, where=None):
     return to_blender(np.concatenate(model.drawn(node, where, parts)))
 
 
-def strayed(model, glb, order, truth, cut, scale):
+def strayed(model, glb, order, truth, cut, scale, kinds=KINDS):
     """How far each point the file draws is from where the study has it, at every compared moment."""
     report = {}
     for clip in base.CLIPS:
         report[clip] = {}
-        for kind in KINDS:
+        for kind in kinds:
             times = moments(clip, kind)
             worst = dict.fromkeys(PARTS, 0.0)
             most, total, count, when = 0.0, 0.0, 0, 0.0
@@ -951,6 +965,39 @@ def self_test():
 # --- the study -----------------------------------------------------------------------
 
 
+def opened(job):
+    """Open a job's study and leave its animal alone in it: the scene, the animal, its four clips, the refit's saved numbers, its scale and what each clip plays as."""
+    need(job.study.is_file(), f"{job.study} is missing. Build it: {job.built_by}")
+    need(job.numbers.is_file(), f"{job.numbers} is missing")
+    saved = json.loads(job.numbers.read_text())
+    lacks = jobs.lacking(saved, job.key, base.CLIPS)
+    need(not lacks, f"the numbers of {job.of} do not give {lacks}")
+    bpy.ops.wm.open_mainfile(filepath=str(job.study))
+    scene = bpy.context.scene
+    found = animal(job.group)
+    # The study's numbers give its scale to five figures. The animal itself has all of them.
+    scale = float(found[RIG].matrix_world.to_scale()[0])
+    need(abs(scale - float(saved["metres_for_one_file_unit"])) < 1e-4 * scale, f"the study's animal is {scale:.6g} m to the file's unit, which its numbers do not say")
+    plays = {clip: saved["turned"][clip]["plays"] for clip in base.CLIPS}
+    need(all(name in bpy.data.actions for name in plays.values()), "the study has lost a clip")
+    clips = {clip: bpy.data.actions[name] for clip, name in plays.items()}
+    FRAMES.update({clip: [int(frame) for frame in saved["by_frame"][clip]["frames"]] for clip in base.CLIPS})
+    alone(found)
+    return scene, found, clips, saved, scale, plays
+
+
+def ordered(model, glb, truth, cut, rest):
+    """Which point of the study each point of a file draws, the file's point that draws each of the study's, and how many are drawn by a twin."""
+    order, first, twins = {}, {}, {}
+    for name in PARTS:
+        probes = np.array([played(model, glb, name, clip, seconds) for clip, seconds in PROBES])
+        theirs = np.array([truth[clip]["keys"][round(seconds * FPS)][cut[name]] for clip, seconds in PROBES], dtype=np.float64)
+        order[name] = matched(to_blender(np.concatenate([part["points"] for part in glb[name][1]])), rest[name], probes, theirs)
+        need(bool((order[name] >= 0).all()), f"{int((order[name] < 0).sum())} points of {name} in the file rest where no point of the study does")
+        first[name], twins[name] = carried(order[name], rest[name], theirs)
+    return order, first, twins
+
+
 def main():
     args = arguments()
     need(args.only is not None or jobs.threads(sys.argv) == THREADS, f"start Blender with --threads {THREADS}, as `just refit-export` does: with more, no two runs write the same file")
@@ -960,23 +1007,8 @@ def main():
     job = JOBS[args.of]
     sound(job)
     args.out, args.build = args.out or job.review, args.build or job.build
-    need(job.study.is_file(), f"{job.study} is missing. Build it: {job.built_by}")
-    need(job.numbers.is_file(), f"{job.numbers} is missing")
-    saved = json.loads(job.numbers.read_text())
-    lacks = jobs.lacking(saved, job.key, base.CLIPS)
-    need(not lacks, f"the numbers of {job.of} do not give {lacks}")
-    bpy.ops.wm.open_mainfile(filepath=str(job.study))
-    scene = bpy.context.scene
-    found = animal(job.group)
+    scene, found, clips, saved, scale, plays = opened(job)
     rig, skin = found[RIG], found[SKIN]
-    # The study's numbers give its scale to five figures. The animal itself has all of them.
-    scale = float(rig.matrix_world.to_scale()[0])
-    need(abs(scale - float(saved["metres_for_one_file_unit"])) < 1e-4 * scale, f"the study's animal is {scale:.6g} m to the file's unit, which its numbers do not say")
-    plays = {clip: saved["turned"][clip]["plays"] for clip in base.CLIPS}
-    need(all(name in bpy.data.actions for name in plays.values()), "the study has lost a clip")
-    clips = {clip: bpy.data.actions[name] for clip, name in plays.items()}
-    FRAMES.update({clip: [int(frame) for frame in saved["by_frame"][clip]["frames"]] for clip in base.CLIPS})
-    alone(found)
     if args.only is not None:
         # One of the runs --again starts: the model as a whole run writes it, and nothing measured from it.
         base.at_rest(rig)
@@ -1011,13 +1043,7 @@ def main():
     other, other_binary = candidate.split_glb(reference_data)
     model = player.Model(doc, binary)
     glb = laid_out(model)
-    order, first, twins = {}, {}, {}
-    for name in PARTS:
-        probes = np.array([played(model, glb, name, clip, seconds) for clip, seconds in PROBES])
-        theirs = np.array([truth[clip]["keys"][round(seconds * FPS)][cut[name]] for clip, seconds in PROBES], dtype=np.float64)
-        order[name] = matched(to_blender(np.concatenate([part["points"] for part in glb[name][1]])), rest[name], probes, theirs)
-        need(bool((order[name] >= 0).all()), f"{int((order[name] < 0).sum())} points of {name} in the file rest where no point of the study does")
-        first[name], twins[name] = carried(order[name], rest[name], theirs)
+    order, first, twins = ordered(model, glb, truth, cut, rest)
     numbers = {
         "about": f"{job.of[0].upper()}{job.of[1:]}'s animal written as one glTF file, and what that file draws against the study, moment by moment",
         "version": job.version, "study": study, "export": record, "file": document(data, reference_data, job.changes),
