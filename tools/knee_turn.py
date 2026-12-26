@@ -262,8 +262,13 @@ def apart(one, two):
 # --- a check that needs no study ------------------------------------------------
 
 
-def self_test():
-    """Set a made-up rig's thigh by three known angles, turn its knee out as the searches do, and check each angle against the arithmetic and against Blender's own quaternions."""
+def turn_about(axis, degrees, through):
+    """A turn of the rig's whole space about a line through a point, as Blender's own 4 by 4."""
+    return Matrix.Translation(through) @ Matrix.Rotation(math.radians(degrees), 4, axis) @ Matrix.Translation([-value for value in through])
+
+
+def made_up():
+    """A made-up rig in an empty file: two legs of three bones each under a pelvis, and a head before it. It is left standing at rest."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     # Two legs under a pelvis and a head before it. The animal faces -y. The right leg stands 12 degrees out and the left knee 0.1 m in.
     lean = 0.8 * math.tan(math.radians(12.0))
@@ -291,6 +296,12 @@ def self_test():
     for bone in rig.pose.bones:
         bone.rotation_mode = "QUATERNION"
     base.at_rest(rig)
+    return rig
+
+
+def self_test():
+    """Set a made-up rig's thigh by three known angles, turn its knee out as the searches do, and check each angle against the arithmetic and against Blender's own quaternions."""
+    rig = made_up()
     rest = {side: stood(rig, side) for side in base.SIDES}
     way = {side: fronts(rest[side]) for side in base.SIDES}
     need(way["R"] == {"thigh": 1, "shank": 1, "foot": 1} and way["L"] == {"thigh": -1, "shank": -1, "foot": -1}, "self-test: a rotation by the right hand should turn a right leg's front out and a left leg's in")
@@ -299,10 +310,6 @@ def self_test():
     need(abs(at_rest["R"]["abduction_deg"] - 12.0) < 1e-4, "self-test: a thigh that stands 12 degrees out is not measured as 12 degrees out")
     expected = -math.degrees(math.asin(0.1 / math.sqrt(0.1**2 + 0.5**2 + 0.8**2)))
     need(abs(at_rest["L"]["abduction_deg"] - expected) < 1e-4, "self-test: a knee that stands in under the body is not measured as abducted by less than nothing")
-
-    def turn_about(axis, degrees, through):
-        """A turn of the rig's whole space about a line through a point, as Blender's own 4 by 4."""
-        return Matrix.Translation(through) @ Matrix.Rotation(math.radians(degrees), 4, axis) @ Matrix.Translation([-value for value in through])
 
     # A thigh flexed about the line through the hips, abducted about the floating axis and rotated about its own length: the three are read back.
     for side in base.SIDES:

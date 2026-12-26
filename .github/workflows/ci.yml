@@ -191,6 +191,8 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" crossing-recount-check
       - name: Set a made-up thigh by three known angles and read them back, and turn a made-up knee as the searches do
         run: just BLENDER="$HOME/blender/blender" knee-turn-check
+      - name: Turn a made-up knee, spin its shank by the spin found and check how far the ankle is then from a hinge
+        run: just BLENDER="$HOME/blender/blender" knee-turn-held-check
       - name: Read a made-up animal's skin and bone hulls out of Blender and check what was read
         run: just BLENDER="$HOME/blender/blender" body-direction-check
       - name: Keep the generated files for review
