@@ -288,8 +288,10 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # the eighth refit left it and, in the second export, as the tenth did, and
 # of the reference beside each. The tenth's belly is shaped by factors learned
 # from the scans of Macaulay et al. The study of how that file is keyed draws
-# the tenth's animal alone, coloured by how far a file is from the study. No
-# bone hull and no scanned surface is in the files or the pictures.
+# the tenth's animal alone, coloured by how far a file is from the study. The
+# study of its crossings draws the twelfth's skin as dots, with the places
+# where two of its triangles cross on a corner. No bone hull and no scanned
+# surface is in the files or the pictures.
 [[annotations]]
 path = [
   "species/tyrannosaurus-rex/reviews/refit-export-v1/*.json",
@@ -301,6 +303,8 @@ path = [
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.json",
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.svg",
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.webp",
+  "species/tyrannosaurus-rex/reviews/crossing-depth-v1/*.json",
+  "species/tyrannosaurus-rex/reviews/crossing-depth-v1/*.webp",
 ]
 SPDX-FileCopyrightText = [
   "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",

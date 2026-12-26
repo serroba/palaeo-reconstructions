@@ -240,6 +240,14 @@ export-keys *FLAGS:
 export-keys-check:
     {{ ONE_THREAD }} tools/export_keys.py -- --self-test
 
+# Ask which of a skin's crossing pairs a file and its study disagree on: find the twelfth refit's pairs by Blender's tree and by a search that asks no tree, in the study, on its stand, in the third export's file, in its thirty-key file and with every point jostled, and read the length each pair shares. Needs the third export's file under build/. One thread
+crossing-depth *FLAGS:
+    {{ ONE_THREAD }} tools/crossing_depth.py -- {{ FLAGS }}
+
+# Read the lengths made-up triangles share, check them against the pairs Blender's tree names, and ask the tree for one pair on a corner with its corners listed eighteen ways, with no study
+crossing-depth-check:
+    {{ ONE_THREAD }} tools/crossing_depth.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

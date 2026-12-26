@@ -183,6 +183,8 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" refit-export-check
       - name: Write a made-up rig with a key on every frame, thin its keys two ways, and check the thinned file against the whole one and Blender's importer
         run: just BLENDER="$HOME/blender/blender" export-keys-check
+      - name: Read the lengths made-up triangles share and check them against the pairs Blender's own tree names, with one pair's corners listed eighteen ways
+        run: just BLENDER="$HOME/blender/blender" crossing-depth-check
       - name: Read a made-up animal's skin and bone hulls out of Blender and check what was read
         run: just BLENDER="$HOME/blender/blender" body-direction-check
       - name: Keep the generated files for review
