@@ -50,6 +50,11 @@ turned thigh, its shank and its helper moves, if a turned knee does not
 keep its bend, or if the seventh refit's skin and the artist's do not
 measure here as that refit saved them.
 
+What a run starts from and what it calls what it makes is a job
+(`refit_knee_job.py`), and the eighth refit's is the default. A later
+refit that changes the body gives `main` its own, and the knees are
+found again for that body by this search as it stands.
+
 The study is opened and never saved over. The new one goes under `build/`.
 `--verify` compares the numbers with the saved ones and writes nothing
 beside the review page. `--no-views` draws no pictures. `--film` draws the
@@ -78,6 +83,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import refit_knee_chart as drawing
+import refit_knee_job as jobs
 import refit_knee_maths as knee
 import refit_motion_chart as chart
 import refit_motion_maths as motion
@@ -147,14 +153,90 @@ TRIALS = {
     "eased over twice as many frames": {"ease": 2 * EASE},
 }
 MOVIE = "tyrannosaurus-knees.mp4"
+# What the study's own note says, line by line. The braces are filled in when it is written.
+NOTE = (
+    "Nine copies of the licensed adult, all in metres. The first eight",
+    "are the seventh refit's and are unchanged: see 'Read me · shared'.",
+    "'{title}' is a copy of the eighth with its",
+    "skin, its weights and its shape keys as they are. At rest it is that",
+    "animal's skin, point for point.",
+    "",
+    "What is changed is the clips. Where a clip draws a knee up into the",
+    "flank, the thigh and the shank are turned as one about the line from",
+    "the hip to the ankle, so that the knee goes outward. The hip and the",
+    "ankle stay, the knee keeps its bend and the foot stays where it was.",
+    "No knee is turned more than {most}°. The angles are in refit.json.",
+    "",
+    "This animal plays {plays},",
+    "and the clips ending in 'body' for the rest.",
+    "",
+    "No one has said how far a Tyrannosaurus could hold its knee out.",
+    "The angles here are fitted to the triangles of this skin, not to",
+    "its joints.",
+    "",
+    "Model by AnimalAnimator.com, CC BY 4.0. Bone hulls adapted from",
+    "Dempsey (2025), Dinosaur Convex Hull Volumes, Figshare 27283401",
+    "version 2, CC BY 4.0. No specialist has reviewed this study.",
+)
 
 
-def arguments():
+# What the saved numbers say of themselves, by heading. A job that starts from another refit says its own.
+ABOUT = {
+    "units": "metres, cubic metres and degrees, at the second refit's scale. Frames are counted from the start of each clip",
+    "animals": "shared is the seventh refit's animal, unchanged. knees is a copy of it with its skin, its weights and its shape keys as they are, which plays clips of its own where a knee is turned. original is the artist's animal: it is the study's own and is only measured",
+    "method": "a leg whose hip and ankle are set has one freedom left: its knee may lie anywhere on a circle about the line from the hip to the ankle. The thigh and the shank are turned as one about that line, outward, away from the other hip. The hip and the ankle stay, the knee keeps its bend, and the foot is turned back by as much and stays where it was",
+    "sweep": "for each clip and side, frames is every frame in which the seventh refit's leg crosses a part of the body that lies apart from it at rest, allowed how many such pairs the artist's own animal's leg has in that frame, and left how many this animal's has with its knee turned out by each of angles_deg. A pair is between a limb and the body as the seventh refit tells them, and apart at rest where its two triangles lie near_m or more from each other in the skin at rest",
+    "settings": "each frame needs the least of the angles, no more than the cap, that leaves no more pairs than allowed, or else the one that leaves fewest. What a frame is given is what it needs eased: first the most that any frame within ease_frames of it needs, then the mean of that over the same frames, which is never less than the frame needs. caps_tried_deg are the caps tried, and cap_deg is the smallest of them from which the next larger leaves less than gain fewer pairs apart at rest over all the frames, or the one cap asked for",
+    "turned": "by clip: whether it comes round to its first frame, which clip this animal plays, and for each side a knee is turned on, over the frames measured: in how many the seventh refit's leg has more pairs apart at rest than the artist's, in how many the knee is turned, what the frames need and are given, in how many the leg still has more than the artist's, the pairs summed for the artist's, the seventh refit's and this animal's leg, how far the knee goes from the seventh refit's, and of how many keys how many were written anew",
+    "checks": "bones_apart_m is the most, in any frame measured, that a bone which is not a turned thigh, its shank or its helper, or a turned leg's hip or ankle, lies from the seventh refit's. bend_apart_deg is the most a turned knee's bend differs. foot_skin_apart_m is the most that skin held by a foot's bones alone lies from the seventh refit's. ground is, over each clip, the most this animal's lowest point parts from the seventh refit's and the most a foot that the seventh refit has on the ground is left above it",
+    "trials": "other settings, each played through every frame with the knees stood as the setting gives them and nothing keyed. A trial changes what its name says and keeps the rest. Counts are summed over every frame of every clip",
+    "at_rest": "moved_m is how far any point of this animal's skin lies from the seventh refit's with no clip and no pose",
+    "in_motion": "over every frame of each clip, for the artist's animal, the seventh refit's and this one, as the motion check measures them. This animal is measured standing where the seventh refit's stands, and is moved to a stand of its own afterwards. least, most and mean are over the frames and at_most is the first frame of the most. apart_at_rest_by_part_mean is the pairs between a limb and a part of the body apart from it at rest, by the parts they lie between, a frame. bones_farthest_outside_m is how far a published hull stands out of the skin by the second refit's rays, bones_farthest_surely_outside_m the farthest corner that the winding number of the skin puts outside too, and bones_mistaken the frames in which the rays called a corner outside that lies inside. Blender draws a skin with a little other rounding on each stand and a count of pairs changes with it, so on one stand one pose is counted alike for both",
+    "bones_room_m": "how near the bones of a leg come to the bones of the trunk: the least distance from a corner of a published hull of a shank, or of the half of a thigh's towards the knee, to the surface of a hull of the trunk, as the hulls ride on the rig. It is measured for the seventh refit's animal and for this one, frame by frame and for each side. tightest is the leg, of those that meet the body, whose bones come nearest in the seventh refit's animal, and in a trial bones_room_m is the least room that leg is left in any frame of that clip",
+    "by_frame": "frames is the frames measured. For all three animals, frame by frame: every pair, the pairs side by side at rest, the pairs apart at rest, those of each leg, and the space held twice. For the seventh refit's animal and this one also the bones' room, and for this animal how far each knee is turned and how far it lies from the seventh refit's",
+}
+
+
+Job = jobs.Job
+EIGHTH = Job(
+    version=VERSION,
+    review=REVIEW,
+    build=BUILD,
+    study=STUDY,
+    numbers=SEVENTH,
+    before="shared",
+    after="knees",
+    titles=TITLES,
+    bones=BONES,
+    ending=ENDING,
+    saved_as="adult-knees.blend",
+    chart="knees.svg",
+    drawn=drawing.IN_MOTION,
+    movie=MOVIE,
+    note=NOTE,
+    earlier="the seventh refit",
+    built_on=seventh.VERSION,
+    built_by="just rex-weights",
+)
+# The refit before, in words, for what this run says as it goes.
+WORDS = {"earlier": EIGHTH.earlier}
+
+
+def worded(text):
+    """What is said of the seventh refit, said of whichever refit this run starts from."""
+    return text.replace("the seventh refit", WORDS["earlier"])
+
+
+def say(text):
+    print(worded(text))
+
+
+def arguments(job=EIGHTH):
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    parser.add_argument("--study", type=Path, default=STUDY, help="the study rex_weights.py built")
-    parser.add_argument("--numbers", type=Path, default=SEVENTH, help="the seventh refit's numbers")
-    parser.add_argument("--out", type=Path, default=REVIEW, help="numbers and pictures")
-    parser.add_argument("--build", type=Path, default=BUILD, help="the study and film")
+    parser.add_argument("--study", type=Path, default=job.study, help="the study this one is built on")
+    parser.add_argument("--numbers", type=Path, default=job.numbers, help="the numbers of the refit that built it")
+    parser.add_argument("--out", type=Path, default=job.review, help="numbers and pictures")
+    parser.add_argument("--build", type=Path, default=job.build, help="the study and film")
     parser.add_argument("--verify", action="store_true", help="compare, write nothing")
     parser.add_argument("--no-views", action="store_true", help="draw no pictures")
     parser.add_argument("--film", action="store_true", help="draw the film too")
@@ -170,7 +252,7 @@ def arguments():
 
 
 def fail(message):
-    raise SystemExit(f"knees: {message}")
+    raise SystemExit(worded(f"knees: {message}"))
 
 
 # --- a leg, read off a rig and turned ----------------------------------------
@@ -280,8 +362,17 @@ def turned_in(scene, rig, clip, given, length):
 # --- a check that needs no study --------------------------------------------
 
 
-def self_test():
+def sound(job):
+    """Check, with no study, that a job names everything a run will ask it for."""
+    wrong = jobs.unsound(job, ABOUT, CAPS[0], () if job is EIGHTH else (EIGHTH,))
+    if wrong:
+        fail(f"self-test: the job for {job.version} {wrong}")
+
+
+def self_test(job=None):
     """Turn a made-up leg's knee out and check this tool's arithmetic against Blender's own rig, keys and tree of triangles."""
+    for one in (EIGHTH, *(() if job in (None, EIGHTH) else (job,))):
+        sound(one)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     group = scene.collection
@@ -461,19 +552,23 @@ def self_test():
     if knee.least(counts, counts[0]) != 0 or knee.least(counts[:first], 0) != int(np.argmin(counts[:first])):
         fail("self-test: the least angle is not the first that does, or else the one that leaves fewest")
     print(
-        f"knees: self-test passed · a knee turned about the line from hip to ankle leaves its hip, its ankle, its foot and its bend within 0.001 mm and goes out by the chord of its circle · "
+        f"knees: self-test passed · the job for {' and for '.join(one.version for one in (EIGHTH, *(() if job in (None, EIGHTH) else (job,))))} names everything a run asks it for · "
+        f"a knee turned about the line from hip to ankle leaves its hip, its ankle, its foot and its bend within 0.001 mm and goes out by the chord of its circle · "
         f"Blender's own hand turns the thigh and the foot as the arithmetic does · a clip keyed anew keeps its moments and every key whose knee is not turned · "
         f"a made-up knee in a made-up body crosses it in {counts[0]} pairs and in none from {angles[first]}°"
     )
 
 
-def main():
-    args = arguments()
+def main(job=EIGHTH):
+    args = arguments(job)
     if args.self_test:
-        self_test()
+        self_test(job)
         return
+    WORDS["earlier"] = job.earlier
+    B, A = job.before, job.after
+    KEYS, TITLES, BONES = (B, A), job.titles, job.bones
     if not args.study.exists():
-        fail(f"{args.study} is missing: build the seventh refit first (just rex-weights)")
+        fail(f"{args.study} is missing: build the seventh refit first ({job.built_by})")
     if args.stride < 1 or args.every < 1:
         fail("a stride and a step must be at least one frame")
     if args.ease < 0 or (args.most is not None and not 0 < args.most <= FARTHEST):
@@ -482,19 +577,19 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(args.study), use_scripts=False)
     scene = bpy.context.scene
 
-    # The animals the seventh refit's study has that are measured here: the artist's and the seventh's.
+    # The animals the study has that are measured here: the artist's and the one copied.
     groups, rigs, skins = {}, {}, {}
-    for key in ("original", "shared"):
+    for key in ("original", B):
         groups[key] = bpy.data.collections.get(TITLES[key])
         if groups[key] is None:
-            fail(f"{args.study.name} has no '{TITLES[key]}' animal: build it with just rex-weights")
+            fail(f"{args.study.name} has no '{TITLES[key]}' animal: build it with {job.built_by}")
         rigs[key] = next(thing for thing in groups[key].objects if thing.type == "ARMATURE")
         dressed = [thing for thing in rigs[key].children if any(modifier.type == "ARMATURE" for modifier in thing.modifiers)]
         skins[key] = max(dressed, key=lambda thing: len(thing.data.vertices))
-    hull_groups = {"shared": bpy.data.collections.get(BONES["shared"])}
-    if hull_groups["shared"] is None or not hull_groups["shared"].objects:
-        fail(f"{args.study.name} has no hulls for '{TITLES['shared']}': build it with just rex-weights")
-    rig, control = rigs["shared"], skins["shared"]
+    hull_groups = {B: bpy.data.collections.get(BONES[B])}
+    if hull_groups[B] is None or not hull_groups[B].objects:
+        fail(f"{args.study.name} has no hulls for '{TITLES[B]}': build it with {job.built_by}")
+    rig, control = rigs[B], skins[B]
     scale = float(rig.matrix_world.to_scale()[0])
     if abs(scale / told["metres_for_one_file_unit"] - 1) > base.VERIFY:
         fail(f"the study is at {scale:.4f} metres a unit, the seventh refit's numbers at {told['metres_for_one_file_unit']}")
@@ -508,34 +603,49 @@ def main():
     if any(bone.constraints for bone in rig.pose.bones) or (rig.animation_data and rig.animation_data.drivers):
         fail("the rig holds a bone by more than its keys, so a knee cannot be turned by keys alone")
 
-    # One more animal: a copy of the seventh's with data of its own, two stands along.
+    # One more animal: a copy of that one with data of its own, two stands along.
     family = [rig, *rig.children]
     twins = base.copy_of(family, scene)
-    groups["knees"] = bpy.data.collections.new(TITLES["knees"])
-    hull_groups["knees"] = bpy.data.collections.new(BONES["knees"])
-    for group in (groups["knees"], hull_groups["knees"]):
+    groups[A] = bpy.data.collections.new(TITLES[A])
+    hull_groups[A] = bpy.data.collections.new(BONES[A])
+    for group in (groups[A], hull_groups[A]):
         scene.collection.children.link(group)
     for thing, twin in zip(family, twins, strict=True):
         scene.collection.objects.unlink(twin)
-        (hull_groups if hull_groups["shared"] in thing.users_collection else groups)["knees"].objects.link(twin)
-    rigs["knees"], skins["knees"] = twins[0], twins[family.index(control)]
-    new_rig, skin = rigs["knees"], skins["knees"]
+        (hull_groups if hull_groups[B] in thing.users_collection else groups)[A].objects.link(twin)
+    rigs[A], skins[A] = twins[0], twins[family.index(control)]
+    new_rig, skin = rigs[A], skins[A]
     was = rig.parent
-    stand = bpy.data.objects.new("Stand · knees", None)
-    groups["knees"].objects.link(stand)
+    stand = bpy.data.objects.new(f"Stand · {A}", None)
+    groups[A].objects.link(stand)
     # Blender draws a skin with a little other rounding on each stand, and a count of pairs changes with it. So this
     # animal is measured standing where the seventh refit's stands, and is moved to a stand of its own once it has been.
-    home = (was.location[0] + 2 * base.APART, 0.0, 0.0)
+    # A refit that measured its own animal on another's stand has it measured there again.
+    kept = was.location.copy()
+    home = (kept[0] + 2 * base.APART, 0.0, 0.0)
+    if job.measured_on:
+        there = bpy.data.collections.get(job.measured_on)
+        if there is None:
+            fail(f"{args.study.name} has no '{job.measured_on}' animal, on whose stand the seventh refit measured its own")
+        was.location = next(thing for thing in there.objects if thing.type == "ARMATURE").parent.location
     stand.location, stand.scale = was.location, was.scale
     new_rig.parent = stand
-    floors = [thing for thing in groups["shared"].objects if thing.name.startswith("Floor")]
-    floors.append(bpy.data.objects.new("Floor · knees", floors[0].data))
-    groups["knees"].objects.link(floors[-1])
+    floors = [thing for thing in groups[B].objects if thing.name.startswith("Floor")]
+    floors.append(bpy.data.objects.new(f"Floor · {A}", floors[0].data))
+    groups[A].objects.link(floors[-1])
     floors[-1].location, floors[-1].color = home, second.GROUND
     body_clips = {name: bpy.data.actions.get(f"{name} · body") for name in base.CLIPS}
-    clips = {"original": {name: bpy.data.actions.get(name) for name in base.CLIPS}, "shared": dict(body_clips), "knees": dict(body_clips)}
+    # What the animal copied plays. Where a knee of it is turned already, the search still starts from the second
+    # refit's clips: the copy is measured in them first, with no knee turned, and that is where its knees are turned from.
+    own = {name: bpy.data.actions.get(told[job.plays][name]["plays"]) for name in base.CLIPS} if job.plays else dict(body_clips)
+    clips = {"original": {name: bpy.data.actions.get(name) for name in base.CLIPS}, B: own, A: dict(body_clips)}
     if any(None in mine.values() for mine in clips.values()):
         fail("the study has lost a clip")
+    already = any(own[name] is not body_clips[name] for name in base.CLIPS)
+    if already and not (job.start and job.had):
+        fail("the animal copied plays a clip with a knee turned already, and this job has no name for the copy before its own are")
+    S = job.start if already else B
+    MEASURED = ("original", B, S, A) if already else ("original", B, A)
     planted = base.PLANTED * scale
 
     def rested():
@@ -567,6 +677,24 @@ def main():
     leg_face = {side: np.isin(owner, [names.index(f"{part} {side}") for part in LEG if f"{part} {side}" in names]) for side in base.SIDES}
     # How far apart two triangles lie at rest is measured in the seventh refit's skin where it stands, as that refit measured it.
     here = sixth.at_places(base.drawn(control), place, count)
+    # The artist's animal is one yardstick for every refit. Where the animal copied has another skin at rest than the
+    # refits before it, the artist's pairs are still told apart in the skin they were told apart in before.
+    yard = None
+    if job.yardstick:
+        group = bpy.data.collections.get(job.yardstick)
+        if group is None:
+            fail(f"{args.study.name} has no '{job.yardstick}' animal, in whose skin at rest the artist's animal's pairs are told apart")
+        its_rig = next(thing for thing in group.objects if thing.type == "ARMATURE")
+        its_skin = max((thing for thing in its_rig.children if any(modifier.type == "ARMATURE" for modifier in thing.modifiers)), key=lambda thing: len(thing.data.vertices))
+        if not np.array_equal(second.triangles(its_skin.data), faces):
+            fail(f"the skin of '{job.yardstick}' is not the same triangles as the seventh refit's")
+        played_before = its_rig.animation_data.action if its_rig.animation_data else None
+        base.at_rest(its_rig)
+        yard = sixth.at_places(base.drawn(its_skin), place, count)
+        # That animal is left as it was found.
+        if played_before is not None:
+            base.play(its_rig, played_before)
+        bpy.context.view_layer.update()
     moved_at_rest = float(np.linalg.norm(base.drawn(skin) - base.drawn(control), axis=1).max())
     if moved_at_rest > third.SAME:
         fail(f"at rest the copy's skin is {moved_at_rest * 1000:.3f} mm from the seventh refit's")
@@ -575,10 +703,10 @@ def main():
     leg_hulls = {key: {side: [(thing, stored) for thing, stored in hull_things[key] if thing.name.split()[0] in NEAREST and f" {side}" in thing.name] for side in base.SIDES} for key in KEYS}
     if any(not found for found in trunk_hulls.values()) or any(not found for sides in leg_hulls.values() for found in sides.values()):
         fail("an animal has no hull for its trunk, or none for a thigh or a shank")
-    whole = {name: list(range(round(clips["shared"][name].frame_range[0]), max(round(clips["shared"][name].frame_range[1]), round(clips["shared"][name].frame_range[0]) + 1))) for name in base.CLIPS}
+    whole = {name: list(range(round(body_clips[name].frame_range[0]), max(round(body_clips[name].frame_range[1]), round(body_clips[name].frame_range[0]) + 1))) for name in base.CLIPS}
     asked = {name: whole[name][:: args.stride] for name in base.CLIPS}
-    around = {name: comes_round(clips["shared"][name]) for name in base.CLIPS}
-    length = {name: float(clips["shared"][name].frame_range[1]) if around[name] else None for name in base.CLIPS}
+    around = {name: comes_round(body_clips[name]) for name in base.CLIPS}
+    length = {name: float(body_clips[name].frame_range[1]) if around[name] else None for name in base.CLIPS}
 
     def played(name, keys_=MEASURED):
         for key in keys_:
@@ -611,11 +739,11 @@ def main():
             out[side] = float(least)
         return out
 
-    def through(points):
+    def through(points, told_in=None):
         """Every pair of triangles that cross, those of them between a limb and the body, and which of those lie side by side at rest."""
         everything = moving.crossing(points, place, count, corners, index)
         limb = everything[weigh.against(everything, owner, names, LIMBS, BODY)]
-        return everything, limb, weigh.gap(here, welded, limb) < NEAR
+        return everything, limb, weigh.gap(here if told_in is None else told_in, welded, limb) < NEAR
 
     def of_leg(limb, near, side):
         """How many pairs between one leg and a part of the body that lies apart from it at rest."""
@@ -624,7 +752,7 @@ def main():
     def seen(key, bones_too=False):
         """One animal as its rig draws it now, measured as the motion check measures it."""
         points = base.drawn(skins[key])
-        everything, limb, near = through(points)
+        everything, limb, near = through(points, yard if key == "original" else None)
         one = {"points": points, "pairs": everything, "side_by_side": int(near.sum()), "apart_at_rest": len(limb) - int(near.sum())}
         one["legs"] = {side: of_leg(limb, near, side) for side in base.SIDES}
         one["kinds"] = sixth.sided(limb[~near], owner, names) if len(limb) else {}
@@ -654,18 +782,26 @@ def main():
                 mine["room"][side].append(one["room"][side])
 
     for name in base.CLIPS:
-        played(name, ("original", "shared"))
+        played(name, ("original", B))
         for frame in asked[name]:
             scene.frame_set(frame)
-            for key in ("original", "shared"):
+            for key in ("original", B):
                 noted(series[name][key], seen(key))
         if args.stride == 1:
             # Both measure in every frame as the seventh refit saved them.
-            for key in ("original", "shared"):
+            for key in ("original", B):
                 mine, saved = series[name][key], told["by_frame"][name][key]
                 if any(mine[what] != saved[what] for what in ("pairs", "side_by_side", "apart_at_rest")) or base.differing(base.tidy(mine["twice_m3"]), saved["twice_m3"]):
                     fail(f"in {name} the skin of '{TITLES[key]}' does not measure as the seventh refit saved it")
-        print(f"knees: {name} · {len(asked[name])} frames · a leg crosses a part of the body apart from it at rest in {sum(series[name]['shared']['apart_at_rest'])} pairs over the frames, the artist's in {sum(series[name]['original']['apart_at_rest'])}")
+        if already:
+            # The copy, with no knee turned: the second refit's clips under the skin it was given.
+            played(name, (A,))
+            for frame in asked[name]:
+                scene.frame_set(frame)
+                noted(series[name][S], seen(A))
+            if own[name] is body_clips[name] and any(series[name][S][what] != series[name][B][what] for what in ("pairs", "side_by_side", "apart_at_rest")):
+                fail(f"in {name}, which the animal copied plays with no knee turned, the copy does not measure as it does")
+        say(f"knees: {name} · {len(asked[name])} frames · a leg crosses a part of the body apart from it at rest in {sum(series[name][S]['apart_at_rest'])} pairs over the frames, the artist's in {sum(series[name]['original']['apart_at_rest'])}")
 
     # Each leg in each frame where it meets the body: how many pairs are left as its knee is turned out, step by step.
     degrees = list(range(0, FARTHEST + STEP, STEP))
@@ -674,7 +810,7 @@ def main():
         played(name, KEYS)
         sweep[name] = {}
         for side in base.SIDES:
-            mine, theirs = series[name]["shared"]["legs"][side], series[name]["original"]["legs"][side]
+            mine, theirs = series[name][S]["legs"][side], series[name]["original"]["legs"][side]
             rows = {}
             for at, frame in enumerate(asked[name]):
                 if not mine[at]:
@@ -692,12 +828,12 @@ def main():
             if rows:
                 sweep[name][side] = {"frames": [asked[name][at] for at in rows], "allowed": [theirs[at] for at in rows], "left": list(rows.values())}
         if sweep[name]:
-            print(f"knees: {name} · " + " · ".join(f"side {side}: {len(one['frames'])} frames tried at {len(degrees) - 1} angles" for side, one in sweep[name].items()))
+            say(f"knees: {name} · " + " · ".join(f"side {side}: {len(one['frames'])} frames tried at {len(degrees) - 1} angles" for side, one in sweep[name].items()))
     if not any(sweep.values()):
         fail("no leg meets a part of the body that lies apart from it at rest in any frame of any clip")
 
     # The leg whose bones come nearest the trunk's in the seventh refit's animal, of those that meet the body: a trial is asked what room it leaves that leg.
-    tight_m, tight_clip, tight_side = min((min(series[name]["shared"]["room"][side]), name, side) for name, found in sweep.items() for side in found)
+    tight_m, tight_clip, tight_side = min((min(series[name][S]["room"][side]), name, side) for name, found in sweep.items() for side in found)
 
     def plan(allowed, most, ease):
         """For each clip and side a knee is turned in: what each whole frame needs and what it is given, in degrees."""
@@ -718,7 +854,7 @@ def main():
         """Over the frames of each clip a knee is turned in, with the knees stood so and nothing keyed: the pairs left and how far a knee goes."""
         out = {"clips": {}, "knee_moved_m": 0.0, "bones_room_m": math.inf if tight_clip in turns else tight_m}
         for name in base.CLIPS:
-            mine = series[name]["shared"]
+            mine = series[name][S]
             if name not in turns:
                 out["clips"][name] = {what: int(sum(mine[what])) for what in ("pairs", "side_by_side", "apart_at_rest")}
                 continue
@@ -738,9 +874,9 @@ def main():
                 counts["side_by_side"] += int(near.sum())
                 counts["apart_at_rest"] += len(limb) - int(near.sum())
                 if name == tight_clip:
-                    out["bones_room_m"] = min(out["bones_room_m"], room("knees")[tight_side])
+                    out["bones_room_m"] = min(out["bones_room_m"], room(A)[tight_side])
             out["clips"][name] = counts
-            base.play(new_rig, clips["knees"][name])
+            base.play(new_rig, clips[A][name])
         for what in ("pairs", "side_by_side", "apart_at_rest"):
             out[what] = sum(one[what] for one in out["clips"].values())
         given = [one["given"] for sides in turns.values() for one in sides.values()]
@@ -755,7 +891,7 @@ def main():
     if args.most is None:
         for cap in CAPS:
             caps[cap] = tried(plan("artist", cap, args.ease))
-            print(f"knees: no knee turned more than {cap}° · {caps[cap]['apart_at_rest']} pairs between a limb and a part of the body apart from it at rest · {caps[cap]['pairs']} pairs in all · a knee goes {caps[cap]['knee_moved_m'] * 100:.0f} cm at most · the bones of the tightest leg come within {caps[cap]['bones_room_m'] * 100:.1f} cm of the trunk's")
+            say(f"knees: no knee turned more than {cap}° · {caps[cap]['apart_at_rest']} pairs between a limb and a part of the body apart from it at rest · {caps[cap]['pairs']} pairs in all · a knee goes {caps[cap]['knee_moved_m'] * 100:.0f} cm at most · the bones of the tightest leg come within {caps[cap]['bones_room_m'] * 100:.1f} cm of the trunk's")
         most = CAPS[-1]
         for cap, larger in itertools.pairwise(CAPS):
             if caps[cap]["apart_at_rest"] - caps[larger]["apart_at_rest"] < GAIN * caps[cap]["apart_at_rest"]:
@@ -771,11 +907,11 @@ def main():
     keyed_anew = {}
     for name, sides in turns.items():
         copy = body_clips[name].copy()
-        copy.name = f"{name} · {ENDING}"
+        copy.name = f"{name} · {job.ending}"
         copy.use_fake_user = True
-        clips["knees"][name] = copy
+        clips[A][name] = copy
         keyed_anew[name] = turned_in(scene, new_rig, copy, {side: np.radians(one["given"]) for side, one in sides.items()}, length[name])
-        print(f"knees: {name} · " + " · ".join(f"side {side}: turned in {int((one['given'] > 0).sum())} of {len(whole[name])} frames, {one['given'].max():.1f}° at most, {keyed_anew[name][side]['keyed_anew']} of {keyed_anew[name][side]['keys']} keys written anew" for side, one in sides.items()))
+        say(f"knees: {name} · " + " · ".join(f"side {side}: turned in {int((one['given'] > 0).sum())} of {len(whole[name])} frames, {one['given'].max():.1f}° at most, {keyed_anew[name][side]['keyed_anew']} of {keyed_anew[name][side]['keys']} keys written anew" for side, one in sides.items()))
 
     # The feet in every clip, against the seventh refit's, and every bone that is not carried.
     feet = {side: base.owned(held_by, artists, second.SOLE, f".{side}") for side in base.SIDES}
@@ -783,7 +919,9 @@ def main():
     ground, bones_apart, bends_apart, feet_apart = {}, 0.0, 0.0, 0.0
     for name in base.CLIPS:
         played(name, KEYS)
-        lowest, hanging = third.footing(scene, control, skin, clips["shared"][name], feet, planted)
+        # Every bone is held to where the second refit's clip has it, whatever the animal copied plays.
+        base.play(rig, body_clips[name])
+        lowest, hanging = third.footing(scene, control, skin, body_clips[name], feet, planted)
         ground[name] = {"lowest_points_apart_m": lowest, "planted_foot_left_hanging_m": hanging}
         if max(lowest, hanging) > third.GROUNDED:
             fail(f"in {name} the feet are {max(lowest, hanging) * 1000:.1f} mm from where the seventh refit has them")
@@ -802,21 +940,22 @@ def main():
             feet_apart = max(feet_apart, *(float(gone[all_foot[side]].max()) for side in base.SIDES))
     if bones_apart > STILL or bends_apart > BEND or feet_apart > third.SAME:
         fail(f"a bone that is not carried is {bones_apart:.2e} file units from the seventh refit's, a turned knee's bend {bends_apart:.2e} radians from it, and skin of a foot {feet_apart * 1000:.3f} mm")
-    print(f"knees: every bone but the turned thighs, their shanks and their helpers is within {bones_apart * scale * 1000:.4f} mm of the seventh refit's · a turned knee keeps its bend within {math.degrees(bends_apart):.5f}° · the skin of a foot stays within {feet_apart * 1000:.4f} mm")
+    say(f"knees: every bone but the turned thighs, their shanks and their helpers is within {bones_apart * scale * 1000:.4f} mm of the seventh refit's · a turned knee keeps its bend within {math.degrees(bends_apart):.5f}° · the skin of a foot stays within {feet_apart * 1000:.4f} mm")
 
     # In motion: every frame of every clip, this animal beside the two measured above.
     in_motion, by_frame, worst = {}, {}, {}
     for name in base.CLIPS:
         played(name, KEYS)
+        base.play(rig, body_clips[name])
         frames = asked[name]
-        mine = series[name]["knees"]
-        mine.update({"bones": [], "from_the_seventh_m": [], "knee_moved_m": {side: [] for side in base.SIDES}, "turned_deg": {side: [] for side in base.SIDES}})
+        mine = series[name][A]
+        mine.update({"bones": [], job.apart: [], "knee_moved_m": {side: [] for side in base.SIDES}, "turned_deg": {side: [] for side in base.SIDES}})
         for frame in frames:
             scene.frame_set(frame)
-            one = seen("knees", bones_too=True)
+            one = seen(A, bones_too=True)
             noted(mine, one)
             mine["bones"].append(one["bones"])
-            mine["from_the_seventh_m"].append(float(np.linalg.norm(one["points"] - base.drawn(control), axis=1).max()))
+            mine[job.apart].append(float(np.linalg.norm(one["points"] - base.drawn(control), axis=1).max()))
             for side in base.SIDES:
                 angle = float(turns.get(name, {}).get(side, {"given": np.zeros(len(whole[name]))})["given"][whole[name].index(frame)])
                 theirs = leg_now(rig, side)
@@ -830,7 +969,7 @@ def main():
             mine = series[name][key]
             by_frame[name][key] = {what: mine[what] for what in ("twice_m3", "pairs", "side_by_side", "apart_at_rest")}
             by_frame[name][key]["leg_apart_at_rest"] = mine["legs"]
-            if key in KEYS:
+            if key != "original":
                 by_frame[name][key]["bones_room_m"] = mine["room"]
             report = {
                 "volume_m3": motion.over(mine["volume_m3"]),
@@ -841,44 +980,44 @@ def main():
             mean = {kind: sum(kinds.get(kind, 0) for kinds in mine["kinds"]) / len(frames) for kind in every_kind}
             report["crossing"]["apart_at_rest_by_part_mean"] = dict(sorted(mean.items(), key=lambda item: (-item[1], item[0])))
             lists = [report["volume_m3"], report["twice_m3"], *(report["crossing"][what] for what in ("pairs", "side_by_side", "apart_at_rest"))]
-            if key in KEYS:
+            if key != "original":
                 report["bones_room_m"] = {side: {"least": min(mine["room"][side]), "at_least": frames[int(np.argmin(mine["room"][side]))], "mean": float(np.mean(mine["room"][side]))} for side in base.SIDES}
-            if key == "knees":
+            if key == A:
                 by_frame[name][key]["turned_deg"] = mine["turned_deg"]
                 by_frame[name][key]["knee_moved_m"] = mine["knee_moved_m"]
                 for what in ("farthest_outside_m", "farthest_surely_outside_m"):
                     report[f"bones_{what}"] = {region: max(one[region][what] for one in mine["bones"]) for region in mine["bones"][0]}
                 report["bones_mistaken"] = {region: {"frames": sum(1 for one in mine["bones"] if one[region]["mistaken"]), "most_in_a_frame": max(one[region]["mistaken"] for one in mine["bones"])} for region in mine["bones"][0]}
-                report["from_the_seventh_m"] = motion.over(mine["from_the_seventh_m"])
-                lists.append(report["from_the_seventh_m"])
+                report[job.apart] = motion.over(mine[job.apart])
+                lists.append(report[job.apart])
             # Frame numbers, not places in the list, where one frame in several was measured.
             for one in lists:
                 one["at_most"] = frames[one["at_most"]]
             in_motion[name][key] = report
             crossing = report["crossing"]
-            print(
+            say(
                 f"knees: {name} · {key} · {len(frames)} frames · crosses itself in {crossing['pairs']['mean']:.1f} pairs on average and {crossing['pairs']['most']:.0f} at most · "
                 f"parts apart at rest {crossing['apart_at_rest']['mean']:.1f} and {crossing['apart_at_rest']['most']:.0f} · sheets side by side at rest {crossing['side_by_side']['mean']:.1f} and {crossing['side_by_side']['most']:.0f} · "
                 f"up to {report['twice_m3']['most'] * 1000:.1f} litres held twice"
-                + (" · the bones of a leg come within " + " and ".join(f"{report['bones_room_m'][side]['least'] * 100:.1f} cm ({side}, frame {report['bones_room_m'][side]['at_least']})" for side in base.SIDES) + " of the trunk's" if key in KEYS else "")
+                + (" · the bones of a leg come within " + " and ".join(f"{report['bones_room_m'][side]['least'] * 100:.1f} cm ({side}, frame {report['bones_room_m'][side]['at_least']})" for side in base.SIDES) + " of the trunk's" if key != "original" else "")
                 + (
                     " · hulls surely out at most (and by the rays), cm: "
                     + " ".join(f"{region} {report['bones_farthest_surely_outside_m'][region] * 100:.1f} ({report['bones_farthest_outside_m'][region] * 100:.1f})" for region in ("Thigh", "Shank", "MT", "Humeral", "Torso"))
-                    if key == "knees"
+                    if key == A
                     else ""
                 )
             )
-        worst[name] = in_motion[name]["shared"]["crossing"]["apart_at_rest"]["at_most"]
-        if name not in turns and any(series[name]["knees"][what] != series[name]["shared"][what] for what in ("pairs", "side_by_side", "apart_at_rest", "twice_m3")):
+        worst[name] = in_motion[name][B]["crossing"]["apart_at_rest"]["at_most"]
+        if name not in turns and any(series[name][A][what] != series[name][S][what] for what in ("pairs", "side_by_side", "apart_at_rest", "twice_m3")):
             fail(f"no knee is turned in {name}, and this animal does not measure in it as the seventh refit's does")
 
     # What the turning did, clip by clip and side by side.
     turned = {}
     for name in base.CLIPS:
-        turned[name] = {"comes_round": around[name], "plays": clips["knees"][name].name, "sides": {}}
+        turned[name] = {"comes_round": around[name], "plays": clips[A][name].name, "sides": {}}
         for side, one in turns.get(name, {}).items():
             at = [whole[name].index(frame) for frame in asked[name]]
-            theirs, before, after = (np.array(series[name][key]["legs"][side]) for key in MEASURED)
+            theirs, before, after = (np.array(series[name][key]["legs"][side]) for key in ("original", S, A))
             needed, given = one["needed"][at], one["given"][at]
             found = {
                 "frames_over_the_artists": int((before > theirs).sum()),
@@ -887,8 +1026,8 @@ def main():
                 "given_deg": motion.over(given),
                 "mean_deg_where_turned": float(given[given > 0].mean()),
                 "frames_still_over_the_artists": int((after > theirs).sum()),
-                "pairs": {"artists": int(theirs.sum()), "seventh": int(before.sum()), "after": int(after.sum())},
-                "knee_moved_m": motion.over(series[name]["knees"]["knee_moved_m"][side]),
+                "pairs": {"artists": int(theirs.sum()), job.was: int(before.sum()), "after": int(after.sum())} | ({job.had: int(sum(series[name][B]["legs"][side]))} if already else {}),
+                "knee_moved_m": motion.over(series[name][A]["knee_moved_m"][side]),
                 **keyed_anew[name][side],
             }
             for what in ("needed_deg", "given_deg", "knee_moved_m"):
@@ -910,30 +1049,17 @@ def main():
                 "most_given_deg": found["most_deg"],
                 "apart_at_rest_by_clip": {name: one["apart_at_rest"] for name, one in found["clips"].items()},
             }
-            print(f"knees: tried · {label} · {found['apart_at_rest']} pairs between a limb and a part of the body apart from it at rest · {found['side_by_side']} beside it · {found['pairs']} in all · {found['most_deg']:.1f}° at most · a knee goes {found['knee_moved_m'] * 100:.0f} cm at most · the tightest leg's bones within {found['bones_room_m'] * 100:.1f} cm")
+            say(f"knees: tried · {label} · {found['apart_at_rest']} pairs between a limb and a part of the body apart from it at rest · {found['side_by_side']} beside it · {found['pairs']} in all · {found['most_deg']:.1f}° at most · a knee goes {found['knee_moved_m'] * 100:.0f} cm at most · the tightest leg's bones within {found['bones_room_m'] * 100:.1f} cm")
 
     totals = {key: {what: int(sum(sum(series[name][key][what]) for name in base.CLIPS)) for what in ("pairs", "side_by_side", "apart_at_rest")} for key in MEASURED}
     numbers = {
-        "about": {
-            "units": "metres, cubic metres and degrees, at the second refit's scale. Frames are counted from the start of each clip",
-            "animals": "shared is the seventh refit's animal, unchanged. knees is a copy of it with its skin, its weights and its shape keys as they are, which plays clips of its own where a knee is turned. original is the artist's animal: it is the study's own and is only measured",
-            "method": "a leg whose hip and ankle are set has one freedom left: its knee may lie anywhere on a circle about the line from the hip to the ankle. The thigh and the shank are turned as one about that line, outward, away from the other hip. The hip and the ankle stay, the knee keeps its bend, and the foot is turned back by as much and stays where it was",
-            "sweep": "for each clip and side, frames is every frame in which the seventh refit's leg crosses a part of the body that lies apart from it at rest, allowed how many such pairs the artist's own animal's leg has in that frame, and left how many this animal's has with its knee turned out by each of angles_deg. A pair is between a limb and the body as the seventh refit tells them, and apart at rest where its two triangles lie near_m or more from each other in the skin at rest",
-            "settings": "each frame needs the least of the angles, no more than the cap, that leaves no more pairs than allowed, or else the one that leaves fewest. What a frame is given is what it needs eased: first the most that any frame within ease_frames of it needs, then the mean of that over the same frames, which is never less than the frame needs. caps_tried_deg are the caps tried, and cap_deg is the smallest of them from which the next larger leaves less than gain fewer pairs apart at rest over all the frames, or the one cap asked for",
-            "turned": "by clip: whether it comes round to its first frame, which clip this animal plays, and for each side a knee is turned on, over the frames measured: in how many the seventh refit's leg has more pairs apart at rest than the artist's, in how many the knee is turned, what the frames need and are given, in how many the leg still has more than the artist's, the pairs summed for the artist's, the seventh refit's and this animal's leg, how far the knee goes from the seventh refit's, and of how many keys how many were written anew",
-            "checks": "bones_apart_m is the most, in any frame measured, that a bone which is not a turned thigh, its shank or its helper, or a turned leg's hip or ankle, lies from the seventh refit's. bend_apart_deg is the most a turned knee's bend differs. foot_skin_apart_m is the most that skin held by a foot's bones alone lies from the seventh refit's. ground is, over each clip, the most this animal's lowest point parts from the seventh refit's and the most a foot that the seventh refit has on the ground is left above it",
-            "trials": "other settings, each played through every frame with the knees stood as the setting gives them and nothing keyed. A trial changes what its name says and keeps the rest. Counts are summed over every frame of every clip",
-            "at_rest": "moved_m is how far any point of this animal's skin lies from the seventh refit's with no clip and no pose",
-            "in_motion": "over every frame of each clip, for the artist's animal, the seventh refit's and this one, as the motion check measures them. This animal is measured standing where the seventh refit's stands, and is moved to a stand of its own afterwards. least, most and mean are over the frames and at_most is the first frame of the most. apart_at_rest_by_part_mean is the pairs between a limb and a part of the body apart from it at rest, by the parts they lie between, a frame. bones_farthest_outside_m is how far a published hull stands out of the skin by the second refit's rays, bones_farthest_surely_outside_m the farthest corner that the winding number of the skin puts outside too, and bones_mistaken the frames in which the rays called a corner outside that lies inside. Blender draws a skin with a little other rounding on each stand and a count of pairs changes with it, so on one stand one pose is counted alike for both",
-            "bones_room_m": "how near the bones of a leg come to the bones of the trunk: the least distance from a corner of a published hull of a shank, or of the half of a thigh's towards the knee, to the surface of a hull of the trunk, as the hulls ride on the rig. It is measured for the seventh refit's animal and for this one, frame by frame and for each side. tightest is the leg, of those that meet the body, whose bones come nearest in the seventh refit's animal, and in a trial bones_room_m is the least room that leg is left in any frame of that clip",
-            "by_frame": "frames is the frames measured. For all three animals, frame by frame: every pair, the pairs side by side at rest, the pairs apart at rest, those of each leg, and the space held twice. For the seventh refit's animal and this one also the bones' room, and for this animal how far each knee is turned and how far it lies from the seventh refit's",
-        },
-        "version": VERSION,
+        "about": {heading: worded(text) for heading, text in ABOUT.items()} | job.about,
+        "version": job.version,
         "source": {
             "model": told["source"]["model"],
             "model_sha256": told["source"]["model_sha256"],
             "skeleton": told["source"]["skeleton"],
-            "built_on": seventh.VERSION,
+            "built_on": job.built_on,
             "numbers_of_that": str(args.numbers.resolve().relative_to(ROOT)),
             "numbers_sha256": hashlib.sha256(args.numbers.read_bytes()).hexdigest(),
             "factors": told["source"]["factors"],
@@ -973,30 +1099,30 @@ def main():
         wrong = base.differing(numbers, json.loads(saved.read_text(encoding="utf-8")))
         if wrong:
             fail("the numbers differ from the saved ones:\n  " + "\n  ".join(wrong[:20]))
-        print(f"knees: the numbers agree with {saved.name}")
+        say(f"knees: the numbers agree with {saved.name}")
         if args.no_views and not args.film:
             return
     else:
         args.out.mkdir(parents=True, exist_ok=True)
         saved.write_text(json.dumps(numbers, indent=1) + "\n", encoding="utf-8")
         # The chart is drawn from the numbers as they are saved, so it cannot say anything else.
-        (args.out / "knees.svg").write_text(chart.figure(numbers, **drawing.IN_MOTION), encoding="utf-8")
+        (args.out / job.chart).write_text(chart.figure(numbers, **job.drawn), encoding="utf-8")
 
     made = args.build
     made.mkdir(parents=True, exist_ok=True)
     scratch = made / "views"
     # Measured. Now the animal goes to a stand of its own, six metres along from the seventh refit's.
-    stand.location = home
+    stand.location, was.location = home, kept
     bpy.context.view_layer.update()
-    stands = {key: rigs[key].parent.location.copy() for key in MEASURED}
+    stands = {key: rigs[key].parent.location.copy() for key in rigs}
 
     # A studio of this study's own. Everything but the two animals drawn is put away.
-    marks_group = bpy.data.collections.new("Marks · knees")
+    marks_group = bpy.data.collections.new(f"Marks · {A}")
     scene.collection.children.link(marks_group)
     for group in scene.collection.children:
         group.hide_render = group not in (*(groups[key] for key in KEYS), marks_group)
     base.CREDIT = CREDIT
-    studio_group = bpy.data.collections.new("Studio · knees")
+    studio_group = bpy.data.collections.new(f"Studio · {A}")
     scene.collection.children.link(studio_group)
     reach = rest[:, 1] * scale
     wide = float(reach.max() - reach.min()) / 0.92
@@ -1010,9 +1136,9 @@ def main():
     back = {"zoom": 5.4 / wide, "focus": (0.0, float(hip[1]), float(hip[2]) - 0.9), "round_": math.radians(90)}
     under = {"zoom": 5.4 / wide, "focus": (0.0, float(hip[1]) - 0.2, float(hip[2]) - 0.6), "round_": math.radians(-110), "tilt": math.radians(-25)}
     high = wide * base.HEIGHT / base.WIDTH
-    sheet = bpy.data.meshes.new("Plate · knees")
+    sheet = bpy.data.meshes.new(f"Plate · {A}")
     sheet.from_pydata([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [], [(0, 1, 2, 3)])
-    sheet.materials.append(bpy.data.materials.new("Plate · knees"))
+    sheet.materials.append(bpy.data.materials.new(f"Plate · {A}"))
     sheet.materials[0].diffuse_color = second.PLATE
     plate = bpy.data.objects.new("View · plate", sheet)
     studio_group.objects.link(plate)
@@ -1095,10 +1221,10 @@ def main():
                 rows.append(scratch / f"{label}-{key}.png")
                 studio.draw(rows[-1])
             base.stacked(rows, (scratch if args.verify else args.out) / f"{label}.webp")
-        print(f"knees: {len(views)} pictures")
+        say(f"knees: {len(views)} pictures")
 
     if args.film:
-        lengths_of = {name: float(clips["shared"][name].frame_range[1]) for name in base.CLIPS}
+        lengths_of = {name: float(body_clips[name].frame_range[1]) for name in base.CLIPS}
         scenes = [
             ("Attack · the hips from the front, the right and below", "04_Attack", 1, under, False),
             ("Attack · the legs from behind", "04_Attack", 1, back, False),
@@ -1108,7 +1234,7 @@ def main():
             ("Attack · from the right · triangles that pass through others, marked", "04_Attack", 1, right, True),
             ("Run · from behind · triangles that pass through others, marked", "03_Run", 4, back, True),
         ]
-        moving.film(args, studio, show, pose, marked, stands, lengths_of, quarter, behind, made, drawn=KEYS, called=MOVIE, scenes=scenes)
+        moving.film(args, studio, show, pose, marked, stands, lengths_of, quarter, behind, made, drawn=KEYS, called=job.movie, scenes=scenes)
 
     # Leave the study with every animal showing and painted.
     for thing in marks.values():
@@ -1123,55 +1249,28 @@ def main():
     studio.caption.hide_render = studio.credit.hide_render = False
     pose(None, 0)
     studio.caption.data.body = "At rest · from the left"
-    studio.look(stands["knees"])
-    notes = bpy.data.texts.new("Read me · knees")
-    notes.write(
-        "\n".join(
-            [
-                "Nine copies of the licensed adult, all in metres. The first eight",
-                "are the seventh refit's and are unchanged: see 'Read me · shared'.",
-                f"'{TITLES['knees']}' is a copy of the eighth with its",
-                "skin, its weights and its shape keys as they are. At rest it is that",
-                "animal's skin, point for point.",
-                "",
-                "What is changed is the clips. Where a clip draws a knee up into the",
-                "flank, the thigh and the shank are turned as one about the line from",
-                "the hip to the ankle, so that the knee goes outward. The hip and the",
-                "ankle stay, the knee keeps its bend and the foot stays where it was.",
-                f"No knee is turned more than {most}°. The angles are in refit.json.",
-                "",
-                "This animal plays " + " and ".join(f"'{clips['knees'][name].name}'" for name in turns) + ",",
-                "and the clips ending in 'body' for the rest.",
-                "",
-                "No one has said how far a Tyrannosaurus could hold its knee out.",
-                "The angles here are fitted to the triangles of this skin, not to",
-                "its joints.",
-                "",
-                "Model by AnimalAnimator.com, CC BY 4.0. Bone hulls adapted from",
-                "Dempsey (2025), Dinosaur Convex Hull Volumes, Figshare 27283401",
-                "version 2, CC BY 4.0. No specialist has reviewed this study.",
-            ]
-        )
-        + "\n"
-    )
+    studio.look(stands[A])
+    notes = bpy.data.texts.new(f"Read me · {A}")
+    notes.write("\n".join(job.note).format(title=TITLES[A], most=most, plays=" and ".join(f"'{clips[A][name].name}'" for name in turns)) + "\n")
     if args.verify:
         # A check leaves the built study as it was.
         return
-    path = (made / "adult-knees.blend").resolve()
+    path = (made / job.saved_as).resolve()
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
-    name = max(turns, key=lambda one: in_motion[one]["shared"]["crossing"]["apart_at_rest"]["most"])
-    reopened(path, control.name, skin.name, held_by, shares, name, worst[name], by_frame[name]["frames"].index(worst[name]), [clips["knees"][one].name for one in base.CLIPS], numbers)
-    print(f"knees: study saved as {made / 'adult-knees.blend'} and reopened")
+    name = max(turns, key=lambda one: in_motion[one][B]["crossing"]["apart_at_rest"]["most"])
+    reopened(job, path, control.name, skin.name, held_by, shares, name, worst[name], by_frame[name]["frames"].index(worst[name]), own[name].name, [clips[A][one].name for one in base.CLIPS], numbers)
+    say(f"knees: study saved as {made / job.saved_as} and reopened")
 
 
-def reopened(path, control, knees_skin, held_by, shares, clip, frame, at, plays, numbers):
+def reopened(job, path, control, knees_skin, held_by, shares, clip, frame, at, played, plays, numbers):
     """Open the saved study again and check that it holds what was built."""
+    TITLES, BONES = job.titles, job.bones
     bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
     first, skin = bpy.data.objects.get(control), bpy.data.objects.get(knees_skin)
     if first is None or skin is None:
         fail("the saved study has lost an animal")
-    if TITLES["knees"] not in [group.name for group in skin.users_collection]:
-        fail(f"the saved skin is not in the collection '{TITLES['knees']}'")
+    if TITLES[job.after] not in [group.name for group in skin.users_collection]:
+        fail(f"the saved skin is not in the collection '{TITLES[job.after]}'")
     if np.abs(base.weights(first, held_by) - shares).max() > 1e-6 or np.abs(base.weights(skin, held_by) - shares).max() > 1e-6:
         fail("the saved study has not the seventh refit's weights on both skins")
     mine, theirs = skin.data.shape_keys.key_blocks, first.data.shape_keys.key_blocks
@@ -1181,23 +1280,25 @@ def reopened(path, control, knees_skin, held_by, shares, clip, frame, at, plays,
         fail("the saved study has lost a clip")
     faces = second.triangles(skin.data)
     place, count, corners, index = moving.joined(third.keyed(mine[0]), faces)
-    base.play(first.parent, bpy.data.actions[f"{clip} · body"])
+    base.play(first.parent, bpy.data.actions[played])
     base.play(skin.parent, bpy.data.actions[plays[base.CLIPS.index(clip)]])
     if abs(skin.parent.parent.location[0] - first.parent.parent.location[0] - 2 * base.APART) > 1e-6:
         fail("the saved animal is not on a stand of its own, six metres along from the seventh refit's")
     # It was measured standing where the seventh refit's stands, so it is counted there. Nothing is saved.
+    if job.measured_on:
+        first.parent.parent.location = next(thing for thing in bpy.data.collections[job.measured_on].objects if thing.type == "ARMATURE").parent.location
     skin.parent.parent.location = first.parent.parent.location
     bpy.context.scene.frame_set(frame)
     bpy.context.view_layer.update()
-    for thing, key in ((first, "shared"), (skin, "knees")):
+    for thing, key in ((first, job.before), (skin, job.after)):
         pairs = len(moving.crossing(base.drawn(thing), place, count, corners, index))
         if pairs != numbers["by_frame"][clip][key]["pairs"][at]:
             fail(f"in frame {frame} of {clip} the saved skin of '{key}' crosses itself in {pairs} pairs, not {numbers['by_frame'][clip][key]['pairs'][at]}")
-    names = [thing.name for thing in bpy.data.collections[BONES["knees"]].objects]
+    names = [thing.name for thing in bpy.data.collections[BONES[job.after]].objects]
     if not any(name.startswith("Head 1") for name in names):
         fail("the saved study has lost the bone hulls")
-    note = bpy.data.texts.get("Read me · knees")
-    if note is None or TITLES["knees"] not in note.as_string():
+    note = bpy.data.texts.get(f"Read me · {job.after}")
+    if note is None or TITLES[job.after] not in note.as_string():
         fail("the saved study has lost its note")
 
 
