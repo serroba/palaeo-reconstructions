@@ -28,6 +28,7 @@
   },
   "export": {
     "blender": "5.2.3 LTS",
+    "threads": 1,
     "exporter": "Khronos glTF Blender I/O v5.2.41",
     "webp_quality": 88,
     "frames_per_second": 30,

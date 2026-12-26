@@ -19,13 +19,41 @@ would carry each as a morph target and the file would grow by megabytes
 to say what never changes, so the mix is written into the skin once. The
 study keeps the keys.
 
-Run: just refit-export [--film]. Nothing is published and the study is
-not saved. The model is written under build/, the numbers and pictures
+Which refit is written is a job, described in `refit_export_job.py`. The
+eighth refit's is the default and gives what it gave before. `--of`
+names another, whose file, numbers and pictures go under names of their
+own.
+
+Blender must be started with one thread, as the recipe starts it. With
+as many as the machine has, no two runs wrote the same bytes: a few of a
+part's tangent vectors came out a ten-thousandth apart in one of their
+numbers, which is the last decimal the exporter writes a tangent to, and
+nothing else differed. With one thread every run wrote the same file.
+
+`--verify` exports again, compares every number measured from the file
+with the saved ones, and leaves the model that was kept as it is. It
+sets its own file beside that one with `gltf_apart.py`, which names what
+each differing byte is for, and fails if any differs. The file's hash is
+saved and not compared, since another machine need not write the same
+bytes, and the run says whether the model kept is the one the hash
+names.
+
+`--again N` asks how far that holds. It writes the model N times more on
+one thread and N times on all the machine has, each time in a Blender of
+its own that opens the study afresh, and sets every file beside this
+run's. What it finds is saved beside the numbers as `again.json`. With
+`--verify` the sample is taken again and nothing is saved: the files of
+one thread must be one file, and those of all threads may part from it
+only in tangents and only by that last decimal.
+
+Run: just refit-export [--of refit-v10] [--film]. Nothing is published
+and the study is not saved. The model is written under build/, the numbers and pictures
 beside the review page.
 """
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -43,7 +71,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import candidate
 import catalogue
 import export_candidate as face
+import gltf_apart
 import gltf_play as player
+import refit_export_job as jobs
 import rex_body as second
 import rex_motion as moving
 import rex_refit as base
@@ -64,7 +94,7 @@ PARTS = (SKIN, TONGUE, *RIGID)
 FPS = face.FPS
 # Part of the way from one key to the next. Half-way, a straight blend of two rotations and an arc agree, so half-way would show nothing.
 BETWEEN = 0.25
-# The frames of each clip in which the eighth refit measured its animal, filled from its saved numbers. Its scene plays twenty-four a second.
+# The frames of each clip in which the refit measured its animal, filled from its saved numbers. Its scene plays twenty-four a second.
 FRAMES = {}
 KINDS = ("keys", "between", "frames")
 # Frames a second at which every key of the study is on a frame: the artist's thirty and the refits' twenty-four both divide it. Written once to see what the reference's thirty cost.
@@ -89,6 +119,33 @@ SCENES = (
     ("Attack · from ahead and to one side", "04_Attack", 1, -0.9, 0.2),
 )
 MOVIE = "tyrannosaurus-refit-exported.mp4"
+EIGHTH = jobs.Job(
+    version=VERSION, review=REVIEW, build=BUILD, study=STUDY, numbers=SAVED, group=GROUP, key=KEY,
+    of="the eighth refit", built_by="just rex-knees", changes=CHANGES, movie=MOVIE,
+)  # fmt: skip
+# The tenth refit's animal: the ninth's belly brought down over its bones, and the knees found again for it.
+TENTH = jobs.Job(
+    version="refit-export-v2", review=SPECIES / "reviews" / "refit-export-v2", build=OUT / "refit-export-v2",
+    study=OUT / "refit-v10" / "adult-knees-again.blend", numbers=SPECIES / "reviews" / "refit-v10" / "refit.json",
+    group="Knees turned again for the deeper belly", key="again", of="the tenth refit", built_by="just rex-knees-again",
+    changes=(
+        "Reshaped by Palaeo Reconstructions to stand nearer the convex hulls of a published skeleton: skin drawn"
+        " towards the bones, limb bones scaled and reseated, folds parted, weights shared across folds, belly brought"
+        " down over the bones of the trunk, right knee turned out in the run and the attack."
+        f" {jobs.SAYS} Textures resized and converted to WebP. Added tangent vectors."
+    ),
+    movie="tyrannosaurus-refit-v10-exported.mp4",
+)  # fmt: skip
+# The refits whose animals can be written, by the name `--of` takes.
+JOBS = {"refit-v8": EIGHTH, "refit-v10": TENTH}
+# What a second run's file may differ in from the one that was kept, by what the bytes are for: nothing. With
+# one thread every run tried wrote the same bytes. With more, a tangent's last decimal went either way.
+AGAIN: dict[str, float] = {}
+THREADS = 1
+# How far a run on more threads has been seen to part from the model: in tangents, by the last of the four decimals the exporter writes.
+LOOSE = {"TANGENT": 1.5e-4}
+# Where a run that only compares writes its own file, so that the one kept stays as it is.
+SECOND = "again.glb"
 
 
 def fail(message):
@@ -102,12 +159,15 @@ def need(condition, message):
 
 def arguments():
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    parser.add_argument("--out", type=Path, default=REVIEW, help="numbers and pictures")
-    parser.add_argument("--build", type=Path, default=BUILD, help="the model and the film")
+    parser.add_argument("--of", choices=sorted(JOBS), default="refit-v8", help="the refit whose animal is written")
+    parser.add_argument("--out", type=Path, help="numbers and pictures, beside that export's review page unless given")
+    parser.add_argument("--build", type=Path, help="the model and the film, under that export's own name in build/ unless given")
     parser.add_argument("--verify", action="store_true", help="compare, write nothing beside the page")
     parser.add_argument("--no-views", action="store_true", help="draw no pictures")
     parser.add_argument("--film", action="store_true", help="draw the film too")
     parser.add_argument("--every", type=int, default=1, help="one film frame in this many")
+    parser.add_argument("--again", type=int, default=0, metavar="N", help="write the model N times more on one thread and N times on all, each in a Blender of its own, and say where the files part")
+    parser.add_argument("--only", type=Path, help="write the model to this path and stop, on whatever threads Blender was given: what --again asks of each run")
     parser.add_argument("--self-test", action="store_true", help="a made-up rig, no study")
     own = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     return parser.parse_args(own)
@@ -133,10 +193,10 @@ def stored(thing):
 # --- the study's animal -------------------------------------------------------
 
 
-def animal():
-    """The eighth refit's animal: its rig and the six meshes a viewer draws, by their plain names."""
-    group = bpy.data.collections.get(GROUP)
-    need(group is not None, f"the study has no collection named {GROUP}")
+def animal(named_for):
+    """The animal a study keeps in one collection: its rig and the six meshes a viewer draws, by their plain names."""
+    group = bpy.data.collections.get(named_for)
+    need(group is not None, f"the study has no collection named {named_for}")
     rigs = [thing for thing in group.all_objects if thing.type == "ARMATURE"]
     need(len(rigs) == 1, "the study's last animal has not one rig")
     found = {RIG: rigs[0]}
@@ -289,8 +349,8 @@ def written(path):
     return candidate.split_glb(Path(path).read_bytes())
 
 
-def exported(scene, found, clips, build):
-    """Change the opened study into what the reference is, write it, and say what was done. The study on disk is untouched."""
+def exported(scene, found, clips, build, job, keep):
+    """Change the opened study into what the reference is, write it to `keep`, and say what was done. The study on disk is untouched."""
     rig, stand = found[RIG], found[RIG].parent
     back = rig.matrix_world.inverted()
     for thing in found.values():
@@ -327,11 +387,11 @@ def exported(scene, found, clips, build):
     lifted = candidate.lift_skinned_meshes(doc)
     white = candidate.drop_white_colours(doc, binary)
     binary = candidate.compact(doc, binary)
-    candidate.stamp(doc, META["provenance"], CHANGES, VERSION)
+    candidate.stamp(doc, META["provenance"], job.changes, job.version)
     data = candidate.join_glb(doc, binary)
-    (build / NAME).write_bytes(data)
+    keep.write_bytes(data)
     record = {
-        "blender": bpy.app.version_string, "exporter": doc["asset"]["generator"], "webp_quality": face.QUALITY,
+        "blender": bpy.app.version_string, "threads": jobs.threads(sys.argv), "exporter": doc["asset"]["generator"], "webp_quality": face.QUALITY,
         "frames_per_second": FPS, "largest_key_rounding_frames": rounding, "keys_between_the_thirtieths_of_a_second": between,
         "shape_keys_written_into_the_skin": mixed[SKIN], "moved_to_scene_root": lifted,
         "white_vertex_colours_removed_from": white, "bytes_as_exported": (work / "raw.glb").stat().st_size,
@@ -344,7 +404,7 @@ def exported(scene, found, clips, build):
     candidate.lift_skinned_meshes(fine)
     candidate.drop_white_colours(fine, fine_binary)
     fine_binary = candidate.compact(fine, fine_binary)
-    candidate.stamp(fine, META["provenance"], CHANGES, VERSION)
+    candidate.stamp(fine, META["provenance"], job.changes, job.version)
     return data, record, rest, (fine, fine_binary)
 
 
@@ -432,18 +492,19 @@ def strayed(model, glb, order, truth, cut, scale):
     return report
 
 
-def crossings(model, glb, first, truth, cut, saved, basis, faces, scale):
-    """The skin's crossing triangles in every frame the eighth refit counted them, by that refit's own count.
+def crossings(model, glb, first, truth, cut, saved, key, basis, faces, scale):
+    """The skin's crossing triangles in every frame the refit counted them, by that refit's own count.
 
     The file's skin is counted beside the study's own, both standing at
-    the rig's origin, and both beside what the eighth refit saved, which
-    it counted with the animal on its stand some way off.
+    the rig's origin, and both beside what the refit saved under the name
+    it measured this animal by, which it counted with the animal on its
+    stand some way off.
     """
     place, count, corners, index = moving.joined(basis, faces)
     need(bool((first[np.unique(faces)] >= 0).all()), "a point of the study's skin that a triangle uses is not in the file")
     report = {}
     for clip in base.CLIPS:
-        kept = [int(pairs) for pairs in saved["by_frame"][clip][KEY]["pairs"]]
+        kept = [int(pairs) for pairs in saved["by_frame"][clip][key]["pairs"]]
         mine, theirs, same, only_mine, only_theirs = [], [], 0, 0, 0
         for at, frame in enumerate(FRAMES[clip]):
             found = moving.crossing(played(model, glb, SKIN, clip, frame / base.FPS)[first] * scale, place, count, corners, index)
@@ -541,7 +602,7 @@ def bare(material):
     return round(material, 5) if isinstance(material, float) else material
 
 
-def document(data, reference_data):
+def document(data, reference_data, changes):
     """What the file itself says, against the reference and the catalogue's own rules for it."""
     doc, binary = candidate.split_glb(data)
     other, other_binary = candidate.split_glb(reference_data)
@@ -563,7 +624,7 @@ def document(data, reference_data):
     reference_stated = {entry["name"]: bare(entry) for entry in other["materials"]}
     roots = [doc["nodes"][at].get("name") for at in doc["scenes"][doc.get("scene", 0)]["nodes"]]
     asset = doc["asset"]
-    need(asset["extras"]["modified_by"] == candidate.PROJECT and asset["extras"]["changes"] == CHANGES, "the file does not say what was changed")
+    need(asset["extras"]["modified_by"] == candidate.PROJECT and asset["extras"]["changes"] == changes, "the file does not say what was changed")
     interpolations = sorted({sampler.get("interpolation", "LINEAR") for clip in doc["animations"] for sampler in clip["samplers"]})
     return {
         "bytes": len(data), "reference_bytes": len(reference_data), "budget_bytes": REFERENCE["budget_bytes"],
@@ -690,7 +751,7 @@ def stills(scene, casts, out, work):
     return [*made, "plain-whole.webp"]
 
 
-def film(args, scene, casts, centre, wide, build):
+def film(args, scene, casts, centre, wide, build, movie):
     """All four clips, the reference above the exported animal, as frames and an MP4 for a phone."""
     out = build / "film"
     group = bpy.data.collections.new("Studio · export")
@@ -718,17 +779,71 @@ def film(args, scene, casts, centre, wide, build):
         feeds += ["-framerate", f"{FPS}/{args.every}", "-i", str(out / f"row-{row}" / "%04d.png")]
     subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", *feeds, "-filter_complex", f"{''.join(f'[{row}:v]' for row in range(len(casts)))}vstack=inputs={len(casts)}",
-         "-frames:v", str(len(kept)), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-crf", "21", str(out / MOVIE)],
+         "-frames:v", str(len(kept)), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-crf", "21", str(out / movie)],
         check=True,
     )  # fmt: skip
-    print(f"refit export: film {out / MOVIE} · {len(kept)} frames, {len(steps) / FPS:.1f} seconds")
+    print(f"refit export: film {out / movie} · {len(kept)} frames, {len(steps) / FPS:.1f} seconds")
 
 
 # --- a check that needs no study ------------------------------------------------------
 
 
+def measured(numbers):
+    """The numbers less the file's hash, which names the file one run wrote and is nothing a second run must give."""
+    return {**numbers, "file": {name: value for name, value in numbers["file"].items() if name != "sha256"}}
+
+
+def repeated(args, job, data, record):
+    """Write the model again and again, each time in a Blender of its own, and say where the files part from this run's.
+
+    Half the runs are on one thread and half on all the machine has. Each
+    opens the study afresh and writes the file as this run did, measuring
+    nothing. A run's file is read and the next run writes over it.
+    """
+    folder = args.build / "work" / "again"
+    start = [bpy.app.binary_path, "-b", "--factory-startup", "--disable-autoexec"]
+    script = ["--python-exit-code", "1", "--python", str(Path(__file__).resolve()), "--", "--of", args.of, "--only"]
+    mine = candidate.split_glb(data)
+    found = {}
+    for kind, flags in (("one_thread", ["--threads", str(THREADS)]), ("all_threads", [])):
+        files = [mine]
+        for run in range(args.again):
+            path = folder / f"{kind}.glb"
+            done = subprocess.run([*start, *flags, *script, str(path)], capture_output=True, text=True, check=False)
+            need(done.returncode == 0 and path.is_file(), f"run {run + 1} of {kind} wrote no file:\n{done.stdout[-2000:]}")
+            files.append(candidate.split_glb(path.read_bytes()))
+        found[kind] = gltf_apart.tally(files)
+        print(f"refit export: written {args.again} times more on {kind.replace('_', ' ')}, the files are {found[kind].distinct} · {found[kind].as_the_first - 1} are this run's, byte for byte")
+    tangents = sum((span.end - span.start - span.size * span.numbers) // span.step * span.numbers + span.numbers for span in gltf_apart.spans(mine[0]) if span.use == "TANGENT")
+    told = base.tidy({
+        "about": f"{job.of[0].upper()}{job.of[1:]}'s animal written again and again, each time by a Blender of its own, and where each file parts from the one the run that asked wrote",
+        "version": job.version, "blender": record["blender"], "exporter": record["exporter"], "threads_of_this_machine": os.cpu_count(),
+        "runs_of_each_kind": args.again, "model": {"bytes": len(data), "sha256": catalogue.digest(data), "numbers_of_tangents": tangents},
+        **{kind: tally.told() for kind, tally in found.items()},
+    })  # fmt: skip
+    path = args.out / "again.json"
+    if not args.verify:
+        path.write_text(json.dumps(told, indent=2, ensure_ascii=False) + "\n")
+        print(f"refit export: wrote {path}")
+    one, many = found["one_thread"], found["all_threads"]
+    need(one.distinct == 1, f"on one thread the runs wrote {one.distinct} different files, parting in {', '.join(one.uses) or 'what they state'}")
+    need(not many.unlike and all(use in LOOSE for use in many.uses) and many.largest <= max(LOOSE.values()), f"on all threads a run parted from the model in {', '.join(many.uses) or 'what it states'}, by {many.largest:.3g} at most")
+    if many.distinct == 1:
+        print("refit export: on all threads every run wrote the model as well")
+    else:
+        print(f"refit export: on all threads a run parts from the model in {min(many.numbers)} to {max(many.numbers)} numbers of {', '.join(many.uses)}, by {many.largest:.3g} at most, {many.places} different numbers in all")
+
+
+def sound(job):
+    """Stop unless a run can use this job and it would write over nothing another job made."""
+    why = jobs.unsound(job, [other for other in JOBS.values() if other is not job])
+    need(not why, f"the job for {why}")
+
+
 def self_test():
     """A made-up bent tube: Blender writes it, the player plays it, and the two must agree with Blender's own rig."""
+    for job in JOBS.values():
+        sound(job)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.fps = FPS
@@ -799,6 +914,14 @@ def self_test():
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "tube.glb"
         doc, binary = written(out)
+        # Written a second time the tube must be one file with the first, and a point moved in it must be found as a point.
+        second_doc, second_binary = written(Path(folder) / "tube-again.glb")
+        twice = gltf_apart.apart(doc, binary, second_doc, second_binary)
+        need(not gltf_apart.beyond(twice, AGAIN), f"written twice, the tube is two files: {gltf_apart.beyond(twice, AGAIN)}")
+        place = next(span for span in gltf_apart.spans(doc) if span.use == "POSITION")
+        moved = bytearray(second_binary)
+        moved[place.start : place.start + 4] = np.float32(np.frombuffer(second_binary, "<f4", 1, place.start)[0] + 0.001).tobytes()
+        need(gltf_apart.beyond(gltf_apart.apart(doc, binary, second_doc, bytes(moved)), AGAIN).endswith("of the numbers of POSITION differ"), "a moved point of the tube was not found as one")
         model = player.Model(doc, binary)
         node = model.meshes()["Tube"]
         parts = model.parts(node)
@@ -822,7 +945,7 @@ def self_test():
         bpy.context.view_layer.update()
         again = float(np.abs(base.drawn(back) - to_blender(np.concatenate(model.drawn(node, model.placed("Bend", 6 / FPS), parts)))).max())
         need(again < 1e-5, f"Blender's importer and the player are {again:.2e} apart on the tube")
-    print(f"refit export: self-test passed · the played file is within {worst['keys']:.1e} of Blender's rig at its keys, {worst['between']:.1e} between them, {again:.1e} of Blender's importer")
+    print(f"refit export: self-test passed · the jobs for {' and '.join(job.version for job in JOBS.values())} are sound · written twice the tube is {gltf_apart.told(twice)} · the played file is within {worst['keys']:.1e} of Blender's rig at its keys, {worst['between']:.1e} between them, {again:.1e} of Blender's importer")
 
 
 # --- the study -----------------------------------------------------------------------
@@ -830,14 +953,21 @@ def self_test():
 
 def main():
     args = arguments()
+    need(args.only is not None or jobs.threads(sys.argv) == THREADS, f"start Blender with --threads {THREADS}, as `just refit-export` does: with more, no two runs write the same file")
     if args.self_test:
         self_test()
         return
-    need(STUDY.is_file(), f"{STUDY} is missing. Build it: just rex-knees")
-    saved = json.loads(SAVED.read_text())
-    bpy.ops.wm.open_mainfile(filepath=str(STUDY))
+    job = JOBS[args.of]
+    sound(job)
+    args.out, args.build = args.out or job.review, args.build or job.build
+    need(job.study.is_file(), f"{job.study} is missing. Build it: {job.built_by}")
+    need(job.numbers.is_file(), f"{job.numbers} is missing")
+    saved = json.loads(job.numbers.read_text())
+    lacks = jobs.lacking(saved, job.key, base.CLIPS)
+    need(not lacks, f"the numbers of {job.of} do not give {lacks}")
+    bpy.ops.wm.open_mainfile(filepath=str(job.study))
     scene = bpy.context.scene
-    found = animal()
+    found = animal(job.group)
     rig, skin = found[RIG], found[SKIN]
     # The study's numbers give its scale to five figures. The animal itself has all of them.
     scale = float(rig.matrix_world.to_scale()[0])
@@ -847,6 +977,11 @@ def main():
     clips = {clip: bpy.data.actions[name] for clip, name in plays.items()}
     FRAMES.update({clip: [int(frame) for frame in saved["by_frame"][clip]["frames"]] for clip in base.CLIPS})
     alone(found)
+    if args.only is not None:
+        # One of the runs --again starts: the model as a whole run writes it, and nothing measured from it.
+        base.at_rest(rig)
+        exported(scene, found, clips, args.only.parent / f"{args.only.stem}-work", job, args.only)
+        return
     things = [found[name] for name in PARTS]
     starts = np.cumsum([0, *[len(thing.data.vertices) for thing in things]])
     cut = {name: slice(int(starts[at]), int(starts[at + 1])) for at, name in enumerate(PARTS)}
@@ -854,8 +989,8 @@ def main():
     lost = player.dropped(shares)
     basis, faces = third.keyed(skin.data.shape_keys.key_blocks[0]), second.triangles(skin.data)
     study = {
-        "file": str(STUDY.relative_to(ROOT)), "numbers": str(SAVED.relative_to(ROOT)), "numbers_sha256": catalogue.digest(SAVED.read_bytes()),
-        "animal": GROUP, "plays": plays, "metres_for_one_file_unit": scale,
+        "file": str(job.study.relative_to(ROOT)), "numbers": str(job.numbers.relative_to(ROOT)), "numbers_sha256": catalogue.digest(job.numbers.read_bytes()),
+        "animal": job.group, "plays": plays, "metres_for_one_file_unit": scale,
         "points": {name: len(found[name].data.vertices) for name in PARTS}, "triangles": len(faces),
         "skin_points_on_more_than_four_joints": int(((shares > 0).sum(axis=1) > 4).sum()),
         "most_joints_on_a_skin_point": int((shares > 0).sum(axis=1).max()),
@@ -865,8 +1000,12 @@ def main():
     truth = sampled(scene, rig, things, clips)
     base.at_rest(rig)
     corners = faced(skin)
-    data, record, rest, fine = exported(scene, found, clips, args.build)
-    print(f"refit export: wrote {args.build / NAME} · {len(data):,} bytes")
+    # A run that only compares leaves the model that was kept as it is and writes its own among the working files.
+    kept = args.build / NAME
+    held = kept.read_bytes() if args.verify and kept.is_file() else None
+    mine = kept if held is None else args.build / "work" / SECOND
+    data, record, rest, fine = exported(scene, found, clips, args.build, job, mine)
+    print(f"refit export: wrote {mine} · {len(data):,} bytes")
     doc, binary = candidate.split_glb(data)
     reference_data = (SPECIES / REFERENCE["model"]).read_bytes()
     other, other_binary = candidate.split_glb(reference_data)
@@ -880,8 +1019,8 @@ def main():
         need(bool((order[name] >= 0).all()), f"{int((order[name] < 0).sum())} points of {name} in the file rest where no point of the study does")
         first[name], twins[name] = carried(order[name], rest[name], theirs)
     numbers = {
-        "about": "The eighth refit's animal written as one glTF file, and what that file draws against the study, moment by moment",
-        "version": VERSION, "study": study, "export": record, "file": document(data, reference_data),
+        "about": f"{job.of[0].upper()}{job.of[1:]}'s animal written as one glTF file, and what that file draws against the study, moment by moment",
+        "version": job.version, "study": study, "export": record, "file": document(data, reference_data, job.changes),
         "points_matched": {
             name: {"in_the_file": len(order[name]), "in_the_study": len(rest[name]), "of_the_study_drawn_by_their_own": len(np.unique(order[name])), "drawn_by_a_twin_that_rests_and_moves_with_them": twins[name], "not_drawn": int((first[name] < 0).sum())}
             for name in PARTS
@@ -899,28 +1038,39 @@ def main():
     }  # fmt: skip
     numbers["normals"] = normals(doc, binary, other, other_binary, corners)
     numbers["stands"] = {"exported": placed(model, glb, scale), "reference": placed(player.Model(other, other_binary), laid_out(player.Model(other, other_binary)), scale)}
-    print("refit export: counting the skin's crossings in the frames the eighth refit counted")
-    numbers["crossings"] = crossings(model, glb, first[SKIN], truth, cut, saved, basis, faces, scale)
-    need(numbers["crossings"]["all"]["pairs_the_study_saved"] == int(saved["totals"][KEY]["pairs"]), "the eighth refit's frames do not add up to its total")
+    print(f"refit export: counting the skin's crossings in the frames {job.of} counted")
+    numbers["crossings"] = crossings(model, glb, first[SKIN], truth, cut, saved, job.key, basis, faces, scale)
+    need(numbers["crossings"]["all"]["pairs_the_study_saved"] == int(saved["totals"][job.key]["pairs"]), f"the frames of {job.of} do not add up to its total")
     print("refit export: opening the file again in Blender")
     low, high = truth[base.CLIPS[0]]["keys"][0].min(axis=0), truth[base.CLIPS[0]]["keys"][0].max(axis=0)
     centre, wide = (0.0, float(low[1] + high[1]) / 2, float(low[2] + high[2]) / 2), 1.3 * float(high[1] - low[1])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.fps = FPS
-    cast = brought(args.build / NAME)
+    cast = brought(mine)
     numbers["reopened_in_blender"] = reopened(scene, cast, model, glb, order, truth, cut, scale)
     numbers = base.tidy(numbers)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / "export.json"
     if args.verify:
         need(path.is_file(), f"{path} is missing")
-        gaps = base.differing(numbers, json.loads(path.read_text()))
+        told = json.loads(path.read_text())
+        gaps = base.differing(measured(numbers), measured(told))
         need(not gaps, "the numbers differ from export.json:\n  " + "\n  ".join(gaps[:20]))
         print("refit export: the numbers agree with export.json")
+        if held is None:
+            print(f"refit export: no file was kept at {kept} to set this run's beside, so this run's is kept there")
+        else:
+            found = gltf_apart.apart(*candidate.split_glb(data), *candidate.split_glb(held))
+            more = gltf_apart.beyond(found, AGAIN)
+            need(not more, f"this run's file and the one kept at {kept} are not one file: {more}")
+            named = "is" if catalogue.digest(held) == told["file"]["sha256"] else "is not"
+            print(f"refit export: this run's file and the one kept are {gltf_apart.told(found)} · the one kept {named} the file export.json names")
     else:
         path.write_text(json.dumps(numbers, indent=2, ensure_ascii=False) + "\n")
         print(f"refit export: wrote {path}")
+    if args.again:
+        repeated(args, job, data, record)
     if args.no_views and not args.film:
         return
     casts = [brought(SPECIES / REFERENCE["model"]), cast]
@@ -928,7 +1078,7 @@ def main():
         work = args.build / "work"
         print("refit export: pictures " + ", ".join(stills(scene, casts, args.out, work)))
     if args.film:
-        film(args, scene, casts, centre, wide, args.build)
+        film(args, scene, casts, centre, wide, args.build, job.movie)
 
 
 if __name__ == "__main__":

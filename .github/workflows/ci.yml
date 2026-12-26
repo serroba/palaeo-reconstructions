@@ -175,7 +175,7 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" rex-belly-check
       - name: Check that the knee search's second job names everything a run asks it for, and its arithmetic against Blender's own
         run: just BLENDER="$HOME/blender/blender" rex-knees-again-check
-      - name: Play a made-up glTF file by the specification's rules against Blender
+      - name: Check what each refit's export is told, and play a made-up glTF file by the specification's rules against Blender
         run: just BLENDER="$HOME/blender/blender" refit-export-check
       - name: Read a made-up animal's skin and bone hulls out of Blender and check what was read
         run: just BLENDER="$HOME/blender/blender" body-direction-check

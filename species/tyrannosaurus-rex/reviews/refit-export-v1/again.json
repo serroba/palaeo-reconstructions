@@ -1,0 +1,43 @@
+{
+  "about": "The eighth refit's animal written again and again, each time by a Blender of its own, and where each file parts from the one the run that asked wrote",
+  "version": "refit-export-v1",
+  "blender": "5.2.3 LTS",
+  "exporter": "Khronos glTF Blender I/O v5.2.41",
+  "threads_of_this_machine": 10,
+  "runs_of_each_kind": 25,
+  "model": {
+    "bytes": 6095588,
+    "sha256": "62f38adbf6ed07e0e2afaf6f1612a01c447a803e532d108c4d33d1ca47041622",
+    "numbers_of_tangents": 136332
+  },
+  "one_thread": {
+    "files": 26,
+    "different_files": 1,
+    "as_the_first": 26,
+    "stating_other_things_or_of_another_length": 0,
+    "what_differs": [],
+    "numbers_that_differ_from_the_first": {
+      "fewest": 0,
+      "middle": 0.0,
+      "most": 0
+    },
+    "different_numbers_that_differ_in_any": 0,
+    "largest_difference": 0.0
+  },
+  "all_threads": {
+    "files": 26,
+    "different_files": 6,
+    "as_the_first": 17,
+    "stating_other_things_or_of_another_length": 0,
+    "what_differs": [
+      "TANGENT"
+    ],
+    "numbers_that_differ_from_the_first": {
+      "fewest": 0,
+      "middle": 0.0,
+      "most": 2
+    },
+    "different_numbers_that_differ_in_any": 4,
+    "largest_difference": 0.00010002
+  }
+}
