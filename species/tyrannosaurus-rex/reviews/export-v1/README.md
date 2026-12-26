@@ -1,6 +1,6 @@
 # Export V1 · Face V6 as a web candidate
 
-24 December 2026 · Adult T. rex · Blender 5.2.3 · Candidate 0.2.0, local only · [Baseline reference 0.1.0](../../manifest.json) · [Face V6](../face-v6/README.md) · [Evidence](../../evidence.json)
+24 December 2026 · Adult T. rex · Blender 5.2.3 · Candidate 0.2.0, local only · [Baseline reference 0.1.0](../../manifest.json) · [Face V6](../face-v6/README.md) · [Evidence](../../evidence.json) · [Second export: the refitted adult](../refit-export-v1/README.md)
 
 **Question** — Can face study V6 leave Blender as one file the HistEclipse viewer could load in place of the reference, and how do its lips look in the two clips the site plays? The export works. The file is 6,947,996 bytes, loads in Three.js 0.187 with the stock loader, and reopens in Blender within 0.0000006 units of the study at every thirtieth of a second of idle and walk. The lips do not hold up in those clips. In idle they seal the mouth and read as a closed mouth, with a pointed flap at the corner. In walk they part into a straight slot above a flat lower lip. The study's head also shades differently from the original over the whole head and neck, and the web renderer shows that as bright lines along the neck folds. This is a local candidate. Nothing was published and nothing was copied into HistEclipse.
 

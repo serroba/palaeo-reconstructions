@@ -171,6 +171,8 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" rex-weights-check
       - name: Turn a made-up leg's knee out and check that arithmetic against Blender's own rig and keys
         run: just BLENDER="$HOME/blender/blender" rex-knees-check
+      - name: Play a made-up glTF file by the specification's rules against Blender
+        run: just BLENDER="$HOME/blender/blender" refit-export-check
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
