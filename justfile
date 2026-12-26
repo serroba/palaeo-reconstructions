@@ -216,6 +216,14 @@ rex-flank *FLAGS:
 rex-flank-check:
     {{ HEADLESS }} tools/rex_flank.py -- --self-test
 
+# Turn that adult's knees out a third time, for the body whose flanks were brought out, by rex-knees's own search from the clips with no knee turned, and measure it in every frame of four clips. From the study rex-flank built: just rex-knees-flank --film
+rex-knees-flank *FLAGS:
+    {{ HEADLESS }} tools/rex_knees_flank.py -- {{ FLAGS }}
+
+# Check that rex-knees-flank's job names everything a run asks it for and would write over nothing the first two made, and rex-knees's arithmetic against Blender's own, with no study and no hulls
+rex-knees-flank-check:
+    {{ HEADLESS }} tools/rex_knees_flank.py -- --self-test
+
 # Write that adult as one glTF file under build/, on one thread so that a second run writes the same bytes, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. --again 25 writes it 25 times more on one thread and 25 on all, and says where the files part. From the study rex-knees built, or with --of refit-v10 from the one rex-knees-again built, under names of its own. Local only, nothing is published: just refit-export --film
 refit-export *FLAGS:
     {{ ONE_THREAD }} tools/export_refit.py -- {{ FLAGS }}

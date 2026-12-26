@@ -270,6 +270,20 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The same adult, wider flanks and all, with its right knee turned out again
+# for that body in two of its clips. As above. No picture shows the hulls.
+[[annotations]]
+path = [
+  "species/tyrannosaurus-rex/reviews/refit-v12/*.json",
+  "species/tyrannosaurus-rex/reviews/refit-v12/*.svg",
+  "species/tyrannosaurus-rex/reviews/refit-v12/*.webp",
+]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # The refitted adult exported to glTF. Numbers and pictures of the model as
 # the eighth refit left it and, in the second export, as the tenth did, and
 # of the reference beside each. The tenth's belly is shaped by factors learned
