@@ -2,7 +2,7 @@
 
 26 December 2026 · Adult T. rex · Blender 5.2.3 · Local candidate under `build/`, not published · Specialist review pending
 
-[Every number](export.json) · [Eighth refit: the animal exported here](../refit-v8/README.md) · [Ninth refit: its belly brought down over its bones, not yet exported](../refit-v9/README.md) · [First export: the lips](../export-v1/README.md) · [What HistEclipse needs of a new export](../../../../docs/histeclipse.md#what-must-survive-a-new-export) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md)
+[Every number](export.json) · [Eighth refit: the animal exported here](../refit-v8/README.md) · [Ninth refit: its belly brought down over its bones, not yet exported](../refit-v9/README.md) · [Tenth refit: its knees found again for that belly, not yet exported](../refit-v10/README.md) · [First export: the lips](../export-v1/README.md) · [What HistEclipse needs of a new export](../../../../docs/histeclipse.md#what-must-survive-a-new-export) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md)
 
 **Question** — Every refit page ends by saying its animal has not been exported to the web format, so what a glTF viewer would draw was not looked at. Written as one glTF file the way the reference model was written, does the file draw the animal the [eighth refit](../refit-v8/README.md)'s study draws: every point, at every key of its four clips and between the keys? And is it a file the site could load in place of the reference?
 

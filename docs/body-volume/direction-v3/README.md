@@ -2,7 +2,7 @@
 
 26 December 2026 · Third study by direction · Base `5a3b13d` · Roadmap milestone W · Specialist review pending
 
-[Held-out errors](held-out.svg) · [What the error looks like](held-out-sections.svg) · [The Tyrannosaurus beside the rule](trunk-beside-rule.svg) · [Every number](results.json) · [Second study: three living animals](../direction-v2/README.md) · [First study: one alligator and every refit](../direction-v1/README.md) · [Held-out volume test](../README.md) · [Acted on: the ninth refit brings the belly down to this rule](../../../species/tyrannosaurus-rex/reviews/refit-v9/README.md) · [Eighth refit](../../../species/tyrannosaurus-rex/reviews/refit-v8/README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Held-out errors](held-out.svg) · [What the error looks like](held-out-sections.svg) · [The Tyrannosaurus beside the rule](trunk-beside-rule.svg) · [Every number](results.json) · [Second study: three living animals](../direction-v2/README.md) · [First study: one alligator and every refit](../direction-v1/README.md) · [Held-out volume test](../README.md) · [Acted on: the ninth refit brings the belly down to this rule](../../../species/tyrannosaurus-rex/reviews/refit-v9/README.md) · [Tenth refit: knees found again for that belly](../../../species/tyrannosaurus-rex/reviews/refit-v10/README.md) · [Eighth refit](../../../species/tyrannosaurus-rex/reviews/refit-v8/README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Result** — Three numbers learned from two living animals place a third animal's trunk skin to within about 7% of its reach. By that rule the refitted adult's back is where it should be and its belly is not: the lowest bone of its trunk stands 11 cm outside its skin.
 

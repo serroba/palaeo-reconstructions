@@ -198,6 +198,14 @@ rex-belly *FLAGS:
 rex-belly-check:
     {{ HEADLESS }} tools/rex_belly.py -- --self-test
 
+# Turn that adult's knees out again for the body whose belly was brought down, by rex-knees's own search from the clips with no knee turned, and measure it in every frame of four clips. From the study rex-belly built: just rex-knees-again --film
+rex-knees-again *FLAGS:
+    {{ HEADLESS }} tools/rex_knees_again.py -- {{ FLAGS }}
+
+# Check that rex-knees-again's job names everything a run asks it for, and rex-knees's arithmetic against Blender's own, with no study and no hulls
+rex-knees-again-check:
+    {{ HEADLESS }} tools/rex_knees_again.py -- --self-test
+
 # Write that adult as one glTF file under build/, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. From the study rex-knees built. Local only, nothing is published: just refit-export --film
 refit-export *FLAGS:
     {{ HEADLESS }} tools/export_refit.py -- {{ FLAGS }}
