@@ -143,6 +143,89 @@ class KneeTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE, NEEDS)
+class HeldTest(unittest.TestCase):
+    """A left leg whose hip is at x 0.4 and whose other hip is at x -0.4, so that out is towards +x."""
+
+    OTHER = (-0.4, 0.0, 2.0)
+
+    def out(self, angle, knee_at=KNEE):
+        return knee.stands_out(HIP, ANKLE, knee_at, self.OTHER, math.radians(angle))
+
+    def test_a_knee_straight_under_its_hip_stands_out_by_nothing(self):
+        self.assertAlmostEqual(self.out(0.0), 0.0)
+
+    def test_a_knee_out_to_the_side_stands_out_by_the_angle_it_makes(self):
+        lean = math.tan(math.radians(12.0)) * math.hypot(0.5, 0.8)
+        self.assertAlmostEqual(self.out(0.0, (0.4 + lean, -0.5, 1.2)), 12.0)
+        self.assertAlmostEqual(self.out(0.0, (0.4 - lean, -0.5, 1.2)), -12.0)
+
+    def test_it_is_how_far_the_knee_stands_out_once_it_is_turned(self):
+        hip, ankle, joint, other = (np.array(point) for point in (HIP, ANKLE, KNEE, self.OTHER))
+        side = (hip - other) / np.linalg.norm(hip - other)
+        for angle in (0.0, 5.0, 17.0, 40.0, 90.0):
+            turn = knee.about(hip, ankle, knee.outward(hip, ankle, joint, side) * math.radians(angle))
+            reach = (turn @ np.append(joint, 1.0))[:3] - hip
+            self.assertAlmostEqual(self.out(angle), math.degrees(math.asin(float(reach @ side) / np.linalg.norm(reach))), msg=angle)
+
+    def test_a_knee_turned_outward_stands_farther_out(self):
+        outs = [self.out(angle) for angle in range(0, 42, 2)]
+        self.assertEqual(outs, sorted(outs))
+        self.assertGreater(outs[-1], outs[0] + 10)
+
+    def test_the_other_leg_stands_out_the_other_way_and_by_as_much(self):
+        mirrored = [(-x, y, z) for x, y, z in (HIP, ANKLE, KNEE, self.OTHER)]
+        for angle in (0.0, 9.0, 30.0):
+            self.assertAlmostEqual(knee.stands_out(*mirrored, math.radians(angle)), self.out(angle))
+
+    def test_it_does_not_change_when_the_whole_leg_is_carried_round(self):
+        carried = knee.about((0.0, 0.0, 0.0), (0.3, -1.0, 0.4), 1.1)
+        points = [(carried @ np.append(point, 1.0))[:3] for point in (HIP, ANKLE, KNEE, self.OTHER)]
+        for angle in (0.0, 21.0):
+            self.assertAlmostEqual(knee.stands_out(*points, math.radians(angle)), self.out(angle))
+
+    def test_a_knee_with_no_way_out_is_refused_once_it_is_turned(self):
+        on_the_line = tuple(0.5 * (a + b) for a, b in zip(HIP, ANKLE, strict=True))
+        self.assertAlmostEqual(knee.stands_out(HIP, ANKLE, on_the_line, self.OTHER), 0.0)
+        with self.assertRaises(ValueError):
+            knee.stands_out(HIP, ANKLE, on_the_line, self.OTHER, 0.1)
+
+    def test_two_hips_in_one_place_are_refused(self):
+        with self.assertRaises(ValueError):
+            knee.stands_out(HIP, ANKLE, KNEE, HIP)
+
+    def test_the_farthest_turn_brings_the_thigh_to_its_limit(self):
+        for limit in (3.0, 10.0, 15.5):
+            angle = knee.farthest(HIP, ANKLE, KNEE, self.OTHER, limit, 40.0)
+            self.assertGreater(angle, 0.0)
+            self.assertLess(angle, 40.0)
+            self.assertAlmostEqual(self.out(angle), limit, places=6)
+
+    def test_a_limit_the_whole_turn_stays_within_gives_the_whole_turn(self):
+        self.assertEqual(knee.farthest(HIP, ANKLE, KNEE, self.OTHER, self.out(40.0) + 1.0, 40.0), 40.0)
+        self.assertEqual(knee.farthest(HIP, ANKLE, KNEE, self.OTHER, 89.0, 24.0), 24.0)
+
+    def test_a_thigh_past_its_limit_before_it_is_turned_gets_nothing(self):
+        lean = math.tan(math.radians(12.0)) * math.hypot(0.5, 0.8)
+        self.assertEqual(knee.farthest(HIP, ANKLE, (0.4 + lean, -0.5, 1.2), self.OTHER, 11.0, 40.0), 0.0)
+
+    def test_a_thigh_on_its_limit_may_not_be_turned_and_one_just_within_it_may_a_little(self):
+        lean = math.tan(math.radians(12.0)) * math.hypot(0.5, 0.8)
+        self.assertLess(knee.farthest(HIP, ANKLE, (0.4 + lean, -0.5, 1.2), self.OTHER, 12.0, 40.0), 1e-6)
+        self.assertGreater(knee.farthest(HIP, ANKLE, (0.4 + lean, -0.5, 1.2), self.OTHER, 12.5, 40.0), 0.1)
+
+    def test_a_larger_limit_never_gives_a_smaller_turn(self):
+        turns = [knee.farthest(HIP, ANKLE, KNEE, self.OTHER, float(limit), 40.0) for limit in range(-5, 40)]
+        self.assertEqual(turns, sorted(turns))
+        self.assertEqual(turns[0], 0.0)
+        self.assertEqual(turns[-1], 40.0)
+
+    def test_no_turn_is_farther_than_the_most(self):
+        self.assertEqual(knee.farthest(HIP, ANKLE, KNEE, self.OTHER, 30.0, 0.0), 0.0)
+        with self.assertRaises(ValueError):
+            knee.farthest(HIP, ANKLE, KNEE, self.OTHER, 30.0, -1.0)
+
+
+@unittest.skipUnless(HAVE, NEEDS)
 class OwnTest(unittest.TestCase):
     def test_a_bone_with_the_rigs_axes_sees_the_turn_as_it_is(self):
         turn = knee.about((0, 0, 0), (0, 0, 1), 0.3)

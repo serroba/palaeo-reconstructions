@@ -5,7 +5,8 @@ animal it is given: one whose skin, weights and shape keys are kept, and
 whose knees are turned from where the second refit's clips have them.
 What differs from one refit to the next is which study is opened, which
 animal in it is copied, what that animal already plays, and the names of
-what is made. A `Job` holds those and nothing else, so that a later
+what is made. A job may also say whose thighs its own are held to. A
+`Job` holds those and nothing else, so that a later
 refit which changes the body can have the knees found again for the body
 it made, by the same code and the same settings, and its angles can be
 set beside the earlier ones.
@@ -69,6 +70,10 @@ class Job:
     yardstick: str = ""
     # What the numbers say of themselves, by every heading the first job's have, where they are not the first job's.
     about: dict[str, str] = dataclasses.field(default_factory=dict)
+    # The animal whose thighs this run's are held to: no thigh may stand farther out sideways from the body than that
+    # animal ever holds one. Nothing, if a knee may be turned as far as the cap lets it. Only the artist's animal is
+    # one yardstick for every refit, so it is the only one a job may name.
+    hold: str = ""
 
 
 def unsound(job: Job, headings: Collection[str], cap: int, others: Sequence[Job] = ()) -> str:
@@ -94,6 +99,8 @@ def unsound(job: Job, headings: Collection[str], cap: int, others: Sequence[Job]
     legs = [job.was, *TAKEN, *((job.had,) if job.had else ())]
     if not job.was or not job.apart or len(set(legs)) != len(legs):
         return "calls two legs by one name in the pairs of a leg, or one by none"
+    if job.hold and job.hold != ARTISTS:
+        return "holds its thighs to an animal other than the artist's"
     try:
         note = "\n".join(job.note).format(title=job.titles[job.after], most=cap, plays="'a clip'")
     except (KeyError, IndexError, ValueError):
