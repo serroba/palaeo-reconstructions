@@ -22,6 +22,7 @@ Our first animal is an adult *Tyrannosaurus rex* for comparison with the Hell Cr
 | See its weights shared across the folds its poses make | [Two sheets of a fold held alike cross in 860 pairs over 389 frames where they crossed in 3,601, and a knee against the flank is left](species/tyrannosaurus-rex/reviews/refit-v7/README.md) |
 | See its knees turned out beside its body | [In the attack a leg meets the body in 19 pairs a frame where it met it in 44 and the artist's in 24, with a knee turned outward by 16° at most and its foot where it was](species/tyrannosaurus-rex/reviews/refit-v8/README.md) |
 | See it written as a file for the web | [One glTF file the size of the reference draws the refitted animal to 0.08 mm at every key, strays up to 22 mm between keys in the run, and loads in a copy of the site's viewer](species/tyrannosaurus-rex/reviews/refit-export-v1/README.md) |
+| See where flesh sits round bones, by direction | [A scanned alligator's trunk follows its bones evenly at 1.1 times their hull. The refitted adult's is 1.0 times as tall and 1.2 to 1.4 times as wide, and its tail is narrower against its bones than the alligator's](docs/body-volume/direction-v1/README.md) |
 | Compare a whole-body reconstruction with CT | [American alligator · MuSkeMo study, measurements and phone viewer](docs/alligator/README.md) |
 | Compare V1, V2 and the CT body | [Alligator pelvis, thighs and tail · muscle estimates and matched views](docs/alligator-v2/README.md) |
 | Compare V2, articulated V3 and the CT body | [Alligator tail motion, muscle attachments and phone viewer](docs/alligator-v3/README.md) |
@@ -118,6 +119,8 @@ From the repository root, use Python 3.10+ and [just](https://just.systems/man/e
 | `just rex-knees-check` | Turn a made-up leg's knee out and check that study's arithmetic against Blender's own rig, keys and tree of triangles. Needs only Blender |
 | `just refit-export` | Write that copy's last animal as one glTF file the way the reference was written, play the file by the glTF specification's rules and set it beside the study at every key and between keys. `--film` plays both files through the four clips and `--verify` exports again and compares with the saved numbers. Needs the eighth refit's study |
 | `just refit-export-check` | Have Blender export a made-up tube and check the player of glTF files against Blender's own rig and importer. Needs only Blender |
+| `just body-direction` | Measure by direction how far skin stands off the hull of its bones: a neck, a trunk and a tail in twenty slabs each, on a CT-scanned alligator and on the adult and every refit of it. Changes no animal. `--verify` measures again and compares with the saved numbers. Needs Blender, NumPy, SciPy, the eighth refit's study and the two archives named in the [study](docs/body-volume/direction-v1/README.md#reproduce) |
+| `just body-direction-check` | Have Blender read a made-up animal's skin, weights and bone hulls and check each against what was put in. Needs only Blender |
 | `just body-check` | Build the body study from a made-up skeleton, check its volumes and set up its film without drawing it. Needs only Blender |
 | `just body-film` | Film the built body study as an MP4 for a phone: each shape in turn, one solid widened by hand and a turn round the animal. Needs Blender and ffmpeg |
 

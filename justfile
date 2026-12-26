@@ -198,6 +198,15 @@ refit-export *FLAGS:
 refit-export-check:
     {{ HEADLESS }} tools/export_refit.py -- --self-test
 
+# Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
+body-direction ARCHIVE TABLES *FLAGS:
+    {{ HEADLESS }} tools/rex_skins.py
+    {{ PYTHON }} -I tools/bodyvolume/direction.py {{ quote(ARCHIVE) }} --tables {{ quote(TABLES) }} --skins build/body-volume/direction-v1 --work build/body-volume/direction-v1/work --out docs/body-volume/direction-v1 {{ FLAGS }}
+
+# Read a made-up animal's skin, weights and bone hulls out of Blender and check each against what was put in, with no study
+body-direction-check:
+    {{ HEADLESS }} tools/rex_skins.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
