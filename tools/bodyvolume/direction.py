@@ -40,7 +40,7 @@ import math
 import sys
 import zipfile
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -54,23 +54,113 @@ from bodyvolume import envelope, source, surface
 from bodyvolume.envelope import Solid
 from bodyvolume.surface import Array
 
-# Alligator.zip of Macaulay et al. 2023, University of Liverpool DataCat 2164,
-# CC BY 4.0. https://doi.org/10.17638/datacat.liverpool.ac.uk/2164
+LARGEST = 80_000_000
+# The scans are in millimetres.
+SCAN_UNIT = 0.001
+
+
+@dataclass(frozen=True)
+class Part:
+    """One region of a scanned animal, by the names of its surfaces in the archive.
+
+    `hulls` are the hulls of its bones and `skins` the closed skins that
+    together cover it. `hull_unit` is the hulls' unit in the scan's own.
+    `placed` says whether the hulls lie where the scan has the bones.
+    """
+
+    name: str
+    hulls: tuple[str, ...]
+    skins: tuple[str, ...]
+    hull_unit: float = 1.0
+    placed: bool = True
+
+
+@dataclass(frozen=True)
+class Scan:
+    """One animal of Macaulay et al. 2023, University of Liverpool DataCat 2164, CC BY 4.0.
+
+    https://doi.org/10.17638/datacat.liverpool.ac.uk/2164. `table` is its
+    name in the published table. `trunk` is the hull whose spread gives
+    the body's axes. `head` lies at the head end and `side` are limbs of
+    one side, the right if `side_is_right`: they tell the scan's head from
+    its tail and its right from its left.
+    """
+
+    key: str
+    label: str
+    archive: str
+    sha256: str
+    table: str
+    trunk: str
+    head: tuple[str, ...]
+    side: tuple[str, ...]
+    side_is_right: bool
+    parts: tuple[Part, ...]
+    unit: float = SCAN_UNIT
+
+
+def _hull(folder: str, *names: str) -> tuple[str, ...]:
+    return tuple(f"{folder}/ConvexHulls/{name}_hull.obj" for name in names)
+
+
+def _skin(folder: str, ending: str, *names: str) -> tuple[str, ...]:
+    return tuple(f"{folder}/BodyVolumes/{name}{ending}.obj" for name in names)
+
+
 ALLIGATOR_SHA256 = "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"
 ALLIGATOR_NAME = "Alligator_mississippiensis"
-LARGEST = 80_000_000
-# The scan is in millimetres. The tail's hulls are in metres.
-SCAN_UNIT = 0.001
-# Region, the hulls of its bones, its skin, the unit of its hulls in the
-# scan's own, and whether the hulls lie where the scan has the bones.
-ALLIGATOR: tuple[tuple[str, tuple[str, ...], str, float, bool], ...] = (
-    ("Neck", ("Neck",), "Neck", 1.0, True),
-    ("Torso", ("Torso",), "Torso", 1.0, True),
-    ("Tail", ("Tail1", "Tail2"), "Tail", 1000.0, False),
+# The alligator's tail hulls are in metres, round bones that were straightened.
+ALLIGATOR = Scan(
+    key="alligator",
+    label="American alligator",
+    archive="Alligator.zip",
+    sha256=ALLIGATOR_SHA256,
+    table=ALLIGATOR_NAME,
+    trunk=_hull("Alligator", "Torso")[0],
+    head=_hull("Alligator", "Skull-left", "Skull-right"),
+    side=_hull("Alligator", "RFemur", "RHumerus"),
+    side_is_right=True,
+    parts=(
+        Part("Neck", _hull("Alligator", "Neck"), _skin("Alligator", "_Skin_C", "Neck")),
+        Part("Torso", _hull("Alligator", "Torso"), _skin("Alligator", "_Skin_C", "Torso")),
+        Part("Tail", _hull("Alligator", "Tail1", "Tail2"), _skin("Alligator", "_Skin_C", "Tail"), 1000.0, False),
+    ),
 )
-# What tells the scan's right from its left, and its head end from its tail end.
-RIGHT_SIDE = ("RFemur", "RHumerus")
-HEAD_END = ("Skull-left", "Skull-right")
+# The caiman's tail bones lie where the scan has them, in nine hulls. Its limbs are the left ones.
+CAIMAN = Scan(
+    key="caiman",
+    label="Spectacled caiman",
+    archive="Caiman.zip",
+    sha256="97a091e149d4f0aa07812b41902d031ac01d09cf45202c89c67bd5f569747b8a",
+    table="Caiman_crocodilus",
+    trunk=_hull("Caiman", "Torso")[0],
+    head=_hull("Caiman", "LSkull", "RSkull"),
+    side=_hull("Caiman", "LFemur", "LHumerus"),
+    side_is_right=False,
+    parts=(
+        Part("Neck", _hull("Caiman", "Neck"), _skin("Caiman", "_Skin_C", "Neck")),
+        Part("Torso", _hull("Caiman", "Torso"), _skin("Caiman", "_Skin_C", "Torso")),
+        Part("Tail", _hull("Caiman", *(f"Tail{number}" for number in range(1, 10))), _skin("Caiman", "_Skin_C", "Tail")),
+    ),
+)
+# A bird's trunk is published with its tail: one hull, and a skin in two pieces.
+# The chicken's other hulls are about another origin than its skins, so its
+# head end and its right are told from skins, and only its trunk is measured.
+CHICKEN = Scan(
+    key="chicken",
+    label="Chicken",
+    archive="Chicken.zip",
+    sha256="7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a",
+    table="Gallus_gallus_domesticus",
+    trunk=_hull("Chicken", "TailTorso")[0],
+    head=_skin("Chicken", "_Skin", "Skull"),
+    side=_skin("Chicken", "_Skin", "RFemur", "RHumerus"),
+    side_is_right=True,
+    parts=(Part("Torso", _hull("Chicken", "TailTorso"), _skin("Chicken", "_Skin", "Torso", "Tail")),),
+)
+SCANS = {scan.key: scan for scan in (ALLIGATOR, CAIMAN, CHICKEN)}
+# A second count of slabs, to say how much an answer hangs on the first.
+FINER = 40
 # The fossil's regions and the published hulls of each, as the study names them.
 FOSSIL: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Neck", ("Neck 1", "Neck 2")),
@@ -440,8 +530,51 @@ def summed(found: Sequence[Slab], placed: bool, unit: float = 1.0) -> dict[str, 
     return out
 
 
-def region(hulls: Sequence[Array], skin: Solid, axes: Array, placed: bool, unit: float, skin_axes: Array | None = None) -> dict[str, Any]:
-    """Measure one region: its hulls' points and its skin, in a common frame or each in its own."""
+def stood(found: Sequence[Slab | None], sides: int = SIDES) -> list[Slab | None]:
+    """Stand each slab upright where the bones lie in the skin: both are turned together, about the hull's middle.
+
+    The line is the skin's, found about the middle of the skin's own
+    outline and followed from the body's end as in `upright`. The hull of
+    the few bones in one slab is too uneven to give a line of its own.
+    """
+    outward = envelope.even(sides)
+    out: list[Slab | None] = [None] * len(found)
+    line = 90.0
+    for at in reversed(range(len(found))):
+        slab = found[at]
+        if slab is None:
+            continue
+        line = leaning(slab.cover - envelope.middle(slab.cover), line)
+        bone, flesh = turned(slab.bone, 90.0 - line), turned(slab.flesh, 90.0 - line)
+        ring = envelope.around(bone, outward)
+        middle = envelope.middle(ring)
+        flesh = flesh - middle
+        out[at] = Slab(slab.along, slab.length, bone - middle, flesh, ring - middle, envelope.around(flesh, outward), line - 90.0, line - 90.0)
+    return out
+
+
+def middles(found: Sequence[Slab | None], placed: bool) -> dict[str, float]:
+    """The middle value of each ratio over the slabs that could be measured."""
+    kinds = ("wide", "tall", "above", "below") if placed else ("wide", "tall")
+    kept = [slab for slab in found if slab is not None]
+    return {kind: float(np.median([getattr(slab, kind) for slab in kept])) for kind in kinds}
+
+
+def region(
+    hulls: Sequence[Array],
+    skin: Solid,
+    axes: Array,
+    placed: bool,
+    unit: float,
+    skin_axes: Array | None = None,
+    tried: bool = False,
+) -> dict[str, Any]:
+    """Measure one region: its hulls' points and its skin, in a common frame or each in its own.
+
+    With `tried`, the region is also measured in `FINER` slabs and, where
+    the bones are placed, with every slab stood upright by `stood`, and
+    the middle values of both are kept beside the answer.
+    """
     about = np.vstack(hulls).mean(axis=0)
     pieces = [envelope.solid((points - about) @ axes) for points in hulls]
     if placed:
@@ -455,6 +588,14 @@ def region(hulls: Sequence[Array], skin: Solid, axes: Array, placed: bool, unit:
     low, high = _span(pieces)
     out["hull_length_m"] = (high - low) * unit
     out["outlines"] = {name: outlines(every[at]) for name, at in STATIONS}
+    if tried:
+        out["in_finer_slabs"] = {"slabs": FINER, **middles(cuts(pieces, own, placed, FINER), placed)}
+        if placed:
+            upright_ = stood(every)
+            out["stood_upright"] = {
+                **middles(upright_, placed),
+                "most_lean_deg": max(abs(slab.skin_lean) for slab in upright_ if slab is not None),
+            }
     return out
 
 
@@ -502,64 +643,103 @@ def _held(work: Path | None, name: str, archive: zipfile.ZipFile) -> tuple[Array
     return points, faces
 
 
+def gathered(pieces: Sequence[tuple[Array, NDArray[np.int64]]]) -> tuple[Array, NDArray[np.int64]]:
+    """Several surfaces as one: their points one after another, and their triangles renumbered to match."""
+    points, faces, before = [], [], 0
+    for own, triangles in pieces:
+        points.append(own)
+        faces.append(triangles + before)
+        before += len(own)
+    return np.vstack(points), np.vstack(faces)
+
+
+def body_axes(trunk: Array, head: Array, side: Array, side_is_right: bool) -> tuple[Array, Array, Array]:
+    """A scanned animal's own axes: along towards its head, across to its right, and up.
+
+    The scan's axes are not taken on trust. Along is the way the trunk's
+    bones are spread widest, turned to point at `head`. Across is
+    whichever of the two other ways they are spread points more nearly
+    at the limbs of one side, turned to the animal's right. A deep body
+    is spread wider from back to belly than from side to side, so the
+    second widest way cannot be taken for across. Up is square to both.
+    """
+    middle = trunk.mean(axis=0)
+    _, _, turns = np.linalg.svd(trunk - middle, full_matrices=False)
+    out = side - middle
+    fore = towards(turns[0], head - middle)
+    minor = turns[1] if abs(float(turns[1] @ out)) >= abs(float(turns[2] @ out)) else turns[2]
+    across = towards(minor, out if side_is_right else -out)
+    return fore, across, np.cross(across, fore)
+
+
+def scanned(
+    path: Path,
+    scan: Scan,
+    table: source.Table | None = None,
+    work: Path | None = None,
+    tried: bool = False,
+) -> dict[str, Any]:
+    """Measure one scanned animal's regions, and check the reading against the published table.
+
+    A region's skin may come in several closed pieces, which are cut as
+    one. See `body_axes` for the animal's axes and `region` for `tried`.
+    """
+    data = path.read_bytes()
+    found = hashlib.sha256(data).hexdigest()
+    if found != scan.sha256:
+        raise ValueError(f"{path.name} has SHA-256 {found}, expected {scan.sha256}")
+    published = None
+    if table is not None:
+        published = next((animal for animal in table.animals if animal.name == scan.table), None)
+        if published is None:
+            raise ValueError(f"the table has no {scan.table}")
+    out: dict[str, Any] = {"archive_sha256": found, "regions": {}, "checks": {}}
+    with zipfile.ZipFile(path) as archive:
+
+        def points_of(names: Sequence[str]) -> Array:
+            return np.vstack([_held(work, name, archive)[0] for name in names])
+
+        fore, across, up = body_axes(
+            points_of([scan.trunk]),
+            points_of(scan.head).mean(axis=0),
+            points_of(scan.side).mean(axis=0),
+            scan.side_is_right,
+        )
+        out["axes_in_the_scan"] = {"along": fore.tolist(), "across": across.tolist(), "up": up.tolist()}
+        for part in scan.parts:
+            hulls = [_held(work, name, archive)[0] * part.hull_unit for name in part.hulls]
+            pieces = [_held(work, name, archive) for name in part.skins]
+            points, faces = gathered(pieces)
+            skin = mesh(points, faces)
+            every = np.vstack(hulls)
+            if part.placed:
+                axes, own = frame(towards(leading(every), fore), up), None
+            else:
+                axes = frame(thick_end_first(every, leading(every)), up)
+                own = frame(thick_end_first(points, leading(points)), up)
+            out["regions"][part.name] = region(hulls, skin, axes, part.placed, scan.unit, own, tried)
+            cubic = scan.unit**3
+            check = {
+                "hull_m3": sum(float(ConvexHull(piece).volume) for piece in hulls) * cubic,
+                "one_hull_m3": float(ConvexHull(every).volume) * cubic,
+                "skin_m3": sum(abs(surface.enclosed(own_points, triangles.tolist())) for own_points, triangles in pieces) * cubic,
+            }
+            if published is not None:
+                check["published_hull_m3"] = published.hull[part.name]
+                check["published_skin_m3"] = published.skin[part.name]
+                check["published_ratio"] = published.skin[part.name] / published.hull[part.name]
+            out["checks"][part.name] = check
+    return out
+
+
 def alligator(
     path: Path,
     table: source.Table | None = None,
     work: Path | None = None,
     expected: str = ALLIGATOR_SHA256,
 ) -> dict[str, Any]:
-    """Measure the scanned alligator's neck, trunk and tail, and check the reading against the published table.
-
-    The scan's own axes are not taken on trust. Along is the way the
-    trunk's bones are spread widest, turned to point at the skull.
-    Across is the way they are spread next widest, turned to point at
-    the right thigh and upper arm. Up is square to both.
-    """
-    data = path.read_bytes()
-    found = hashlib.sha256(data).hexdigest()
-    if found != expected:
-        raise ValueError(f"{path.name} has SHA-256 {found}, expected {expected}")
-    published = None
-    if table is not None:
-        published = next((animal for animal in table.animals if animal.name == ALLIGATOR_NAME), None)
-        if published is None:
-            raise ValueError(f"the table has no {ALLIGATOR_NAME}")
-    out: dict[str, Any] = {"archive_sha256": found, "regions": {}, "checks": {}}
-    with zipfile.ZipFile(path) as archive:
-
-        def hull(name: str) -> Array:
-            return _held(work, f"Alligator/ConvexHulls/{name}_hull.obj", archive)[0]
-
-        trunk = hull("Torso")
-        _, _, turns = np.linalg.svd(trunk - trunk.mean(axis=0), full_matrices=False)
-        head = np.vstack([hull(name) for name in HEAD_END]).mean(axis=0) - trunk.mean(axis=0)
-        right = np.vstack([hull(name) for name in RIGHT_SIDE]).mean(axis=0) - trunk.mean(axis=0)
-        fore, across = towards(turns[0], head), towards(turns[1], right)
-        up = np.cross(across, fore)
-        out["axes_in_the_scan"] = {"along": fore.tolist(), "across": across.tolist(), "up": up.tolist()}
-        for name, parts, flesh, scale, placed in ALLIGATOR:
-            hulls = [hull(part) * scale for part in parts]
-            points, faces = _held(work, f"Alligator/BodyVolumes/{flesh}_Skin_C.obj", archive)
-            skin = mesh(points, faces)
-            every = np.vstack(hulls)
-            if placed:
-                axes, own = frame(towards(leading(every), fore), up), None
-            else:
-                axes = frame(thick_end_first(every, leading(every)), up)
-                own = frame(thick_end_first(points, leading(points)), up)
-            out["regions"][name] = region(hulls, skin, axes, placed, SCAN_UNIT, own)
-            cubic = SCAN_UNIT**3
-            check = {
-                "hull_m3": sum(float(ConvexHull(piece).volume) for piece in hulls) * cubic,
-                "one_hull_m3": float(ConvexHull(every).volume) * cubic,
-                "skin_m3": abs(surface.enclosed(points, faces.tolist())) * cubic,
-            }
-            if published is not None:
-                check["published_hull_m3"] = published.hull[name]
-                check["published_skin_m3"] = published.skin[name]
-                check["published_ratio"] = published.skin[name] / published.hull[name]
-            out["checks"][name] = check
-    return out
+    """Measure the scanned alligator's neck, trunk and tail, as the first study did. See `scanned`."""
+    return scanned(path, replace(ALLIGATOR, sha256=expected), table, work)
 
 
 # --- the fossil's skins ------------------------------------------------------

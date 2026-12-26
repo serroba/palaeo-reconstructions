@@ -203,6 +203,10 @@ body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
     {{ PYTHON }} -I tools/bodyvolume/direction.py {{ quote(ARCHIVE) }} --tables {{ quote(TABLES) }} --skins build/body-volume/direction-v1 --work build/body-volume/direction-v1/work --out docs/body-volume/direction-v1 {{ FLAGS }}
 
+# Measure by direction three scanned animals of one record, an alligator, a caiman and a chicken, beside the refit the first study measured. No Blender: just body-direction-scans Alligator.zip Caiman.zip Chicken.zip scripts.zip --verify
+body-direction-scans ALLIGATOR CAIMAN CHICKEN TABLES *FLAGS:
+    {{ PYTHON }} -I tools/bodyvolume/direction_scans.py --scan alligator={{ quote(ALLIGATOR) }} --scan caiman={{ quote(CAIMAN) }} --scan chicken={{ quote(CHICKEN) }} --tables {{ quote(TABLES) }} --first docs/body-volume/direction-v1/results.json --work build/body-volume/direction-v2/work --out docs/body-volume/direction-v2 {{ FLAGS }}
+
 # Read a made-up animal's skin, weights and bone hulls out of Blender and check each against what was put in, with no study
 body-direction-check:
     {{ HEADLESS }} tools/rex_skins.py -- --self-test

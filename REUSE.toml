@@ -87,11 +87,14 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # Skin against bone hull, by direction. The numbers and both drawings hold
 # outlines of the alligator's hulls and skin from Liverpool DataCat 2164, of the
 # convex hulls in Dinosaur Convex Hull Volumes, Figshare 27283401 version 2, and
-# of the AnimalAnimator.com adult and the refits made from it.
+# of the AnimalAnimator.com adult and the refits made from it. The second
+# study's hold the same of a caiman and a chicken from the same record.
 [[annotations]]
 path = [
   "docs/body-volume/direction-v1/*.json",
   "docs/body-volume/direction-v1/*.svg",
+  "docs/body-volume/direction-v2/*.json",
+  "docs/body-volume/direction-v2/*.svg",
 ]
 SPDX-FileCopyrightText = [
   "2025 Matthew Dempsey", "2023 Macaulay et al.", "AnimalAnimator.com",

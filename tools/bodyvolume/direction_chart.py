@@ -31,7 +31,51 @@ SERIES = (
     ("original", "T. rex as the artist made it", "#f47230", "square"),
     ("knees", "T. rex, eighth refit", "#00b894", "diamond"),
 )
+# The second study: three living animals and the refit. A fourth series is
+# past what the first three colours were checked for, so these four were
+# checked together, every pair, for readers with and without colour vision
+# deficiency. The alligator and the refit keep the colours they had.
+SCAN_SERIES = (
+    ("alligator", "American alligator, CT scan", "#257de0", "circle"),
+    ("caiman", "Spectacled caiman, CT scan", "#ec4647", "triangle"),
+    ("chicken", "Chicken, CT scan", "#f2a600", "square"),
+    ("knees", "T. rex, eighth refit", "#00b894", "diamond"),
+)
 REGIONS = (("Neck", "Neck"), ("Torso", "Trunk"), ("Tail", "Tail"))
+# What each picture says of itself: its title, the line under it, and what a
+# reader who cannot see it is told.
+FIRST = {
+    "direction_title": "How far skin stands off the hull of its bones, by direction",
+    "direction_described": (
+        "For the neck, the trunk and the tail of a CT-scanned American alligator and of the licensed Tyrannosaurus"
+        " model before and after eight refits: the skin's width and height over those of the hull of the bones,"
+        " and how far the skin reaches above and below the middle of the hull over how far the hull does."
+        " The numbers are in results.json beside this file and in the review's tables."
+    ),
+    "sections_described": (
+        "For each of three regions and each of three animals, the outline of the hull of the bones and the outline"
+        " of the skin in one slab of each third of the region, seen from behind with the animal's right to the"
+        " right, and drawn with the hull's half-height in that slab as the unit. The alligator's tail is published"
+        " with its bones straightened, so there each outline is drawn about its own middle."
+    ),
+}
+SECOND = {
+    "direction_title": "How far skin stands off the hull of its bones, by direction, in three living animals",
+    "direction_described": (
+        "For the neck, the trunk and the tail of a CT-scanned American alligator and spectacled caiman, for the trunk"
+        " of a CT-scanned chicken, and for the licensed Tyrannosaurus model after eight refits: the skin's width and"
+        " height over those of the hull of the bones, and how far the skin reaches above and below the middle of the"
+        " hull over how far the hull does. The numbers are in results.json beside this file and in the review's tables."
+    ),
+    "sections_described": (
+        "For each of three regions, the outline of the hull of the bones and the outline of the skin in one slab of"
+        " each third of the region, for an American alligator, a spectacled caiman, a chicken's trunk and the"
+        " refitted Tyrannosaurus model, seen from behind with the animal's right to the right, and drawn with the"
+        " hull's half-height in that slab as the unit. The alligator's tail is published with its bones"
+        " straightened, so there each outline is drawn about its own middle. A chicken's trunk is published with"
+        " its tail."
+    ),
+}
 KINDS = (
     ("wide", "Width"),
     ("tall", "Height"),
@@ -47,10 +91,10 @@ LETTER = 5.7  # mean width of a 12 px letter, for laying out the legend
 
 def measured(results: Results, series: str) -> Mapping[str, Any] | None:
     """One animal's regions, or nothing if the results do not hold it."""
-    if series == "alligator":
+    if series == "alligator" and "alligator" in results:
         found: Mapping[str, Any] = results["alligator"]["regions"]
         return found
-    animal = results.get("animals", {}).get(series)
+    animal = results.get("scans", {}).get(series) or results.get("animals", {}).get(series)
     return None if animal is None else animal["regions"]
 
 
@@ -61,6 +105,10 @@ def marker(shape: str, x: float, y: float, colour: str, size: float = 4.5) -> st
         return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size:.1f}" {ring}/>'
     if shape == "square":
         return f'<rect x="{x - size:.1f}" y="{y - size:.1f}" width="{2 * size:.1f}" height="{2 * size:.1f}" {ring}/>'
+    if shape == "triangle":
+        rise = size * 1.3
+        corners = f"{x:.1f},{y - rise:.1f} {x + rise:.1f},{y + 0.8 * rise:.1f} {x - rise:.1f},{y + 0.8 * rise:.1f}"
+        return f'<polygon points="{corners}" {ring}/>'
     reach = size * 1.25
     corners = f"{x:.1f},{y - reach:.1f} {x + reach:.1f},{y:.1f} {x:.1f},{y + reach:.1f} {x - reach:.1f},{y:.1f}"
     return f'<polygon points="{corners}" {ring}/>'
@@ -94,9 +142,9 @@ def legend(present: Sequence[tuple[str, str, str, str]], y: float, extra: Sequen
     return out
 
 
-def by_direction(results: Results) -> str:
+def by_direction(results: Results, series: Sequence[tuple[str, str, str, str]] = SERIES, words: Mapping[str, str] = FIRST) -> str:
     """Each ratio in each region for each animal: the middle slab and the middle half, on a log axis."""
-    present = [entry for entry in SERIES if measured(results, entry[0]) is not None]
+    present = [entry for entry in series if measured(results, entry[0]) is not None]
     rows: list[tuple[str, str, str]] = []
     for region, _ in REGIONS:
         for kind, _ in KINDS:
@@ -110,7 +158,9 @@ def by_direction(results: Results) -> str:
     }
     low = min(TICKS[0], 0.95 * min(cell["lower_quartile"] for cell in cells.values()))
     high = max(TICKS[-1], 1.05 * max(cell["upper_quartile"] for cell in cells.values()))
-    left, plot, top, head, row = 178, 500, 118, 30, 44
+    # A fourth animal takes a column of numbers from the plot and a line from each row.
+    more = max(0, len(present) - 3)
+    left, plot, top, head, row = 178, 500 - 44 * more, 118, 30, 44 + 14 * more
     span = math.log(high / low)
 
     def x(value: float) -> float:
@@ -129,14 +179,7 @@ def by_direction(results: Results) -> str:
         at += row
     bottom = at
     height = int(bottom + 54)
-    out = opening(
-        height,
-        "How far skin stands off the hull of its bones, by direction",
-        "For the neck, the trunk and the tail of a CT-scanned American alligator and of the licensed Tyrannosaurus"
-        " model before and after eight refits: the skin's width and height over those of the hull of the bones,"
-        " and how far the skin reaches above and below the middle of the hull over how far the hull does."
-        " The numbers are in results.json beside this file and in the review's tables.",
-    )
+    out = opening(height, words["direction_title"], words["direction_described"])
     out.append(f'<text x="24" y="32" font-size="16" font-weight="600" fill="{INK}">Skin over the hull of its bones, by direction</text>')
     out.append(
         f'<text x="24" y="54" fill="{QUIET}">Each region is cut into twenty slabs. Marker: the middle slab.'
@@ -181,14 +224,16 @@ def by_direction(results: Results) -> str:
     return "\n".join(out) + "\n"
 
 
-def cross_sections(results: Results) -> str:
-    """The hull's outline and the skin's in one slab of each third, for each region and each animal."""
-    present = [entry for entry in SERIES if measured(results, entry[0]) is not None]
+def cross_sections(results: Results, series: Sequence[tuple[str, str, str, str]] = SERIES, words: Mapping[str, str] = FIRST) -> str:
+    """The hull's outline and the skin's in one slab of each third, for each region and each animal that has it."""
+    present = [entry for entry in series if measured(results, entry[0]) is not None]
     left, panel, gap, top, tall, title = 176, 210, 12, 122, 150, 34
     drawn: list[tuple[float, str, list[tuple[float, tuple[str, str, str, str], Mapping[str, Any], float]]]] = []
     at = float(top)
     for region, name in REGIONS:
-        shown = [(entry, (measured(results, entry[0]) or {})[region]) for entry in present]
+        shown = [(entry, (measured(results, entry[0]) or {})[region]) for entry in present if region in (measured(results, entry[0]) or {})]
+        if not shown:
+            continue
         every = [
             point
             for _, found in shown
@@ -212,10 +257,7 @@ def cross_sections(results: Results) -> str:
     out = opening(
         height,
         "The hull of the bones and the skin round it, in slabs across the neck, the trunk and the tail",
-        "For each of three regions and each of three animals, the outline of the hull of the bones and the outline"
-        " of the skin in one slab of each third of the region, seen from behind with the animal's right to the"
-        " right, and drawn with the hull's half-height in that slab as the unit. The alligator's tail is published"
-        " with its bones straightened, so there each outline is drawn about its own middle.",
+        words["sections_described"],
     )
     out.append(f'<text x="24" y="32" font-size="16" font-weight="600" fill="{INK}">The hull of the bones and the skin round it</text>')
     out.append(
@@ -233,8 +275,8 @@ def cross_sections(results: Results) -> str:
         out.append(f'<line x1="24" y1="{start + 0.5:.1f}" x2="{WIDTH - 24}" y2="{start + 0.5:.1f}" stroke="{GRID}"/>')
         out.append(f'<text x="24" y="{start + 22:.1f}" font-weight="600" fill="{INK}">{name}</text>')
         for y, (_, label, colour, _), found, scale in rows:
-            words = label.split(", ") if ", " in label else label.split(" as ")
-            lines = [words[0]] + ([("as " if " as " in label else "") + words[1]] if len(words) > 1 else [])
+            named = label.split(", ") if ", " in label else label.split(" as ")
+            lines = [named[0]] + ([("as " if " as " in label else "") + named[1]] if len(named) > 1 else [])
             if not found["bones_placed_in_skin"]:
                 lines.append("each about its own middle")
             for step, line in enumerate(lines):
@@ -267,5 +309,13 @@ def cross_sections(results: Results) -> str:
 
 
 def figures(results: Results) -> dict[str, str]:
-    """Both pictures by the names they are saved under."""
+    """Both pictures of the first study by the names they are saved under."""
     return {"by-direction.svg": by_direction(results), "cross-sections.svg": cross_sections(results)}
+
+
+def figures_of_scans(results: Results) -> dict[str, str]:
+    """Both pictures of the second study, which sets several scanned animals beside the refit."""
+    return {
+        "by-direction.svg": by_direction(results, SCAN_SERIES, SECOND),
+        "cross-sections.svg": cross_sections(results, SCAN_SERIES, SECOND),
+    }
