@@ -171,6 +171,8 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" rex-weights-check
       - name: Turn a made-up leg's knee out and check that arithmetic against Blender's own rig and keys
         run: just BLENDER="$HOME/blender/blender" rex-knees-check
+      - name: Bring a made-up belly down over made-up bones and check that arithmetic against Blender's own knife and shape keys
+        run: just BLENDER="$HOME/blender/blender" rex-belly-check
       - name: Play a made-up glTF file by the specification's rules against Blender
         run: just BLENDER="$HOME/blender/blender" refit-export-check
       - name: Read a made-up animal's skin and bone hulls out of Blender and check what was read

@@ -28,6 +28,10 @@ the slide depends on where this project placed the hull.
     python tools/bodyvolume/direction_rule.py --scan alligator=Alligator.zip \\
         --scan caiman=Caiman.zip --scan chicken=Chicken.zip \\
         --skins build/body-volume/direction-v1 --out docs/body-volume/direction-v3
+
+A later refit is set beside the same rule with `--animal`, once for each
+animal of the folder `--skins` names. Then only the fossil's part of the
+study is made, and it is written as `beside-rule.json`.
 """
 
 import argparse
@@ -391,32 +395,86 @@ def described(known: Field) -> dict[str, Any]:
     }
 
 
-def build(scans: Mapping[str, Path], skins: Path | None, work: Path | None) -> dict[str, Any]:
-    """Everything the study holds: the held-out test, the rule it chooses, and the fossil beside that rule."""
-    animals = {
+def about() -> dict[str, Any]:
+    """What the study's numbers mean, as its record says it."""
+    return {
+        "region": "the trunk only, cut into slabs as in the two studies before",
+        "reach": "how far a hull or a skin reaches from the middle of the hull's outline in one direction",
+        "rules": RULES,
+        "error": "the predicted over the true, less one. reach and reach_far are sizes, the middle one and the one"
+        f" that {FAR:.0%} are under, over every slab and direction. The rest are signed and of the middle slab",
+        "slide": "how far the hull would have to rise inside the skin to leave as much unexplained above as below,"
+        " in units of half the hull's height. Only this depends on where a hull was placed",
+        "short_m": "the predicted less the skin's, in metres: positive where the skin does not reach as far",
+        "least_and_most": "of the chosen rule learned from each living animal alone",
+        "lowest_bone": "the slab where the hull reaches lowest. A hull's lowest point is a point of bone, so there a"
+        " hull outside the skin is bone outside the skin. bone_outside_m is negative where the skin covers it",
+        "sections": "outlines seen from behind in a slab of each third, about the middle of the hull's outline:"
+        " with half the hull's height as the unit for a living animal, and in metres for the fossil",
+        "ways_round_a_slab": WAYS,
+        "slabs_a_region": direction.SLABS,
+    }
+
+
+def living(scans: Mapping[str, Path], work: Path | None) -> dict[str, Field]:
+    """The scanned animals' trunks, each known by its reaches in metres."""
+    return {
         key: field(direction.scan_slabs(path, direction.SCANS[key], REGION, work), direction.SCANS[key].unit)
         for key, path in scans.items()
     }
-    held = held_out(animals)
-    chosen = best(held)
+
+
+def fossils(animals: Mapping[str, Field], skins: Path, wanted: Sequence[tuple[str, float]], chosen: str) -> dict[str, Any]:
+    """Animals of the Blender study beside a rule the living animals teach: the study they are of, and each measured.
+
+    `wanted` names each animal and the least share of a point the
+    body's own bones must hold for it to count as the trunk's skin.
+    """
+    told = json.loads((skins / "skins.json").read_text(encoding="utf-8"))
+    study: dict[str, Any] = {kept: told[kept] for kept in ("study", "study_sha256", "blender") if kept in told}
+    with np.load(skins / f"{wanted[-1][0]}.npz") as held:
+        study["trunk_hull"] = corners(np.vstack([held[f"hull {part}"] for part in dict(direction.FOSSIL)[REGION]]))
+    every = list(animals.values())
+    found: dict[str, Any] = {}
+    for key, least in wanted:
+        known = field(direction.fossil_slabs(skins / f"{key}.npz", REGION, least))
+        found[f"{key} at {least:g}"] = {
+            "animal": key,
+            "least_weight": least,
+            "by_rule": {rule: scored(known, predicted(known, rule_of(every, rule))) for rule in RULES},
+            **beside(known, animals, chosen),
+        }
+    return {"study": study, "fossil": found}
+
+
+def another(scans: Mapping[str, Path], skins: Path, work: Path | None, wanted: Sequence[tuple[str, float]]) -> dict[str, Any]:
+    """Other animals of the Blender study beside the rule the living animals choose: the fossil's part of the study alone."""
+    animals = living(scans, work)
+    chosen = best(held_out(animals))
+    told = about()
     results: dict[str, Any] = {
         "about": {
-            "region": "the trunk only, cut into slabs as in the two studies before",
-            "reach": "how far a hull or a skin reaches from the middle of the hull's outline in one direction",
-            "rules": RULES,
-            "error": "the predicted over the true, less one. reach and reach_far are sizes, the middle one and the one"
-            f" that {FAR:.0%} are under, over every slab and direction. The rest are signed and of the middle slab",
-            "slide": "how far the hull would have to rise inside the skin to leave as much unexplained above as below,"
-            " in units of half the hull's height. Only this depends on where a hull was placed",
-            "short_m": "the predicted less the skin's, in metres: positive where the skin does not reach as far",
-            "least_and_most": "of the chosen rule learned from each living animal alone",
-            "lowest_bone": "the slab where the hull reaches lowest. A hull's lowest point is a point of bone, so there a"
-            " hull outside the skin is bone outside the skin. bone_outside_m is negative where the skin covers it",
-            "sections": "outlines seen from behind in a slab of each third, about the middle of the hull's outline:"
-            " with half the hull's height as the unit for a living animal, and in metres for the fossil",
+            **{key: told[key] for key in ("region", "reach", "rules", "error", "slide", "short_m", "least_and_most", "lowest_bone")},
+            "sections": "outlines seen from behind in a slab of each third, about the middle of the hull's outline, in metres",
             "ways_round_a_slab": WAYS,
             "slabs_a_region": direction.SLABS,
         },
+        "living": {key: direction.SCANS[key].label for key in animals},
+        "chosen_rule": chosen,
+        "factors_of_the_chosen_rule": {"from_all": factors(rule_of(list(animals.values()), chosen))},
+        **fossils(animals, skins, wanted, chosen),
+    }
+    made: dict[str, Any] = direction.rounded(results)
+    return made
+
+
+def build(scans: Mapping[str, Path], skins: Path | None, work: Path | None) -> dict[str, Any]:
+    """Everything the study holds: the held-out test, the rule it chooses, and the fossil beside that rule."""
+    animals = living(scans, work)
+    held = held_out(animals)
+    chosen = best(held)
+    results: dict[str, Any] = {
+        "about": about(),
         "living": {key: {"label": direction.SCANS[key].label, **described(known)} for key, known in animals.items()},
         "held_out": held,
         "mean_error_of_reach": mean_error(held),
@@ -434,20 +492,7 @@ def build(scans: Mapping[str, Path], skins: Path | None, work: Path | None) -> d
         },
     }
     if skins is not None:
-        told = json.loads((skins / "skins.json").read_text(encoding="utf-8"))
-        results["study"] = {kept: told[kept] for kept in ("study", "study_sha256", "blender") if kept in told}
-        with np.load(skins / f"{FOSSIL[-1][0]}.npz") as held:
-            results["study"]["trunk_hull"] = corners(np.vstack([held[f"hull {part}"] for part in dict(direction.FOSSIL)[REGION]]))
-        results["fossil"] = {}
-        for key, least in FOSSIL:
-            known = field(direction.fossil_slabs(skins / f"{key}.npz", REGION, least))
-            every = list(animals.values())
-            results["fossil"][f"{key} at {least:g}"] = {
-                "animal": key,
-                "least_weight": least,
-                "by_rule": {rule: scored(known, predicted(known, rule_of(every, rule))) for rule in RULES},
-                **beside(known, animals, chosen),
-            }
+        results.update(fossils(animals, skins, FOSSIL, chosen))
     made: dict[str, Any] = direction.rounded(results)
     return made
 
@@ -460,6 +505,13 @@ def main() -> None:
     parser.add_argument("--skins", type=Path, help="folder of arrays tools/rex_skins.py wrote, for the fossil")
     parser.add_argument("--work", type=Path, help="folder to keep the archives' surfaces in as arrays")
     parser.add_argument("--out", type=Path, help="folder for results.json and the two pictures")
+    parser.add_argument(
+        "--animal",
+        action="append",
+        default=[],
+        metavar="KEY[=LEAST]",
+        help="measure this animal of --skins beside the chosen rule and write only that, as beside-rule.json. May be given more than once",
+    )
     parser.add_argument("--verify", action="store_true", help="measure again and compare with the saved numbers")
     args = parser.parse_args()
     scans: dict[str, Path] = {}
@@ -470,23 +522,35 @@ def main() -> None:
         scans[key] = Path(path)
     if len(scans) < 2:
         parser.error("give at least two --scan")
-    results = build(scans, args.skins, args.work)
-    for key, found in results["held_out"].items():
-        print(f"{key} held out: " + ", ".join(f"{rule} {found[rule]['reach']:.1%}" for rule in RULES))
-    print(f"chosen rule: {results['chosen_rule']}")
+    wanted: list[tuple[str, float]] = []
+    for given in args.animal:
+        key, _, least = given.partition("=")
+        wanted.append((key, float(least) if least else direction.OWN))
+    if wanted:
+        if args.skins is None:
+            parser.error("--animal needs --skins")
+        results = another(scans, args.skins, args.work, wanted)
+        for name, found in results["fossil"].items():
+            print(f"{name}: reach {found['by_rule'][results['chosen_rule']]['reach']:.1%} from the rule of {results['chosen_rule']}")
+    else:
+        results = build(scans, args.skins, args.work)
+        for key, found in results["held_out"].items():
+            print(f"{key} held out: " + ", ".join(f"{rule} {found[rule]['reach']:.1%}" for rule in RULES))
+        print(f"chosen rule: {results['chosen_rule']}")
     if args.out is None:
         return
-    saved = args.out / "results.json"
+    saved = args.out / ("beside-rule.json" if wanted else "results.json")
     if args.verify:
         apart = direction.differences(json.loads(saved.read_text(encoding="utf-8")), results)
         if apart:
-            raise SystemExit("the numbers differ from results.json:\n  " + "\n  ".join(apart[:20]))
+            raise SystemExit(f"the numbers differ from {saved.name}:\n  " + "\n  ".join(apart[:20]))
         print(f"the numbers agree with {saved}")
         return
     args.out.mkdir(parents=True, exist_ok=True)
     saved.write_text(direction.dump(results) + "\n", encoding="utf-8")
-    for name, drawn in direction_rule_chart.figures(results).items():
-        (args.out / name).write_text(drawn, encoding="utf-8")
+    if not wanted:
+        for name, drawn in direction_rule_chart.figures(results).items():
+            (args.out / name).write_text(drawn, encoding="utf-8")
     print(f"wrote {saved}")
 
 

@@ -447,6 +447,50 @@ class Slabs(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE, NEEDS)
+class OtherAnimals(unittest.TestCase):
+    """A later refit is set beside the rule by the code that set the first."""
+
+    def written(self, folder, name, bottom):
+        """A made-up animal as `tools/rex_skins.py` writes one: a trunk's hull a metre deep in a skin whose belly lies at `bottom`."""
+        body = box((-0.6, -6, bottom), (0.6, 6, 0.9))
+        held = {
+            "skin": body[0] + [40.0, 0.0, 3.0],
+            "faces": body[1],
+            "share": np.ones(8),
+            "head": np.array([40.0, -6.5, 3.0]),
+            "hull Torso 1": box((-0.5, -4, -0.5), (0.5, 0, 0.5))[0] + [40.0, 0.0, 3.0],
+        }
+        np.savez(Path(folder) / f"{name}.npz", **held)
+
+    def test_each_animal_named_is_measured_and_the_study_it_is_of_recorded(self):
+        animals = {"one": trunk(0.05, 0.04, 1.1, 1.05, 1.3), "other": trunk(0.5, 1.5, 1.1, 1.05, 1.3)}
+        wanted = (("shallow", 0.5), ("deep", 0.5), ("deep", 0.98))
+        with tempfile.TemporaryDirectory() as folder:
+            self.written(folder, "shallow", -0.4)
+            self.written(folder, "deep", -0.6)
+            told = {"study": "made-up.blend", "study_sha256": "0" * 64, "blender": "5.2", "animals": ["shallow", "deep"]}
+            (Path(folder) / "skins.json").write_text(json.dumps(told), encoding="utf-8")
+            found = direction_rule.fossils(animals, Path(folder), wanted, "three")
+        self.assertEqual(found["study"], {"study": "made-up.blend", "study_sha256": "0" * 64, "blender": "5.2", "trunk_hull": {"points": 8, "corners": 8}})
+        self.assertEqual(list(found["fossil"]), ["shallow at 0.5", "deep at 0.5", "deep at 0.98"])
+        for name, (key, least) in zip(found["fossil"], wanted, strict=True):
+            one = found["fossil"][name]
+            self.assertEqual((one["animal"], one["least_weight"]), (key, least))
+            self.assertEqual(sorted(one["by_rule"]), sorted(direction_rule.RULES))
+            self.assertLessEqual({"along_m", "side", "top", "short_m", "lowest_bone", "hind_two_thirds", "volume_m3", "sections"}, set(one))
+        self.assertAlmostEqual(found["fossil"]["shallow at 0.5"]["lowest_bone"]["bone_outside_m"], 0.1)
+        self.assertAlmostEqual(found["fossil"]["deep at 0.5"]["lowest_bone"]["bone_outside_m"], -0.1)
+        np.testing.assert_allclose(found["fossil"]["shallow at 0.5"]["short_m"]["below"], 0.5 * 1.05 - 0.4)
+        np.testing.assert_allclose(found["fossil"]["deep at 0.5"]["short_m"]["below"], 0.5 * 1.05 - 0.6)
+        self.assertEqual(found["fossil"]["deep at 0.5"]["by_rule"], found["fossil"]["deep at 0.98"]["by_rule"])
+
+    def test_the_first_study_is_measured_by_the_same_code(self):
+        results = json.loads((REVIEW / "results.json").read_text(encoding="utf-8"))
+        self.assertEqual([(one["animal"], one["least_weight"]) for one in results["fossil"].values()], [tuple(one) for one in direction_rule.FOSSIL])
+        self.assertEqual(list(results["about"]), list(direction_rule.about()))
+
+
+@unittest.skipUnless(HAVE, NEEDS)
 class Saved(unittest.TestCase):
     """The numbers and pictures the third review holds."""
 

@@ -190,6 +190,14 @@ rex-knees *FLAGS:
 rex-knees-check:
     {{ HEADLESS }} tools/rex_knees.py -- --self-test
 
+# Bring that adult's belly down over the bones of its trunk, to where three living animals put a skin, and measure it in every frame of four clips. From the study rex-knees built: just rex-belly --film
+rex-belly *FLAGS:
+    {{ HEADLESS }} tools/rex_belly.py -- {{ FLAGS }}
+
+# Bring a made-up belly down over made-up bones and check rex-belly's arithmetic against Blender's own knife and shape keys, with no study and no hulls
+rex-belly-check:
+    {{ HEADLESS }} tools/rex_belly.py -- --self-test
+
 # Write that adult as one glTF file under build/, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. From the study rex-knees built. Local only, nothing is published: just refit-export --film
 refit-export *FLAGS:
     {{ HEADLESS }} tools/export_refit.py -- {{ FLAGS }}
@@ -210,6 +218,11 @@ body-direction-scans ALLIGATOR CAIMAN CHICKEN TABLES *FLAGS:
 # Predict a trunk's skin from the hull of its bones: test five rules on three scanned animals, each held out in turn, then set the refit beside the best. From the arrays body-direction wrote. No Blender: just body-direction-rule Alligator.zip Caiman.zip Chicken.zip --verify
 body-direction-rule ALLIGATOR CAIMAN CHICKEN *FLAGS:
     {{ PYTHON }} -I tools/bodyvolume/direction_rule.py --scan alligator={{ quote(ALLIGATOR) }} --scan caiman={{ quote(CAIMAN) }} --scan chicken={{ quote(CHICKEN) }} --skins build/body-volume/direction-v1 --work build/body-volume/direction-v3/work --out docs/body-volume/direction-v3 {{ FLAGS }}
+
+# Set the adult with its belly brought down beside the rule body-direction-rule chose, by that study's own code. From the study rex-belly built: just body-direction-belly Alligator.zip Caiman.zip Chicken.zip --verify
+body-direction-belly ALLIGATOR CAIMAN CHICKEN *FLAGS:
+    {{ HEADLESS }} tools/rex_skins.py -- --study build/tyrannosaurus-rex/refit-v9/adult-belly.blend --numbers species/tyrannosaurus-rex/reviews/refit-v9/refit.json --out build/body-volume/direction-v4
+    {{ PYTHON }} -I tools/bodyvolume/direction_rule.py --scan alligator={{ quote(ALLIGATOR) }} --scan caiman={{ quote(CAIMAN) }} --scan chicken={{ quote(CHICKEN) }} --skins build/body-volume/direction-v4 --work build/body-volume/direction-v3/work --animal knees --animal belly --animal belly=0.98 --out species/tyrannosaurus-rex/reviews/refit-v9 {{ FLAGS }}
 
 # Read a made-up animal's skin, weights and bone hulls out of Blender and check each against what was put in, with no study
 body-direction-check:
