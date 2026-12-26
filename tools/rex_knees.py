@@ -48,12 +48,27 @@ but touch, no shape of the skin over them can part what lies between.
 The run fails if a foot leaves the ground it stood on, if any bone but a
 turned thigh, its shank and its helper moves, if a turned knee does not
 keep its bend, or if the seventh refit's skin and the artist's do not
-measure here as that refit saved them.
+measure here as that refit saved them. A job that holds its thighs also
+fails if a turned knee leaves its thigh past the limit in a frame
+measured.
 
 What a run starts from and what it calls what it makes is a job
 (`refit_knee_job.py`), and the eighth refit's is the default. A later
 refit that changes the body gives `main` its own, and the knees are
 found again for that body by this search as it stands.
+
+A job may also hold its thighs. Then no knee is turned by an angle that
+leaves its thigh farther out sideways from the body than the artist's
+own animal ever holds one, in any frame of any clip: the most that
+animal does is measured in the run. How far a thigh stands out is the
+angle by which the line from its hip to its knee stands out of the plane
+across the line through the two hips, and with the hip and the ankle set
+it is known for every angle of the knee before any is tried. A frame
+then needs the least angle as before, of those the limit leaves it, and
+what the easing would give it is cut to the largest of them. A clip is
+keyed between whole frames too, so the limit is asked at every half
+frame. A job that holds no thigh runs as it ran before there was such a
+setting, and saves the numbers it saved.
 
 The study is opened and never saved over. The new one goes under `build/`.
 `--verify` compares the numbers with the saved ones and writes nothing
@@ -144,6 +159,10 @@ STILL = 1e-5
 BEND = 1e-5
 # A count of crossing pairs changes with rounding. One setting played twice may differ by this many over the frames of a clip.
 PAIRS = 5
+# Degrees. A thigh that is held may stand this far past what it is held to, for rounding.
+HOLD_SLACK = 1e-3
+# Degrees. The other limits a job that holds its thighs tries, to say what each degree of standing out buys.
+HOLDS = (26, 28, 30, 32, 34, 36, 38, 40)
 # Other settings, each played through every frame of the clips a knee is turned in, to say what the settings
 # above were chosen over. A trial names only what it changes.
 TRIALS = {
@@ -275,6 +294,16 @@ def leg_now(rig, side):
 def way_out(leg):
     """Which way about the line from hip to ankle takes this knee away from the other hip."""
     return knee.outward(leg["hip"], leg["ankle"], leg["knee"], leg["hip"] - leg["other_hip"])
+
+
+def out_of(leg, angle=0.0):
+    """How far a leg's thigh stands out sideways from the body, in degrees, with its knee turned outward by an angle in radians."""
+    return knee.stands_out(leg["hip"], leg["ankle"], leg["knee"], leg["other_hip"], angle)
+
+
+def room_of(leg, limit):
+    """The largest angle in degrees, of those the search may try, that leaves a leg's thigh no farther out than a limit."""
+    return knee.farthest(leg["hip"], leg["ankle"], leg["knee"], leg["other_hip"], limit, FARTHEST)
 
 
 def bases(leg, angle):
@@ -475,6 +504,22 @@ def self_test(job=None):
                 theirs = np.array(rig.pose.bones[f"{name}.{side}"].matrix_basis, dtype=float)
                 if np.abs(theirs - own).max() > 1e-5:
                     fail(f"self-test: Blender turns {name}.{side} otherwise than the arithmetic does")
+            # A thigh held to a limit: how far out it is foretold to stand is how far out it stands once its knee is turned,
+            # and the largest angle a limit leaves brings it to the limit and no farther.
+            if abs(out_of(leg, angle) - out_of(after)) > 1e-4:
+                fail(f"self-test: with its knee turned by {degrees}° the thigh of side {side} stands {out_of(after):.5f}° out and was foretold {out_of(leg, angle):.5f}°")
+            if out_of(after) <= out_of(leg):
+                fail(f"self-test: turning the knee of side {side} outward did not take its thigh farther out from the body")
+            limit = 0.4 * out_of(leg) + 0.6 * out_of(after)
+            fits = room_of(leg, limit)
+            if not 0 < fits < degrees:
+                fail(f"self-test: a thigh held to {limit:.3f}° is left {fits:.3f}° of a turn of {degrees}° that takes it to {out_of(after):.3f}°")
+            scene.frame_set(3)
+            posed(rig, side, leg, math.radians(fits))
+            if abs(out_of(leg_now(rig, side)) - limit) > 1e-4:
+                fail(f"self-test: turned by the {fits:.4f}° a limit of {limit:.4f}° leaves it, the thigh of side {side} stands {out_of(leg_now(rig, side)):.4f}° out")
+            if room_of(leg, out_of(leg) - 1.0) != 0 or room_of(leg, 89.0) != FARTHEST:
+                fail("self-test: a thigh past its limit is left a turn, or one far within it is not left the farthest tried")
 
     # A clip keyed anew: the left knee out in some frames, the right in none.
     needed = [0, 0, 6, 14, 0, 0, 0, 0, 0]
@@ -803,6 +848,57 @@ def main(job=EIGHTH):
                 fail(f"in {name}, which the animal copied plays with no knee turned, the copy does not measure as it does")
         say(f"knees: {name} · {len(asked[name])} frames · a leg crosses a part of the body apart from it at rest in {sum(series[name][S]['apart_at_rest'])} pairs over the frames, the artist's in {sum(series[name]['original']['apart_at_rest'])}")
 
+    # A job that holds its thighs: how far out each animal's stand in every frame before anything is changed, and the
+    # legs of the copy with no knee turned at every half frame, from which what a limit leaves a knee is worked out.
+    held, held_at, stood, legs_then, touched, rooms = None, None, {}, {}, {}, {}
+    if job.hold:
+        for name in base.CLIPS:
+            played(name, ("original", B))
+            base.play(new_rig, body_clips[name])
+            stood[name] = {key: {side: [] for side in base.SIDES} for key in dict.fromkeys(("original", B, S))}
+            for frame in asked[name]:
+                scene.frame_set(frame)
+                for side in base.SIDES:
+                    for key, one in (("original", rigs["original"]), (B, rig)):
+                        stood[name][key][side].append(out_of(leg_now(one, side)))
+                    if S != B:
+                        stood[name][S][side].append(out_of(leg_now(new_rig, side)))
+            # A clip is keyed between whole frames too, and there a knee is turned by what lies between the two frames
+            # either side. So the legs are read at every half frame to the clip's end, and each whole frame is told the
+            # moments its angle reaches: itself, the half frames either side, and past the last frame whatever is left.
+            last, end = len(whole[name]) - 1, float(body_clips[name].frame_range[1])
+            moments = [whole[name][0] + step / 2 for step in range(int(2 * (end - whole[name][0])) + 1)]
+            legs_then[name] = {side: [] for side in base.SIDES}
+            touched[name] = [[] for _ in whole[name]]
+            for at, time in enumerate(moments):
+                base.moment(scene, time)
+                for side in base.SIDES:
+                    legs_then[name][side].append(leg_now(new_rig, side))
+                low = math.floor(time - whole[name][0])
+                for frame in {low, low if time == math.floor(time) else low + 1}:
+                    if frame <= last or around[name]:
+                        touched[name][frame % len(whole[name]) if around[name] else min(frame, last)].append(at)
+                    else:
+                        touched[name][last].append(at)
+        held, held_at = max((value, (name, side, asked[name][at])) for name in base.CLIPS for side in base.SIDES for at, value in enumerate(stood[name][job.hold][side]))
+        unturned = max(value for name in base.CLIPS for side in base.SIDES for value in stood[name][S][side])
+        say(f"knees: held · no thigh may stand farther out from the body than the artist's own animal ever holds one: {held:.2f}°, side {held_at[1]} in frame {held_at[2]} of {held_at[0]} · with no knee turned this animal's stand {unturned:.2f}° out at most")
+
+    def room_under(limit):
+        """For each clip and side, the largest angle that a limit on how far a thigh stands out leaves each whole frame, in degrees.
+
+        It is the least of what the limit leaves at each moment the frame's angle reaches.
+        The limit is one number of degrees for every clip, or one for each clip by its name.
+        """
+        each = limit if isinstance(limit, dict) else dict.fromkeys(base.CLIPS, limit)
+        known = tuple(each[name] for name in base.CLIPS)
+        if known not in rooms:
+            rooms[known] = {}
+            for name in base.CLIPS:
+                at_moments = {side: [room_of(leg, each[name]) for leg in legs_then[name][side]] for side in base.SIDES}
+                rooms[known][name] = {side: np.array([min(at_moments[side][at] for at in reaches) for reaches in touched[name]]) for side in base.SIDES}
+        return rooms[known]
+
     # Each leg in each frame where it meets the body: how many pairs are left as its knee is turned out, step by step.
     degrees = list(range(0, FARTHEST + STEP, STEP))
     sweep = {}
@@ -835,24 +931,31 @@ def main(job=EIGHTH):
     # The leg whose bones come nearest the trunk's in the seventh refit's animal, of those that meet the body: a trial is asked what room it leaves that leg.
     tight_m, tight_clip, tight_side = min((min(series[name][S]["room"][side]), name, side) for name, found in sweep.items() for side in found)
 
-    def plan(allowed, most, ease):
-        """For each clip and side a knee is turned in: what each whole frame needs and what it is given, in degrees."""
+    def plan(allowed, most, ease, hold=held):
+        """For each clip and side a knee is turned in: what each whole frame needs and what it is given, in degrees.
+
+        With a `hold`, a frame may need no angle that takes its thigh
+        farther out than that many degrees, and is given none: what the
+        easing would give it is cut to what the hold leaves it.
+        """
         out = {}
+        left = None if hold is None else room_under(hold)
         for name, sides in sweep.items():
             for side, one in sides.items():
                 needed = np.zeros(len(asked[name]))
                 for frame, limit, counts in zip(one["frames"], one["allowed"], one["left"], strict=True):
-                    within = counts[: most // STEP + 1]
+                    within = counts[: most // STEP + 1] if left is None else counts[: int(min(most, float(left[name][side][whole[name].index(frame)])) // STEP) + 1]
                     needed[asked[name].index(frame)] = degrees[knee.least(within, limit if allowed == "artist" else 0)]
                 # Where one frame in several is measured, the frames between take what lies between.
                 every = np.interp(whole[name], asked[name], needed)
                 if every.any():
-                    out.setdefault(name, {})[side] = {"needed": every, "given": knee.eased(every, ease, around[name])}
+                    given = knee.eased(every, ease, around[name])
+                    out.setdefault(name, {})[side] = {"needed": every, "given": given if left is None else np.minimum(given, left[name][side])}
         return out
 
     def tried(turns):
         """Over the frames of each clip a knee is turned in, with the knees stood so and nothing keyed: the pairs left and how far a knee goes."""
-        out = {"clips": {}, "knee_moved_m": 0.0, "bones_room_m": math.inf if tight_clip in turns else tight_m}
+        out = {"clips": {}, "knee_moved_m": 0.0, "most_out_deg": 0.0, "bones_room_m": math.inf if tight_clip in turns else tight_m}
         for name in base.CLIPS:
             mine = series[name][S]
             if name not in turns:
@@ -869,6 +972,7 @@ def main(job=EIGHTH):
                         leg = leg_now(new_rig, side)
                         posed(new_rig, side, leg, angle)
                         out["knee_moved_m"] = max(out["knee_moved_m"], knee.moved(leg["hip"], leg["ankle"], leg["knee"], angle) * scale)
+                        out["most_out_deg"] = max(out["most_out_deg"], out_of(leg, angle))
                 everything, limb, near = through(base.drawn(skin))
                 counts["pairs"] += len(everything)
                 counts["side_by_side"] += int(near.sum())
@@ -913,6 +1017,20 @@ def main(job=EIGHTH):
         keyed_anew[name] = turned_in(scene, new_rig, copy, {side: np.radians(one["given"]) for side, one in sides.items()}, length[name])
         say(f"knees: {name} · " + " · ".join(f"side {side}: turned in {int((one['given'] > 0).sum())} of {len(whole[name])} frames, {one['given'].max():.1f}° at most, {keyed_anew[name][side]['keyed_anew']} of {keyed_anew[name][side]['keys']} keys written anew" for side, one in sides.items()))
 
+    # A thigh that is held, at every quarter of a frame to the clip's end: a clip is keyed at the moments the artist keyed
+    # it, and between two keys a player goes its own way from one turn to the other.
+    past_between = 0.0
+    if job.hold:
+        for name, sides in turns.items():
+            base.play(new_rig, clips[A][name])
+            for step in range(int(4 * (float(body_clips[name].frame_range[1]) - whole[name][0])) + 1):
+                time = whole[name][0] + step / 4
+                base.moment(scene, time)
+                for side, one in sides.items():
+                    if float(knee.between(one["given"], [time], length[name])[0]) > 0:
+                        past_between = max(past_between, out_of(leg_now(new_rig, side)) - held)
+        say(f"knees: held · at every quarter of a frame a turned knee's thigh stands at most {max(past_between, 0.0):.4f}° past what it is held to")
+
     # The feet in every clip, against the seventh refit's, and every bone that is not carried.
     feet = {side: base.owned(held_by, artists, second.SOLE, f".{side}") for side in base.SIDES}
     all_foot = {side: base.owned(held_by, shares, second.SOLE, f".{side}", least=1 - 1e-6) for side in base.SIDES}
@@ -950,6 +1068,8 @@ def main(job=EIGHTH):
         frames = asked[name]
         mine = series[name][A]
         mine.update({"bones": [], job.apart: [], "knee_moved_m": {side: [] for side in base.SIDES}, "turned_deg": {side: [] for side in base.SIDES}})
+        if job.hold:
+            stood[name][A] = {side: [] for side in base.SIDES}
         for frame in frames:
             scene.frame_set(frame)
             one = seen(A, bones_too=True)
@@ -964,6 +1084,10 @@ def main(job=EIGHTH):
                     fail(f"in frame {frame} of {name} the knee of side {side} is {went * 100:.2f} cm from the seventh refit's, which is not what {angle:.2f}° takes it")
                 mine["turned_deg"][side].append(angle)
                 mine["knee_moved_m"][side].append(went)
+                if job.hold:
+                    stood[name][A][side].append(out_of(leg_now(new_rig, side)))
+                    if angle > 0 and stood[name][A][side][-1] > held + HOLD_SLACK:
+                        fail(f"in frame {frame} of {name} the thigh of side {side} stands {stood[name][A][side][-1]:.4f}° out from the body, past the {held:.4f}° it is held to")
         in_motion[name], by_frame[name] = {}, {"frames": frames}
         for key in MEASURED:
             mine = series[name][key]
@@ -971,6 +1095,8 @@ def main(job=EIGHTH):
             by_frame[name][key]["leg_apart_at_rest"] = mine["legs"]
             if key != "original":
                 by_frame[name][key]["bones_room_m"] = mine["room"]
+            if job.hold:
+                by_frame[name][key]["thigh_out_deg"] = stood[name][key]
             report = {
                 "volume_m3": motion.over(mine["volume_m3"]),
                 "twice_m3": motion.over(mine["twice_m3"]),
@@ -985,6 +1111,8 @@ def main(job=EIGHTH):
             if key == A:
                 by_frame[name][key]["turned_deg"] = mine["turned_deg"]
                 by_frame[name][key]["knee_moved_m"] = mine["knee_moved_m"]
+                if job.hold:
+                    by_frame[name][key]["turn_left_by_the_hold_deg"] = {side: [float(room_under(held)[name][side][whole[name].index(frame)]) for frame in frames] for side in base.SIDES}
                 for what in ("farthest_outside_m", "farthest_surely_outside_m"):
                     report[f"bones_{what}"] = {region: max(one[region][what] for one in mine["bones"]) for region in mine["bones"][0]}
                 report["bones_mistaken"] = {region: {"frames": sum(1 for one in mine["bones"] if one[region]["mistaken"]), "most_in_a_frame": max(one[region]["mistaken"] for one in mine["bones"])} for region in mine["bones"][0]}
@@ -1013,6 +1141,8 @@ def main(job=EIGHTH):
 
     # What the turning did, clip by clip and side by side.
     turned = {}
+    # What the same cap would need and give were no thigh held: arithmetic on the sweep, with nothing played.
+    free = plan("artist", most, args.ease, None) if job.hold else {}
     for name in base.CLIPS:
         turned[name] = {"comes_round": around[name], "plays": clips[A][name].name, "sides": {}}
         for side, one in turns.get(name, {}).items():
@@ -1032,15 +1162,34 @@ def main(job=EIGHTH):
             }
             for what in ("needed_deg", "given_deg", "knee_moved_m"):
                 found[what]["at_most"] = asked[name][found[what]["at_most"]]
+            if job.hold:
+                left_here = room_under(held)[name][side][at]
+                unheld = free.get(name, {}).get(side, {"needed": np.zeros(len(whole[name])), "given": np.zeros(len(whole[name]))})
+                found["thigh_out_deg"] = {who: motion.over(stood[name][key][side]) for who, key in (("artists", "original"), (job.was, S), ("after", A), *(((job.had, B),) if already else ()))}
+                for one in found["thigh_out_deg"].values():
+                    one["at_most"] = asked[name][one["at_most"]]
+                # A frame is held where its knee is turned as far as the hold leaves it, and needs more where, with no thigh held, it would need a larger angle.
+                found["frames_held"] = int(((given > 0) & (given >= left_here - 1e-9)).sum())
+                found["frames_needing_more_than_the_hold_leaves"] = int((unheld["needed"][at] > needed).sum())
+                found["given_were_no_thigh_held_deg"] = motion.over(unheld["given"][at])
+                found["given_were_no_thigh_held_deg"]["at_most"] = asked[name][found["given_were_no_thigh_held_deg"]["at_most"]]
             turned[name]["sides"][side] = found
 
     # The other settings, each played through the clips a knee is turned in.
     trials = {}
+    cap_before = told.get("settings", {}).get("cap_deg", most)
     if not args.no_trials:
         settings = {f"no knee turned more than {cap}°": {"most": cap} for cap in (CAPS if args.most is None else ())} | TRIALS
+        if job.hold:
+            # With no thigh held and the cap the refit before took, the search is that refit's again.
+            settings |= {f"no thigh held, no knee turned more than {cap}°": {"hold": None, "most": cap} for cap in dict.fromkeys((most, cap_before))}
+            # Each clip held to what the artist's animal holds in that clip, and every clip to other limits.
+            by_clip = {name: max(value for side in base.SIDES for value in stood[name][job.hold][side]) for name in base.CLIPS}
+            settings |= {"held in each clip to the artist's most in that clip": {"hold": by_clip}}
+            settings |= {f"held to {limit}°": {"hold": float(limit)} for limit in HOLDS}
         for label, changes in settings.items():
-            how = {"allowed": "artist", "most": most, "ease": args.ease} | changes
-            found = caps[how["most"]] if set(changes) == {"most"} else tried(plan(how["allowed"], how["most"], how["ease"]))
+            how = {"allowed": "artist", "most": most, "ease": args.ease, "hold": held} | changes
+            found = caps[how["most"]] if set(changes) == {"most"} else tried(plan(how["allowed"], how["most"], how["ease"], how["hold"]))
             trials[label] = {
                 "allowed": how["allowed"],
                 "cap_deg": how["most"],
@@ -1049,6 +1198,8 @@ def main(job=EIGHTH):
                 "most_given_deg": found["most_deg"],
                 "apart_at_rest_by_clip": {name: one["apart_at_rest"] for name, one in found["clips"].items()},
             }
+            if job.hold:
+                trials[label] |= {"held_to_deg": how["hold"], "most_out_deg": found["most_out_deg"]}
             say(f"knees: tried · {label} · {found['apart_at_rest']} pairs between a limb and a part of the body apart from it at rest · {found['side_by_side']} beside it · {found['pairs']} in all · {found['most_deg']:.1f}° at most · a knee goes {found['knee_moved_m'] * 100:.0f} cm at most · the tightest leg's bones within {found['bones_room_m'] * 100:.1f} cm")
 
     totals = {key: {what: int(sum(sum(series[name][key][what]) for name in base.CLIPS)) for what in ("pairs", "side_by_side", "apart_at_rest")} for key in MEASURED}
@@ -1083,7 +1234,7 @@ def main(job=EIGHTH):
         "skin": {"points": len(rest), "places": count, "triangles": len(faces), "bones": len(held_by)},
         "sweep": {"angles_deg": degrees, "clips": sweep},
         "tightest": {"clip": tight_clip, "side": tight_side, "bones_room_m": tight_m},
-        "caps": {str(cap): {what: one[what] for what in ("pairs", "side_by_side", "apart_at_rest", "frames_turned", "most_deg", "knee_moved_m", "bones_room_m")} for cap, one in caps.items()},
+        "caps": {str(cap): {what: one[what] for what in ("pairs", "side_by_side", "apart_at_rest", "frames_turned", "most_deg", "knee_moved_m", "bones_room_m", *(("most_out_deg",) if job.hold else ()))} for cap, one in caps.items()},
         "turned": turned,
         "checks": {"bones_apart_m": bones_apart * scale, "bend_apart_deg": math.degrees(bends_apart), "foot_skin_apart_m": feet_apart, "ground": ground},
         "trials": trials,
@@ -1093,6 +1244,19 @@ def main(job=EIGHTH):
         "in_motion": in_motion,
         "by_frame": by_frame,
     }
+    if job.hold:
+        numbers["settings"] |= {
+            "held_to": job.hold,
+            "held_to_deg": held,
+            "held_to_at": {"clip": held_at[0], "side": held_at[1], "frame": held_at[2]},
+            "hold_slack_deg": HOLD_SLACK,
+            "holds_tried_deg": list(HOLDS),
+            "cap_before_deg": cap_before,
+        }
+        numbers["checks"]["thigh_out_past_the_hold_deg"] = max(
+            0.0, max(value for name in turns for side in turns[name] for value, angle in zip(stood[name][A][side], series[name][A]["turned_deg"][side], strict=True) if angle > 0) - held
+        )
+        numbers["checks"]["thigh_out_past_the_hold_at_quarter_frames_deg"] = max(0.0, past_between)
     numbers = base.tidy(numbers)
     saved = args.out / "refit.json"
     if args.verify:
@@ -1209,6 +1373,14 @@ def main(job=EIGHTH):
                 (f"{clip.lower()}-crossing-right", name, frame, right, True, f"{clip} · frame {frame} · from the right · triangles that pass through others, marked"),
                 (f"{clip.lower()}-crossing-behind", name, frame, back, True, f"{clip} · frame {frame} · from behind · triangles that pass through others, marked"),
             ]
+        if job.hold:
+            # And the frame of each such clip where this animal's limbs meet the body in most pairs more than the animal copied: where holding the thigh costs most.
+            for name in turns:
+                clip, dearest = name.split("_")[1], asked[name][int(np.argmax(np.array(series[name][A]["apart_at_rest"]) - np.array(series[name][B]["apart_at_rest"])))]
+                views += [
+                    (f"{clip.lower()}-held-behind", name, dearest, back, False, f"{clip} · frame {dearest}, where holding the thigh costs most · the legs from behind"),
+                    (f"{clip.lower()}-held-crossing-right", name, dearest, right, True, f"{clip} · frame {dearest} · from the right · triangles that pass through others, marked"),
+                ]
         for label, name, frame, angle, ghost, caption in views:
             pose(name, frame)
             if ghost:

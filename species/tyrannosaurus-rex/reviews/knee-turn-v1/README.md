@@ -2,7 +2,7 @@
 
 27 December 2026 · Adult T. rex · Blender 5.2.3 · Measured on the study under `build/`, nothing published · Specialist review pending
 
-[Every number](turn.json) · [Twelfth refit: knees found a third time](../refit-v12/README.md) · [Tenth refit: knees found again](../refit-v10/README.md) · [Eighth refit: knees turned out beside the body](../refit-v8/README.md) · [Recount: what the three searches gained, under a count that has every pair](../crossing-recount-v1/README.md) · [The motion check](../refit-motion-v1/README.md)
+[Every number](turn.json) · [Thirteenth refit: the twelfth refit's search with the thighs held to the reach measured here](../refit-v13/README.md) · [Twelfth refit: knees found a third time](../refit-v12/README.md) · [Tenth refit: knees found again](../refit-v10/README.md) · [Eighth refit: knees turned out beside the body](../refit-v8/README.md) · [Recount: what the three searches gained, under a count that has every pair](../crossing-recount-v1/README.md) · [The motion check](../refit-motion-v1/README.md)
 
 **Question** — Three refits turned a knee out beside the body, the [eighth](../refit-v8/README.md), the [tenth](../refit-v10/README.md) and the [twelfth](../refit-v12/README.md). Each turned a leg about the line from its hip to its ankle, by 16°, 22° and 24° at most, and left the foot where it was. Each page says the same thing under its limits: no one has said how far a Tyrannosaurus could hold a knee out, and no figure was found. A turn about a line from hip to ankle is not a figure anyone could have published, because studies of how a leg moves do not speak of that line. They speak of what each joint does: how far it flexes, how far the bone below it stands out sideways, which is abduction, and how far that bone is rotated about its own length. How large is each knee turn in those terms, at which joint is it asked, and what do studies of living animals say of such sizes?
 
@@ -179,6 +179,7 @@ Nothing here is a new method. A joint's three angles are the convention the bird
 - **The hinge measure is this project's own.** It says how far a joint's line strays on the bone above. It mixes rotation and movement sideways and says nothing of which.
 - **What the artist keyed is not a claim about anatomy.** The clips were made to be looked at. That their ankle is not keyed as a hinge is a fact about the rig, found by measuring it, and is no fault in the artist's work.
 - **No knee was turned again.** The searches asked the hip and the ankle for all of a turn. A search that let the knee take part of the answer, where the birds' legs are reported to rotate, was not run, and neither was one held to a limit on abduction.
+- **A search has since been held to a limit on abduction.** The [thirteenth refit](../refit-v13/README.md) ran the twelfth refit's search with no thigh allowed farther out than the 29.8° measured here of the artist's animal. It keeps 96% of what turning the knee freely took away, and the run pays for it. Rotation about the thigh's length and the ankle are still not limited, the knee is still asked for nothing, and that animal's joints were not read as this study read the others'.
 - **Not checked.** No specialist has seen this. The numbers come from one machine. No animal was changed and HistEclipse is unchanged.
 
 ## Reproduce

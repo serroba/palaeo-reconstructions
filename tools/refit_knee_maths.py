@@ -8,6 +8,11 @@ moves the knee and nothing else: the hip stays, the ankle stays, the
 knee keeps its bend, and a foot that is turned back by as much stays
 where it was.
 
+A thigh may also be held to a limit: `stands_out` says how far it
+stands out sideways from the body with its knee turned by an angle,
+which is the hip's abduction, and `farthest` gives the largest angle
+that keeps it within a limit.
+
 Nothing here knows of Blender. A turn is a 4 by 4 matrix that takes a
 point written as a column to where the turn puts it, the way Blender
 writes one. Angles are in radians and follow the right hand about the
@@ -79,6 +84,79 @@ def outward(hip: Array, ankle: Array, knee: Array, side: Array) -> int:
 def moved(hip: Array, ankle: Array, knee: Array, angle: float) -> float:
     """How far a turn by an angle about the line from hip to ankle carries the knee: the chord of its circle."""
     return float(2 * np.linalg.norm(bow(hip, ankle, knee)) * abs(np.sin(angle / 2)))
+
+
+def _out(hip: Array, ankle: Array, knee: Array, other_hip: Array) -> tuple[float, float, float]:
+    """Three numbers a, b and c: with its knee turned outward by an angle, a thigh stands out by the angle whose sine is a + b cos(angle) + c sin(angle).
+
+    The line from hip to knee is the part of it along the line from hip
+    to ankle, which a turn leaves, and the bow, which a turn carries
+    round. Each is asked how far it reaches towards the side: away from
+    the other hip. Outward is the way that takes the knee to that side,
+    so c is never less than nothing.
+    """
+    start = np.asarray(hip, dtype=np.float64)
+    side = start - np.asarray(other_hip, dtype=np.float64)
+    reach = np.asarray(knee, dtype=np.float64) - start
+    line = np.asarray(ankle, dtype=np.float64) - start
+    if float(np.linalg.norm(side)) <= 0 or float(np.linalg.norm(reach)) <= 0:
+        raise ValueError("the two hips are in one place, or the hip and the knee are")
+    side = side / float(np.linalg.norm(side))
+    out = bow(hip, ankle, knee)
+    along = reach - out
+    across = np.cross(line / float(np.linalg.norm(line)), out)
+    length = float(np.linalg.norm(reach))
+    return float(np.dot(along, side)) / length, float(np.dot(out, side)) / length, abs(float(np.dot(across, side))) / length
+
+
+def stands_out(hip: Array, ankle: Array, knee: Array, other_hip: Array, angle: float = 0.0) -> float:
+    """How far a thigh stands out sideways from the body, in degrees, with its knee turned outward by an angle in radians.
+
+    It is the angle by which the line from hip to knee stands out of the
+    plane across the line through the two hips: the hip's abduction.
+    More than nothing where the knee lies farther out than its hip. A
+    knee with no way out cannot be turned outward, and is refused for
+    any angle but none.
+    """
+    a, b, c = _out(hip, ankle, knee, other_hip)
+    if angle and c < 1e-12:
+        raise ValueError("the knee has no way out to that side")
+    return float(np.degrees(np.arcsin(np.clip(a + b * np.cos(angle) + c * np.sin(angle), -1.0, 1.0))))
+
+
+def farthest(hip: Array, ankle: Array, knee: Array, other_hip: Array, limit: float, most: float) -> float:
+    """The largest angle, in degrees and no more than `most`, by which a knee may be turned outward with its thigh held to a limit.
+
+    The thigh stands no farther out than `limit` degrees at that angle
+    and at every smaller one. A thigh that stands out past the limit
+    before its knee is turned may not be turned at all, and gets
+    nothing. One that the whole of `most` leaves within the limit gets
+    `most`.
+    """
+    if most < 0:
+        raise ValueError("a knee cannot be turned by less than nothing")
+    a, b, c = _out(hip, ankle, knee, other_hip)
+    held = float(np.sin(np.radians(limit)))
+
+    def over(angle: float) -> float:
+        return a + b * float(np.cos(np.radians(angle))) + c * float(np.sin(np.radians(angle))) - held
+
+    if over(0.0) > 0:
+        return 0.0
+    # The sine of how far the thigh stands out is one wave of the angle, so a twentieth of a degree cannot step over a crossing and back.
+    steps = np.linspace(0.0, most, max(2, int(np.ceil(most / 0.05)) + 1))
+    past = a + b * np.cos(np.radians(steps)) + c * np.sin(np.radians(steps)) - held > 0
+    if not past.any():
+        return float(most)
+    first = int(np.argmax(past))
+    low, high = float(steps[first - 1]), float(steps[first])
+    for _ in range(60):
+        middle = (low + high) / 2
+        if over(middle) > 0:
+            high = middle
+        else:
+            low = middle
+    return low
 
 
 def least(counts: Sequence[float], allowed: float) -> int:

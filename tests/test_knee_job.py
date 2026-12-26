@@ -136,6 +136,19 @@ class AlreadyTurnedTest(unittest.TestCase):
         self.assertIn("by none", said(dataclasses.replace(FIRST, apart="")))
 
 
+class HeldTest(unittest.TestCase):
+    def test_a_job_holds_no_thigh_unless_it_says_so(self):
+        self.assertEqual((FIRST.hold, SECOND.hold), ("", ""))
+
+    def test_a_job_may_hold_its_thighs_to_the_artists_animal(self):
+        self.assertEqual(said(dataclasses.replace(SECOND, hold=jobs.ARTISTS)), "")
+        self.assertEqual(said(dataclasses.replace(FIRST, hold="original")), "")
+
+    def test_and_to_no_other(self):
+        for other in ("plain", "deeper", "again", "unturned", "someone"):
+            self.assertIn("other than the artist's", said(dataclasses.replace(SECOND, hold=other)), other)
+
+
 class NoteTest(unittest.TestCase):
     def test_the_note_names_its_animal_its_cap_and_its_clips(self):
         for line in ("It turns no knee more than {most}° and plays {plays}.", "'{title}' plays {plays}.", "'{title}' turns no knee more than {most}°."):
