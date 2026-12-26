@@ -305,6 +305,8 @@ path = [
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.webp",
   "species/tyrannosaurus-rex/reviews/crossing-depth-v1/*.json",
   "species/tyrannosaurus-rex/reviews/crossing-depth-v1/*.webp",
+  "species/tyrannosaurus-rex/reviews/crossing-recount-v1/*.json",
+  "species/tyrannosaurus-rex/reviews/crossing-recount-v1/*.svg",
 ]
 SPDX-FileCopyrightText = [
   "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",

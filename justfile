@@ -248,6 +248,14 @@ crossing-depth *FLAGS:
 crossing-depth-check:
     {{ ONE_THREAD }} tools/crossing_depth.py -- --self-test
 
+# Count the three knee searches' animals again in every frame, by Blender's search as the refits counted them and by the length each crossing pair shares, and ask whether the searches' gains hold. Changes no animal. `--verify` counts again and compares
+crossing-recount *FLAGS:
+    {{ HEADLESS }} tools/crossing_recount.py -- {{ FLAGS }}
+
+# Count a made-up limb through a made-up body both ways and check how the pairs are sorted, and that a pair on a corner is never a meeting, with no study
+crossing-recount-check:
+    {{ HEADLESS }} tools/crossing_recount.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

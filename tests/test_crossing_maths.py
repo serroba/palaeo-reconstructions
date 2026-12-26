@@ -421,6 +421,44 @@ class SearchTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             depth.pairs_by_the_lengths(points, corners, on_a_corner, 0.01, -1.0)
 
+    def test_each_pair_comes_with_the_length_a_move_could_undo_it_by(self):
+        points, corners, on_a_corner = self.knot()
+        pairs, undone_by = depth.crossings(points, corners, on_a_corner, 0.05)
+        self.assertEqual(pairs.tolist(), depth.pairs_by_the_lengths(points, corners, on_a_corner, 0.05).tolist())
+        length, _ = depth.shared(*depth.of_pairs(points, corners, pairs))
+        kinds = depth.corners_shared(corners, pairs)
+        wanted = np.where(kinds == 0, length, depth.standing_off(points, corners, pairs))
+        self.assertEqual(undone_by.tolist(), wanted.tolist())
+        self.assertTrue((undone_by > 0).all())
+        with self.assertRaises(ValueError):
+            depth.crossings(points, corners, on_a_corner, -1.0)
+
+    def test_the_pairs_come_in_order_the_lower_triangle_first(self):
+        points, corners, on_a_corner = self.knot()
+        pairs, _ = depth.crossings(points, corners, on_a_corner, 0.05)
+        self.assertTrue((pairs[:, 0] < pairs[:, 1]).all())
+        self.assertEqual(pairs.tolist(), sorted(pairs.tolist()))
+
+
+@unittest.skipUnless(HAVE, NEEDS)
+class BesideTest(unittest.TestCase):
+    def test_two_counts_are_set_beside_each_other_frame_by_frame(self):
+        told = depth.set_beside([3, 0, 5, 2], [1, 0, 9, 2])
+        self.assertEqual(told, {"frames": 4, "mine": 10.0, "theirs": 12.0, "frames_with_more": 1, "frames_with_fewer": 1, "most_more_in_a_frame": 2.0, "most_fewer_in_a_frame": 4.0, "most_of_mine_in_a_frame": 5.0, "at_most_of_mine": 2})
+
+    def test_a_count_that_is_never_the_larger_has_no_most(self):
+        told = depth.set_beside([1, 1], [1, 4])
+        self.assertEqual((told["frames_with_more"], told["most_more_in_a_frame"], told["most_fewer_in_a_frame"]), (0, 0.0, 3.0))
+
+    def test_the_first_frame_of_the_most_is_given(self):
+        self.assertEqual(depth.set_beside([2, 7, 7], [0, 0, 0])["at_most_of_mine"], 1)
+
+    def test_counts_of_other_lengths_or_of_no_frame_are_refused(self):
+        with self.assertRaises(ValueError):
+            depth.set_beside([1, 2], [1])
+        with self.assertRaises(ValueError):
+            depth.set_beside([], [])
+
 
 @unittest.skipUnless(HAVE, NEEDS)
 class CountingTest(unittest.TestCase):
