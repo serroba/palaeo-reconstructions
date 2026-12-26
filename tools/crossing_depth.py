@@ -711,7 +711,7 @@ def main():
     basis, faces = third.keyed(skin_thing.data.shape_keys.key_blocks[0]), second.triangles(skin_thing.data)
     skin = Skin(basis, faces)
     frames = {clip: sorted({*refit.FRAMES[clip][:: 8 if args.quick else 1], *([MAPPED[1]] if clip == MAPPED[0] else [])}) for clip in base.CLIPS}
-    # On its stand, where the refit counted it: every point as the refit's own count read it.
+    # On the stand the study keeps it on. The refit counted it standing where the seventh refit's animal stands, and moved it here afterwards.
     print("crossing depth: sampling the study on its stand")
     rate = scene.render.fps / scene.render.fps_base
     stood = {}
