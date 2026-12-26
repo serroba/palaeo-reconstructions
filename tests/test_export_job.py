@@ -76,6 +76,24 @@ class SoundTest(unittest.TestCase):
     def test_a_job_names_the_recipe_that_builds_its_study(self):
         self.assertIn("names no recipe", jobs.unsound(dataclasses.replace(FIRST, built_by="run the tool")))
 
+    def test_a_job_that_gives_no_tolerance_writes_thirty_keys_a_second(self):
+        self.assertIsNone(FIRST.tolerance_mm)
+
+    def test_a_job_may_give_its_keys_a_tolerance(self):
+        for length in (0.003, 0.01, 1.0):
+            with self.subTest(length=length):
+                self.assertEqual(jobs.unsound(dataclasses.replace(FIRST, tolerance_mm=length)), "")
+
+    def test_a_tolerance_is_a_length_of_no_more_than_a_millimetre(self):
+        # A millimetre at each joint was 25 mm on the skin of the animal the tolerances were tried on.
+        for length in (0.0, -0.01, 1.5, float("nan")):
+            with self.subTest(length=length):
+                self.assertIn("gives its keys a tolerance", jobs.unsound(dataclasses.replace(FIRST, tolerance_mm=length)))
+
+    def test_two_jobs_may_not_write_one_animal_even_if_they_key_it_differently(self):
+        other = dataclasses.replace(SECOND, study=FIRST.study, key=FIRST.key, tolerance_mm=0.01)
+        self.assertIn("would write the animal", jobs.unsound(other, [FIRST]))
+
 
 class OthersTest(unittest.TestCase):
     def test_two_jobs_may_not_share_a_name_and_its_folders(self):
@@ -138,8 +156,8 @@ class RefitsTest(unittest.TestCase):
     def saved(self, version):
         return json.loads((REVIEWS / version / "refit.json").read_text(encoding="utf-8"))
 
-    def test_the_eighth_and_the_tenth_refits_numbers_serve_an_export_of_their_last_animals(self):
-        for version, key in (("refit-v8", "knees"), ("refit-v10", "again")):
+    def test_the_eighth_the_tenth_and_the_twelfth_refits_numbers_serve_an_export_of_their_last_animals(self):
+        for version, key in (("refit-v8", "knees"), ("refit-v10", "again"), ("refit-v12", "third")):
             with self.subTest(version=version):
                 self.assertEqual(jobs.lacking(self.saved(version), key, CLIPS), "")
 
@@ -150,6 +168,15 @@ class RefitsTest(unittest.TestCase):
     def test_the_clips_a_run_would_play_are_the_last_animals(self):
         tenth = self.saved("refit-v10")
         self.assertEqual({clip: tenth["turned"][clip]["plays"] for clip in CLIPS}, {"01_Idle": "01_Idle · body", "02_Walk": "02_Walk · body", "03_Run": "03_Run · knees again", "04_Attack": "04_Attack · knees again"})
+
+    def test_the_twelfth_refits_animal_plays_knees_of_its_own_in_the_run_and_the_attack(self):
+        twelfth, tenth = self.saved("refit-v12"), self.saved("refit-v10")
+        plays = {clip: twelfth["turned"][clip]["plays"] for clip in CLIPS}
+        for clip in ("01_Idle", "02_Walk"):
+            self.assertEqual(plays[clip], tenth["turned"][clip]["plays"])
+        for clip in ("03_Run", "04_Attack"):
+            self.assertNotEqual(plays[clip], tenth["turned"][clip]["plays"])
+            self.assertTrue(plays[clip].startswith(clip))
 
 
 class ThreadsTest(unittest.TestCase):

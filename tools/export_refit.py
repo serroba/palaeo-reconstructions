@@ -24,6 +24,14 @@ eighth refit's is the default and gives what it gave before. `--of`
 names another, whose file, numbers and pictures go under names of their
 own.
 
+The first two jobs write thirty keys a second, as the reference has, and
+their files leave the study between two keys. A job that gives a
+tolerance is keyed where its motion needs a key: the file with every key
+on a frame is thinned by `gltf_keys.py`, the farthest key first, and
+that file is the model. It is compared at each 120th of a second and
+between those as well, and the thirty-key file of the same animal is
+measured beside it and not kept.
+
 Blender must be started with one thread, as the recipe starts it. With
 as many as the machine has, no two runs wrote the same bytes: a few of a
 part's tangent vectors came out a ten-thousandth apart in one of their
@@ -46,12 +54,13 @@ run's. What it finds is saved beside the numbers as `again.json`. With
 one thread must be one file, and those of all threads may part from it
 only in tangents and only by that last decimal.
 
-Run: just refit-export [--of refit-v10] [--film]. Nothing is published
+Run: just refit-export [--of refit-v10 | --of refit-v12] [--film]. Nothing is published
 and the study is not saved. The model is written under build/, the numbers and pictures
 beside the review page.
 """
 
 import argparse
+import dataclasses
 import json
 import os
 import re
@@ -72,6 +81,7 @@ import candidate
 import catalogue
 import export_candidate as face
 import gltf_apart
+import gltf_keys as keying
 import gltf_play as player
 import refit_export_job as jobs
 import rex_body as second
@@ -99,6 +109,8 @@ OFF = 0.3
 # The frames of each clip in which the refit measured its animal, filled from its saved numbers. Its scene plays twenty-four a second.
 FRAMES = {}
 KINDS = ("keys", "between", "frames")
+# What a file keyed where its motion needs a key is compared at as well: each key of the file it was thinned from, and part of the way from each to the next.
+FINER = (*KINDS, "fine", "off")
 # Frames a second at which every key of the study is on a frame: the artist's thirty and the refits' twenty-four both divide it. Written once to see what the reference's thirty cost.
 FINE = 120
 # Two points of the same skin at rest are one where they are this near, in the file's units.
@@ -138,8 +150,23 @@ TENTH = jobs.Job(
     ),
     movie="tyrannosaurus-refit-v10-exported.mp4",
 )  # fmt: skip
+# The twelfth refit's animal: the eleventh's flanks brought out over the bones of its trunk, and the knees found a third time for them.
+# Its keys are where its motion needs them, as the study of the tenth's keys found a file should be keyed.
+TWELFTH = jobs.Job(
+    version="refit-export-v3", review=SPECIES / "reviews" / "refit-export-v3", build=OUT / "refit-export-v3",
+    study=OUT / "refit-v12" / "adult-knees-flank.blend", numbers=SPECIES / "reviews" / "refit-v12" / "refit.json",
+    group="Knees turned a third time for the wider flank", key="third", of="the twelfth refit", built_by="just rex-knees-flank",
+    changes=(
+        "Reshaped by Palaeo Reconstructions to stand nearer the convex hulls of a published skeleton: skin drawn"
+        " towards the bones, limb bones scaled and reseated, folds parted, weights shared across folds, belly brought"
+        " down and flanks brought out over the bones of the trunk, right knee turned out in the run and the attack."
+        f" {jobs.SAYS} Keyed where the motion needs a key, not so many times a second."
+        " Textures resized and converted to WebP. Added tangent vectors."
+    ),
+    movie="tyrannosaurus-refit-v12-exported.mp4", tolerance_mm=0.01,
+)  # fmt: skip
 # The refits whose animals can be written, by the name `--of` takes.
-JOBS = {"refit-v8": EIGHTH, "refit-v10": TENTH}
+JOBS = {"refit-v8": EIGHTH, "refit-v10": TENTH, "refit-v12": TWELFTH}
 # What a second run's file may differ in from the one that was kept, by what the bytes are for: nothing. With
 # one thread every run tried wrote the same bytes. With more, a tangent's last decimal went either way.
 AGAIN: dict[str, float] = {}
@@ -148,6 +175,8 @@ THREADS = 1
 LOOSE = {"TANGENT": 1.5e-4}
 # Where a run that only compares writes its own file, so that the one kept stays as it is.
 SECOND = "again.glb"
+# Where a job that thins its keys writes the same animal with thirty keys a second, to measure beside the model.
+THIRTY = "thirty.glb"
 
 
 def fail(message):
@@ -420,6 +449,27 @@ def exported(scene, found, clips, build, job, keep):
     _, left = retimed(scene, FINE)
     need(not any(left.values()), "a key of the study is on no frame even at the finer rate")
     return data, record, rest, tidied(*written(work / "raw-fine.glb"), job)
+
+
+def keyed(fine, job, scale):
+    """The file with every key on a frame, less the keys a viewer's blend gives back: the file, and what was left out.
+
+    A key is left out if the blend of the keys kept on either side of it
+    puts a point one metre from the joint within the job's tolerance of
+    where the key had it. No key that is kept is changed.
+    """
+    doc, grown, told = keying.thinned(fine[0], fine[1], keying.tolerances(job.tolerance_mm / 1000, scale), "farthest")
+    binary = candidate.compact(doc, grown)
+    broken = keying.faults(doc, binary)
+    need(not broken, "the thinned file's keys break the specification's rules: " + "; ".join(broken[:3]))
+    left = told["farthest_key_left_out"]
+    said = {
+        "from_keys_a_second": FINE, "procedure": "Ramer, and Douglas and Peucker: the farthest key first", "tolerance_mm_at_one_metre": job.tolerance_mm,
+        "keys_before": told["keys"], "keys_kept": told["kept"], "values_thinned": told["values_thinned"], "values_left_as_they_are": told["values_left_as_they_are"],
+        "sets_of_moments": told["sets_of_moments"], "keys_by_clip": told["clips"],
+        "farthest_key_left_out": {"rotation_mm_at_one_metre": left["rotation"] * 1000, "translation_mm": left["translation"] * scale * 1000, "scale_mm_in_a_metre": left["scale"] * 1000},
+    }  # fmt: skip
+    return candidate.join_glb(doc, binary), said
 
 
 # --- asking the file what it draws ------------------------------------------------
@@ -948,6 +998,16 @@ def self_test():
             worst[kind] = max(float(np.abs(to_blender(np.concatenate(model.drawn(node, model.placed("Bend", seconds), parts))) - there[order]).max()) for seconds, there in rows)
         need(worst["keys"] < 1e-5, f"at its keys the played file is {worst['keys']:.2e} from Blender's rig")
         need(worst["between"] < 2e-3, f"between its keys the played file is {worst['between']:.2e} from Blender's rig")
+        # A job that thins its keys. Each of the tube's four keyed values changes evenly from its first key to its last, so two keys say each.
+        thinned, said = keyed((doc, binary), dataclasses.replace(EIGHTH, tolerance_mm=0.1), 1.0)
+        need(said["values_thinned"] == 4 and said["keys_before"] - said["keys_kept"] == 4 * (keys - 1), f"thinned, the tube keeps {said['keys_kept']} of its {said['keys_before']} keys, where two say each of its four moving values")
+        fewer = player.Model(*candidate.split_glb(thinned))
+        moved = max(
+            float(np.abs(np.concatenate(fewer.drawn(node, fewer.placed("Bend", seconds), parts)) - np.concatenate(model.drawn(node, model.placed("Bend", seconds), parts))).max())
+            for rows in truth.values() for seconds, _ in rows
+        )  # fmt: skip
+        # Two joints each within a tenth of a millimetre at a metre, and no point two metres from either.
+        need(moved < 4e-4, f"thinned, the tube is drawn {moved:.2e} from the tube with every key")
         bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.context.scene.render.fps = FPS
         before = set(bpy.data.objects)
@@ -959,7 +1019,7 @@ def self_test():
         bpy.context.view_layer.update()
         again = float(np.abs(base.drawn(back) - to_blender(np.concatenate(model.drawn(node, model.placed("Bend", 6 / FPS), parts)))).max())
         need(again < 1e-5, f"Blender's importer and the player are {again:.2e} apart on the tube")
-    print(f"refit export: self-test passed · the jobs for {' and '.join(job.version for job in JOBS.values())} are sound · written twice the tube is {gltf_apart.told(twice)} · the played file is within {worst['keys']:.1e} of Blender's rig at its keys, {worst['between']:.1e} between them, {again:.1e} of Blender's importer")
+    print(f"refit export: self-test passed · the jobs for {' and '.join(job.version for job in JOBS.values())} are sound · written twice the tube is {gltf_apart.told(twice)} · the played file is within {worst['keys']:.1e} of Blender's rig at its keys, {worst['between']:.1e} between them, {again:.1e} of Blender's importer · thinned, the tube keeps {said['keys_kept']} of {said['keys_before']} keys and is drawn within {moved:.1e} of itself")
 
 
 # --- the study -----------------------------------------------------------------------
@@ -986,6 +1046,16 @@ def opened(job):
     return scene, found, clips, saved, scale, plays
 
 
+def same_points(one, other):
+    """Whether two files laid out by `laid_out` hold the same points in the same order."""
+    return all(np.array_equal(np.concatenate([part["points"] for part in one[name][1]]), np.concatenate([part["points"] for part in other[name][1]])) for name in PARTS)
+
+
+def keys_in(doc):
+    """How many keys a file holds, counting each of a value's moments once for that value."""
+    return sum(doc["accessors"][sampler["input"]]["count"] for clip in doc["animations"] for sampler in clip["samplers"])
+
+
 def ordered(model, glb, truth, cut, rest):
     """Which point of the study each point of a file draws, the file's point that draws each of the study's, and how many are drawn by a twin."""
     order, first, twins = {}, {}, {}
@@ -1006,13 +1076,20 @@ def main():
         return
     job = JOBS[args.of]
     sound(job)
+    thin = job.tolerance_mm is not None
+    kinds = FINER if thin else KINDS
     args.out, args.build = args.out or job.review, args.build or job.build
     scene, found, clips, saved, scale, plays = opened(job)
     rig, skin = found[RIG], found[SKIN]
     if args.only is not None:
         # One of the runs --again starts: the model as a whole run writes it, and nothing measured from it.
         base.at_rest(rig)
-        exported(scene, found, clips, args.only.parent / f"{args.only.stem}-work", job, args.only)
+        aside = args.only.parent / f"{args.only.stem}-work"
+        if thin:
+            *_, fine = exported(scene, found, clips, aside, job, aside / THIRTY)
+            args.only.write_bytes(keyed(fine, job, scale)[0])
+        else:
+            exported(scene, found, clips, aside, job, args.only)
         return
     things = [found[name] for name in PARTS]
     starts = np.cumsum([0, *[len(thing.data.vertices) for thing in things]])
@@ -1029,21 +1106,36 @@ def main():
         "largest_share_of_weight_beyond_four_joints": float(lost.max()),
     }  # fmt: skip
     print("refit export: sampling the study")
-    truth = sampled(scene, rig, things, clips)
+    truth = sampled(scene, rig, things, clips, kinds)
     base.at_rest(rig)
     corners = faced(skin)
     # A run that only compares leaves the model that was kept as it is and writes its own among the working files.
     kept = args.build / NAME
     held = kept.read_bytes() if args.verify and kept.is_file() else None
     mine = kept if held is None else args.build / "work" / SECOND
-    data, record, rest, fine = exported(scene, found, clips, args.build, job, mine)
+    if thin:
+        # The same animal with thirty keys a second is written first, as the earlier exports wrote theirs, and measured beside the model.
+        thirty, record, rest, fine = exported(scene, found, clips, args.build, job, args.build / "work" / THIRTY)
+        data, record["keyed"] = keyed(fine, job, scale)
+        record["keyed"]["bytes_as_exported_with_every_key"] = (args.build / "work" / "raw-fine.glb").stat().st_size
+        mine.write_bytes(data)
+    else:
+        data, record, rest, fine = exported(scene, found, clips, args.build, job, mine)
     print(f"refit export: wrote {mine} · {len(data):,} bytes")
     doc, binary = candidate.split_glb(data)
     reference_data = (SPECIES / REFERENCE["model"]).read_bytes()
     other, other_binary = candidate.split_glb(reference_data)
     model = player.Model(doc, binary)
     glb = laid_out(model)
-    order, first, twins = ordered(model, glb, truth, cut, rest)
+    if thin:
+        # A thinned file may stand a quarter of a millimetre from the study at the moments its points are matched to the study's,
+        # so they are matched in the thirty-key file, which must hold the same points in the same order.
+        like = player.Model(*candidate.split_glb(thirty))
+        like_glb = laid_out(like)
+        need(same_points(glb, like_glb), "the model does not hold the same points in the same order as the thirty-key file")
+        order, first, twins = ordered(like, like_glb, truth, cut, rest)
+    else:
+        order, first, twins = ordered(model, glb, truth, cut, rest)
     numbers = {
         "about": f"{job.of[0].upper()}{job.of[1:]}'s animal written as one glTF file, and what that file draws against the study, moment by moment",
         "version": job.version, "study": study, "export": record, "file": document(data, reference_data, job.changes),
@@ -1054,19 +1146,29 @@ def main():
         "compared": {"keys_a_second": FPS, "between_keys_at": BETWEEN, "rules": "glTF 2.0 specification, version 2.0.1"},
     }  # fmt: skip
     print("refit export: playing the file by the specification's rules")
-    numbers["played_by_the_specification"] = strayed(model, glb, order, truth, cut, scale)
+    numbers["played_by_the_specification"] = strayed(model, glb, order, truth, cut, scale, kinds)
     finer = player.Model(*fine)
     finer_glb = laid_out(finer)
-    need(all(np.array_equal(np.concatenate([part["points"] for part in finer_glb[name][1]]), np.concatenate([part["points"] for part in glb[name][1]])) for name in PARTS), "the finer file does not hold the same points in the same order")
+    need(same_points(finer_glb, glb), "the finer file does not hold the same points in the same order")
     numbers["with_every_key_on_a_frame"] = {
         "keys_a_second": FINE, "bytes": len(candidate.join_glb(*fine)), "bytes_by_use": candidate.bytes_by_use(fine[0]),
-        "clips": candidate.clips(fine[0]), "played_by_the_specification": strayed(finer, finer_glb, order, truth, cut, scale),
+        "clips": candidate.clips(fine[0]), "played_by_the_specification": strayed(finer, finer_glb, order, truth, cut, scale, kinds),
     }  # fmt: skip
+    if thin:
+        numbers["compared"].update({"finer_keys_a_second": FINE, "between_finer_keys_at": OFF})
+        numbers["file"]["keys"], numbers["with_every_key_on_a_frame"]["keys"] = keys_in(doc), keys_in(fine[0])
+        print("refit export: playing the same animal with thirty keys a second")
+        numbers["with_thirty_keys_a_second"] = {
+            "keys_a_second": FPS, "bytes": len(thirty), "bytes_by_use": candidate.bytes_by_use(like.doc), "keys": keys_in(like.doc),
+            "clips": candidate.clips(like.doc), "played_by_the_specification": strayed(like, like_glb, order, truth, cut, scale, kinds),
+        }  # fmt: skip
     numbers["normals"] = normals(doc, binary, other, other_binary, corners)
     numbers["stands"] = {"exported": placed(model, glb, scale), "reference": placed(player.Model(other, other_binary), laid_out(player.Model(other, other_binary)), scale)}
     print(f"refit export: counting the skin's crossings in the frames {job.of} counted")
     numbers["crossings"] = crossings(model, glb, first[SKIN], truth, cut, saved, job.key, basis, faces, scale)
     need(numbers["crossings"]["all"]["pairs_the_study_saved"] == int(saved["totals"][job.key]["pairs"]), f"the frames of {job.of} do not add up to its total")
+    if thin:
+        numbers["with_thirty_keys_a_second"]["crossings"] = crossings(like, like_glb, first[SKIN], truth, cut, saved, job.key, basis, faces, scale)
     print("refit export: opening the file again in Blender")
     low, high = truth[base.CLIPS[0]]["keys"][0].min(axis=0), truth[base.CLIPS[0]]["keys"][0].max(axis=0)
     centre, wide = (0.0, float(low[1] + high[1]) / 2, float(low[2] + high[2]) / 2), 1.3 * float(high[1] - low[1])

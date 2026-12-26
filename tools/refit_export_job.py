@@ -11,6 +11,12 @@ from them. Both are asked here, in plain Python, so they are asked of
 made-up jobs and numbers in the tests and of the real ones before
 Blender opens a study. So is how many threads Blender was started with,
 since an export writes the same file twice only on one.
+
+A job may also say how its file is keyed. Without a tolerance the file
+has thirty keys a second, as the reference has. With one, the file is
+written with a key on every frame and then thinned: a key is left out
+if a viewer's blend of the keys kept on either side of it puts a point
+one metre from the joint within that length of where the key had it.
 """
 
 import itertools
@@ -38,6 +44,7 @@ class Job:
     built_by: str  # the recipe that builds the study
     changes: str  # what the file says was changed
     movie: str  # the film's file name
+    tolerance_mm: float | None = None  # how far a key left out may move a point a metre from its joint, or nothing for thirty keys a second
 
 
 def unsound(job: Job, others: Iterable[Job] = ()) -> str:
@@ -53,6 +60,8 @@ def unsound(job: Job, others: Iterable[Job] = ()) -> str:
         return f"{job.version} would write a file that does not say it is a study"
     if not job.built_by.startswith("just "):
         return f"{job.version} names no recipe that builds its study"
+    if job.tolerance_mm is not None and not 0 < job.tolerance_mm <= 1:
+        return f"{job.version} gives its keys a tolerance that is no length, or more than a millimetre"
     for other in others:
         if other.version == job.version or other.review == job.review or other.build == job.build:
             return f"{job.version} would write over what the job for {other.version} made"

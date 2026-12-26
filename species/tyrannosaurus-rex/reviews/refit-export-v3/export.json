@@ -1,0 +1,1750 @@
+{
+  "about": "The twelfth refit's animal written as one glTF file, and what that file draws against the study, moment by moment",
+  "version": "refit-export-v3",
+  "study": {
+    "file": "build/tyrannosaurus-rex/refit-v12/adult-knees-flank.blend",
+    "numbers": "species/tyrannosaurus-rex/reviews/refit-v12/refit.json",
+    "numbers_sha256": "c44cb5542e3526e3bc5e450dba1bb669b42d7ff5e987e1ac2779c7ab8a208806",
+    "animal": "Knees turned a third time for the wider flank",
+    "plays": {
+      "01_Idle": "01_Idle · body",
+      "02_Walk": "02_Walk · body",
+      "03_Run": "03_Run · knees flank",
+      "04_Attack": "04_Attack · knees flank"
+    },
+    "metres_for_one_file_unit": 10.798,
+    "points": {
+      "Tirannosaurus_Rex_v3": 28633,
+      "TRex_Tongue": 991,
+      "Eye.L": 907,
+      "Eye.R": 907,
+      "Cornea.L": 906,
+      "Cornea.R": 906
+    },
+    "triangles": 29356,
+    "skin_points_on_more_than_four_joints": 0,
+    "most_joints_on_a_skin_point": 4,
+    "largest_share_of_weight_beyond_four_joints": 0.0
+  },
+  "export": {
+    "blender": "5.2.3 LTS",
+    "threads": 1,
+    "exporter": "Khronos glTF Blender I/O v5.2.41",
+    "webp_quality": 88,
+    "frames_per_second": 30,
+    "largest_key_rounding_frames": 1.5259e-05,
+    "keys_between_the_thirtieths_of_a_second": {
+      "01_Idle": 3888,
+      "02_Walk": 1458,
+      "03_Run": 567,
+      "04_Attack": 1944
+    },
+    "shape_keys_written_into_the_skin": [
+      "Towards the bones · Thigh L at 0.372",
+      "Towards the bones · Thigh R at 0.372",
+      "Towards the bones · Shank L at 0.64",
+      "Towards the bones · Shank R at 0.64",
+      "Towards the bones · MT L at 0.812",
+      "Towards the bones · MT R at 0.812",
+      "Towards the bones · Humeral L at 0.906",
+      "Towards the bones · Humeral R at 0.906",
+      "Towards the bones · Forearm L at 0.375",
+      "Towards the bones · Forearm R at 0.375",
+      "Towards the bones · Neck at 0.25",
+      "Towards the bones · Tail at 0.71",
+      "Towards the bones · Trunk at 0.861",
+      "Folds parted · the narrowing at 1",
+      "Belly over its bones at 1",
+      "Flank over its bones at 1"
+    ],
+    "moved_to_scene_root": [
+      "Tirannosaurus_Rex_v3",
+      "TRex_Tongue"
+    ],
+    "white_vertex_colours_removed_from": [],
+    "bytes_as_exported": 6094940,
+    "texture_sizes": {
+      "Tirannosaurus_Rex_v2_PRE_RETOPO_HEAD.fbx_metallic-Tirannosaurus_Rex_v2_PRE_RETOPO_HEAD.fbx_roughness": [
+        768,
+        768
+      ],
+      "Tirannosaurus_Rex_v2_PRE_RETOPO_HEAD.fbx_normal": [
+        1536,
+        1536
+      ],
+      "trex_eye_basecolor": [
+        512,
+        512
+      ],
+      "trex_eye_normal": [
+        256,
+        256
+      ],
+      "trex_eye_roughness": [
+        256,
+        256
+      ],
+      "trex_v3_body_basecolor": [
+        2048,
+        2048
+      ],
+      "trex_v3_body_metallic-trex_v3_body_roughness": [
+        768,
+        768
+      ],
+      "trex_v3_body_normal": [
+        2048,
+        2048
+      ],
+      "trex_v3_head_basecolor": [
+        2048,
+        2048
+      ],
+      "trex_v3_tongue_basecolor": [
+        512,
+        512
+      ],
+      "trex_v3_tongue_normal": [
+        512,
+        512
+      ],
+      "trex_v3_tongue_roughness": [
+        256,
+        256
+      ]
+    },
+    "keyed": {
+      "from_keys_a_second": 120,
+      "procedure": "Ramer, and Douglas and Peucker: the farthest key first",
+      "tolerance_mm_at_one_metre": 0.01,
+      "keys_before": 99563,
+      "keys_kept": 17938,
+      "values_thinned": 229,
+      "values_left_as_they_are": 779,
+      "sets_of_moments": 138,
+      "keys_by_clip": {
+        "01_Idle": {
+          "keys": 38864,
+          "kept": 4599
+        },
+        "02_Walk": {
+          "keys": 24916,
+          "kept": 5657
+        },
+        "03_Run": {
+          "keys": 10371,
+          "kept": 2850
+        },
+        "04_Attack": {
+          "keys": 25412,
+          "kept": 4832
+        }
+      },
+      "farthest_key_left_out": {
+        "rotation_mm_at_one_metre": 0.0099974,
+        "translation_mm": 0.0099889,
+        "scale_mm_in_a_metre": 0.0068893
+      },
+      "bytes_as_exported_with_every_key": 7259144
+    }
+  },
+  "file": {
+    "bytes": 6027084,
+    "reference_bytes": 6047200,
+    "budget_bytes": 10000000,
+    "sha256": "0d1079432daa3ae3b18330ff8e31b1b8467ae50d36789bb29c9d07acb6ee0405",
+    "asset": {
+      "copyright": "Tyrannosaurus rex 3D model by AnimalAnimator.com (https://animalanimator.com), licensed under CC BY 4.0",
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "version": "2.0",
+      "extras": {
+        "source": "https://animalanimator.com/free-3d-animated-t-rex-reference/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Reshaped by Palaeo Reconstructions to stand nearer the convex hulls of a published skeleton: skin drawn towards the bones, limb bones scaled and reseated, folds parted, weights shared across folds, belly brought down and flanks brought out over the bones of the trunk, right knee turned out in the run and the attack. A measured study, not a corrected Tyrannosaurus. Keyed where the motion needs a key, not so many times a second. Textures resized and converted to WebP. Added tangent vectors.",
+        "modified_by": "Palaeo Reconstructions",
+        "modification_license": "https://creativecommons.org/licenses/by/4.0/",
+        "candidate": "refit-export-v3"
+      }
+    },
+    "extensions_used": [
+      "EXT_texture_webp"
+    ],
+    "extensions_required": [
+      "EXT_texture_webp"
+    ],
+    "scene_roots": [
+      "TRex_Rig",
+      "Tirannosaurus_Rex_v3",
+      "TRex_Tongue"
+    ],
+    "reference_scene_roots": [
+      "TRex_Rig",
+      "Tirannosaurus_Rex_v3",
+      "TRex_Tongue"
+    ],
+    "joints": 84,
+    "triangles": 38356,
+    "reference_triangles": 38356,
+    "points": {
+      "Tirannosaurus_Rex_v3": 28736,
+      "Cornea.L": 1050,
+      "Eye.L": 1120,
+      "Cornea.R": 1067,
+      "Eye.R": 1119,
+      "TRex_Tongue": 991
+    },
+    "reference_points": {
+      "Tirannosaurus_Rex_v3": 28633,
+      "Cornea.L": 906,
+      "Eye.L": 907,
+      "Cornea.R": 906,
+      "Eye.R": 907,
+      "TRex_Tongue": 991
+    },
+    "clips": {
+      "01_Idle": {
+        "seconds": 8.0,
+        "keys": 185,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "02_Walk": {
+        "seconds": 3.0,
+        "keys": 137,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "03_Run": {
+        "seconds": 1.2,
+        "keys": 72,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "04_Attack": {
+        "seconds": 4.0,
+        "keys": 152,
+        "joint_channels": 252,
+        "weight_channels": 0
+      }
+    },
+    "reference_clips": {
+      "01_Idle": {
+        "seconds": 8,
+        "keys": 241,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "02_Walk": {
+        "seconds": 3,
+        "keys": 91,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "03_Run": {
+        "seconds": 1.2,
+        "keys": 37,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "04_Attack": {
+        "seconds": 4,
+        "keys": 121,
+        "joint_channels": 252,
+        "weight_channels": 0
+      }
+    },
+    "keys_blended": [
+      "LINEAR",
+      "STEP"
+    ],
+    "materials_stated_as_the_reference_states_them": [
+      "Eye_Baked",
+      "Eye_Cornea_FBX",
+      "TRex_Body_v3",
+      "TRex_Head_v3",
+      "TRex_Tongue_v3"
+    ],
+    "materials_stated_differently": [],
+    "textures": {
+      "TRex_Body_v3": {
+        "baseColorTexture": {
+          "size": [
+            2048,
+            2048
+          ],
+          "bytes": 841400,
+          "reference_bytes": 847262
+        },
+        "metallicRoughnessTexture": {
+          "size": [
+            768,
+            768
+          ],
+          "bytes": 110022,
+          "reference_bytes": 110062
+        },
+        "normalTexture": {
+          "size": [
+            2048,
+            2048
+          ],
+          "bytes": 485658,
+          "reference_bytes": 495330
+        }
+      },
+      "TRex_Head_v3": {
+        "baseColorTexture": {
+          "size": [
+            2048,
+            2048
+          ],
+          "bytes": 1007544,
+          "reference_bytes": 1017512
+        },
+        "metallicRoughnessTexture": {
+          "size": [
+            768,
+            768
+          ],
+          "bytes": 77644,
+          "reference_bytes": 76404
+        },
+        "normalTexture": {
+          "size": [
+            1536,
+            1536
+          ],
+          "bytes": 335572,
+          "reference_bytes": 337514
+        }
+      },
+      "Eye_Cornea_FBX": {},
+      "Eye_Baked": {
+        "baseColorTexture": {
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30558,
+          "reference_bytes": 30890
+        },
+        "metallicRoughnessTexture": {
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 1810,
+          "reference_bytes": 1822
+        },
+        "normalTexture": {
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 262,
+          "reference_bytes": 280
+        }
+      },
+      "TRex_Tongue_v3": {
+        "baseColorTexture": {
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 17928,
+          "reference_bytes": 18252
+        },
+        "metallicRoughnessTexture": {
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 3226,
+          "reference_bytes": 3108
+        },
+        "normalTexture": {
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 84244,
+          "reference_bytes": 85204
+        }
+      }
+    },
+    "bytes_by_use": {
+      "textures": 2995868,
+      "geometry": 2466036,
+      "morph_targets": 0,
+      "animation": 317164
+    },
+    "reference_bytes_by_use": {
+      "textures": 3023640,
+      "geometry": 2395000,
+      "morph_targets": 0,
+      "animation": 404332
+    },
+    "keys": 17938
+  },
+  "points_matched": {
+    "Tirannosaurus_Rex_v3": {
+      "in_the_file": 28736,
+      "in_the_study": 28633,
+      "of_the_study_drawn_by_their_own": 14680,
+      "drawn_by_a_twin_that_rests_and_moves_with_them": 13953,
+      "not_drawn": 0
+    },
+    "TRex_Tongue": {
+      "in_the_file": 991,
+      "in_the_study": 991,
+      "of_the_study_drawn_by_their_own": 894,
+      "drawn_by_a_twin_that_rests_and_moves_with_them": 97,
+      "not_drawn": 0
+    },
+    "Eye.L": {
+      "in_the_file": 1120,
+      "in_the_study": 907,
+      "of_the_study_drawn_by_their_own": 904,
+      "drawn_by_a_twin_that_rests_and_moves_with_them": 3,
+      "not_drawn": 0
+    },
+    "Eye.R": {
+      "in_the_file": 1119,
+      "in_the_study": 907,
+      "of_the_study_drawn_by_their_own": 904,
+      "drawn_by_a_twin_that_rests_and_moves_with_them": 3,
+      "not_drawn": 0
+    },
+    "Cornea.L": {
+      "in_the_file": 1050,
+      "in_the_study": 906,
+      "of_the_study_drawn_by_their_own": 904,
+      "drawn_by_a_twin_that_rests_and_moves_with_them": 2,
+      "not_drawn": 0
+    },
+    "Cornea.R": {
+      "in_the_file": 1067,
+      "in_the_study": 906,
+      "of_the_study_drawn_by_their_own": 904,
+      "drawn_by_a_twin_that_rests_and_moves_with_them": 2,
+      "not_drawn": 0
+    }
+  },
+  "compared": {
+    "keys_a_second": 30,
+    "between_keys_at": 0.25,
+    "rules": "glTF 2.0 specification, version 2.0.1",
+    "finer_keys_a_second": 120,
+    "between_finer_keys_at": 0.3
+  },
+  "played_by_the_specification": {
+    "01_Idle": {
+      "keys": {
+        "moments": 241,
+        "skin_farthest_units": 2.2672e-05,
+        "skin_farthest_mm": 0.2448,
+        "skin_farthest_at_seconds": 7.7667,
+        "skin_mean_units": 1.6166e-06,
+        "skin_mean_mm": 0.017456,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2672e-05,
+          "TRex_Tongue": 9.4924e-06,
+          "Eye.L": 7.7452e-06,
+          "Eye.R": 7.4534e-06,
+          "Cornea.L": 7.786e-06,
+          "Cornea.R": 7.4534e-06
+        }
+      },
+      "between": {
+        "moments": 240,
+        "skin_farthest_units": 1.9862e-05,
+        "skin_farthest_mm": 0.21446,
+        "skin_farthest_at_seconds": 5.0083,
+        "skin_mean_units": 1.4953e-06,
+        "skin_mean_mm": 0.016145,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 1.9862e-05,
+          "TRex_Tongue": 7.9498e-06,
+          "Eye.L": 6.4001e-06,
+          "Eye.R": 5.8845e-06,
+          "Cornea.L": 6.4268e-06,
+          "Cornea.R": 5.8889e-06
+        }
+      },
+      "frames": {
+        "moments": 192,
+        "skin_farthest_units": 2.045e-05,
+        "skin_farthest_mm": 0.2208,
+        "skin_farthest_at_seconds": 7.75,
+        "skin_mean_units": 1.5058e-06,
+        "skin_mean_mm": 0.016259,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.045e-05,
+          "TRex_Tongue": 7.9498e-06,
+          "Eye.L": 6.4001e-06,
+          "Eye.R": 6.1669e-06,
+          "Cornea.L": 6.4268e-06,
+          "Cornea.R": 6.1689e-06
+        }
+      },
+      "fine": {
+        "moments": 961,
+        "skin_farthest_units": 2.2672e-05,
+        "skin_farthest_mm": 0.2448,
+        "skin_farthest_at_seconds": 7.7667,
+        "skin_mean_units": 1.5113e-06,
+        "skin_mean_mm": 0.016319,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2672e-05,
+          "TRex_Tongue": 9.4924e-06,
+          "Eye.L": 7.7452e-06,
+          "Eye.R": 7.4534e-06,
+          "Cornea.L": 7.786e-06,
+          "Cornea.R": 7.4534e-06
+        }
+      },
+      "off": {
+        "moments": 960,
+        "skin_farthest_units": 2.1903e-05,
+        "skin_farthest_mm": 0.2365,
+        "skin_farthest_at_seconds": 7.7608,
+        "skin_mean_units": 1.5022e-06,
+        "skin_mean_mm": 0.01622,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.1903e-05,
+          "TRex_Tongue": 8.981e-06,
+          "Eye.L": 7.3011e-06,
+          "Eye.R": 6.5928e-06,
+          "Cornea.L": 7.3343e-06,
+          "Cornea.R": 6.5961e-06
+        }
+      }
+    },
+    "02_Walk": {
+      "keys": {
+        "moments": 91,
+        "skin_farthest_units": 9.1679e-06,
+        "skin_farthest_mm": 0.098991,
+        "skin_farthest_at_seconds": 2.1667,
+        "skin_mean_units": 8.7683e-07,
+        "skin_mean_mm": 0.0094676,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 9.1679e-06,
+          "TRex_Tongue": 8.5214e-06,
+          "Eye.L": 6.5912e-06,
+          "Eye.R": 6.4416e-06,
+          "Cornea.L": 6.5941e-06,
+          "Cornea.R": 6.4429e-06
+        }
+      },
+      "between": {
+        "moments": 90,
+        "skin_farthest_units": 7.9951e-06,
+        "skin_farthest_mm": 0.086327,
+        "skin_farthest_at_seconds": 2.075,
+        "skin_mean_units": 8.7527e-07,
+        "skin_mean_mm": 0.0094507,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 7.9951e-06,
+          "TRex_Tongue": 7.1347e-06,
+          "Eye.L": 5.302e-06,
+          "Eye.R": 5.0462e-06,
+          "Cornea.L": 5.3042e-06,
+          "Cornea.R": 5.0465e-06
+        }
+      },
+      "frames": {
+        "moments": 72,
+        "skin_farthest_units": 9.1679e-06,
+        "skin_farthest_mm": 0.098991,
+        "skin_farthest_at_seconds": 2.1667,
+        "skin_mean_units": 9.2865e-07,
+        "skin_mean_mm": 0.010027,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 9.1679e-06,
+          "TRex_Tongue": 7.9539e-06,
+          "Eye.L": 6.5912e-06,
+          "Eye.R": 6.4416e-06,
+          "Cornea.L": 6.5941e-06,
+          "Cornea.R": 6.4429e-06
+        }
+      },
+      "fine": {
+        "moments": 361,
+        "skin_farthest_units": 9.1679e-06,
+        "skin_farthest_mm": 0.098991,
+        "skin_farthest_at_seconds": 2.1667,
+        "skin_mean_units": 8.7733e-07,
+        "skin_mean_mm": 0.009473,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 9.1679e-06,
+          "TRex_Tongue": 8.5214e-06,
+          "Eye.L": 6.5912e-06,
+          "Eye.R": 6.4416e-06,
+          "Cornea.L": 6.5941e-06,
+          "Cornea.R": 6.4429e-06
+        }
+      },
+      "off": {
+        "moments": 360,
+        "skin_farthest_units": 8.5599e-06,
+        "skin_farthest_mm": 0.092426,
+        "skin_farthest_at_seconds": 2.0942,
+        "skin_mean_units": 8.7495e-07,
+        "skin_mean_mm": 0.0094473,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 8.5599e-06,
+          "TRex_Tongue": 7.8463e-06,
+          "Eye.L": 6.159e-06,
+          "Eye.R": 6.0196e-06,
+          "Cornea.L": 6.1594e-06,
+          "Cornea.R": 6.0091e-06
+        }
+      }
+    },
+    "03_Run": {
+      "keys": {
+        "moments": 37,
+        "skin_farthest_units": 7.5375e-06,
+        "skin_farthest_mm": 0.081386,
+        "skin_farthest_at_seconds": 0.43333,
+        "skin_mean_units": 1.156e-07,
+        "skin_mean_mm": 0.0012482,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 7.5375e-06,
+          "TRex_Tongue": 2.3116e-06,
+          "Eye.L": 1.8227e-06,
+          "Eye.R": 1.4461e-06,
+          "Cornea.L": 1.8239e-06,
+          "Cornea.R": 1.4457e-06
+        }
+      },
+      "between": {
+        "moments": 36,
+        "skin_farthest_units": 7.5347e-06,
+        "skin_farthest_mm": 0.081356,
+        "skin_farthest_at_seconds": 0.44167,
+        "skin_mean_units": 1.3527e-07,
+        "skin_mean_mm": 0.0014605,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 7.5347e-06,
+          "TRex_Tongue": 1.7106e-06,
+          "Eye.L": 1.5208e-06,
+          "Eye.R": 1.4447e-06,
+          "Cornea.L": 1.5223e-06,
+          "Cornea.R": 1.4451e-06
+        }
+      },
+      "frames": {
+        "moments": 29,
+        "skin_farthest_units": 7.52e-06,
+        "skin_farthest_mm": 0.081197,
+        "skin_farthest_at_seconds": 0.41667,
+        "skin_mean_units": 1.1209e-07,
+        "skin_mean_mm": 0.0012103,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 7.52e-06,
+          "TRex_Tongue": 1.1551e-06,
+          "Eye.L": 8.886e-07,
+          "Eye.R": 9.25e-07,
+          "Cornea.L": 8.9033e-07,
+          "Cornea.R": 9.2549e-07
+        }
+      },
+      "fine": {
+        "moments": 145,
+        "skin_farthest_units": 7.5375e-06,
+        "skin_farthest_mm": 0.081386,
+        "skin_farthest_at_seconds": 0.43333,
+        "skin_mean_units": 1.2897e-07,
+        "skin_mean_mm": 0.0013926,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 7.5375e-06,
+          "TRex_Tongue": 2.3116e-06,
+          "Eye.L": 1.8227e-06,
+          "Eye.R": 1.4461e-06,
+          "Cornea.L": 1.8239e-06,
+          "Cornea.R": 1.4457e-06
+        }
+      },
+      "off": {
+        "moments": 144,
+        "skin_farthest_units": 7.5207e-06,
+        "skin_farthest_mm": 0.081206,
+        "skin_farthest_at_seconds": 0.43583,
+        "skin_mean_units": 1.4311e-07,
+        "skin_mean_mm": 0.0015452,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 7.5207e-06,
+          "TRex_Tongue": 2.1317e-06,
+          "Eye.L": 1.2902e-06,
+          "Eye.R": 1.8893e-06,
+          "Cornea.L": 1.2914e-06,
+          "Cornea.R": 1.8899e-06
+        }
+      }
+    },
+    "04_Attack": {
+      "keys": {
+        "moments": 121,
+        "skin_farthest_units": 2.2943e-05,
+        "skin_farthest_mm": 0.24773,
+        "skin_farthest_at_seconds": 3.3333,
+        "skin_mean_units": 1.2086e-06,
+        "skin_mean_mm": 0.01305,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2943e-05,
+          "TRex_Tongue": 1.2875e-05,
+          "Eye.L": 1.1156e-05,
+          "Eye.R": 1.0494e-05,
+          "Cornea.L": 1.1168e-05,
+          "Cornea.R": 1.05e-05
+        }
+      },
+      "between": {
+        "moments": 120,
+        "skin_farthest_units": 2.2018e-05,
+        "skin_farthest_mm": 0.23774,
+        "skin_farthest_at_seconds": 3.3083,
+        "skin_mean_units": 1.1602e-06,
+        "skin_mean_mm": 0.012527,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2018e-05,
+          "TRex_Tongue": 1.2128e-05,
+          "Eye.L": 1.0719e-05,
+          "Eye.R": 1.0107e-05,
+          "Cornea.L": 1.0731e-05,
+          "Cornea.R": 1.0104e-05
+        }
+      },
+      "frames": {
+        "moments": 96,
+        "skin_farthest_units": 2.2943e-05,
+        "skin_farthest_mm": 0.24773,
+        "skin_farthest_at_seconds": 3.3333,
+        "skin_mean_units": 1.2481e-06,
+        "skin_mean_mm": 0.013477,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2943e-05,
+          "TRex_Tongue": 1.2768e-05,
+          "Eye.L": 1.1156e-05,
+          "Eye.R": 1.0494e-05,
+          "Cornea.L": 1.1163e-05,
+          "Cornea.R": 1.0492e-05
+        }
+      },
+      "fine": {
+        "moments": 481,
+        "skin_farthest_units": 2.2943e-05,
+        "skin_farthest_mm": 0.24773,
+        "skin_farthest_at_seconds": 3.3333,
+        "skin_mean_units": 1.1608e-06,
+        "skin_mean_mm": 0.012534,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2943e-05,
+          "TRex_Tongue": 1.2875e-05,
+          "Eye.L": 1.1156e-05,
+          "Eye.R": 1.0494e-05,
+          "Cornea.L": 1.1168e-05,
+          "Cornea.R": 1.05e-05
+        }
+      },
+      "off": {
+        "moments": 480,
+        "skin_farthest_units": 2.2815e-05,
+        "skin_farthest_mm": 0.24635,
+        "skin_farthest_at_seconds": 3.3275,
+        "skin_mean_units": 1.1628e-06,
+        "skin_mean_mm": 0.012555,
+        "farthest_units_by_part": {
+          "Tirannosaurus_Rex_v3": 2.2815e-05,
+          "TRex_Tongue": 1.2631e-05,
+          "Eye.L": 1.1072e-05,
+          "Eye.R": 1.0385e-05,
+          "Cornea.L": 1.1088e-05,
+          "Cornea.R": 1.0385e-05
+        }
+      }
+    }
+  },
+  "with_every_key_on_a_frame": {
+    "keys_a_second": 120,
+    "bytes": 7259928,
+    "bytes_by_use": {
+      "textures": 2995868,
+      "geometry": 2466036,
+      "morph_targets": 0,
+      "animation": 1569052
+    },
+    "clips": {
+      "01_Idle": {
+        "seconds": 8,
+        "keys": 961,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "02_Walk": {
+        "seconds": 3,
+        "keys": 361,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "03_Run": {
+        "seconds": 1.2,
+        "keys": 145,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "04_Attack": {
+        "seconds": 4,
+        "keys": 481,
+        "joint_channels": 252,
+        "weight_channels": 0
+      }
+    },
+    "played_by_the_specification": {
+      "01_Idle": {
+        "keys": {
+          "moments": 241,
+          "skin_farthest_units": 2.2734e-06,
+          "skin_farthest_mm": 0.024547,
+          "skin_farthest_at_seconds": 0.23333,
+          "skin_mean_units": 8.0729e-08,
+          "skin_mean_mm": 0.00087167,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2734e-06,
+            "TRex_Tongue": 3.651e-07,
+            "Eye.L": 6.6538e-07,
+            "Eye.R": 7.0132e-07,
+            "Cornea.L": 6.658e-07,
+            "Cornea.R": 7.0159e-07
+          }
+        },
+        "between": {
+          "moments": 240,
+          "skin_farthest_units": 2.2394e-06,
+          "skin_farthest_mm": 0.02418,
+          "skin_farthest_at_seconds": 7.8417,
+          "skin_mean_units": 8.258e-08,
+          "skin_mean_mm": 0.00089166,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2394e-06,
+            "TRex_Tongue": 3.8578e-07,
+            "Eye.L": 6.7623e-07,
+            "Eye.R": 6.7006e-07,
+            "Cornea.L": 6.7623e-07,
+            "Cornea.R": 6.6902e-07
+          }
+        },
+        "frames": {
+          "moments": 192,
+          "skin_farthest_units": 2.2546e-06,
+          "skin_farthest_mm": 0.024344,
+          "skin_farthest_at_seconds": 0.083333,
+          "skin_mean_units": 8.2582e-08,
+          "skin_mean_mm": 0.00089168,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2546e-06,
+            "TRex_Tongue": 3.7361e-07,
+            "Eye.L": 6.43e-07,
+            "Eye.R": 6.4385e-07,
+            "Cornea.L": 6.4285e-07,
+            "Cornea.R": 6.4408e-07
+          }
+        },
+        "fine": {
+          "moments": 961,
+          "skin_farthest_units": 2.2734e-06,
+          "skin_farthest_mm": 0.024547,
+          "skin_farthest_at_seconds": 0.23333,
+          "skin_mean_units": 8.1221e-08,
+          "skin_mean_mm": 0.00087699,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2734e-06,
+            "TRex_Tongue": 3.866e-07,
+            "Eye.L": 6.7623e-07,
+            "Eye.R": 7.1259e-07,
+            "Cornea.L": 6.7623e-07,
+            "Cornea.R": 7.1236e-07
+          }
+        },
+        "off": {
+          "moments": 960,
+          "skin_farthest_units": 2.2721e-06,
+          "skin_farthest_mm": 0.024533,
+          "skin_farthest_at_seconds": 7.7192,
+          "skin_mean_units": 7.9532e-08,
+          "skin_mean_mm": 0.00085875,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2721e-06,
+            "TRex_Tongue": 3.9944e-07,
+            "Eye.L": 7.3e-07,
+            "Eye.R": 7.2203e-07,
+            "Cornea.L": 7.2959e-07,
+            "Cornea.R": 7.2194e-07
+          }
+        }
+      },
+      "02_Walk": {
+        "keys": {
+          "moments": 91,
+          "skin_farthest_units": 5.1669e-06,
+          "skin_farthest_mm": 0.05579,
+          "skin_farthest_at_seconds": 1.2333,
+          "skin_mean_units": 9.5266e-08,
+          "skin_mean_mm": 0.0010286,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 5.1669e-06,
+            "TRex_Tongue": 3.1295e-07,
+            "Eye.L": 7.3052e-07,
+            "Eye.R": 6.9347e-07,
+            "Cornea.L": 7.2994e-07,
+            "Cornea.R": 6.9377e-07
+          }
+        },
+        "between": {
+          "moments": 90,
+          "skin_farthest_units": 5.1429e-06,
+          "skin_farthest_mm": 0.055531,
+          "skin_farthest_at_seconds": 1.2417,
+          "skin_mean_units": 1.0028e-07,
+          "skin_mean_mm": 0.0010828,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 5.1429e-06,
+            "TRex_Tongue": 3.4171e-07,
+            "Eye.L": 7.3228e-07,
+            "Eye.R": 6.4749e-07,
+            "Cornea.L": 7.3191e-07,
+            "Cornea.R": 6.4775e-07
+          }
+        },
+        "frames": {
+          "moments": 72,
+          "skin_farthest_units": 5.1273e-06,
+          "skin_farthest_mm": 0.055362,
+          "skin_farthest_at_seconds": 1.2083,
+          "skin_mean_units": 9.6556e-08,
+          "skin_mean_mm": 0.0010426,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 5.1273e-06,
+            "TRex_Tongue": 3.1295e-07,
+            "Eye.L": 7.3052e-07,
+            "Eye.R": 6.9511e-07,
+            "Cornea.L": 7.2994e-07,
+            "Cornea.R": 6.9454e-07
+          }
+        },
+        "fine": {
+          "moments": 361,
+          "skin_farthest_units": 5.1669e-06,
+          "skin_farthest_mm": 0.05579,
+          "skin_farthest_at_seconds": 1.2333,
+          "skin_mean_units": 9.7138e-08,
+          "skin_mean_mm": 0.0010489,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 5.1669e-06,
+            "TRex_Tongue": 3.4171e-07,
+            "Eye.L": 7.5073e-07,
+            "Eye.R": 6.9511e-07,
+            "Cornea.L": 7.5094e-07,
+            "Cornea.R": 6.9454e-07
+          }
+        },
+        "off": {
+          "moments": 360,
+          "skin_farthest_units": 5.1578e-06,
+          "skin_farthest_mm": 0.055691,
+          "skin_farthest_at_seconds": 1.2275,
+          "skin_mean_units": 9.7176e-08,
+          "skin_mean_mm": 0.0010493,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 5.1578e-06,
+            "TRex_Tongue": 3.3002e-07,
+            "Eye.L": 7.2256e-07,
+            "Eye.R": 7.3198e-07,
+            "Cornea.L": 7.2225e-07,
+            "Cornea.R": 7.3198e-07
+          }
+        }
+      },
+      "03_Run": {
+        "keys": {
+          "moments": 37,
+          "skin_farthest_units": 7.5375e-06,
+          "skin_farthest_mm": 0.081386,
+          "skin_farthest_at_seconds": 0.43333,
+          "skin_mean_units": 8.7477e-08,
+          "skin_mean_mm": 0.00094454,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5375e-06,
+            "TRex_Tongue": 3.1918e-07,
+            "Eye.L": 5.978e-07,
+            "Eye.R": 6.5e-07,
+            "Cornea.L": 5.9743e-07,
+            "Cornea.R": 6.5057e-07
+          }
+        },
+        "between": {
+          "moments": 36,
+          "skin_farthest_units": 7.5649e-06,
+          "skin_farthest_mm": 0.081683,
+          "skin_farthest_at_seconds": 0.44167,
+          "skin_mean_units": 8.0942e-08,
+          "skin_mean_mm": 0.00087398,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5649e-06,
+            "TRex_Tongue": 2.8267e-07,
+            "Eye.L": 6.7043e-07,
+            "Eye.R": 5.9067e-07,
+            "Cornea.L": 6.7106e-07,
+            "Cornea.R": 5.897e-07
+          }
+        },
+        "frames": {
+          "moments": 29,
+          "skin_farthest_units": 7.5111e-06,
+          "skin_farthest_mm": 0.081101,
+          "skin_farthest_at_seconds": 0.41667,
+          "skin_mean_units": 8.8897e-08,
+          "skin_mean_mm": 0.00095987,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5111e-06,
+            "TRex_Tongue": 3.1424e-07,
+            "Eye.L": 6.2253e-07,
+            "Eye.R": 6.2989e-07,
+            "Cornea.L": 6.23e-07,
+            "Cornea.R": 6.2943e-07
+          }
+        },
+        "fine": {
+          "moments": 145,
+          "skin_farthest_units": 7.5649e-06,
+          "skin_farthest_mm": 0.081683,
+          "skin_farthest_at_seconds": 0.44167,
+          "skin_mean_units": 8.5295e-08,
+          "skin_mean_mm": 0.00092098,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5649e-06,
+            "TRex_Tongue": 3.1918e-07,
+            "Eye.L": 6.7043e-07,
+            "Eye.R": 6.6085e-07,
+            "Cornea.L": 6.7106e-07,
+            "Cornea.R": 6.604e-07
+          }
+        },
+        "off": {
+          "moments": 144,
+          "skin_farthest_units": 7.5298e-06,
+          "skin_farthest_mm": 0.081304,
+          "skin_farthest_at_seconds": 0.43583,
+          "skin_mean_units": 1.0142e-07,
+          "skin_mean_mm": 0.0010951,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5298e-06,
+            "TRex_Tongue": 3.1218e-07,
+            "Eye.L": 6.7265e-07,
+            "Eye.R": 6.9953e-07,
+            "Cornea.L": 6.7262e-07,
+            "Cornea.R": 6.9941e-07
+          }
+        }
+      },
+      "04_Attack": {
+        "keys": {
+          "moments": 121,
+          "skin_farthest_units": 7.4737e-06,
+          "skin_farthest_mm": 0.080698,
+          "skin_farthest_at_seconds": 2.0667,
+          "skin_mean_units": 7.7023e-08,
+          "skin_mean_mm": 0.00083166,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.4737e-06,
+            "TRex_Tongue": 3.345e-07,
+            "Eye.L": 6.6958e-07,
+            "Eye.R": 7.0207e-07,
+            "Cornea.L": 6.6948e-07,
+            "Cornea.R": 7.0161e-07
+          }
+        },
+        "between": {
+          "moments": 120,
+          "skin_farthest_units": 7.4859e-06,
+          "skin_farthest_mm": 0.08083,
+          "skin_farthest_at_seconds": 2.0417,
+          "skin_mean_units": 8.1533e-08,
+          "skin_mean_mm": 0.00088035,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.4859e-06,
+            "TRex_Tongue": 3.9678e-07,
+            "Eye.L": 6.6668e-07,
+            "Eye.R": 7.1392e-07,
+            "Cornea.L": 6.6681e-07,
+            "Cornea.R": 7.1518e-07
+          }
+        },
+        "frames": {
+          "moments": 96,
+          "skin_farthest_units": 7.4859e-06,
+          "skin_farthest_mm": 0.08083,
+          "skin_farthest_at_seconds": 2.0417,
+          "skin_mean_units": 7.9486e-08,
+          "skin_mean_mm": 0.00085825,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.4859e-06,
+            "TRex_Tongue": 3.8187e-07,
+            "Eye.L": 6.6958e-07,
+            "Eye.R": 7.1149e-07,
+            "Cornea.L": 6.6948e-07,
+            "Cornea.R": 7.1057e-07
+          }
+        },
+        "fine": {
+          "moments": 481,
+          "skin_farthest_units": 7.4859e-06,
+          "skin_farthest_mm": 0.08083,
+          "skin_farthest_at_seconds": 2.0417,
+          "skin_mean_units": 7.9174e-08,
+          "skin_mean_mm": 0.00085488,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.4859e-06,
+            "TRex_Tongue": 3.9678e-07,
+            "Eye.L": 7.0843e-07,
+            "Eye.R": 7.1392e-07,
+            "Cornea.L": 7.0851e-07,
+            "Cornea.R": 7.1518e-07
+          }
+        },
+        "off": {
+          "moments": 480,
+          "skin_farthest_units": 7.5015e-06,
+          "skin_farthest_mm": 0.080998,
+          "skin_farthest_at_seconds": 2.0442,
+          "skin_mean_units": 8.3727e-08,
+          "skin_mean_mm": 0.00090404,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5015e-06,
+            "TRex_Tongue": 4.899e-06,
+            "Eye.L": 7.1217e-07,
+            "Eye.R": 7.1175e-07,
+            "Cornea.L": 7.1242e-07,
+            "Cornea.R": 7.1133e-07
+          }
+        }
+      }
+    },
+    "keys": 99563
+  },
+  "with_thirty_keys_a_second": {
+    "keys_a_second": 30,
+    "bytes": 6095724,
+    "bytes_by_use": {
+      "textures": 2995868,
+      "geometry": 2466036,
+      "morph_targets": 0,
+      "animation": 405100
+    },
+    "keys": 26231,
+    "clips": {
+      "01_Idle": {
+        "seconds": 8,
+        "keys": 241,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "02_Walk": {
+        "seconds": 3,
+        "keys": 91,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "03_Run": {
+        "seconds": 1.2,
+        "keys": 37,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "04_Attack": {
+        "seconds": 4,
+        "keys": 121,
+        "joint_channels": 252,
+        "weight_channels": 0
+      }
+    },
+    "played_by_the_specification": {
+      "01_Idle": {
+        "keys": {
+          "moments": 241,
+          "skin_farthest_units": 2.2734e-06,
+          "skin_farthest_mm": 0.024547,
+          "skin_farthest_at_seconds": 0.23333,
+          "skin_mean_units": 8.0729e-08,
+          "skin_mean_mm": 0.00087167,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2734e-06,
+            "TRex_Tongue": 3.651e-07,
+            "Eye.L": 6.6538e-07,
+            "Eye.R": 7.0132e-07,
+            "Cornea.L": 6.658e-07,
+            "Cornea.R": 7.0159e-07
+          }
+        },
+        "between": {
+          "moments": 240,
+          "skin_farthest_units": 2.2498e-06,
+          "skin_farthest_mm": 0.024292,
+          "skin_farthest_at_seconds": 7.7083,
+          "skin_mean_units": 7.9052e-08,
+          "skin_mean_mm": 0.00085357,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2498e-06,
+            "TRex_Tongue": 3.5642e-07,
+            "Eye.L": 6.7463e-07,
+            "Eye.R": 6.6949e-07,
+            "Cornea.L": 6.7458e-07,
+            "Cornea.R": 6.6804e-07
+          }
+        },
+        "frames": {
+          "moments": 192,
+          "skin_farthest_units": 2.2512e-06,
+          "skin_farthest_mm": 0.024308,
+          "skin_farthest_at_seconds": 7.9583,
+          "skin_mean_units": 7.912e-08,
+          "skin_mean_mm": 0.0008543,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2512e-06,
+            "TRex_Tongue": 3.4591e-07,
+            "Eye.L": 6.43e-07,
+            "Eye.R": 6.3828e-07,
+            "Cornea.L": 6.4285e-07,
+            "Cornea.R": 6.3867e-07
+          }
+        },
+        "fine": {
+          "moments": 961,
+          "skin_farthest_units": 2.2734e-06,
+          "skin_farthest_mm": 0.024547,
+          "skin_farthest_at_seconds": 0.23333,
+          "skin_mean_units": 7.8965e-08,
+          "skin_mean_mm": 0.00085262,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2734e-06,
+            "TRex_Tongue": 3.651e-07,
+            "Eye.L": 6.7466e-07,
+            "Eye.R": 7.161e-07,
+            "Cornea.L": 6.7458e-07,
+            "Cornea.R": 7.153e-07
+          }
+        },
+        "off": {
+          "moments": 960,
+          "skin_farthest_units": 2.2626e-06,
+          "skin_farthest_mm": 0.024431,
+          "skin_farthest_at_seconds": 0.1775,
+          "skin_mean_units": 7.8214e-08,
+          "skin_mean_mm": 0.00084452,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 2.2626e-06,
+            "TRex_Tongue": 3.8353e-07,
+            "Eye.L": 7.3614e-07,
+            "Eye.R": 7.1746e-07,
+            "Cornea.L": 7.3603e-07,
+            "Cornea.R": 7.1797e-07
+          }
+        }
+      },
+      "02_Walk": {
+        "keys": {
+          "moments": 91,
+          "skin_farthest_units": 5.1669e-06,
+          "skin_farthest_mm": 0.05579,
+          "skin_farthest_at_seconds": 1.2333,
+          "skin_mean_units": 9.526e-08,
+          "skin_mean_mm": 0.0010286,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 5.1669e-06,
+            "TRex_Tongue": 3.1295e-07,
+            "Eye.L": 7.3052e-07,
+            "Eye.R": 6.9347e-07,
+            "Cornea.L": 7.2994e-07,
+            "Cornea.R": 6.9377e-07
+          }
+        },
+        "between": {
+          "moments": 90,
+          "skin_farthest_units": 0.00023934,
+          "skin_farthest_mm": 2.5843,
+          "skin_farthest_at_seconds": 2.575,
+          "skin_mean_units": 4.02e-06,
+          "skin_mean_mm": 0.043406,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00023934,
+            "TRex_Tongue": 0.00011539,
+            "Eye.L": 0.0001154,
+            "Eye.R": 0.00011535,
+            "Cornea.L": 0.0001154,
+            "Cornea.R": 0.00011535
+          }
+        },
+        "frames": {
+          "moments": 72,
+          "skin_farthest_units": 0.00057231,
+          "skin_farthest_mm": 6.1795,
+          "skin_farthest_at_seconds": 2.625,
+          "skin_mean_units": 1.1235e-05,
+          "skin_mean_mm": 0.12132,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00057231,
+            "TRex_Tongue": 0.00028056,
+            "Eye.L": 0.00028047,
+            "Eye.R": 0.00028055,
+            "Cornea.L": 0.00028047,
+            "Cornea.R": 0.00028055
+          }
+        },
+        "fine": {
+          "moments": 361,
+          "skin_farthest_units": 0.00057231,
+          "skin_farthest_mm": 6.1795,
+          "skin_farthest_at_seconds": 2.625,
+          "skin_mean_units": 4.5302e-06,
+          "skin_mean_mm": 0.048915,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00057231,
+            "TRex_Tongue": 0.00028056,
+            "Eye.L": 0.00028047,
+            "Eye.R": 0.00028055,
+            "Cornea.L": 0.00028047,
+            "Cornea.R": 0.00028055
+          }
+        },
+        "off": {
+          "moments": 360,
+          "skin_farthest_units": 0.00043924,
+          "skin_farthest_mm": 4.7427,
+          "skin_farthest_at_seconds": 2.6192,
+          "skin_mean_units": 4.5339e-06,
+          "skin_mean_mm": 0.048955,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00043924,
+            "TRex_Tongue": 0.00021505,
+            "Eye.L": 0.00021502,
+            "Eye.R": 0.00021505,
+            "Cornea.L": 0.00021502,
+            "Cornea.R": 0.00021505
+          }
+        }
+      },
+      "03_Run": {
+        "keys": {
+          "moments": 37,
+          "skin_farthest_units": 7.5377e-06,
+          "skin_farthest_mm": 0.081389,
+          "skin_farthest_at_seconds": 0.43333,
+          "skin_mean_units": 8.7475e-08,
+          "skin_mean_mm": 0.00094451,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.5377e-06,
+            "TRex_Tongue": 3.1918e-07,
+            "Eye.L": 5.9781e-07,
+            "Eye.R": 6.5e-07,
+            "Cornea.L": 5.9744e-07,
+            "Cornea.R": 6.5057e-07
+          }
+        },
+        "between": {
+          "moments": 36,
+          "skin_farthest_units": 0.00096416,
+          "skin_farthest_mm": 10.411,
+          "skin_farthest_at_seconds": 0.40833,
+          "skin_mean_units": 2.6549e-05,
+          "skin_mean_mm": 0.28666,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00096416,
+            "TRex_Tongue": 0.00049478,
+            "Eye.L": 0.00049474,
+            "Eye.R": 0.00049475,
+            "Cornea.L": 0.00049474,
+            "Cornea.R": 0.00049475
+          }
+        },
+        "frames": {
+          "moments": 29,
+          "skin_farthest_units": 0.0019168,
+          "skin_farthest_mm": 20.696,
+          "skin_farthest_at_seconds": 0.41667,
+          "skin_mean_units": 6.23e-05,
+          "skin_mean_mm": 0.67268,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.0019168,
+            "TRex_Tongue": 0.0009895,
+            "Eye.L": 0.00098946,
+            "Eye.R": 0.00098949,
+            "Cornea.L": 0.00098946,
+            "Cornea.R": 0.00098949
+          }
+        },
+        "fine": {
+          "moments": 145,
+          "skin_farthest_units": 0.0019168,
+          "skin_farthest_mm": 20.696,
+          "skin_farthest_at_seconds": 0.41667,
+          "skin_mean_units": 2.4972e-05,
+          "skin_mean_mm": 0.26964,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.0019168,
+            "TRex_Tongue": 0.0009895,
+            "Eye.L": 0.00098946,
+            "Eye.R": 0.00098949,
+            "Cornea.L": 0.00098946,
+            "Cornea.R": 0.00098949
+          }
+        },
+        "off": {
+          "moments": 144,
+          "skin_farthest_units": 0.0016257,
+          "skin_farthest_mm": 17.553,
+          "skin_farthest_at_seconds": 0.41917,
+          "skin_mean_units": 2.5147e-05,
+          "skin_mean_mm": 0.27152,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.0016257,
+            "TRex_Tongue": 0.000841,
+            "Eye.L": 0.00084095,
+            "Eye.R": 0.00084097,
+            "Cornea.L": 0.00084095,
+            "Cornea.R": 0.00084097
+          }
+        }
+      },
+      "04_Attack": {
+        "keys": {
+          "moments": 121,
+          "skin_farthest_units": 7.4737e-06,
+          "skin_farthest_mm": 0.080698,
+          "skin_farthest_at_seconds": 2.0667,
+          "skin_mean_units": 7.702e-08,
+          "skin_mean_mm": 0.00083162,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 7.4737e-06,
+            "TRex_Tongue": 3.3443e-07,
+            "Eye.L": 6.6958e-07,
+            "Eye.R": 7.0207e-07,
+            "Cornea.L": 6.6948e-07,
+            "Cornea.R": 7.0161e-07
+          }
+        },
+        "between": {
+          "moments": 120,
+          "skin_farthest_units": 0.00089566,
+          "skin_farthest_mm": 9.6709,
+          "skin_farthest_at_seconds": 3.0417,
+          "skin_mean_units": 1.6233e-06,
+          "skin_mean_mm": 0.017527,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00089566,
+            "TRex_Tongue": 3.367e-05,
+            "Eye.L": 3.3613e-05,
+            "Eye.R": 3.3579e-05,
+            "Cornea.L": 3.3614e-05,
+            "Cornea.R": 3.358e-05
+          }
+        },
+        "frames": {
+          "moments": 96,
+          "skin_farthest_units": 0.0011305,
+          "skin_farthest_mm": 12.207,
+          "skin_farthest_at_seconds": 1.25,
+          "skin_mean_units": 2.9236e-06,
+          "skin_mean_mm": 0.031568,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.0011305,
+            "TRex_Tongue": 3.367e-05,
+            "Eye.L": 3.3613e-05,
+            "Eye.R": 3.3579e-05,
+            "Cornea.L": 3.3614e-05,
+            "Cornea.R": 3.358e-05
+          }
+        },
+        "fine": {
+          "moments": 481,
+          "skin_farthest_units": 0.0011305,
+          "skin_farthest_mm": 12.207,
+          "skin_farthest_at_seconds": 1.25,
+          "skin_mean_units": 1.214e-06,
+          "skin_mean_mm": 0.013108,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.0011305,
+            "TRex_Tongue": 3.367e-05,
+            "Eye.L": 3.3613e-05,
+            "Eye.R": 3.3579e-05,
+            "Cornea.L": 3.3614e-05,
+            "Cornea.R": 3.358e-05
+          }
+        },
+        "off": {
+          "moments": 480,
+          "skin_farthest_units": 0.00096231,
+          "skin_farthest_mm": 10.391,
+          "skin_farthest_at_seconds": 1.2525,
+          "skin_mean_units": 1.2135e-06,
+          "skin_mean_mm": 0.013103,
+          "farthest_units_by_part": {
+            "Tirannosaurus_Rex_v3": 0.00096231,
+            "TRex_Tongue": 3.0334e-05,
+            "Eye.L": 3.029e-05,
+            "Eye.R": 3.0255e-05,
+            "Cornea.L": 3.029e-05,
+            "Cornea.R": 3.0254e-05
+          }
+        }
+      }
+    },
+    "crossings": {
+      "01_Idle": {
+        "frames": 192,
+        "pairs": 8192,
+        "pairs_of_the_study_in_the_same_place": 8105,
+        "pairs_the_study_saved": 8020,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 26,
+        "largest_difference_in_a_frame": 7,
+        "frames_with_the_count_the_study_saved": 24,
+        "pairs_only_in_the_file": 685,
+        "pairs_only_in_the_study": 598
+      },
+      "02_Walk": {
+        "frames": 72,
+        "pairs": 4643,
+        "pairs_of_the_study_in_the_same_place": 4656,
+        "pairs_the_study_saved": 4618,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 9,
+        "largest_difference_in_a_frame": 7,
+        "frames_with_the_count_the_study_saved": 13,
+        "pairs_only_in_the_file": 286,
+        "pairs_only_in_the_study": 299
+      },
+      "03_Run": {
+        "frames": 29,
+        "pairs": 2642,
+        "pairs_of_the_study_in_the_same_place": 2656,
+        "pairs_the_study_saved": 2600,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 6,
+        "largest_difference_in_a_frame": 8,
+        "frames_with_the_count_the_study_saved": 2,
+        "pairs_only_in_the_file": 135,
+        "pairs_only_in_the_study": 149
+      },
+      "04_Attack": {
+        "frames": 96,
+        "pairs": 8121,
+        "pairs_of_the_study_in_the_same_place": 8141,
+        "pairs_the_study_saved": 8019,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 13,
+        "largest_difference_in_a_frame": 9,
+        "frames_with_the_count_the_study_saved": 9,
+        "pairs_only_in_the_file": 398,
+        "pairs_only_in_the_study": 418
+      },
+      "all": {
+        "frames": 389,
+        "pairs": 23598,
+        "pairs_of_the_study_in_the_same_place": 23558,
+        "pairs_the_study_saved": 23257,
+        "frames_with_the_same_pairs": 0,
+        "frames_with_the_same_count": 54,
+        "frames_with_the_count_the_study_saved": 48,
+        "pairs_only_in_the_file": 1504,
+        "pairs_only_in_the_study": 1464
+      }
+    }
+  },
+  "normals": {
+    "from_the_study's_own_degrees": {
+      "count": 28736,
+      "mean": 0.0019906,
+      "half_under": 0.0020056,
+      "p99": 0.0039553,
+      "max": 0.0048564,
+      "share_over_1_degree": 0.0,
+      "share_over_5_degrees": 0.0,
+      "share_over_20_degrees": 0.0
+    },
+    "normals_with_none_of_the_study's": 0,
+    "parts_no_refit_reshaped_against_the_reference": {
+      "Eye_Baked": {
+        "points_in_the_reference's_place": 2239,
+        "most_degrees": 0.0
+      },
+      "Eye_Cornea_FBX": {
+        "points_in_the_reference's_place": 2117,
+        "most_degrees": 0.0
+      }
+    },
+    "turned_from_the_artists_degrees": {
+      "count": 28736,
+      "mean": 5.7045,
+      "half_under": 0.0057209,
+      "p99": 39.358,
+      "max": 157.65,
+      "share_over_1_degree": 0.4589,
+      "share_over_5_degrees": 0.35374,
+      "share_over_20_degrees": 0.079169
+    },
+    "normals_with_no_artists_normal": 0,
+    "places_on_the_texture": 28626,
+    "reference_places_on_the_texture": 28626,
+    "off_its_own_surface_degrees": {
+      "count": 28736,
+      "mean": 6.4248,
+      "half_under": 4.058,
+      "p99": 40.589,
+      "max": 171.94,
+      "share_over_1_degree": 0.91091,
+      "share_over_5_degrees": 0.41217,
+      "share_over_20_degrees": 0.044648
+    },
+    "reference_off_its_own_surface_degrees": {
+      "count": 28633,
+      "mean": 5.0053,
+      "half_under": 3.2858,
+      "p99": 30.874,
+      "max": 163.05,
+      "share_over_1_degree": 0.88349,
+      "share_over_5_degrees": 0.31237,
+      "share_over_20_degrees": 0.02539
+    }
+  },
+  "stands": {
+    "exported": {
+      "box_min": [
+        -0.096514,
+        1.2781e-06,
+        -0.59716
+      ],
+      "box_max": [
+        0.096515,
+        0.36936,
+        0.43226
+      ],
+      "length_units": 1.0294,
+      "length_m_at_the_study_scale": 11.115,
+      "lowest_point_units": 1.2781e-06,
+      "head_joint": [
+        -0.013959,
+        0.31447,
+        0.30527
+      ]
+    },
+    "reference": {
+      "box_min": [
+        -0.12442,
+        1.3035e-06,
+        -0.49517
+      ],
+      "box_max": [
+        0.12779,
+        0.40981,
+        0.49772
+      ],
+      "length_units": 0.99289,
+      "length_m_at_the_study_scale": 10.721,
+      "lowest_point_units": 1.3035e-06,
+      "head_joint": [
+        -0.01548,
+        0.3336,
+        0.32139
+      ]
+    }
+  },
+  "crossings": {
+    "01_Idle": {
+      "frames": 192,
+      "pairs": 8135,
+      "pairs_of_the_study_in_the_same_place": 8105,
+      "pairs_the_study_saved": 8020,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 35,
+      "largest_difference_in_a_frame": 8,
+      "frames_with_the_count_the_study_saved": 24,
+      "pairs_only_in_the_file": 616,
+      "pairs_only_in_the_study": 586
+    },
+    "02_Walk": {
+      "frames": 72,
+      "pairs": 4664,
+      "pairs_of_the_study_in_the_same_place": 4656,
+      "pairs_the_study_saved": 4618,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 10,
+      "largest_difference_in_a_frame": 9,
+      "frames_with_the_count_the_study_saved": 13,
+      "pairs_only_in_the_file": 301,
+      "pairs_only_in_the_study": 293
+    },
+    "03_Run": {
+      "frames": 29,
+      "pairs": 2646,
+      "pairs_of_the_study_in_the_same_place": 2656,
+      "pairs_the_study_saved": 2600,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 6,
+      "largest_difference_in_a_frame": 5,
+      "frames_with_the_count_the_study_saved": 2,
+      "pairs_only_in_the_file": 123,
+      "pairs_only_in_the_study": 133
+    },
+    "04_Attack": {
+      "frames": 96,
+      "pairs": 8173,
+      "pairs_of_the_study_in_the_same_place": 8141,
+      "pairs_the_study_saved": 8019,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 12,
+      "largest_difference_in_a_frame": 9,
+      "frames_with_the_count_the_study_saved": 9,
+      "pairs_only_in_the_file": 413,
+      "pairs_only_in_the_study": 381
+    },
+    "all": {
+      "frames": 389,
+      "pairs": 23618,
+      "pairs_of_the_study_in_the_same_place": 23558,
+      "pairs_the_study_saved": 23257,
+      "frames_with_the_same_pairs": 0,
+      "frames_with_the_same_count": 63,
+      "frames_with_the_count_the_study_saved": 48,
+      "pairs_only_in_the_file": 1453,
+      "pairs_only_in_the_study": 1393
+    }
+  },
+  "reopened_in_blender": {
+    "01_Idle": {
+      "moments": 241,
+      "farthest_units": 2.2661e-05,
+      "farthest_mm": 0.24469,
+      "skin_mean_units": 1.6149e-06
+    },
+    "02_Walk": {
+      "moments": 91,
+      "farthest_units": 9.1795e-06,
+      "farthest_mm": 0.099116,
+      "skin_mean_units": 9.2078e-07
+    },
+    "03_Run": {
+      "moments": 37,
+      "farthest_units": 7.5218e-06,
+      "farthest_mm": 0.081217,
+      "skin_mean_units": 1.7739e-07
+    },
+    "04_Attack": {
+      "moments": 121,
+      "farthest_units": 2.2958e-05,
+      "farthest_mm": 0.2479,
+      "skin_mean_units": 1.2295e-06
+    }
+  }
+}
