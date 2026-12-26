@@ -709,8 +709,8 @@ def main():
         film(args, studio, show, pose, marked, stands, {name: float(clips["seat"][name].frame_range[1]) for name in base.CLIPS}, quarter, behind, made)
 
 
-def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, made):
-    """All four clips, the three animals one above another, as frames and an MP4 for a phone."""
+def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, made, drawn=DRAWN, called=MOVIE):
+    """All four clips, the animals in `drawn` one above another, as frames and an MP4 for a phone, `called` so."""
     out = made / "film"
 
     def times(name, loops):
@@ -726,7 +726,7 @@ def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, mad
     steps += [("Run · the hips from behind and above", "03_Run", time, behind, False) for time in times("03_Run", 4)]
     steps += [("Attack · triangles that pass through others, marked", "04_Attack", time, {}, True) for time in times("04_Attack", 1)]
     kept = steps[:: args.every]
-    frames = {key: out / key for key in DRAWN}
+    frames = {key: out / key for key in drawn}
     if not args.no_frames:
         for folder in frames.values():
             folder.mkdir(parents=True, exist_ok=True)
@@ -737,7 +737,7 @@ def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, mad
         if ghost and same not in done and not args.no_frames:
             marked()
         studio.caption.data.body = caption
-        for key in DRAWN:
+        for key in drawn:
             if args.no_frames:
                 continue
             path = frames[key] / f"{count:04d}.png"
@@ -753,14 +753,14 @@ def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, mad
     if args.no_frames:
         print(f"motion: film set up and not drawn: {len(kept)} frames, {seconds:.1f} seconds")
         return
-    movie = out / MOVIE
+    movie = out / called
     feeds = []
-    for key in DRAWN:
+    for key in drawn:
         feeds += ["-framerate", f"{base.FPS}/{args.every}", "-i", str(frames[key] / "%04d.png")]
     subprocess.run(
         [
             "ffmpeg", "-loglevel", "error", "-y", *feeds,
-            "-filter_complex", f"{''.join(f'[{at}:v]' for at in range(len(DRAWN)))}vstack=inputs={len(DRAWN)}",
+            "-filter_complex", f"{''.join(f'[{at}:v]' for at in range(len(drawn)))}vstack=inputs={len(drawn)}",
             "-frames:v", str(len(kept)),
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-crf", "21",
             str(movie),
