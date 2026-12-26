@@ -256,6 +256,14 @@ crossing-recount *FLAGS:
 crossing-recount-check:
     {{ HEADLESS }} tools/crossing_recount.py -- --self-test
 
+# Say what each knee the three searches turned out asks of the hip, the knee and the ankle, as flexion, abduction and rotation about a bone's own length. Reads the leg bones of the twelfth refit's study and changes no animal. `--verify` measures again and compares
+knee-turn *FLAGS:
+    {{ HEADLESS }} tools/knee_turn.py -- {{ FLAGS }}
+
+# Set a made-up thigh by three known angles and read them back, turn a made-up knee as the searches do and check each angle against the arithmetic, with no study
+knee-turn-check:
+    {{ HEADLESS }} tools/knee_turn.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
