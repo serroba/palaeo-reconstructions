@@ -84,6 +84,21 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Skin against bone hull, by direction. The numbers and both drawings hold
+# outlines of the alligator's hulls and skin from Liverpool DataCat 2164, of the
+# convex hulls in Dinosaur Convex Hull Volumes, Figshare 27283401 version 2, and
+# of the AnimalAnimator.com adult and the refits made from it.
+[[annotations]]
+path = [
+  "docs/body-volume/direction-v1/*.json",
+  "docs/body-volume/direction-v1/*.svg",
+]
+SPDX-FileCopyrightText = [
+  "2025 Matthew Dempsey", "2023 Macaulay et al.", "AnimalAnimator.com",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # The adult refitted to one skeleton's lengths. The numbers are read from, and
 # four of the pictures show, the convex hulls in Dinosaur Convex Hull Volumes,
 # Figshare 27283401 version 2. Overrides the entries for reviews above.
