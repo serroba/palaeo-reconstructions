@@ -166,6 +166,14 @@ rex-motion-check:
 rex-motion-chart:
     {{ PYTHON }} tools/refit_motion_chart.py
 
+# Part that adult's skin where narrowing it passed it through itself, beside the left thigh and the upper arms, and measure it in every frame of four clips. From the study rex-seat built: just rex-folds --film
+rex-folds *FLAGS:
+    {{ HEADLESS }} tools/rex_folds.py -- {{ FLAGS }}
+
+# Push one made-up solid into another, part them, and check rex-folds's arithmetic against Blender's own search, areas, cuts and Boolean modifier, with no study and no hulls
+rex-folds-check:
+    {{ HEADLESS }} tools/rex_folds.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}

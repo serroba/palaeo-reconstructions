@@ -2,17 +2,19 @@
 
 26 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](motion.json) · [Fifth refit: thighs seated on the hips](../refit-v5/README.md) · [Fourth refit: neck, tail and hips one by one](../refit-v4/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](motion.json) · [Sixth refit: folds beside the limbs parted](../refit-v6/README.md) · [Fifth refit: thighs seated on the hips](../refit-v5/README.md) · [Fourth refit: neck, tail and hips one by one](../refit-v4/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+
+**Corrected, 26 December 2026** — This page said that at rest the inner face of each thigh lies inside the belly. It is the left thigh alone. The [sixth refit](../refit-v6/README.md) names each crossing pair's side, and all 90 pairs of a thigh with the trunk are on the left. The rig's rest pose is a stride with the left leg forward, so the left thigh is drawn up under the belly and the right is not. The sentences that said otherwise are changed below. No number, chart or picture here is changed.
 
 **Question** — Every refit was fitted with the rig at rest. The [fifth refit's](../refit-v5/README.md#limits) limits say that its keys are fitted at rest, that three of the four clips were looked at as numbers only, and that no test was run for the skin passing through itself. Does the refit hold when the rig moves? Does the skin pass through itself, do the bones stay inside it, and does it still hold what it was fitted to?
 
 **Result** — It holds, and the test found a fault the refits had not looked for. Since the second refit the skin has passed through itself in two places, at rest and in every frame. The space involved is too small to change any fitted volume.
 
 1. **The refits' skin passes through itself where the artist's hardly does.** At rest 45 pairs of the artist's triangles cross, 349 of the second refit's, 238 of the fourth's and 283 of the fifth's. Of the fifth's 283 pairs, 275 are not crossings of the artist's skin. They take in 270 of the skin's 29,356 triangles.
-2. **It came with the narrowing, in two places.** The first refit changed lengths only, and its skin crosses itself as the artist's does, in 48 pairs. The second brought the hips and the shoulders in and has 349. Since then the inner face of each thigh has lain just inside the belly, and each upper arm has lain in the skin of the chest. The third refit's keys took away a third of the pairs and nine tenths of the space. The fourth and fifth gave a little of both back.
+2. **It came with the narrowing, in two places.** The first refit changed lengths only, and its skin crosses itself as the artist's does, in 48 pairs. The second brought the hips and the shoulders in and has 349. Since then the inner face of the left thigh has lain just inside the belly, and each upper arm has lain in the skin of the chest. The third refit's keys took away a third of the pairs and nine tenths of the space. The fourth and fifth gave a little of both back.
 3. **The space involved is small.** At rest the fifth refit's skin holds 3.7 litres twice, of 9,047: 0.04%. The volumes the third, fourth and fifth refits were fitted to count that space twice, and are not thrown off by it.
 4. **Motion adds to it, most of all in the attack.** Over all 389 frames the fifth refit crosses itself in 284 pairs on average, and the artist's animal in 80. In the attack the fifth reaches 463 pairs and 31.5 litres held twice, which is 0.36% of what it holds. It is the crossing of the thighs with the belly that grows, from 90 pairs at rest to 224. The artist's reaches 191 pairs and 7.6 litres in the same clip.
-5. **The fifth refit crosses itself a little more than the fourth.** It has more pairs in 370 of the 389 frames, 19 more on average, and holds 4.2 litres twice on average against 3.4. Seating the thighs took more of each inner thigh into the belly. It has fewer pairs than the second refit in every frame.
+5. **The fifth refit crosses itself a little more than the fourth.** It has more pairs in 370 of the 389 frames, 19 more on average, and holds 4.2 litres twice on average against 3.4. Seating the thighs took more of the left thigh's inner face into the belly. It has fewer pairs than the second refit in every frame.
 6. **No limb passes through its fellow.** In no frame of any clip does a triangle of a left limb cross one of a right limb, in any of the four animals.
 7. **The skin holds from 3.7% less than at rest to 2.8% more.** Least in the attack and most in the walk. The artist's skin ranges from 2.5% less to 1.5% more. The rig moves a skin without keeping what it holds.
 8. **The feet stay where the second refit planted them.** The lowest point of the fifth refit's skin is within a thousandth of a millimetre of the second refit's in every frame.
@@ -24,7 +26,7 @@ This is a measurement of an editable file in motion. It is not a corrected Tyran
 
 ![At rest, with the triangles that pass through others marked: the artist's animal, the second refit and the fifth](crossing-rest.webp)
 
-![The hips at rest: the inner face of each thigh lies inside the belly](crossing-hips.webp)
+![The hips at rest: the inner face of the left thigh lies inside the belly](crossing-hips.webp)
 
 ![The chest and the arms at rest: each upper arm lies in the skin of the chest](crossing-chest.webp)
 
@@ -66,7 +68,7 @@ Each pair is named by the parts of the body that hold its two triangles most:
 
 The numbers call the chest between the arms `neck`, because the rig's neck bones hold that skin. A left limb and a right limb are counted together, and a pair with a triangle on each side would be named apart: there is none.
 
-The second refit made both crossings. The first refit, with the skeleton's lengths and the artist's widths, has neither: no pair of a thigh with the trunk and none of an upper arm with the chest. Narrowing the shoulders set each arm into the chest, and narrowing the hips set each thigh's inner face into the belly. The third refit's keys more than halved the crossing at the arms and took the space held twice from 18.0 litres to 1.8. At the hips the third refit has 60 pairs, the fourth 65 and the fifth 90, as many as the second: its thighs are seated closer, and more of each inner face is inside the belly.
+The second refit made both crossings. The first refit, with the skeleton's lengths and the artist's widths, has neither: no pair of a thigh with the trunk and none of an upper arm with the chest. Narrowing the shoulders set each arm into the chest, and narrowing the hips set the left thigh's inner face into the belly. The third refit's keys more than halved the crossing at the arms and took the space held twice from 18.0 litres to 1.8. At the hips the third refit has 60 pairs, the fourth 65 and the fifth 90, as many as the second: its thighs are seated closer, and more of the left one's inner face is inside the belly.
 
 A red patch a hand wide looks like more than it is. The inner face of a thigh lies a few millimetres inside the belly's skin over a wide area, so many triangles cross and little space is shared.
 
@@ -185,7 +187,7 @@ No hull file is copied into this repository. No picture here shows the hulls.
 - **Neighbours folded onto each other are not seen.** Blender's rule never counts two triangles with an edge in common, so a crease folded flat is missed. The fifth refit counted its 22 folded triangles another way.
 - **A skin inside another without touching it is not a pair.** It would still be space held twice, and the litres would show it.
 - **The lines are 2 cm apart.** Space narrower than that can fall between two lines and be missed by the litres. What the lines find a skin to hold agrees with the sum to a thousandth in every frame, and at rest to a hundredth of a percent.
-- **Nothing was mended.** This study measures. The thighs still lie in the belly and the arms in the chest.
+- **Nothing was mended.** This study measures. Here the left thigh still lies in the belly and the arms in the chest. The [sixth refit](../refit-v6/README.md) parts those folds.
 - **Whether a crossing shows from outside was not measured.** The crossings lie in the groin and the armpit, and the painted pictures here do not show them. No test says whether any shows from a given side.
 - **The hulls are stiff and few.** One for the trunk and four for the tail. In motion the test is fair to the limbs, whose hulls ride on single bones that do not bend, and unfair to the back and tail.
 - **The bones were not followed for the artist's animal.** Its hulls were never fitted to it.
