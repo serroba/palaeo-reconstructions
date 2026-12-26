@@ -190,6 +190,14 @@ rex-knees *FLAGS:
 rex-knees-check:
     {{ HEADLESS }} tools/rex_knees.py -- --self-test
 
+# Write that adult as one glTF file under build/, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. From the study rex-knees built. Local only, nothing is published: just refit-export --film
+refit-export *FLAGS:
+    {{ HEADLESS }} tools/export_refit.py -- {{ FLAGS }}
+
+# Write a made-up bent tube as glTF and check the player against Blender's own rig and importer, with no study
+refit-export-check:
+    {{ HEADLESS }} tools/export_refit.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
