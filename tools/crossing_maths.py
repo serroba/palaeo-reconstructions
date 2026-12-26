@@ -49,9 +49,10 @@ triangle's list, the test as read gives that triangle no length along
 the line the two share, and so no pair. The crossing study asks
 Blender's search itself whether that is what it does.
 
-`pairs_by_the_lengths` is the count the crossing study sets beside
-Blender's: the search below for triangles with no corner in common, and
-every two with one read for themselves.
+`crossings` is the count the crossing study sets beside Blender's: the
+search below for triangles with no corner in common, and every two with
+one read for themselves. `pairs_by_the_lengths` is that count with a
+floor, and `set_beside` follows two counts through the same frames.
 
 `boxes_touching` and `crossing_apart` are a search of a whole skin that
 asks no tree: the triangles' boxes are sorted along the axis they
@@ -350,8 +351,8 @@ def crossing_apart(points: Array, corners: Faces) -> tuple[Pairs, Array]:
     return found, lengths
 
 
-def pairs_by_the_lengths(points: Array, corners: Faces, on_a_corner: Pairs, floor: float, least: float = 0.0) -> Pairs:
-    """Every pair of a skin's triangles that pass through each other, counted by the lengths with no tree asked.
+def crossings(points: Array, corners: Faces, on_a_corner: Pairs, floor: float) -> tuple[Pairs, Array]:
+    """Every pair of a skin's triangles that pass through each other, counted by the lengths with no tree asked, and how far each stands from not being a pair.
 
     `points` are the skin's places, `corners` each triangle's three and
     `on_a_corner` every two triangles with just one corner in common,
@@ -361,24 +362,62 @@ def pairs_by_the_lengths(points: Array, corners: Faces, on_a_corner: Pairs, floo
     never one. That is the rule of Blender's own search, which has
     `floor` as the square root of its setting.
 
-    With `least` above nothing, a pair is left out that a move of that
-    length could undo: one with no corner in common that shares less
-    than `least`, and one on a corner with a far corner nearer than
-    `least` to the other triangle's plane. The pairs come the lower
-    triangle first, in order.
+    Beside each pair is a length a move of which could undo it: for a
+    pair with no corner in common the length it shares, and for a pair
+    on a corner how far its nearest far corner stands off the other
+    triangle's plane. The pairs come the lower triangle first, in order.
     """
-    if floor < 0 or least < 0:
+    if floor < 0:
         raise ValueError("a floor is a length, and cannot be less than nothing")
     spots, three = np.asarray(points, dtype=np.float64).reshape(-1, 3), np.asarray(corners, dtype=np.int64).reshape(-1, 3)
     apart, lengths = crossing_apart(spots, three)
     cornered = np.asarray(on_a_corner, dtype=np.int64).reshape(-1, 2)
     reach, _ = shared(*of_pairs(spots, three, cornered))
     cornered = cornered[reach > floor]
-    if least > 0:
-        apart, cornered = apart[lengths >= least], cornered[standing_off(spots, three, cornered) >= least]
     both = np.sort(np.vstack([apart.reshape(-1, 2), cornered.reshape(-1, 2)]), axis=1)
-    out: Pairs = both[np.lexsort((both[:, 1], both[:, 0]))]
+    margin = np.concatenate([lengths, standing_off(spots, three, cornered)])
+    order = np.lexsort((both[:, 1], both[:, 0]))
+    found: Pairs = both[order]
+    undone_by: Array = margin[order]
+    return found, undone_by
+
+
+def pairs_by_the_lengths(points: Array, corners: Faces, on_a_corner: Pairs, floor: float, least: float = 0.0) -> Pairs:
+    """The pairs `crossings` finds, with those left out that a move of `least` could undo.
+
+    With `least` above nothing, a pair with no corner in common is left
+    out where it shares less than `least`, and a pair on a corner where a
+    far corner stands nearer than `least` to the other triangle's plane.
+    """
+    if least < 0:
+        raise ValueError("a floor is a length, and cannot be less than nothing")
+    found, undone_by = crossings(points, corners, on_a_corner, floor)
+    out: Pairs = found[undone_by >= least] if least > 0 else found
     return out
+
+
+def set_beside(mine: Sequence[float], theirs: Sequence[float]) -> dict[str, float | int]:
+    """Two counts followed through the same frames, set beside each other frame by frame.
+
+    How much each adds up to, in how many frames mine is the larger and
+    in how many the smaller, by how much at most either way, and the
+    place of the first frame in which mine is largest.
+    """
+    here, there = np.asarray(mine, dtype=np.float64).reshape(-1), np.asarray(theirs, dtype=np.float64).reshape(-1)
+    if not len(here) or len(here) != len(there):
+        raise ValueError("two counts set beside each other must have the same frames, and at least one")
+    more = here - there
+    return {
+        "frames": len(here),
+        "mine": float(here.sum()),
+        "theirs": float(there.sum()),
+        "frames_with_more": int((more > 0).sum()),
+        "frames_with_fewer": int((more < 0).sum()),
+        "most_more_in_a_frame": float(max(more.max(), 0.0)),
+        "most_fewer_in_a_frame": float(max(-more.min(), 0.0)),
+        "most_of_mine_in_a_frame": float(here.max()),
+        "at_most_of_mine": int(here.argmax()),
+    }
 
 
 def of_pairs(points: Array, corners: Faces, pairs: Pairs) -> tuple[Array, Array]:
