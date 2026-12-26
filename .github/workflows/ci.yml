@@ -179,7 +179,7 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" rex-flank-check
       - name: Check that the knee search's third job names everything a run asks it for and leaves the first two's files alone, and its arithmetic against Blender's own
         run: just BLENDER="$HOME/blender/blender" rex-knees-flank-check
-      - name: Check what each refit's export is told, and play a made-up glTF file by the specification's rules against Blender
+      - name: Check what each refit's export is told, write a made-up glTF file twice and thin its keys, and play it by the specification's rules against Blender
         run: just BLENDER="$HOME/blender/blender" refit-export-check
       - name: Write a made-up rig with a key on every frame, thin its keys two ways, and check the thinned file against the whole one and Blender's importer
         run: just BLENDER="$HOME/blender/blender" export-keys-check

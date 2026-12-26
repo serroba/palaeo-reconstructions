@@ -296,6 +296,8 @@ path = [
   "species/tyrannosaurus-rex/reviews/refit-export-v1/*.webp",
   "species/tyrannosaurus-rex/reviews/refit-export-v2/*.json",
   "species/tyrannosaurus-rex/reviews/refit-export-v2/*.webp",
+  "species/tyrannosaurus-rex/reviews/refit-export-v3/*.json",
+  "species/tyrannosaurus-rex/reviews/refit-export-v3/*.webp",
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.json",
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.svg",
   "species/tyrannosaurus-rex/reviews/export-keys-v1/*.webp",

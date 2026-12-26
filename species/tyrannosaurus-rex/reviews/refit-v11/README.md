@@ -212,7 +212,7 @@ No hull file is copied into this repository. Three pictures here show the hulls 
 - **The artist's texture is stretched.** Widths over the shoulders are multiplied by up to 1.27, so the scales drawn there are drawn wider. The pictures show the flank smooth and nothing torn. They were not compared scale for scale.
 - **One key at one value.** The key is measured at 1.0 and at 0. Nothing between was measured.
 - **Nothing slides and nothing is soft.** A point of the skin goes where its bones take it.
-- **No exported file is this animal.** The [second export](../refit-export-v2/README.md) wrote the tenth refit's.
+- **No exported file is this animal.** The [second export](../refit-export-v2/README.md) wrote the tenth refit's. A [third export](../refit-export-v3/README.md) writes the twelfth refit's, which has these flanks and knees of its own.
 - **Not checked.** No specialist has seen this. The film and the pictures were looked at on a desktop and not on a phone. The saved numbers come from one machine. HistEclipse is unchanged.
 
 ## Reproduce

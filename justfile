@@ -224,11 +224,11 @@ rex-knees-flank *FLAGS:
 rex-knees-flank-check:
     {{ HEADLESS }} tools/rex_knees_flank.py -- --self-test
 
-# Write that adult as one glTF file under build/, on one thread so that a second run writes the same bytes, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. --again 25 writes it 25 times more on one thread and 25 on all, and says where the files part. From the study rex-knees built, or with --of refit-v10 from the one rex-knees-again built, under names of its own. Local only, nothing is published: just refit-export --film
+# Write that adult as one glTF file under build/, on one thread so that a second run writes the same bytes, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. --again 25 writes it 25 times more on one thread and 25 on all, and says where the files part. From the study rex-knees built, with --of refit-v10 from the one rex-knees-again built, or with --of refit-v12 from the one rex-knees-flank built, which is keyed where its motion needs a key and compared at each 120th of a second too. Each under names of its own. Local only, nothing is published: just refit-export --film
 refit-export *FLAGS:
     {{ ONE_THREAD }} tools/export_refit.py -- {{ FLAGS }}
 
-# Check that each refit's export is told all a run asks, write a made-up bent tube as glTF twice and require one file, and check the player against Blender's own rig and importer, with no study
+# Check that each refit's export is told all a run asks, write a made-up bent tube as glTF twice and require one file, thin its keys and require it drawn where it was, and check the player against Blender's own rig and importer, with no study
 refit-export-check:
     {{ ONE_THREAD }} tools/export_refit.py -- --self-test
 

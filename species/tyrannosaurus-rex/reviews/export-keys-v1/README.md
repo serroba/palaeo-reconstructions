@@ -2,7 +2,7 @@
 
 27 December 2026 · Adult T. rex · Blender 5.2.3 · Local candidate under `build/`, not published · Specialist review pending
 
-[Every number](keys.json) · [Second export: the file whose keys are thinned here](../refit-export-v2/README.md) · [First export of a refit, where the stray between keys was found](../refit-export-v1/README.md) · [Tenth refit: the animal](../refit-v10/README.md) · [What HistEclipse needs of a new export](../../../../docs/histeclipse.md#what-must-survive-a-new-export)
+[Every number](keys.json) · [Third export: the export itself keys a file this way, for the twelfth refit's animal](../refit-export-v3/README.md) · [Second export: the file whose keys are thinned here](../refit-export-v2/README.md) · [First export of a refit, where the stray between keys was found](../refit-export-v1/README.md) · [Tenth refit: the animal](../refit-v10/README.md) · [What HistEclipse needs of a new export](../../../../docs/histeclipse.md#what-must-survive-a-new-export)
 
 **Question** — Both exports of a refitted animal wrote thirty keys a second, because the reference has thirty, and both found that the file leaves the study between its keys. The [second export](../refit-export-v2/README.md)'s is 20.7 mm off for a moment in the run. A file with 120 keys a second did not stray and was 1.16 MB larger. Can a file follow the study as the 120 one does and be no larger than the one that strays? And of the two ways there are to leave keys out, which keeps to the tolerance it is given?
 
@@ -141,7 +141,7 @@ The pages of glTF Transform, `keyframe-resample` and Three.js were read for me b
 - **Thinned from 120 keys a second, not from the study's own curves.** Between two 120ths of a second the 120 file is within 0.08 mm of the study at the one place tried, three tenths of the way. Other places were not tried.
 - **Compared at 3,892 moments, not at every moment.** They are each 120th of a second of the four clips and one place between each two. A viewer draws at whatever moment its clock gives it.
 - **The kept file is a little farther from the study than thirty keys where thirty keys were right.** At each thirtieth of a second it is within 0.25 mm where the thirty-key file is within 0.08 mm, and in the idle it is 0.25 mm off where that file is 0.02 mm off.
-- **The tolerance kept is the question's, not a finding.** It is the finest of six whose file is no larger than the thirty-key file. At 0.003 mm the file is 9,476 bytes larger and as near the study as 120 keys a second. Tolerances between the six were not tried.
+- **The tolerance kept is the question's, not a finding.** It is the finest of six whose file is no larger than the thirty-key file. At 0.003 mm the file is 9,476 bytes larger and as near the study as 120 keys a second. Tolerances between the six were not tried. The [third export](../refit-export-v3/README.md) gives the same tolerance to the twelfth refit's animal and comes within the same 0.25 mm.
 - **Deflated sizes are one build of zlib's at its highest setting.** Whether the site's host compresses a `.glb`, and with what, was not looked at.
 - **The files were checked against the rules for keys by code written here, not by the Khronos validator,** which is not on this machine.
 - **One viewer, looked at and not measured.** The scratch copy of the site's build is not the parent's own checkout. It was driven in a desktop browser, at desktop size and at the size of a phone, and not on a phone. How far its drawing is from the study's was not measured there.
