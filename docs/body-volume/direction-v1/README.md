@@ -2,7 +2,7 @@
 
 26 December 2026 · First measurement by direction · Base `e411bda` · Roadmap milestone W · Specialist review pending
 
-[By direction](by-direction.svg) · [Cross-sections](cross-sections.svg) · [Every number](results.json) · [Three living animals measured the same way](../direction-v2/README.md) · [Third study: a rule tested on animals held out](../direction-v3/README.md) · [Held-out volume test](../README.md) · [First estimate](../tyrannosaurus/README.md) · [Eighth refit](../../../species/tyrannosaurus-rex/reviews/refit-v8/README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[By direction](by-direction.svg) · [Cross-sections](cross-sections.svg) · [Every number](results.json) · [Three living animals measured the same way](../direction-v2/README.md) · [Third study: a rule tested on animals held out](../direction-v3/README.md) · [Held-out volume test](../README.md) · [First estimate](../tyrannosaurus/README.md) · [Ninth refit: the belly brought down to the rule](../../../species/tyrannosaurus-rex/reviews/refit-v9/README.md) · [Eighth refit](../../../species/tyrannosaurus-rex/reviews/refit-v8/README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Result** — One scanned alligator gives a first measurement of where a living animal's flesh sits round its bones. It is a measurement of one animal and not a rule for a Tyrannosaurus.
 

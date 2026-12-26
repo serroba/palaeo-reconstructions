@@ -2,7 +2,7 @@
 
 24 December 2026 · First estimate · Roadmap milestone W · Specialist review pending
 
-[Side and top drawing](outline.svg) · [Volume along the body](along-the-body.svg) · [Every number](results.json) · [Editable body study](envelope-v1/README.md) · [Skin against bone hull by direction](../direction-v1/README.md) · [The same in three living animals](../direction-v2/README.md) · [A by-direction rule tested on animals held out](../direction-v3/README.md) · [Held-out test on living animals](../README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Side and top drawing](outline.svg) · [Volume along the body](along-the-body.svg) · [Every number](results.json) · [Editable body study](envelope-v1/README.md) · [Skin against bone hull by direction](../direction-v1/README.md) · [The same in three living animals](../direction-v2/README.md) · [A by-direction rule tested on animals held out](../direction-v3/README.md) · [That rule acted on: the refit's belly brought down, and 0.21 m³ over this estimate](../../../species/tyrannosaurus-rex/reviews/refit-v9/README.md) · [Held-out test on living animals](../README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Result** — Three things came out of this.
 

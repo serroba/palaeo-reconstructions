@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 695" width="860" height="695" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">
+<title>The trunk from its side: the hull of its bones, the skin before and after, and where the rule puts a skin</title>
+<desc>The Tyrannosaurus trunk seen from its side, the hips' end to the left, slab by slab: the top and the bottom of the hull of its bones, of the eighth refit's skin, of the ninth refit's skin and of the skin that three factors learned from living animals predict. The ninth refit's back is the eighth's. Every number is in refit.json beside this file, under trunk.</desc>
+<rect width="860" height="695" fill="#ffffff"/>
+<text x="56" y="28" font-size="16" font-weight="600" fill="#191919">The trunk from its side, before and after its belly is brought down</text>
+<text x="56" y="48" fill="#666666">Hips to the left, shoulders to the right. Heights in metres about the middle of the hull of the bones, slab by slab.</text>
+<rect x="56" y="66" width="22" height="12" fill="#dcdcdc" stroke="#8a8a8a"/>
+<text x="84" y="76" fill="#191919">Hull of the trunk's bones</text>
+<line x1="252" x2="274" y1="72" y2="72" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="280" y="76" fill="#191919">Skin the rule predicts</text>
+<line x1="432" x2="454" y1="72" y2="72" stroke="#f47230" stroke-width="2.5"/>
+<text x="460" y="76" fill="#191919">Eighth refit's skin</text>
+<line x1="594" x2="616" y1="72" y2="72" stroke="#00b894" stroke-width="2.5"/>
+<text x="622" y="76" fill="#191919">Ninth refit's belly</text>
+<line x1="56" x2="710" y1="584.9" y2="584.9" stroke="#e7e7e7"/>
+<text x="48" y="588.9" text-anchor="end" fill="#666666">-1.0</text>
+<line x1="56" x2="710" y1="482.1" y2="482.1" stroke="#e7e7e7"/>
+<text x="48" y="486.1" text-anchor="end" fill="#666666">-0.5</text>
+<line x1="56" x2="710" y1="379.4" y2="379.4" stroke="#e7e7e7"/>
+<text x="48" y="383.4" text-anchor="end" fill="#666666">+0.0</text>
+<line x1="56" x2="710" y1="276.7" y2="276.7" stroke="#e7e7e7"/>
+<text x="48" y="280.7" text-anchor="end" fill="#666666">+0.5</text>
+<line x1="56" x2="710" y1="173.9" y2="173.9" stroke="#e7e7e7"/>
+<text x="48" y="177.9" text-anchor="end" fill="#666666">+1.0</text>
+<path d="M72.4 239.6 L105.1 230.0 L137.8 220.4 L170.5 211.7 L203.2 205.8 L235.9 201.1 L268.5 196.4 L301.3 194.6 L334.0 192.8 L366.6 191.0 L399.4 189.2 L432.1 187.5 L464.8 185.9 L497.5 185.3 L530.1 186.0 L562.9 187.6 L595.6 190.3 L628.3 194.4 L661.0 198.4 L693.6 209.5 L693.6 464.8 L661.0 488.2 L628.3 506.9 L595.6 525.1 L562.9 543.4 L530.1 558.3 L497.5 571.2 L464.8 582.8 L432.1 594.4 L399.4 605.1 L366.6 607.2 L334.0 606.6 L301.3 602.0 L268.5 593.4 L235.9 583.2 L203.2 573.0 L170.5 562.7 L137.8 552.5 L105.1 542.3 L72.4 532.0 Z" fill="#dcdcdc" stroke="#8a8a8a"/>
+<path d="M72.4 229.5 L105.1 219.1 L137.8 208.6 L170.5 199.0 L203.2 192.4 L235.9 187.1 L268.5 181.9 L301.3 179.6 L334.0 177.5 L366.6 175.4 L399.4 173.5 L432.1 171.7 L464.8 170.3 L497.5 170.1 L530.1 171.4 L562.9 173.5 L595.6 177.1 L628.3 182.0 L661.0 187.0 L693.6 199.4" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M72.4 539.3 L105.1 549.9 L137.8 560.5 L170.5 571.1 L203.2 581.6 L235.9 592.2 L268.5 602.8 L301.3 611.6 L334.0 616.2 L366.6 616.8 L399.4 614.6 L432.1 603.5 L464.8 591.6 L497.5 579.7 L530.1 566.5 L562.9 551.1 L595.6 532.4 L628.3 513.7 L661.0 494.6 L693.6 470.4" fill="none" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M72.4 191.9 L105.1 190.6 L137.8 187.4 L170.5 184.6 L203.2 181.3 L235.9 179.4 L268.5 178.2 L301.3 177.2 L334.0 175.6 L366.6 172.4 L399.4 171.2 L432.1 166.5 L464.8 165.8 L497.5 163.2 L530.1 161.3 L562.9 160.8 L595.6 160.3 L628.3 159.3 L661.0 155.4 L693.6 152.5" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M72.4 497.3 L105.1 501.9 L137.8 512.9 L170.5 533.1 L203.2 547.5 L235.9 557.7 L268.5 570.0 L301.3 577.6 L334.0 582.8 L366.6 585.6 L399.4 585.3 L432.1 575.6 L464.8 570.6 L497.5 561.4 L530.1 556.2 L562.9 544.5 L595.6 528.0 L628.3 509.9 L661.0 491.3 L693.6 472.6" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M72.4 540.9 L105.1 550.1 L137.8 558.4 L170.5 571.6 L203.2 581.6 L235.9 591.3 L268.5 604.2 L301.3 611.7 L334.0 615.7 L366.6 616.5 L399.4 615.0 L432.1 602.8 L464.8 593.5 L497.5 578.1 L530.1 568.4 L562.9 550.9 L595.6 533.1 L628.3 513.4 L661.0 494.4 L693.6 474.4" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="366.6" cy="607.2" r="6" fill="none" stroke="#191919" stroke-width="1.5"/>
+<text x="366.6" y="631.2" text-anchor="middle" fill="#191919">Lowest bone: 10.5 cm below the eighth's skin, 4.5 cm inside the ninth's</text>
+<text x="703.6" y="156.5" fill="#191919">back, both refits</text>
+<text x="703.6" y="476.6" fill="#191919">belly, eighth</text>
+<text x="703.6" y="490.6" fill="#191919">belly, ninth</text>
+<line x1="56" x2="710" y1="645.3" y2="645.3" stroke="#c2c2c2"/>
+<text x="56.0" y="663.3" text-anchor="middle" fill="#666666">0 m</text>
+<text x="261.5" y="663.3" text-anchor="middle" fill="#666666">1 m</text>
+<text x="467.0" y="663.3" text-anchor="middle" fill="#666666">2 m</text>
+<text x="672.4" y="663.3" text-anchor="middle" fill="#666666">3 m</text>
+<text x="56" y="683.3" fill="#666666">From the hips' end of the hull. The rule: the hull's reach times 1.08 above its middle and 1.04 below.</text>
+</svg>

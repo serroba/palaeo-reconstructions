@@ -226,6 +226,21 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The same adult with its belly brought down over the hull of its trunk's
+# bones, by factors learned from the scanned animals of Macaulay et al.
+# Two pictures show the hulls in a ghost of the skin.
+[[annotations]]
+path = [
+  "species/tyrannosaurus-rex/reviews/refit-v9/*.json",
+  "species/tyrannosaurus-rex/reviews/refit-v9/*.svg",
+  "species/tyrannosaurus-rex/reviews/refit-v9/*.webp",
+]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # The refitted adult exported to glTF. Numbers and pictures of the model as
 # the eighth refit left it, and of the reference beside it. No bone hull is
 # in the file or the pictures.
