@@ -273,6 +273,8 @@ class Slab:
     placed together and otherwise about the middle of the skin's own
     outline, so that only its width and height mean anything. A lean is
     how far, in degrees, an outline was turned to stand it upright.
+    `middle` is where the middle of the hull's outline lay, across and
+    up in the region's axes, before either was turned.
     """
 
     along: float
@@ -283,6 +285,7 @@ class Slab:
     cover: Array
     hull_lean: float = 0.0
     skin_lean: float = 0.0
+    middle: tuple[float, float] = (0.0, 0.0)
 
     @property
     def hull(self) -> Array:
@@ -363,7 +366,15 @@ def cut(hulls: Sequence[Solid], skin: Solid, placed: bool, at: int, count: int =
         flesh, cover = centred(flesh, outward)
     if area(ring) <= 0 or area(cover) <= 0:
         return None
-    return Slab((at + 0.5) / count, float(bounds[at + 1] - bounds[at]), bone, flesh, ring, cover)
+    return Slab(
+        (at + 0.5) / count,
+        float(bounds[at + 1] - bounds[at]),
+        bone,
+        flesh,
+        ring,
+        cover,
+        middle=(float(middle[0]), float(middle[1])),
+    )
 
 
 def unlike(flat: Array, lines: int = LINES) -> Array:
@@ -560,6 +571,23 @@ def middles(found: Sequence[Slab | None], placed: bool) -> dict[str, float]:
     return {kind: float(np.median([getattr(slab, kind) for slab in kept])) for kind in kinds}
 
 
+def laid(
+    hulls: Sequence[Array], skin: Solid, axes: Array, placed: bool = True, skin_axes: Array | None = None
+) -> tuple[list[Solid], Solid]:
+    """A region's hulls and its skin in the region's axes, ready to be cut: about the middle of the hulls' points.
+
+    A skin whose bones are not placed in it is laid in axes of its own,
+    about the middle of its own points.
+    """
+    about = np.vstack(hulls).mean(axis=0)
+    pieces = [envelope.solid((points - about) @ axes) for points in hulls]
+    if placed:
+        return pieces, Solid((skin.corners - about) @ axes, skin.edges)
+    if skin_axes is None:
+        raise ValueError("a skin measured by itself needs axes of its own")
+    return pieces, Solid((skin.corners - skin.corners.mean(axis=0)) @ skin_axes, skin.edges)
+
+
 def region(
     hulls: Sequence[Array],
     skin: Solid,
@@ -575,14 +603,7 @@ def region(
     the bones are placed, with every slab stood upright by `stood`, and
     the middle values of both are kept beside the answer.
     """
-    about = np.vstack(hulls).mean(axis=0)
-    pieces = [envelope.solid((points - about) @ axes) for points in hulls]
-    if placed:
-        own = Solid((skin.corners - about) @ axes, skin.edges)
-    else:
-        if skin_axes is None:
-            raise ValueError("a skin measured by itself needs axes of its own")
-        own = Solid((skin.corners - skin.corners.mean(axis=0)) @ skin_axes, skin.edges)
+    pieces, own = laid(hulls, skin, axes, placed, skin_axes)
     every = cuts(pieces, own, placed)
     out = summed([slab for slab in every if slab is not None], placed, unit)
     low, high = _span(pieces)
@@ -672,6 +693,46 @@ def body_axes(trunk: Array, head: Array, side: Array, side_is_right: bool) -> tu
     return fore, across, np.cross(across, fore)
 
 
+def _axes_of(archive: zipfile.ZipFile, scan: Scan, work: Path | None) -> tuple[Array, Array, Array]:
+    def points_of(names: Sequence[str]) -> Array:
+        return np.vstack([_held(work, name, archive)[0] for name in names])
+
+    return body_axes(
+        points_of([scan.trunk]),
+        points_of(scan.head).mean(axis=0),
+        points_of(scan.side).mean(axis=0),
+        scan.side_is_right,
+    )
+
+
+def _part_of(
+    archive: zipfile.ZipFile, part: Part, work: Path | None, fore: Array, up: Array
+) -> tuple[list[Array], list[tuple[Array, NDArray[np.int64]]], Solid, Array, Array | None]:
+    """One region as the archive has it: its hulls, its skin's pieces, its skin as one, its axes and its skin's own."""
+    hulls = [_held(work, name, archive)[0] * part.hull_unit for name in part.hulls]
+    pieces = [_held(work, name, archive) for name in part.skins]
+    points, faces = gathered(pieces)
+    every = np.vstack(hulls)
+    if part.placed:
+        return hulls, pieces, mesh(points, faces), frame(towards(leading(every), fore), up), None
+    axes = frame(thick_end_first(every, leading(every)), up)
+    return hulls, pieces, mesh(points, faces), axes, frame(thick_end_first(points, leading(points)), up)
+
+
+def scan_slabs(path: Path, scan: Scan, name: str, work: Path | None = None, count: int = SLABS) -> list[Slab | None]:
+    """Every slab of one region of a scanned animal, tail end first, in the scan's own unit. See `cuts`."""
+    found = hashlib.sha256(path.read_bytes()).hexdigest()
+    if found != scan.sha256:
+        raise ValueError(f"{path.name} has SHA-256 {found}, expected {scan.sha256}")
+    part = next((part for part in scan.parts if part.name == name), None)
+    if part is None:
+        raise ValueError(f"{scan.label} has no region {name}")
+    with zipfile.ZipFile(path) as archive:
+        fore, _, up = _axes_of(archive, scan, work)
+        hulls, _, skin, axes, own = _part_of(archive, part, work, fore, up)
+    return cuts(*laid(hulls, skin, axes, part.placed, own), part.placed, count)
+
+
 def scanned(
     path: Path,
     scan: Scan,
@@ -695,28 +756,11 @@ def scanned(
             raise ValueError(f"the table has no {scan.table}")
     out: dict[str, Any] = {"archive_sha256": found, "regions": {}, "checks": {}}
     with zipfile.ZipFile(path) as archive:
-
-        def points_of(names: Sequence[str]) -> Array:
-            return np.vstack([_held(work, name, archive)[0] for name in names])
-
-        fore, across, up = body_axes(
-            points_of([scan.trunk]),
-            points_of(scan.head).mean(axis=0),
-            points_of(scan.side).mean(axis=0),
-            scan.side_is_right,
-        )
+        fore, across, up = _axes_of(archive, scan, work)
         out["axes_in_the_scan"] = {"along": fore.tolist(), "across": across.tolist(), "up": up.tolist()}
         for part in scan.parts:
-            hulls = [_held(work, name, archive)[0] * part.hull_unit for name in part.hulls]
-            pieces = [_held(work, name, archive) for name in part.skins]
-            points, faces = gathered(pieces)
-            skin = mesh(points, faces)
+            hulls, pieces, skin, axes, own = _part_of(archive, part, work, fore, up)
             every = np.vstack(hulls)
-            if part.placed:
-                axes, own = frame(towards(leading(every), fore), up), None
-            else:
-                axes = frame(thick_end_first(every, leading(every)), up)
-                own = frame(thick_end_first(points, leading(points)), up)
             out["regions"][part.name] = region(hulls, skin, axes, part.placed, scan.unit, own, tried)
             cubic = scan.unit**3
             check = {
@@ -776,6 +820,24 @@ def fossil(path: Path) -> dict[str, Any]:
             }
         out["regions"][name] = found
     return out
+
+
+def fossil_slabs(path: Path, name: str, least: float = OWN, count: int = SLABS) -> list[Slab | None]:
+    """Every slab of one region of an animal of the Blender study, tail end first, in metres.
+
+    The skin is the body's own by `least` of its weight, as in `fossil`.
+    """
+    with np.load(path) as held:
+        points, faces, share, head = held["skin"], held["faces"], held["share"], held["head"]
+        hulls = {key[5:]: held[key] for key in held.files if key.startswith("hull ")}
+    parts = dict(FOSSIL).get(name)
+    if parts is None:
+        raise ValueError(f"the study has no region {name}")
+    pieces = [hulls[part] for part in parts]
+    every = np.vstack(pieces)
+    axes = frame(towards(leading(every), head - every.mean(axis=0)), np.array([0.0, 0.0, 1.0]))
+    skin = mesh(points, faces[(share >= least)[faces].all(axis=1)])
+    return cuts(*laid(pieces, skin, axes), True, count)
 
 
 # --- the study ---------------------------------------------------------------

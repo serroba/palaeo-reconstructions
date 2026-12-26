@@ -2,7 +2,7 @@
 
 26 December 2026 · Second measurement by direction · Base `ed47c23` · Roadmap milestone W · Specialist review pending
 
-[By direction](by-direction.svg) · [Cross-sections](cross-sections.svg) · [Every number](results.json) · [First measurement: one alligator and every refit](../direction-v1/README.md) · [Held-out volume test](../README.md) · [Eighth refit](../../../species/tyrannosaurus-rex/reviews/refit-v8/README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[By direction](by-direction.svg) · [Cross-sections](cross-sections.svg) · [Every number](results.json) · [Third study: a rule tested on animals held out](../direction-v3/README.md) · [First measurement: one alligator and every refit](../direction-v1/README.md) · [Held-out volume test](../README.md) · [Eighth refit](../../../species/tyrannosaurus-rex/reviews/refit-v8/README.md) · [Roadmap](../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Result** — A caiman and a chicken from the same published record are measured beside the alligator. Their trunks agree with it, and the refitted adult's belly is the one figure that lies outside what all three show.
 
