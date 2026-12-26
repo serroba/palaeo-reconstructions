@@ -182,6 +182,14 @@ rex-weights *FLAGS:
 rex-weights-check:
     {{ HEADLESS }} tools/rex_weights.py -- --self-test
 
+# Turn that adult's knees out beside its body where a clip draws a knee up into the flank, feet where they are, and measure it in every frame of four clips. From the study rex-weights built: just rex-knees --film
+rex-knees *FLAGS:
+    {{ HEADLESS }} tools/rex_knees.py -- {{ FLAGS }}
+
+# Turn a made-up leg's knee out and check rex-knees's arithmetic against Blender's own rig, keys and tree of triangles, with no study and no hulls
+rex-knees-check:
+    {{ HEADLESS }} tools/rex_knees.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
