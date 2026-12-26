@@ -5,6 +5,8 @@ PYTHON := env("PYTHON", "python3")
 BLENDER := env("BLENDER", "blender")
 # A .blend from a contributor can carry code, so nothing in it runs by itself.
 HEADLESS := quote(BLENDER) + " -b --factory-startup --disable-autoexec --python-exit-code 1 --python"
+# The same on one thread, for a run whose file must be the same bytes each time. With more, Blender's exporter writes a tangent's last decimal either way
+ONE_THREAD := quote(BLENDER) + " -b --factory-startup --disable-autoexec --threads 1 --python-exit-code 1 --python"
 
 # List the commands
 [private]
@@ -206,13 +208,13 @@ rex-knees-again *FLAGS:
 rex-knees-again-check:
     {{ HEADLESS }} tools/rex_knees_again.py -- --self-test
 
-# Write that adult as one glTF file under build/, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. From the study rex-knees built. Local only, nothing is published: just refit-export --film
+# Write that adult as one glTF file under build/, on one thread so that a second run writes the same bytes, play the file by its specification's rules at every key of four clips and between them, and compare each point with the study's. --again 25 writes it 25 times more on one thread and 25 on all, and says where the files part. From the study rex-knees built, or with --of refit-v10 from the one rex-knees-again built, under names of its own. Local only, nothing is published: just refit-export --film
 refit-export *FLAGS:
-    {{ HEADLESS }} tools/export_refit.py -- {{ FLAGS }}
+    {{ ONE_THREAD }} tools/export_refit.py -- {{ FLAGS }}
 
-# Write a made-up bent tube as glTF and check the player against Blender's own rig and importer, with no study
+# Check that each refit's export is told all a run asks, write a made-up bent tube as glTF twice and require one file, and check the player against Blender's own rig and importer, with no study
 refit-export-check:
-    {{ HEADLESS }} tools/export_refit.py -- --self-test
+    {{ ONE_THREAD }} tools/export_refit.py -- --self-test
 
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
