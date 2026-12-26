@@ -2,7 +2,7 @@
 
 26 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](refit.json) · [In motion: where the refits' skin passed through itself](../refit-motion-v1/README.md) · [Fifth refit: thighs seated on the hips](../refit-v5/README.md) · [Fourth refit: neck, tail and hips one by one](../refit-v4/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](refit.json) · [Seventh refit: weights shared across the folds a pose makes](../refit-v7/README.md) · [In motion: where the refits' skin passed through itself](../refit-motion-v1/README.md) · [Fifth refit: thighs seated on the hips](../refit-v5/README.md) · [Fourth refit: neck, tail and hips one by one](../refit-v4/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Second refit: widths and feet](../refit-v2/README.md) · [First refit: lengths only](../refit-v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Question** — The [check of the refits in motion](../refit-motion-v1/README.md) found that the refitted skin passes through itself before any clip plays. The inner face of the left thigh lies inside the belly, and each upper arm lies in the skin of the chest. The second refit made both when it narrowed the animal. Can those folds be parted without undoing the fit: the same volumes, the same feet, and the bones covered as before?
 
@@ -262,7 +262,7 @@ No hull file is copied into this repository. No picture here shows the hulls.
 
 ## Limits
 
-- **Parted at rest, for the rest pose.** The seeds are the crossings of the skin with no clip and no pose. A crossing that only a pose makes has no seed and is not parted. The attack still takes the left thigh into the belly.
+- **Parted at rest, for the rest pose.** The seeds are the crossings of the skin with no clip and no pose. A crossing that only a pose makes has no seed and is not parted. The attack still takes the left thigh into the belly. The [seventh refit](../refit-v7/README.md) takes up the folds that a pose makes.
 - **The first refit's skin is taken as the one that does not cross itself.** It crosses itself in 48 pairs, as the artist's does in 45: creases in the thigh, the head and the trunk. Those are left, and this refit has 32.
 - **A count of pairs is not a size, and it changes with rounding.** The same skin worked out in the tool and drawn by the rig differs by up to a tenth of a millimetre, and crosses itself in 29 pairs one way and 32 the other. The litres held twice are the size.
 - **A reach is found from five lengths.** A fold takes the shortest of 0.15, 0.20, 0.25, 0.30 and 0.40 m that parts it. A length between two of those was not tried. The two shoulders take different reaches, 0.15 m on the left and 0.20 m on the right: the arms are not set quite alike in the rest pose, and at 0.15 m the right shoulder still had ten pairs.

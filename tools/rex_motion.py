@@ -709,22 +709,31 @@ def main():
         film(args, studio, show, pose, marked, stands, {name: float(clips["seat"][name].frame_range[1]) for name in base.CLIPS}, quarter, behind, made)
 
 
-def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, made, drawn=DRAWN, called=MOVIE):
-    """All four clips, the animals in `drawn` one above another, as frames and an MP4 for a phone, `called` so."""
+def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, made, drawn=DRAWN, called=MOVIE, scenes=None):
+    """All four clips, the animals in `drawn` one above another, as frames and an MP4 for a phone, `called` so.
+
+    Another study says what it shows in `scenes`: for each, its caption,
+    the clip, how many loops of it, the way it is looked at, and whether
+    the animals are ghosts with their crossings marked.
+    """
     out = made / "film"
 
     def times(name, loops):
         """Moments of a clip for whole loops of it, a frame apart. A clip need not be a whole number of frames long."""
         return [float(own % lengths[name]) for own in range(round(loops * lengths[name]))]
 
+    if scenes is None:
+        scenes = [
+            ("Idle", "01_Idle", 1, {}, False),
+            ("Walk", "02_Walk", 2, {}, False),
+            ("Run", "03_Run", 4, {}, False),
+            ("Attack", "04_Attack", 1, {}, False),
+            ("Attack · from the front and left", "04_Attack", 1, quarter, False),
+            ("Run · the hips from behind and above", "03_Run", 4, behind, False),
+            ("Attack · triangles that pass through others, marked", "04_Attack", 1, {}, True),
+        ]
     # What is drawn: caption, clip, moment of it, the way it is looked at, and whether as a ghost with its crossings marked.
-    steps = [("Idle", "01_Idle", time, {}, False) for time in times("01_Idle", 1)]
-    steps += [("Walk", "02_Walk", time, {}, False) for time in times("02_Walk", 2)]
-    steps += [("Run", "03_Run", time, {}, False) for time in times("03_Run", 4)]
-    steps += [("Attack", "04_Attack", time, {}, False) for time in times("04_Attack", 1)]
-    steps += [("Attack · from the front and left", "04_Attack", time, quarter, False) for time in times("04_Attack", 1)]
-    steps += [("Run · the hips from behind and above", "03_Run", time, behind, False) for time in times("03_Run", 4)]
-    steps += [("Attack · triangles that pass through others, marked", "04_Attack", time, {}, True) for time in times("04_Attack", 1)]
+    steps = [(caption, name, time, angle, ghost) for caption, name, loops, angle, ghost in scenes for time in times(name, loops)]
     kept = steps[:: args.every]
     frames = {key: out / key for key in drawn}
     if not args.no_frames:
@@ -732,7 +741,7 @@ def film(args, studio, show, pose, marked, stands, lengths, quarter, behind, mad
             folder.mkdir(parents=True, exist_ok=True)
     done = {}
     for count, (caption, name, time, angle, ghost) in enumerate(kept, start=1):
-        same = (name, round(time, 4), tuple(sorted(angle)), ghost)
+        same = (name, round(time, 4), tuple(sorted((key, str(value)) for key, value in angle.items())), ghost)
         pose(name, time)
         if ghost and same not in done and not args.no_frames:
             marked()

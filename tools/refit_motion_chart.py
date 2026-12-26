@@ -81,16 +81,24 @@ def spread(wanted: Sequence[float], apart: float, low: float, high: float) -> li
     return placed
 
 
-def figure(numbers: Numbers, series: Sequence[tuple[str, str, str, str]] = SERIES, title: str = TITLE, heading: str = HEADING, described: str = DESCRIBED) -> str:
+def figure(
+    numbers: Numbers,
+    series: Sequence[tuple[str, str, str, str]] = SERIES,
+    title: str = TITLE,
+    heading: str = HEADING,
+    described: str = DESCRIBED,
+    rows: Sequence[tuple[str, str, float]] = ROWS,
+) -> str:
     """Crossing pairs and space held twice in every frame of every clip, for three animals.
 
     Another study with the same numbers by frame says which of its animals
-    are drawn, in `series`, and what the picture is called.
+    are drawn, in `series`, what the picture is called, and in `rows`
+    which of its numbers are drawn, one row of small charts for each.
     """
     frames = numbers["by_frame"]
     clips = [name for name in CLIPS if name in frames]
     panel = (WIDTH - LEFT - RIGHT - GAP * (len(clips) - 1)) / len(clips)
-    tops = [TOP + row * (PLOT + BETWEEN) for row in range(len(ROWS))]
+    tops = [TOP + row * (PLOT + BETWEEN) for row in range(len(rows))]
     height = tops[-1] + PLOT + FOOT
     font = "system-ui, -apple-system, 'Segoe UI', sans-serif"
     opening = (
@@ -110,7 +118,7 @@ def figure(numbers: Numbers, series: Sequence[tuple[str, str, str, str]] = SERIE
         out.append(f'<line x1="{at:.1f}" y1="64" x2="{at + 18:.1f}" y2="64" stroke="{colour}" stroke-width="2" stroke-linecap="round"/>')
         out.append(f'<text x="{at + 25:.1f}" y="68" fill="{INK}">{label}</text>')
         at += 25 + LETTER * len(label) + 26
-    for row, (what, measure, times) in enumerate(ROWS):
+    for row, (what, measure, times) in enumerate(rows):
         top, bottom = tops[row], tops[row] + PLOT
         most = max(times * value for name in clips for key, *_ in series for value in frames[name][key][what])
         ticks = marks(most)

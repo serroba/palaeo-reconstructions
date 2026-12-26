@@ -174,6 +174,14 @@ rex-folds *FLAGS:
 rex-folds-check:
     {{ HEADLESS }} tools/rex_folds.py -- --self-test
 
+# Share that adult's skin weights across the folds its clips make, where a limb's skin goes through skin of the body beside it, and measure it in every frame of four clips. From the study rex-folds built: just rex-weights --film
+rex-weights *FLAGS:
+    {{ HEADLESS }} tools/rex_weights.py -- {{ FLAGS }}
+
+# Swing a made-up limb into a made-up body, share their weights, and check rex-weights's arithmetic against Blender's own rig, Boolean modifier and weight tools, with no study and no hulls
+rex-weights-check:
+    {{ HEADLESS }} tools/rex_weights.py -- --self-test
+
 # Film the built body study for a phone: each shape, one solid widened by hand, a turn round the animal. Needs ffmpeg
 body-film *FLAGS:
     {{ HEADLESS }} tools/body_film.py -- {{ FLAGS }}
