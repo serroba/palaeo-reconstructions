@@ -1,0 +1,3002 @@
+{
+  "about": "The tenth refit's animal written as a glTF file with keys at four rates, and with the keys of one of those files thinned two ways, each compared with the study moment by moment",
+  "version": "export-keys-v1",
+  "study": {
+    "file": "build/tyrannosaurus-rex/refit-v10/adult-knees-again.blend",
+    "numbers": "species/tyrannosaurus-rex/reviews/refit-v10/refit.json",
+    "numbers_sha256": "bbd8dfa23883ef803fca2fef7fd4c4dcd97b744adf241bde39ea08d33b975f6a",
+    "animal": "Knees turned again for the deeper belly",
+    "plays": {
+      "01_Idle": "01_Idle · body",
+      "02_Walk": "02_Walk · body",
+      "03_Run": "03_Run · knees again",
+      "04_Attack": "04_Attack · knees again"
+    },
+    "metres_for_one_file_unit": 10.798,
+    "skin_points": 28633
+  },
+  "export": {
+    "blender": "5.2.3 LTS",
+    "threads": 1,
+    "exporter": "Khronos glTF Blender I/O v5.2.41",
+    "deflated_by_zlib": "1.3.1",
+    "thirty_keys_sha256": "596a0c7881aa887f83c8ad5beab73f48339e741a7c26d027aadb02b18e7c6ded",
+    "thirty_keys_is_the_second_exports_file": true
+  },
+  "compared": {
+    "rules": "glTF 2.0 specification, version 2.0.1",
+    "between_at": 0.25,
+    "off_at": 0.3,
+    "moments": {
+      "01_Idle": {
+        "keys": 241,
+        "between": 240,
+        "frames": 192,
+        "fine": 961,
+        "off": 960
+      },
+      "02_Walk": {
+        "keys": 91,
+        "between": 90,
+        "frames": 72,
+        "fine": 361,
+        "off": 360
+      },
+      "03_Run": {
+        "keys": 37,
+        "between": 36,
+        "frames": 29,
+        "fine": 145,
+        "off": 144
+      },
+      "04_Attack": {
+        "keys": 121,
+        "between": 120,
+        "frames": 96,
+        "fine": 481,
+        "off": 480
+      }
+    }
+  },
+  "rates": {
+    "30": {
+      "bytes": 6095640,
+      "bytes_deflated": 4775892,
+      "bytes_by_use": {
+        "textures": 2995868,
+        "geometry": 2466036,
+        "morph_targets": 0,
+        "animation": 405100
+      },
+      "keys": 26231,
+      "sets_of_moments": 8,
+      "farthest_mm": {
+        "keys": 0.080852,
+        "between": 10.423,
+        "frames": 20.722,
+        "fine": 20.722,
+        "off": 17.575
+      },
+      "farthest_mm_at_any_moment": 20.722,
+      "farthest_in": "03_Run",
+      "farthest_at_seconds": 0.41667,
+      "farthest_at_a_moment_of_kind": "frames",
+      "mean_mm": {
+        "keys": 0.0019283,
+        "between": 0.03469,
+        "frames": 0.08123,
+        "fine": 0.033536,
+        "off": 0.033543
+      },
+      "by_clip": {
+        "01_Idle": {
+          "keys": {
+            "moments": 241,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019342
+          },
+          "between": {
+            "moments": 240,
+            "skin_farthest_mm": 0.024027,
+            "skin_farthest_at_seconds": 7.7083,
+            "skin_mean_mm": 0.0019255
+          },
+          "frames": {
+            "moments": 192,
+            "skin_farthest_mm": 0.024027,
+            "skin_farthest_at_seconds": 7.7083,
+            "skin_mean_mm": 0.0019281
+          },
+          "fine": {
+            "moments": 961,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.001924
+          },
+          "off": {
+            "moments": 960,
+            "skin_farthest_mm": 0.024088,
+            "skin_farthest_at_seconds": 0.1775,
+            "skin_mean_mm": 0.0019192
+          }
+        },
+        "02_Walk": {
+          "keys": {
+            "moments": 91,
+            "skin_farthest_mm": 0.054476,
+            "skin_farthest_at_seconds": 1.2333,
+            "skin_mean_mm": 0.0019278
+          },
+          "between": {
+            "moments": 90,
+            "skin_farthest_mm": 2.5843,
+            "skin_farthest_at_seconds": 2.575,
+            "skin_mean_mm": 0.043863
+          },
+          "frames": {
+            "moments": 72,
+            "skin_farthest_mm": 6.1795,
+            "skin_farthest_at_seconds": 2.625,
+            "skin_mean_mm": 0.12163
+          },
+          "fine": {
+            "moments": 361,
+            "skin_farthest_mm": 6.1795,
+            "skin_farthest_at_seconds": 2.625,
+            "skin_mean_mm": 0.049478
+          },
+          "off": {
+            "moments": 360,
+            "skin_farthest_mm": 4.7427,
+            "skin_farthest_at_seconds": 2.6192,
+            "skin_mean_mm": 0.049444
+          }
+        },
+        "03_Run": {
+          "keys": {
+            "moments": 37,
+            "skin_farthest_mm": 0.079946,
+            "skin_farthest_at_seconds": 0.43333,
+            "skin_mean_mm": 0.0019433
+          },
+          "between": {
+            "moments": 36,
+            "skin_farthest_mm": 10.423,
+            "skin_farthest_at_seconds": 0.40833,
+            "skin_mean_mm": 0.28625
+          },
+          "frames": {
+            "moments": 29,
+            "skin_farthest_mm": 20.722,
+            "skin_farthest_at_seconds": 0.41667,
+            "skin_mean_mm": 0.67162
+          },
+          "fine": {
+            "moments": 145,
+            "skin_farthest_mm": 20.722,
+            "skin_farthest_at_seconds": 0.41667,
+            "skin_mean_mm": 0.26965
+          },
+          "off": {
+            "moments": 144,
+            "skin_farthest_mm": 17.575,
+            "skin_farthest_at_seconds": 0.41917,
+            "skin_mean_mm": 0.27138
+          }
+        },
+        "04_Attack": {
+          "keys": {
+            "moments": 121,
+            "skin_farthest_mm": 0.080852,
+            "skin_farthest_at_seconds": 2.0333,
+            "skin_mean_mm": 0.0019122
+          },
+          "between": {
+            "moments": 120,
+            "skin_farthest_mm": 9.6606,
+            "skin_farthest_at_seconds": 3.0417,
+            "skin_mean_mm": 0.017872
+          },
+          "frames": {
+            "moments": 96,
+            "skin_farthest_mm": 9.6606,
+            "skin_farthest_at_seconds": 3.0417,
+            "skin_mean_mm": 0.03119
+          },
+          "fine": {
+            "moments": 481,
+            "skin_farthest_mm": 9.6606,
+            "skin_farthest_at_seconds": 3.0417,
+            "skin_mean_mm": 0.013553
+          },
+          "off": {
+            "moments": 480,
+            "skin_farthest_mm": 8.6803,
+            "skin_farthest_at_seconds": 3.0442,
+            "skin_mean_mm": 0.013511
+          }
+        }
+      }
+    },
+    "60": {
+      "bytes": 6483756,
+      "bytes_deflated": 5072361,
+      "bytes_by_use": {
+        "textures": 2995868,
+        "geometry": 2466036,
+        "morph_targets": 0,
+        "animation": 793084
+      },
+      "keys": 50675,
+      "sets_of_moments": 8,
+      "farthest_mm": {
+        "keys": 0.080852,
+        "between": 6.4405,
+        "frames": 6.4405,
+        "fine": 6.4405,
+        "off": 4.5012
+      },
+      "farthest_mm_at_any_moment": 6.4405,
+      "farthest_in": "04_Attack",
+      "farthest_at_seconds": 3.0417,
+      "farthest_at_a_moment_of_kind": "between",
+      "mean_mm": {
+        "keys": 0.0019283,
+        "between": 0.0070492,
+        "frames": 0.021728,
+        "fine": 0.0059367,
+        "off": 0.0059145
+      },
+      "by_clip": {
+        "01_Idle": {
+          "keys": {
+            "moments": 241,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019342
+          },
+          "between": {
+            "moments": 240,
+            "skin_farthest_mm": 0.024127,
+            "skin_farthest_at_seconds": 7.7083,
+            "skin_mean_mm": 0.0019278
+          },
+          "frames": {
+            "moments": 192,
+            "skin_farthest_mm": 0.024127,
+            "skin_farthest_at_seconds": 7.7083,
+            "skin_mean_mm": 0.0019312
+          },
+          "fine": {
+            "moments": 961,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019299
+          },
+          "off": {
+            "moments": 960,
+            "skin_farthest_mm": 0.024068,
+            "skin_farthest_at_seconds": 7.7525,
+            "skin_mean_mm": 0.0019242
+          }
+        },
+        "02_Walk": {
+          "keys": {
+            "moments": 91,
+            "skin_farthest_mm": 0.054476,
+            "skin_farthest_at_seconds": 1.2333,
+            "skin_mean_mm": 0.0019278
+          },
+          "between": {
+            "moments": 90,
+            "skin_farthest_mm": 0.19887,
+            "skin_farthest_at_seconds": 0.54167,
+            "skin_mean_mm": 0.0051661
+          },
+          "frames": {
+            "moments": 72,
+            "skin_farthest_mm": 4.1205,
+            "skin_farthest_at_seconds": 2.625,
+            "skin_mean_mm": 0.046544
+          },
+          "fine": {
+            "moments": 361,
+            "skin_farthest_mm": 4.1205,
+            "skin_farthest_at_seconds": 2.625,
+            "skin_mean_mm": 0.01083
+          },
+          "off": {
+            "moments": 360,
+            "skin_farthest_mm": 2.8822,
+            "skin_farthest_at_seconds": 2.6275,
+            "skin_mean_mm": 0.010743
+          }
+        },
+        "03_Run": {
+          "keys": {
+            "moments": 37,
+            "skin_farthest_mm": 0.079944,
+            "skin_farthest_at_seconds": 0.43333,
+            "skin_mean_mm": 0.0019434
+          },
+          "between": {
+            "moments": 36,
+            "skin_farthest_mm": 4.322,
+            "skin_farthest_at_seconds": 0.54167,
+            "skin_mean_mm": 0.038778
+          },
+          "frames": {
+            "moments": 29,
+            "skin_farthest_mm": 4.322,
+            "skin_farthest_at_seconds": 0.54167,
+            "skin_mean_mm": 0.10984
+          },
+          "fine": {
+            "moments": 145,
+            "skin_farthest_mm": 4.322,
+            "skin_farthest_at_seconds": 0.54167,
+            "skin_mean_mm": 0.023878
+          },
+          "off": {
+            "moments": 144,
+            "skin_farthest_mm": 3.019,
+            "skin_farthest_at_seconds": 0.54417,
+            "skin_mean_mm": 0.024028
+          }
+        },
+        "04_Attack": {
+          "keys": {
+            "moments": 121,
+            "skin_farthest_mm": 0.080852,
+            "skin_farthest_at_seconds": 2.0333,
+            "skin_mean_mm": 0.0019122
+          },
+          "between": {
+            "moments": 120,
+            "skin_farthest_mm": 6.4405,
+            "skin_farthest_at_seconds": 3.0417,
+            "skin_mean_mm": 0.0091857
+          },
+          "frames": {
+            "moments": 96,
+            "skin_farthest_mm": 6.4405,
+            "skin_farthest_at_seconds": 3.0417,
+            "skin_mean_mm": 0.016094
+          },
+          "fine": {
+            "moments": 481,
+            "skin_farthest_mm": 6.4405,
+            "skin_farthest_at_seconds": 3.0417,
+            "skin_mean_mm": 0.0048609
+          },
+          "off": {
+            "moments": 480,
+            "skin_farthest_mm": 4.5012,
+            "skin_farthest_at_seconds": 3.0442,
+            "skin_mean_mm": 0.00484
+          }
+        }
+      }
+    },
+    "120": {
+      "bytes": 7259844,
+      "bytes_deflated": 5640658,
+      "bytes_by_use": {
+        "textures": 2995868,
+        "geometry": 2466036,
+        "morph_targets": 0,
+        "animation": 1569052
+      },
+      "keys": 99563,
+      "sets_of_moments": 8,
+      "farthest_mm": {
+        "keys": 0.080852,
+        "between": 0.080999,
+        "frames": 0.080999,
+        "fine": 0.080999,
+        "off": 0.081201
+      },
+      "farthest_mm_at_any_moment": 0.081201,
+      "farthest_in": "04_Attack",
+      "farthest_at_seconds": 2.0442,
+      "farthest_at_a_moment_of_kind": "off",
+      "mean_mm": {
+        "keys": 0.0019283,
+        "between": 0.0019418,
+        "frames": 0.0019421,
+        "fine": 0.001933,
+        "off": 0.0019489
+      },
+      "by_clip": {
+        "01_Idle": {
+          "keys": {
+            "moments": 241,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019342
+          },
+          "between": {
+            "moments": 240,
+            "skin_farthest_mm": 0.023777,
+            "skin_farthest_at_seconds": 7.7083,
+            "skin_mean_mm": 0.0019432
+          },
+          "frames": {
+            "moments": 192,
+            "skin_farthest_mm": 0.023815,
+            "skin_farthest_at_seconds": 0.083333,
+            "skin_mean_mm": 0.0019472
+          },
+          "fine": {
+            "moments": 961,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019366
+          },
+          "off": {
+            "moments": 960,
+            "skin_farthest_mm": 0.024014,
+            "skin_farthest_at_seconds": 7.7525,
+            "skin_mean_mm": 0.0019263
+          }
+        },
+        "02_Walk": {
+          "keys": {
+            "moments": 91,
+            "skin_farthest_mm": 0.054476,
+            "skin_farthest_at_seconds": 1.2333,
+            "skin_mean_mm": 0.0019278
+          },
+          "between": {
+            "moments": 90,
+            "skin_farthest_mm": 0.054217,
+            "skin_farthest_at_seconds": 1.2417,
+            "skin_mean_mm": 0.0019545
+          },
+          "frames": {
+            "moments": 72,
+            "skin_farthest_mm": 0.054192,
+            "skin_farthest_at_seconds": 1.2083,
+            "skin_mean_mm": 0.0019388
+          },
+          "fine": {
+            "moments": 361,
+            "skin_farthest_mm": 0.054476,
+            "skin_farthest_at_seconds": 1.2333,
+            "skin_mean_mm": 0.0019354
+          },
+          "off": {
+            "moments": 360,
+            "skin_farthest_mm": 0.05459,
+            "skin_farthest_at_seconds": 1.2275,
+            "skin_mean_mm": 0.0019317
+          }
+        },
+        "03_Run": {
+          "keys": {
+            "moments": 37,
+            "skin_farthest_mm": 0.079944,
+            "skin_farthest_at_seconds": 0.43333,
+            "skin_mean_mm": 0.0019433
+          },
+          "between": {
+            "moments": 36,
+            "skin_farthest_mm": 0.080522,
+            "skin_farthest_at_seconds": 0.44167,
+            "skin_mean_mm": 0.0019173
+          },
+          "frames": {
+            "moments": 29,
+            "skin_farthest_mm": 0.079483,
+            "skin_farthest_at_seconds": 0.41667,
+            "skin_mean_mm": 0.0019552
+          },
+          "fine": {
+            "moments": 145,
+            "skin_farthest_mm": 0.080522,
+            "skin_farthest_at_seconds": 0.44167,
+            "skin_mean_mm": 0.0019349
+          },
+          "off": {
+            "moments": 144,
+            "skin_farthest_mm": 0.079836,
+            "skin_farthest_at_seconds": 0.43583,
+            "skin_mean_mm": 0.0020848
+          }
+        },
+        "04_Attack": {
+          "keys": {
+            "moments": 121,
+            "skin_farthest_mm": 0.080852,
+            "skin_farthest_at_seconds": 2.0333,
+            "skin_mean_mm": 0.0019122
+          },
+          "between": {
+            "moments": 120,
+            "skin_farthest_mm": 0.080999,
+            "skin_farthest_at_seconds": 2.0417,
+            "skin_mean_mm": 0.0019368
+          },
+          "frames": {
+            "moments": 96,
+            "skin_farthest_mm": 0.080999,
+            "skin_farthest_at_seconds": 2.0417,
+            "skin_mean_mm": 0.0019305
+          },
+          "fine": {
+            "moments": 481,
+            "skin_farthest_mm": 0.080999,
+            "skin_farthest_at_seconds": 2.0417,
+            "skin_mean_mm": 0.0019234
+          },
+          "off": {
+            "moments": 480,
+            "skin_farthest_mm": 0.081201,
+            "skin_farthest_at_seconds": 2.0442,
+            "skin_mean_mm": 0.0019661
+          }
+        }
+      }
+    },
+    "240": {
+      "bytes": 8811936,
+      "bytes_deflated": 6738164,
+      "bytes_by_use": {
+        "textures": 2995868,
+        "geometry": 2466036,
+        "morph_targets": 0,
+        "animation": 3120988
+      },
+      "keys": 197339,
+      "sets_of_moments": 8,
+      "farthest_mm": {
+        "keys": 0.080852,
+        "between": 0.080999,
+        "frames": 0.080999,
+        "fine": 0.080999,
+        "off": 0.081107
+      },
+      "farthest_mm_at_any_moment": 0.081107,
+      "farthest_in": "04_Attack",
+      "farthest_at_seconds": 2.0442,
+      "farthest_at_a_moment_of_kind": "off",
+      "mean_mm": {
+        "keys": 0.0019283,
+        "between": 0.0019418,
+        "frames": 0.0019421,
+        "fine": 0.001933,
+        "off": 0.0019302
+      },
+      "by_clip": {
+        "01_Idle": {
+          "keys": {
+            "moments": 241,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019342
+          },
+          "between": {
+            "moments": 240,
+            "skin_farthest_mm": 0.023777,
+            "skin_farthest_at_seconds": 7.7083,
+            "skin_mean_mm": 0.0019432
+          },
+          "frames": {
+            "moments": 192,
+            "skin_farthest_mm": 0.023815,
+            "skin_farthest_at_seconds": 0.083333,
+            "skin_mean_mm": 0.0019472
+          },
+          "fine": {
+            "moments": 961,
+            "skin_farthest_mm": 0.024181,
+            "skin_farthest_at_seconds": 0.23333,
+            "skin_mean_mm": 0.0019366
+          },
+          "off": {
+            "moments": 960,
+            "skin_farthest_mm": 0.024049,
+            "skin_farthest_at_seconds": 0.0025,
+            "skin_mean_mm": 0.0019275
+          }
+        },
+        "02_Walk": {
+          "keys": {
+            "moments": 91,
+            "skin_farthest_mm": 0.054476,
+            "skin_farthest_at_seconds": 1.2333,
+            "skin_mean_mm": 0.0019278
+          },
+          "between": {
+            "moments": 90,
+            "skin_farthest_mm": 0.054217,
+            "skin_farthest_at_seconds": 1.2417,
+            "skin_mean_mm": 0.0019545
+          },
+          "frames": {
+            "moments": 72,
+            "skin_farthest_mm": 0.054192,
+            "skin_farthest_at_seconds": 1.2083,
+            "skin_mean_mm": 0.0019388
+          },
+          "fine": {
+            "moments": 361,
+            "skin_farthest_mm": 0.054476,
+            "skin_farthest_at_seconds": 1.2333,
+            "skin_mean_mm": 0.0019354
+          },
+          "off": {
+            "moments": 360,
+            "skin_farthest_mm": 0.054588,
+            "skin_farthest_at_seconds": 1.2275,
+            "skin_mean_mm": 0.0019331
+          }
+        },
+        "03_Run": {
+          "keys": {
+            "moments": 37,
+            "skin_farthest_mm": 0.079944,
+            "skin_farthest_at_seconds": 0.43333,
+            "skin_mean_mm": 0.0019433
+          },
+          "between": {
+            "moments": 36,
+            "skin_farthest_mm": 0.080522,
+            "skin_farthest_at_seconds": 0.44167,
+            "skin_mean_mm": 0.0019173
+          },
+          "frames": {
+            "moments": 29,
+            "skin_farthest_mm": 0.079483,
+            "skin_farthest_at_seconds": 0.41667,
+            "skin_mean_mm": 0.0019552
+          },
+          "fine": {
+            "moments": 145,
+            "skin_farthest_mm": 0.080522,
+            "skin_farthest_at_seconds": 0.44167,
+            "skin_mean_mm": 0.0019349
+          },
+          "off": {
+            "moments": 144,
+            "skin_farthest_mm": 0.079825,
+            "skin_farthest_at_seconds": 0.43583,
+            "skin_mean_mm": 0.0019586
+          }
+        },
+        "04_Attack": {
+          "keys": {
+            "moments": 121,
+            "skin_farthest_mm": 0.080852,
+            "skin_farthest_at_seconds": 2.0333,
+            "skin_mean_mm": 0.0019122
+          },
+          "between": {
+            "moments": 120,
+            "skin_farthest_mm": 0.080999,
+            "skin_farthest_at_seconds": 2.0417,
+            "skin_mean_mm": 0.0019368
+          },
+          "frames": {
+            "moments": 96,
+            "skin_farthest_mm": 0.080999,
+            "skin_farthest_at_seconds": 2.0417,
+            "skin_mean_mm": 0.0019305
+          },
+          "fine": {
+            "moments": 481,
+            "skin_farthest_mm": 0.080999,
+            "skin_farthest_at_seconds": 2.0417,
+            "skin_mean_mm": 0.0019234
+          },
+          "off": {
+            "moments": 480,
+            "skin_farthest_mm": 0.081107,
+            "skin_farthest_at_seconds": 2.0442,
+            "skin_mean_mm": 0.0019249
+          }
+        }
+      }
+    }
+  },
+  "thinned": {
+    "from_keys_a_second": 120,
+    "farthest": {
+      "0.003": {
+        "tolerance_mm_at_one_metre": 0.003,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 146,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 7545
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 5979
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 3067
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 5275
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.0029988,
+          "translation_mm": 0.0029137,
+          "scale_mm_in_a_metre": 0.0029857
+        },
+        "bytes": 6105116,
+        "bytes_deflated": 4750633,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 394584
+        },
+        "keys": 21866,
+        "farthest_mm": {
+          "keys": 0.081357,
+          "between": 0.080643,
+          "frames": 0.080816,
+          "fine": 0.081357,
+          "off": 0.081178
+        },
+        "farthest_mm_at_any_moment": 0.081357,
+        "farthest_in": "04_Attack",
+        "farthest_at_seconds": 2.7,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 0.0035215,
+          "between": 0.0032611,
+          "frames": 0.0033224,
+          "fine": 0.0032933,
+          "off": 0.0032988
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 0.065133,
+              "skin_farthest_at_seconds": 1.6667,
+              "skin_mean_mm": 0.0047103
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 0.062862,
+              "skin_farthest_at_seconds": 5.375,
+              "skin_mean_mm": 0.0042074
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 0.065133,
+              "skin_farthest_at_seconds": 1.6667,
+              "skin_mean_mm": 0.004282
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 0.067568,
+              "skin_farthest_at_seconds": 5.3833,
+              "skin_mean_mm": 0.0042715
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 0.066073,
+              "skin_farthest_at_seconds": 5.3858,
+              "skin_mean_mm": 0.0042402
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 0.054476,
+              "skin_farthest_at_seconds": 1.2333,
+              "skin_mean_mm": 0.0020741
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 0.054241,
+              "skin_farthest_at_seconds": 1.2417,
+              "skin_mean_mm": 0.0020463
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 0.053963,
+              "skin_farthest_at_seconds": 1.2083,
+              "skin_mean_mm": 0.0021033
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 0.054476,
+              "skin_farthest_at_seconds": 1.2333,
+              "skin_mean_mm": 0.0020419
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 0.054439,
+              "skin_farthest_at_seconds": 1.2275,
+              "skin_mean_mm": 0.0020382
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.079944,
+              "skin_farthest_at_seconds": 0.43333,
+              "skin_mean_mm": 0.0019435
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.0020081
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.079584,
+              "skin_farthest_at_seconds": 0.41667,
+              "skin_mean_mm": 0.0019509
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.0019881
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.079738,
+              "skin_farthest_at_seconds": 0.43583,
+              "skin_mean_mm": 0.0021242
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 0.081357,
+              "skin_farthest_at_seconds": 2.7,
+              "skin_mean_mm": 0.0027249
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 0.080643,
+              "skin_farthest_at_seconds": 2.075,
+              "skin_mean_mm": 0.0026556
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 0.080816,
+              "skin_farthest_at_seconds": 2.0833,
+              "skin_mean_mm": 0.0027318
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 0.081357,
+              "skin_farthest_at_seconds": 2.7,
+              "skin_mean_mm": 0.0026715
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 0.081178,
+              "skin_farthest_at_seconds": 2.6942,
+              "skin_mean_mm": 0.0027139
+            }
+          }
+        }
+      },
+      "0.01": {
+        "tolerance_mm_at_one_metre": 0.01,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 143,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 4599
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 5657
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2848
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 4839
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.0099974,
+          "translation_mm": 0.0099889,
+          "scale_mm_in_a_metre": 0.0068881
+        },
+        "bytes": 6027300,
+        "bytes_deflated": 4697308,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 317340
+        },
+        "keys": 17943,
+        "farthest_mm": {
+          "keys": 0.24771,
+          "between": 0.23773,
+          "frames": 0.24771,
+          "fine": 0.24771,
+          "off": 0.24633
+        },
+        "farthest_mm_at_any_moment": 0.24771,
+        "farthest_in": "04_Attack",
+        "farthest_at_seconds": 3.3333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 0.014155,
+          "between": 0.013331,
+          "frames": 0.013731,
+          "fine": 0.013439,
+          "off": 0.013396
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 0.24672,
+              "skin_farthest_at_seconds": 7.7667,
+              "skin_mean_mm": 0.017644
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 0.21253,
+              "skin_farthest_at_seconds": 5.0083,
+              "skin_mean_mm": 0.016298
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 0.22273,
+              "skin_farthest_at_seconds": 7.75,
+              "skin_mean_mm": 0.016434
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 0.24672,
+              "skin_farthest_at_seconds": 7.7667,
+              "skin_mean_mm": 0.016487
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 0.23842,
+              "skin_farthest_at_seconds": 7.7608,
+              "skin_mean_mm": 0.016387
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 0.098238,
+              "skin_farthest_at_seconds": 2.1667,
+              "skin_mean_mm": 0.010093
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 0.084814,
+              "skin_farthest_at_seconds": 2.075,
+              "skin_mean_mm": 0.0098863
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 0.098238,
+              "skin_farthest_at_seconds": 2.1667,
+              "skin_mean_mm": 0.010519
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 0.098238,
+              "skin_farthest_at_seconds": 2.1667,
+              "skin_mean_mm": 0.0099548
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 0.09099,
+              "skin_farthest_at_seconds": 2.0942,
+              "skin_mean_mm": 0.0099011
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.079944,
+              "skin_farthest_at_seconds": 0.43333,
+              "skin_mean_mm": 0.0022624
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.0024683
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.079584,
+              "skin_farthest_at_seconds": 0.41667,
+              "skin_mean_mm": 0.0022495
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.0023908
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.079738,
+              "skin_farthest_at_seconds": 0.43583,
+              "skin_mean_mm": 0.0025244
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 0.24771,
+              "skin_farthest_at_seconds": 3.3333,
+              "skin_mean_mm": 0.013899
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 0.23773,
+              "skin_farthest_at_seconds": 3.3083,
+              "skin_mean_mm": 0.013239
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 0.24771,
+              "skin_farthest_at_seconds": 3.3333,
+              "skin_mean_mm": 0.014203
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 0.24771,
+              "skin_farthest_at_seconds": 3.3333,
+              "skin_mean_mm": 0.013294
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 0.24633,
+              "skin_farthest_at_seconds": 3.3275,
+              "skin_mean_mm": 0.013297
+            }
+          }
+        }
+      },
+      "0.03": {
+        "tolerance_mm_at_one_metre": 0.03,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 152,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 3123
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 5194
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2768
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 4438
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.029961,
+          "translation_mm": 0.029913,
+          "scale_mm_in_a_metre": 0.0068881
+        },
+        "bytes": 5985572,
+        "bytes_deflated": 4663323,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 274444
+        },
+        "keys": 15523,
+        "farthest_mm": {
+          "keys": 0.75033,
+          "between": 0.7483,
+          "frames": 0.75033,
+          "fine": 0.75033,
+          "off": 0.74958
+        },
+        "farthest_mm_at_any_moment": 0.75033,
+        "farthest_in": "04_Attack",
+        "farthest_at_seconds": 3.3333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 0.058691,
+          "between": 0.056773,
+          "frames": 0.057309,
+          "fine": 0.057015,
+          "off": 0.056934
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 0.72346,
+              "skin_farthest_at_seconds": 6.2667,
+              "skin_mean_mm": 0.058992
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 0.70583,
+              "skin_farthest_at_seconds": 4.7417,
+              "skin_mean_mm": 0.056115
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 0.69907,
+              "skin_farthest_at_seconds": 4.75,
+              "skin_mean_mm": 0.056347
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 0.72346,
+              "skin_farthest_at_seconds": 6.2667,
+              "skin_mean_mm": 0.056609
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 0.71052,
+              "skin_farthest_at_seconds": 4.7358,
+              "skin_mean_mm": 0.056455
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 0.31006,
+              "skin_farthest_at_seconds": 0.56667,
+              "skin_mean_mm": 0.061282
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 0.28054,
+              "skin_farthest_at_seconds": 0.64167,
+              "skin_mean_mm": 0.059379
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 0.29323,
+              "skin_farthest_at_seconds": 2.1667,
+              "skin_mean_mm": 0.061858
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 0.31006,
+              "skin_farthest_at_seconds": 0.56667,
+              "skin_mean_mm": 0.059559
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 0.29189,
+              "skin_farthest_at_seconds": 0.63583,
+              "skin_mean_mm": 0.05937
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.23333,
+              "skin_farthest_at_seconds": 0.6,
+              "skin_mean_mm": 0.0070991
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.15826,
+              "skin_farthest_at_seconds": 0.60833,
+              "skin_mean_mm": 0.0072256
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.11746,
+              "skin_farthest_at_seconds": 0.58333,
+              "skin_mean_mm": 0.0054051
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.23333,
+              "skin_farthest_at_seconds": 0.6,
+              "skin_mean_mm": 0.0068096
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.21086,
+              "skin_farthest_at_seconds": 0.6025,
+              "skin_mean_mm": 0.0069076
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 0.75033,
+              "skin_farthest_at_seconds": 3.3333,
+              "skin_mean_mm": 0.071921
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 0.7483,
+              "skin_farthest_at_seconds": 3.3417,
+              "skin_mean_mm": 0.070999
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 0.75033,
+              "skin_farthest_at_seconds": 3.3333,
+              "skin_mean_mm": 0.071498
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 0.75033,
+              "skin_farthest_at_seconds": 3.3333,
+              "skin_mean_mm": 0.071049
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 0.74958,
+              "skin_farthest_at_seconds": 3.3358,
+              "skin_mean_mm": 0.071075
+            }
+          }
+        }
+      },
+      "0.1": {
+        "tolerance_mm_at_one_metre": 0.1,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 162,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 2021
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 4224
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2683
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 3764
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.099948,
+          "translation_mm": 0.09961,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5934444,
+        "bytes_deflated": 4624125,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 221800
+        },
+        "keys": 12692,
+        "farthest_mm": {
+          "keys": 2.6262,
+          "between": 2.3489,
+          "frames": 2.3515,
+          "fine": 2.6262,
+          "off": 2.4662
+        },
+        "farthest_mm_at_any_moment": 2.6262,
+        "farthest_in": "04_Attack",
+        "farthest_at_seconds": 0.63333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 0.22685,
+          "between": 0.22314,
+          "frames": 0.22728,
+          "fine": 0.22361,
+          "off": 0.22356
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 2.1755,
+              "skin_farthest_at_seconds": 4.0333,
+              "skin_mean_mm": 0.19728
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 2.1217,
+              "skin_farthest_at_seconds": 4.0083,
+              "skin_mean_mm": 0.19118
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 2.104,
+              "skin_farthest_at_seconds": 4.0,
+              "skin_mean_mm": 0.19314
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 2.1755,
+              "skin_farthest_at_seconds": 4.0333,
+              "skin_mean_mm": 0.19206
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 2.1631,
+              "skin_farthest_at_seconds": 4.0275,
+              "skin_mean_mm": 0.19176
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 2.1167,
+              "skin_farthest_at_seconds": 0.16667,
+              "skin_mean_mm": 0.33607
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 1.8433,
+              "skin_farthest_at_seconds": 0.175,
+              "skin_mean_mm": 0.3343
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 2.1167,
+              "skin_farthest_at_seconds": 0.16667,
+              "skin_mean_mm": 0.33779
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 2.1167,
+              "skin_farthest_at_seconds": 0.16667,
+              "skin_mean_mm": 0.33409
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 2.0348,
+              "skin_farthest_at_seconds": 0.16917,
+              "skin_mean_mm": 0.33424
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.6112,
+              "skin_farthest_at_seconds": 0.033333,
+              "skin_mean_mm": 0.051941
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.53433,
+              "skin_farthest_at_seconds": 0.041667,
+              "skin_mean_mm": 0.057198
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.53494,
+              "skin_farthest_at_seconds": 1.1667,
+              "skin_mean_mm": 0.062986
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.6112,
+              "skin_farthest_at_seconds": 0.033333,
+              "skin_mean_mm": 0.055869
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.58817,
+              "skin_farthest_at_seconds": 0.035833,
+              "skin_mean_mm": 0.05614
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 2.6262,
+              "skin_farthest_at_seconds": 0.63333,
+              "skin_mean_mm": 0.25708
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 2.3489,
+              "skin_farthest_at_seconds": 3.8417,
+              "skin_mean_mm": 0.25347
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 2.3515,
+              "skin_farthest_at_seconds": 3.8333,
+              "skin_mean_mm": 0.2623
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 2.6262,
+              "skin_farthest_at_seconds": 0.63333,
+              "skin_mean_mm": 0.25431
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 2.4662,
+              "skin_farthest_at_seconds": 0.63583,
+              "skin_mean_mm": 0.25437
+            }
+          }
+        }
+      },
+      "0.3": {
+        "tolerance_mm_at_one_metre": 0.3,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 163,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 1373
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 3454
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2426
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 3094
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.29983,
+          "translation_mm": 0.29878,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5890480,
+        "bytes_deflated": 4591135,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 177644
+        },
+        "keys": 10347,
+        "farthest_mm": {
+          "keys": 8.5256,
+          "between": 7.9066,
+          "frames": 7.9066,
+          "fine": 8.5256,
+          "off": 8.3812
+        },
+        "farthest_mm_at_any_moment": 8.5256,
+        "farthest_in": "04_Attack",
+        "farthest_at_seconds": 0.066667,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 0.75495,
+          "between": 0.74686,
+          "frames": 0.75227,
+          "fine": 0.74777,
+          "off": 0.74802
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 7.1264,
+              "skin_farthest_at_seconds": 5.5333,
+              "skin_mean_mm": 0.61498
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 7.0399,
+              "skin_farthest_at_seconds": 5.5417,
+              "skin_mean_mm": 0.60818
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 7.0399,
+              "skin_farthest_at_seconds": 5.5417,
+              "skin_mean_mm": 0.60987
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 7.1264,
+              "skin_farthest_at_seconds": 5.5333,
+              "skin_mean_mm": 0.60901
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 7.1005,
+              "skin_farthest_at_seconds": 5.5358,
+              "skin_mean_mm": 0.609
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 5.4491,
+              "skin_farthest_at_seconds": 1.0333,
+              "skin_mean_mm": 0.82534
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 4.6877,
+              "skin_farthest_at_seconds": 1.0417,
+              "skin_mean_mm": 0.81064
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 4.6877,
+              "skin_farthest_at_seconds": 1.0417,
+              "skin_mean_mm": 0.81895
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 5.4491,
+              "skin_farthest_at_seconds": 1.0333,
+              "skin_mean_mm": 0.81332
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 5.2656,
+              "skin_farthest_at_seconds": 1.0275,
+              "skin_mean_mm": 0.81345
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 3.4026,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.6667
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 2.8889,
+              "skin_farthest_at_seconds": 0.84167,
+              "skin_mean_mm": 0.6594
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 3.4026,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.68728
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 3.4026,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.65654
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 3.1477,
+              "skin_farthest_at_seconds": 0.5025,
+              "skin_mean_mm": 0.65768
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 8.5256,
+              "skin_farthest_at_seconds": 0.066667,
+              "skin_mean_mm": 1.0078
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 7.9066,
+              "skin_farthest_at_seconds": 0.041667,
+              "skin_mean_mm": 1.0026
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 7.9066,
+              "skin_farthest_at_seconds": 0.041667,
+              "skin_mean_mm": 1.0067
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 8.5256,
+              "skin_farthest_at_seconds": 0.066667,
+              "skin_mean_mm": 1.0033
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 8.3812,
+              "skin_farthest_at_seconds": 0.060833,
+              "skin_mean_mm": 1.0041
+            }
+          }
+        }
+      },
+      "1": {
+        "tolerance_mm_at_one_metre": 1.0,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 171,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 947
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 2558
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2028
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 2357
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.9995,
+          "translation_mm": 0.99402,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5847100,
+        "bytes_deflated": 4556276,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 133120
+        },
+        "keys": 7890,
+        "farthest_mm": {
+          "keys": 24.909,
+          "between": 23.773,
+          "frames": 24.235,
+          "fine": 24.909,
+          "off": 24.673
+        },
+        "farthest_mm_at_any_moment": 24.909,
+        "farthest_in": "04_Attack",
+        "farthest_at_seconds": 1.2667,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 2.8102,
+          "between": 2.806,
+          "frames": 2.8167,
+          "fine": 2.8041,
+          "off": 2.8075
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 18.875,
+              "skin_farthest_at_seconds": 6.9667,
+              "skin_mean_mm": 2.1384
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 18.815,
+              "skin_farthest_at_seconds": 6.975,
+              "skin_mean_mm": 2.1391
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 18.855,
+              "skin_farthest_at_seconds": 6.9583,
+              "skin_mean_mm": 2.1384
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 18.875,
+              "skin_farthest_at_seconds": 6.9667,
+              "skin_mean_mm": 2.1379
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 18.861,
+              "skin_farthest_at_seconds": 6.9608,
+              "skin_mean_mm": 2.1395
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 20.979,
+              "skin_farthest_at_seconds": 1.9667,
+              "skin_mean_mm": 3.2573
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 20.338,
+              "skin_farthest_at_seconds": 1.975,
+              "skin_mean_mm": 3.2633
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 20.647,
+              "skin_farthest_at_seconds": 1.9583,
+              "skin_mean_mm": 3.2856
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 20.979,
+              "skin_farthest_at_seconds": 1.9667,
+              "skin_mean_mm": 3.2609
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 20.785,
+              "skin_farthest_at_seconds": 1.9692,
+              "skin_mean_mm": 3.2673
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 16.902,
+              "skin_farthest_at_seconds": 0.033333,
+              "skin_mean_mm": 3.0487
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 14.705,
+              "skin_farthest_at_seconds": 1.1417,
+              "skin_mean_mm": 3.0429
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 15.229,
+              "skin_farthest_at_seconds": 0.16667,
+              "skin_mean_mm": 3.0451
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 16.902,
+              "skin_farthest_at_seconds": 0.033333,
+              "skin_mean_mm": 3.0303
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 16.084,
+              "skin_farthest_at_seconds": 0.7025,
+              "skin_mean_mm": 3.042
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 24.909,
+              "skin_farthest_at_seconds": 1.2667,
+              "skin_mean_mm": 3.7392
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 23.773,
+              "skin_farthest_at_seconds": 1.2417,
+              "skin_mean_mm": 3.7258
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 24.235,
+              "skin_farthest_at_seconds": 1.25,
+              "skin_mean_mm": 3.7525
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 24.909,
+              "skin_farthest_at_seconds": 1.2667,
+              "skin_mean_mm": 3.7241
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 24.673,
+              "skin_farthest_at_seconds": 1.2608,
+              "skin_mean_mm": 3.7284
+            }
+          }
+        }
+      }
+    },
+    "pass": {
+      "0.003": {
+        "tolerance_mm_at_one_metre": 0.003,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 125,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 4128
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 5762
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 3068
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 4931
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.15079,
+          "translation_mm": 0.012684,
+          "scale_mm_in_a_metre": 0.0068881
+        },
+        "bytes": 6019680,
+        "bytes_deflated": 4696603,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 312220
+        },
+        "keys": 17889,
+        "farthest_mm": {
+          "keys": 1.4469,
+          "between": 1.4326,
+          "frames": 1.4326,
+          "fine": 1.4469,
+          "off": 1.4418
+        },
+        "farthest_mm_at_any_moment": 1.4469,
+        "farthest_in": "01_Idle",
+        "farthest_at_seconds": 1.0333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 0.07027,
+          "between": 0.070067,
+          "frames": 0.070143,
+          "fine": 0.070037,
+          "off": 0.070137
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 1.4469,
+              "skin_farthest_at_seconds": 1.0333,
+              "skin_mean_mm": 0.12634
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 1.4326,
+              "skin_farthest_at_seconds": 1.0417,
+              "skin_mean_mm": 0.12563
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 1.4326,
+              "skin_farthest_at_seconds": 1.0417,
+              "skin_mean_mm": 0.12554
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 1.4469,
+              "skin_farthest_at_seconds": 1.0333,
+              "skin_mean_mm": 0.12571
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 1.4418,
+              "skin_farthest_at_seconds": 1.0275,
+              "skin_mean_mm": 0.12575
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 0.096909,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.0084213
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 0.093632,
+              "skin_farthest_at_seconds": 0.50833,
+              "skin_mean_mm": 0.0081311
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 0.096909,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.0085076
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 0.096909,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.0081597
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 0.095657,
+              "skin_farthest_at_seconds": 0.5025,
+              "skin_mean_mm": 0.0081235
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.079944,
+              "skin_farthest_at_seconds": 0.43333,
+              "skin_mean_mm": 0.0019438
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.002006
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.079584,
+              "skin_farthest_at_seconds": 0.41667,
+              "skin_mean_mm": 0.0019514
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.001986
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.079738,
+              "skin_farthest_at_seconds": 0.43583,
+              "skin_mean_mm": 0.0021231
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 0.75825,
+              "skin_farthest_at_seconds": 2.8333,
+              "skin_mean_mm": 0.026009
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 0.75756,
+              "skin_farthest_at_seconds": 2.8417,
+              "skin_mean_mm": 0.025819
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 0.75825,
+              "skin_farthest_at_seconds": 2.8333,
+              "skin_mean_mm": 0.026172
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 0.75825,
+              "skin_farthest_at_seconds": 2.8333,
+              "skin_mean_mm": 0.025767
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 0.75832,
+              "skin_farthest_at_seconds": 2.8358,
+              "skin_mean_mm": 0.025836
+            }
+          }
+        }
+      },
+      "0.01": {
+        "tolerance_mm_at_one_metre": 0.01,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 126,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 1954
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 5209
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2852
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 4368
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 0.65889,
+          "translation_mm": 0.098473,
+          "scale_mm_in_a_metre": 0.0068881
+        },
+        "bytes": 5953404,
+        "bytes_deflated": 4646039,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 245944
+        },
+        "keys": 14383,
+        "farthest_mm": {
+          "keys": 5.6336,
+          "between": 5.6663,
+          "frames": 5.6413,
+          "fine": 5.6663,
+          "off": 5.6621
+        },
+        "farthest_mm_at_any_moment": 5.6663,
+        "farthest_in": "01_Idle",
+        "farthest_at_seconds": 0.775,
+        "farthest_at_a_moment_of_kind": "between",
+        "mean_mm": {
+          "keys": 0.37454,
+          "between": 0.37535,
+          "frames": 0.37543,
+          "fine": 0.37484,
+          "off": 0.37543
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 5.6336,
+              "skin_farthest_at_seconds": 0.76667,
+              "skin_mean_mm": 0.6165
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 5.6663,
+              "skin_farthest_at_seconds": 0.775,
+              "skin_mean_mm": 0.61736
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 5.6413,
+              "skin_farthest_at_seconds": 0.79167,
+              "skin_mean_mm": 0.61748
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 5.6663,
+              "skin_farthest_at_seconds": 0.775,
+              "skin_mean_mm": 0.61698
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 5.6621,
+              "skin_farthest_at_seconds": 0.7775,
+              "skin_mean_mm": 0.61749
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 0.84798,
+              "skin_farthest_at_seconds": 1.5667,
+              "skin_mean_mm": 0.13091
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 0.79357,
+              "skin_farthest_at_seconds": 1.575,
+              "skin_mean_mm": 0.12824
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 0.74163,
+              "skin_farthest_at_seconds": 1.5417,
+              "skin_mean_mm": 0.12927
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 0.84798,
+              "skin_farthest_at_seconds": 1.5667,
+              "skin_mean_mm": 0.12852
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 0.83195,
+              "skin_farthest_at_seconds": 1.5692,
+              "skin_mean_mm": 0.12848
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.10966,
+              "skin_farthest_at_seconds": 0.6,
+              "skin_mean_mm": 0.0052637
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.080193,
+              "skin_farthest_at_seconds": 0.44167,
+              "skin_mean_mm": 0.0050581
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.079584,
+              "skin_farthest_at_seconds": 0.41667,
+              "skin_mean_mm": 0.0042307
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.10966,
+              "skin_farthest_at_seconds": 0.6,
+              "skin_mean_mm": 0.0049013
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.096529,
+              "skin_farthest_at_seconds": 0.6025,
+              "skin_mean_mm": 0.0050157
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 5.001,
+              "skin_farthest_at_seconds": 3.0333,
+              "skin_mean_mm": 0.18876
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 4.9322,
+              "skin_farthest_at_seconds": 3.0417,
+              "skin_mean_mm": 0.18776
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 4.9322,
+              "skin_farthest_at_seconds": 3.0417,
+              "skin_mean_mm": 0.1881
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 5.001,
+              "skin_farthest_at_seconds": 3.0333,
+              "skin_mean_mm": 0.18744
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 4.9802,
+              "skin_farthest_at_seconds": 3.0358,
+              "skin_mean_mm": 0.18765
+            }
+          }
+        }
+      },
+      "0.03": {
+        "tolerance_mm_at_one_metre": 0.03,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 130,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 1174
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 4213
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2731
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 3648
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 7.1129,
+          "translation_mm": 0.9468,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5907220,
+        "bytes_deflated": 4608979,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 199324
+        },
+        "keys": 11766,
+        "farthest_mm": {
+          "keys": 31.767,
+          "between": 31.752,
+          "frames": 31.767,
+          "fine": 31.767,
+          "off": 31.764
+        },
+        "farthest_mm_at_any_moment": 31.767,
+        "farthest_in": "01_Idle",
+        "farthest_at_seconds": 4.3333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 2.0363,
+          "between": 2.0501,
+          "frames": 2.0493,
+          "fine": 2.0462,
+          "off": 2.0502
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 31.767,
+              "skin_farthest_at_seconds": 4.3333,
+              "skin_mean_mm": 2.8986
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 31.752,
+              "skin_farthest_at_seconds": 4.3083,
+              "skin_mean_mm": 2.9084
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 31.767,
+              "skin_farthest_at_seconds": 4.3333,
+              "skin_mean_mm": 2.9087
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 31.767,
+              "skin_farthest_at_seconds": 4.3333,
+              "skin_mean_mm": 2.9057
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 31.764,
+              "skin_farthest_at_seconds": 4.3275,
+              "skin_mean_mm": 2.9086
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 6.1957,
+              "skin_farthest_at_seconds": 1.5,
+              "skin_mean_mm": 1.3094
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 6.0902,
+              "skin_farthest_at_seconds": 1.475,
+              "skin_mean_mm": 1.3181
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 6.1957,
+              "skin_farthest_at_seconds": 1.5,
+              "skin_mean_mm": 1.3158
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 6.1957,
+              "skin_farthest_at_seconds": 1.5,
+              "skin_mean_mm": 1.315
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 6.1698,
+              "skin_farthest_at_seconds": 1.4942,
+              "skin_mean_mm": 1.3181
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 0.54599,
+              "skin_farthest_at_seconds": 0.63333,
+              "skin_mean_mm": 0.041878
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 0.48081,
+              "skin_farthest_at_seconds": 0.64167,
+              "skin_mean_mm": 0.04056
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 0.37562,
+              "skin_farthest_at_seconds": 0.625,
+              "skin_mean_mm": 0.042234
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 0.54599,
+              "skin_farthest_at_seconds": 0.63333,
+              "skin_mean_mm": 0.041412
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 0.52651,
+              "skin_farthest_at_seconds": 0.63583,
+              "skin_mean_mm": 0.04164
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 23.965,
+              "skin_farthest_at_seconds": 3.2333,
+              "skin_mean_mm": 1.4753
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 23.881,
+              "skin_farthest_at_seconds": 3.2083,
+              "skin_mean_mm": 1.4854
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 23.881,
+              "skin_farthest_at_seconds": 3.2083,
+              "skin_mean_mm": 1.4868
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 23.965,
+              "skin_farthest_at_seconds": 3.2333,
+              "skin_mean_mm": 1.4822
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 23.945,
+              "skin_farthest_at_seconds": 3.2275,
+              "skin_mean_mm": 1.485
+            }
+          }
+        }
+      },
+      "0.1": {
+        "tolerance_mm_at_one_metre": 0.1,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 141,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 775
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 3133
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2452
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 2827
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 21.157,
+          "translation_mm": 7.4444,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5862932,
+        "bytes_deflated": 4572878,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 153328
+        },
+        "keys": 9187,
+        "farthest_mm": {
+          "keys": 206.23,
+          "between": 206.21,
+          "frames": 206.17,
+          "fine": 206.23,
+          "off": 206.23
+        },
+        "farthest_mm_at_any_moment": 206.23,
+        "farthest_in": "01_Idle",
+        "farthest_at_seconds": 2.4333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 15.652,
+          "between": 15.772,
+          "frames": 15.762,
+          "fine": 15.741,
+          "off": 15.773
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 206.23,
+              "skin_farthest_at_seconds": 2.4333,
+              "skin_mean_mm": 22.478
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 206.21,
+              "skin_farthest_at_seconds": 2.4417,
+              "skin_mean_mm": 22.568
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 206.17,
+              "skin_farthest_at_seconds": 2.4583,
+              "skin_mean_mm": 22.566
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 206.23,
+              "skin_farthest_at_seconds": 2.4333,
+              "skin_mean_mm": 22.545
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 206.23,
+              "skin_farthest_at_seconds": 2.4358,
+              "skin_mean_mm": 22.568
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 55.702,
+              "skin_farthest_at_seconds": 1.0333,
+              "skin_mean_mm": 13.086
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 55.481,
+              "skin_farthest_at_seconds": 1.1083,
+              "skin_mean_mm": 13.221
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 55.398,
+              "skin_farthest_at_seconds": 1.125,
+              "skin_mean_mm": 13.231
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 55.702,
+              "skin_farthest_at_seconds": 1.0333,
+              "skin_mean_mm": 13.186
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 55.603,
+              "skin_farthest_at_seconds": 1.0358,
+              "skin_mean_mm": 13.222
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 3.7847,
+              "skin_farthest_at_seconds": 1.1,
+              "skin_mean_mm": 0.87381
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 3.6744,
+              "skin_farthest_at_seconds": 1.1083,
+              "skin_mean_mm": 0.85721
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 3.7805,
+              "skin_farthest_at_seconds": 0.5,
+              "skin_mean_mm": 0.84607
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 3.7847,
+              "skin_farthest_at_seconds": 1.1,
+              "skin_mean_mm": 0.85657
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 3.7484,
+              "skin_farthest_at_seconds": 1.1025,
+              "skin_mean_mm": 0.85924
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 50.923,
+              "skin_farthest_at_seconds": 3.3667,
+              "skin_mean_mm": 8.5065
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 50.888,
+              "skin_farthest_at_seconds": 3.375,
+              "skin_mean_mm": 8.5676
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 50.888,
+              "skin_farthest_at_seconds": 3.375,
+              "skin_mean_mm": 8.5596
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 50.923,
+              "skin_farthest_at_seconds": 3.3667,
+              "skin_mean_mm": 8.5512
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 50.912,
+              "skin_farthest_at_seconds": 3.3692,
+              "skin_mean_mm": 8.5681
+            }
+          }
+        }
+      },
+      "0.3": {
+        "tolerance_mm_at_one_metre": 0.3,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 121,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 601
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 2275
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 2044
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 2160
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 46.69,
+          "translation_mm": 31.653,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5821532,
+        "bytes_deflated": 4542462,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 114788
+        },
+        "keys": 7080,
+        "farthest_mm": {
+          "keys": 836.94,
+          "between": 836.92,
+          "frames": 836.89,
+          "fine": 836.94,
+          "off": 836.94
+        },
+        "farthest_mm_at_any_moment": 836.94,
+        "farthest_in": "01_Idle",
+        "farthest_at_seconds": 3.1,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 43.544,
+          "between": 43.881,
+          "frames": 43.853,
+          "fine": 43.794,
+          "off": 43.882
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 836.94,
+              "skin_farthest_at_seconds": 3.1,
+              "skin_mean_mm": 54.716
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 836.92,
+              "skin_farthest_at_seconds": 3.1083,
+              "skin_mean_mm": 54.939
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 836.89,
+              "skin_farthest_at_seconds": 3.125,
+              "skin_mean_mm": 54.94
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 836.94,
+              "skin_farthest_at_seconds": 3.1,
+              "skin_mean_mm": 54.883
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 836.94,
+              "skin_farthest_at_seconds": 3.1025,
+              "skin_mean_mm": 54.94
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 210.39,
+              "skin_farthest_at_seconds": 1.9,
+              "skin_mean_mm": 35.632
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 210.09,
+              "skin_farthest_at_seconds": 1.9083,
+              "skin_mean_mm": 36.005
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 209.91,
+              "skin_farthest_at_seconds": 1.9167,
+              "skin_mean_mm": 35.999
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 210.39,
+              "skin_farthest_at_seconds": 1.9,
+              "skin_mean_mm": 35.91
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 210.29,
+              "skin_farthest_at_seconds": 1.9025,
+              "skin_mean_mm": 36.008
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 24.317,
+              "skin_farthest_at_seconds": 0.13333,
+              "skin_mean_mm": 7.4538
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 24.074,
+              "skin_farthest_at_seconds": 0.10833,
+              "skin_mean_mm": 7.5852
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 24.204,
+              "skin_farthest_at_seconds": 0.125,
+              "skin_mean_mm": 7.5009
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 24.317,
+              "skin_farthest_at_seconds": 0.13333,
+              "skin_mean_mm": 7.5407
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 24.235,
+              "skin_farthest_at_seconds": 0.1275,
+              "skin_mean_mm": 7.5872
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 175.08,
+              "skin_farthest_at_seconds": 2.8333,
+              "skin_mean_mm": 38.28
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 174.96,
+              "skin_farthest_at_seconds": 2.8083,
+              "skin_mean_mm": 38.559
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 175.08,
+              "skin_farthest_at_seconds": 2.8333,
+              "skin_mean_mm": 38.55
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 175.08,
+              "skin_farthest_at_seconds": 2.8333,
+              "skin_mean_mm": 38.485
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 175.05,
+              "skin_farthest_at_seconds": 2.8275,
+              "skin_mean_mm": 38.562
+            }
+          }
+        }
+      },
+      "1": {
+        "tolerance_mm_at_one_metre": 1.0,
+        "values_thinned": 229,
+        "values_left_as_they_are": 779,
+        "sets_of_moments": 109,
+        "keys_by_clip": {
+          "01_Idle": {
+            "keys": 38864,
+            "kept": 550
+          },
+          "02_Walk": {
+            "keys": 24916,
+            "kept": 1384
+          },
+          "03_Run": {
+            "keys": 10371,
+            "kept": 1581
+          },
+          "04_Attack": {
+            "keys": 25412,
+            "kept": 1459
+          }
+        },
+        "farthest_key_left_out": {
+          "rotation_mm_at_one_metre": 67.048,
+          "translation_mm": 43.19,
+          "scale_mm_in_a_metre": 0.099182
+        },
+        "bytes": 5781856,
+        "bytes_deflated": 4511473,
+        "bytes_by_use": {
+          "textures": 2995868,
+          "geometry": 2466036,
+          "morph_targets": 0,
+          "animation": 76868
+        },
+        "keys": 4974,
+        "farthest_mm": {
+          "keys": 1085.5,
+          "between": 1085.3,
+          "frames": 1085.3,
+          "fine": 1085.5,
+          "off": 1085.4
+        },
+        "farthest_mm_at_any_moment": 1085.5,
+        "farthest_in": "02_Walk",
+        "farthest_at_seconds": 1.1333,
+        "farthest_at_a_moment_of_kind": "keys",
+        "mean_mm": {
+          "keys": 97.847,
+          "between": 98.603,
+          "frames": 98.55,
+          "fine": 98.411,
+          "off": 98.61
+        },
+        "by_clip": {
+          "01_Idle": {
+            "keys": {
+              "moments": 241,
+              "skin_farthest_mm": 856.83,
+              "skin_farthest_at_seconds": 3.1333,
+              "skin_mean_mm": 110.52
+            },
+            "between": {
+              "moments": 240,
+              "skin_farthest_mm": 856.79,
+              "skin_farthest_at_seconds": 3.1417,
+              "skin_mean_mm": 110.97
+            },
+            "frames": {
+              "moments": 192,
+              "skin_farthest_mm": 856.79,
+              "skin_farthest_at_seconds": 3.125,
+              "skin_mean_mm": 110.97
+            },
+            "fine": {
+              "moments": 961,
+              "skin_farthest_mm": 856.83,
+              "skin_farthest_at_seconds": 3.1333,
+              "skin_mean_mm": 110.86
+            },
+            "off": {
+              "moments": 960,
+              "skin_farthest_mm": 856.82,
+              "skin_farthest_at_seconds": 3.1358,
+              "skin_mean_mm": 110.97
+            }
+          },
+          "02_Walk": {
+            "keys": {
+              "moments": 91,
+              "skin_farthest_mm": 1085.5,
+              "skin_farthest_at_seconds": 1.1333,
+              "skin_mean_mm": 75.87
+            },
+            "between": {
+              "moments": 90,
+              "skin_farthest_mm": 1085.3,
+              "skin_farthest_at_seconds": 1.1417,
+              "skin_mean_mm": 76.683
+            },
+            "frames": {
+              "moments": 72,
+              "skin_farthest_mm": 1085.3,
+              "skin_farthest_at_seconds": 1.125,
+              "skin_mean_mm": 76.676
+            },
+            "fine": {
+              "moments": 361,
+              "skin_farthest_mm": 1085.5,
+              "skin_farthest_at_seconds": 1.1333,
+              "skin_mean_mm": 76.477
+            },
+            "off": {
+              "moments": 360,
+              "skin_farthest_mm": 1085.4,
+              "skin_farthest_at_seconds": 1.1358,
+              "skin_mean_mm": 76.687
+            }
+          },
+          "03_Run": {
+            "keys": {
+              "moments": 37,
+              "skin_farthest_mm": 202.03,
+              "skin_farthest_at_seconds": 0.93333,
+              "skin_mean_mm": 47.226
+            },
+            "between": {
+              "moments": 36,
+              "skin_farthest_mm": 201.86,
+              "skin_farthest_at_seconds": 0.90833,
+              "skin_mean_mm": 48.394
+            },
+            "frames": {
+              "moments": 29,
+              "skin_farthest_mm": 201.87,
+              "skin_farthest_at_seconds": 0.91667,
+              "skin_mean_mm": 48.001
+            },
+            "fine": {
+              "moments": 145,
+              "skin_farthest_mm": 202.03,
+              "skin_farthest_at_seconds": 0.93333,
+              "skin_mean_mm": 48.095
+            },
+            "off": {
+              "moments": 144,
+              "skin_farthest_mm": 201.94,
+              "skin_farthest_at_seconds": 0.9025,
+              "skin_mean_mm": 48.418
+            }
+          },
+          "04_Attack": {
+            "keys": {
+              "moments": 121,
+              "skin_farthest_mm": 489.11,
+              "skin_farthest_at_seconds": 0.8,
+              "skin_mean_mm": 104.62
+            },
+            "between": {
+              "moments": 120,
+              "skin_farthest_mm": 487.98,
+              "skin_farthest_at_seconds": 0.80833,
+              "skin_mean_mm": 105.37
+            },
+            "frames": {
+              "moments": 96,
+              "skin_farthest_mm": 488.33,
+              "skin_farthest_at_seconds": 0.79167,
+              "skin_mean_mm": 105.39
+            },
+            "fine": {
+              "moments": 481,
+              "skin_farthest_mm": 489.11,
+              "skin_farthest_at_seconds": 0.8,
+              "skin_mean_mm": 105.18
+            },
+            "off": {
+              "moments": 480,
+              "skin_farthest_mm": 488.77,
+              "skin_farthest_at_seconds": 0.8025,
+              "skin_mean_mm": 105.39
+            }
+          }
+        }
+      }
+    }
+  },
+  "kept": {
+    "way": "farthest",
+    "tolerance_mm_at_one_metre": 0.01,
+    "bytes": 6027364,
+    "sha256": "618a3289cd12716256ffe56979e5262756b2b68996de4d80411de0e46df3536e",
+    "clips": {
+      "01_Idle": {
+        "seconds": 8.0,
+        "keys": 185,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "02_Walk": {
+        "seconds": 3.0,
+        "keys": 137,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "03_Run": {
+        "seconds": 1.2,
+        "keys": 72,
+        "joint_channels": 252,
+        "weight_channels": 0
+      },
+      "04_Attack": {
+        "seconds": 4.0,
+        "keys": 155,
+        "joint_channels": 252,
+        "weight_channels": 0
+      }
+    },
+    "says_it_is": "export-keys-v1",
+    "changes": "Reshaped by Palaeo Reconstructions to stand nearer the convex hulls of a published skeleton: skin drawn towards the bones, limb bones scaled and reseated, folds parted, weights shared across folds, belly brought down over the bones of the trunk, right knee turned out in the run and the attack. A measured study, not a corrected Tyrannosaurus. Textures resized and converted to WebP. Added tangent vectors. Keyed where the motion needs a key, not so many times a second.",
+    "reopened_in_blender": {
+      "01_Idle": {
+        "moments": 241,
+        "farthest_units": 2.2839e-05,
+        "farthest_mm": 0.2466,
+        "skin_mean_units": 1.6317e-06
+      },
+      "02_Walk": {
+        "moments": 91,
+        "farthest_units": 9.1095e-06,
+        "farthest_mm": 0.09836,
+        "skin_mean_units": 9.6797e-07
+      },
+      "03_Run": {
+        "moments": 37,
+        "farthest_units": 7.3987e-06,
+        "farthest_mm": 0.079888,
+        "skin_mean_units": 2.5025e-07
+      },
+      "04_Attack": {
+        "moments": 121,
+        "farthest_units": 2.2957e-05,
+        "farthest_mm": 0.24788,
+        "skin_mean_units": 1.2948e-06
+      }
+    }
+  }
+}
