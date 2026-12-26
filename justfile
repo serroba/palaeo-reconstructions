@@ -207,6 +207,10 @@ body-direction ARCHIVE TABLES *FLAGS:
 body-direction-scans ALLIGATOR CAIMAN CHICKEN TABLES *FLAGS:
     {{ PYTHON }} -I tools/bodyvolume/direction_scans.py --scan alligator={{ quote(ALLIGATOR) }} --scan caiman={{ quote(CAIMAN) }} --scan chicken={{ quote(CHICKEN) }} --tables {{ quote(TABLES) }} --first docs/body-volume/direction-v1/results.json --work build/body-volume/direction-v2/work --out docs/body-volume/direction-v2 {{ FLAGS }}
 
+# Predict a trunk's skin from the hull of its bones: test five rules on three scanned animals, each held out in turn, then set the refit beside the best. From the arrays body-direction wrote. No Blender: just body-direction-rule Alligator.zip Caiman.zip Chicken.zip --verify
+body-direction-rule ALLIGATOR CAIMAN CHICKEN *FLAGS:
+    {{ PYTHON }} -I tools/bodyvolume/direction_rule.py --scan alligator={{ quote(ALLIGATOR) }} --scan caiman={{ quote(CAIMAN) }} --scan chicken={{ quote(CHICKEN) }} --skins build/body-volume/direction-v1 --work build/body-volume/direction-v3/work --out docs/body-volume/direction-v3 {{ FLAGS }}
+
 # Read a made-up animal's skin, weights and bone hulls out of Blender and check each against what was put in, with no study
 body-direction-check:
     {{ HEADLESS }} tools/rex_skins.py -- --self-test
