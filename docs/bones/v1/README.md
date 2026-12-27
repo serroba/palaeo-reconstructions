@@ -2,7 +2,7 @@
 
 27 December 2026 · Two published deposits of bones, and the hulls the refits use · Python, and Blender 5.2.3 for the pictures · Read under `build/`, nothing fitted, nothing published · Specialist review pending
 
-[The table](bones.json) · [First refit: the rule and the lengths it read](../../../species/tyrannosaurus-rex/reviews/refit-v1/README.md) · [The hulls and the specimens behind them](../../body-volume/tyrannosaurus/README.md) · [Whether the refits' tools carry to another skeleton](../../second-skeleton/v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
+[The table](bones.json) · [Bones V2: this leg built as an armature](../v2/README.md) · [First refit: the rule and the lengths it read](../../../species/tyrannosaurus-rex/reviews/refit-v1/README.md) · [The hulls and the specimens behind them](../../body-volume/tyrannosaurus/README.md) · [Whether the refits' tools carry to another skeleton](../../second-skeleton/v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
 
 **Question** — The adult moves on an artist's animation rig of 84 bones. The skeleton the thirteen refits fitted it to is one convex hull to a body segment, and a hull says how long and how wide a segment is. It does not say where the segment turns. The refits took every joint from a rule of their own: the hip at the top of the thigh's hull, and each other joint half way between the bottom of one hull and the top of the next. Nothing in the project holds a bone, and nothing in it holds a joint that someone who studied the bones published. What do open deposits of Tyrannosaurus bones hold, does any say where a joint is, and what does the refits' rule give on bones whose joints are published?
 
@@ -147,6 +147,7 @@ Neither paper was read for this study. Each archive's readme and files were, wit
 - **The tail's bones are named by where they lie.** Which is the first tail vertebra, which bones are from the second specimen, and which if any are restored is not known. The tail has no joints: where one vertebra turns on the next was not derived.
 - **Most of the animal is missing.** There is no skull, neck, back, rib, shoulder or arm, and one toe.
 - **The leg deposit's licence is not settled.** Its two records disagree. This page and its pictures credit it as its DOI record states.
+- **The reading has since been checked and the leg built.** [Bones V2](../v2/README.md) checked how a joint is read against the source of OpenSim's importer for these files, and they agree. It built this leg as a Blender armature of 13 bones, which in the saved file stands within 1.2 micrometres of this reader at 409 poses, and it records which way each coordinate bends. This page is left as it was written.
 - **No specialist has reviewed this.**
 
 ## Reproduce

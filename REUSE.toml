@@ -348,6 +348,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V2. Numbers read from, and pictures drawn of, the same leg deposit
+# built as a Blender armature. Its two licence records disagree, as above:
+# see docs/bones/v2/README.md.
+[[annotations]]
+path = ["docs/bones/v2/*.json", "docs/bones/v2/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

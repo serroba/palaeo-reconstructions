@@ -1,0 +1,195 @@
+{
+ "about": {"units": "metres and degrees. Heads are in the model's own axes, X forward, Y up, Z to the right, with the ground at Y = 0.", "rest": "every coordinate of the joint file at zero, where the model stands as its authors placed it", "hangs_from": "the bone a bone is a child of. The joint file runs from the ground up; the armature hangs from the pelvis.", "head": "where a bone's head stands at rest: the centre of the joint to the bone it hangs from", "runs": "the axis of its segment's frame a bone's length runs along, toward the next joint", "order": "the order a bone's three turns are applied in, about its own axes, first applied first", "turns": "for a coordinate: the bone's own axis it turns about, and how many degrees at each end of its range", "carries": "for a coordinate: the last bone of the chain below its bone, and how far that bone's head moves from rest at each end of the range, forward, up and to the right, with the pelvis held and every other coordinate at zero", "holds": "the bone meshes of the archive a bone carries", "poses": "rest; alone: each coordinate at four values across its range with the rest at zero; together: every coordinate at once, drawn evenly from its range; beyond: each coordinate pushed past each end of its range, which must leave the bones where the end does", "worst_m": "the farthest any corner of any bone mesh in the reopened file lies from where the reader puts it, by kind of pose, and the largest difference in any entry of any bone's matrix", "reading": "how a joint is read was checked against the source of the SIMM importer in OpenSim 4.1, OpenSim/Utilities/simmToOpenSim: convert.c, mathtools.c and function.c"},
+ "version": "bones-v2",
+ "source": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"},
+   "folder": "Hutchinson Trex SIMM 2005-2013",
+   "joints": "trex J42.jnt",
+   "units": "metres, judged from the sizes of its bones; no file read states a unit"
+  },
+  "found_by": "docs/bones/v1/bones.json"
+ },
+ "rig": {
+  "hangs_from": "pelvis",
+  "stands_in": "ground",
+  "bones": {
+   "pelvis": {"hangs_from": null, "joint": null, "head": [-0.774, 3.225, -0.03], "runs": "+X", "length": 0.3, "order": null, "holds": ["ilium_L3.asc", "ilium_R3.asc", "ischium_L3.asc", "ischium_R3.asc", "pubis3.asc"]},
+   "femur": {"hangs_from": "pelvis", "joint": "hip", "head": [-0.774, 3.225, 0.02], "runs": "-Y", "length": 1.22, "order": "ZXY", "holds": ["femur.asc"]},
+   "femur_L": {"hangs_from": "pelvis", "joint": "hip_L", "head": [-0.774, 3.225, -0.18], "runs": "-Y", "length": 1.22, "order": "ZXY", "holds": ["femur_L.asc"]},
+   "tibiotarsus": {"hangs_from": "femur", "joint": "knee", "head": [-0.774, 2.005, 0.02], "runs": "-Y", "length": 1.27, "order": "ZXY", "holds": ["fibula4.asc", "tibia4.asc"]},
+   "tibiotarsus_L": {"hangs_from": "femur_L", "joint": "knee_L", "head": [-0.774, 2.005, -0.18], "runs": "-Y", "length": 1.27, "order": "ZXY", "holds": ["fibula4_L.asc", "tibia4_L.asc"]},
+   "meta": {"hangs_from": "tibiotarsus", "joint": "ankle", "head": [-0.774, 0.735, 0.02], "runs": "-Y", "length": 0.68, "order": "ZXY", "holds": ["meta3.asc"]},
+   "meta_L": {"hangs_from": "tibiotarsus_L", "joint": "ankle_L", "head": [-0.774, 0.735, -0.18], "runs": "-Y", "length": 0.68, "order": "ZXY", "holds": ["meta3_L.asc"]},
+   "phalanx1": {"hangs_from": "meta", "joint": "mtp", "head": [-0.654, 0.055, 0.0], "runs": "+X", "length": 0.224, "order": "ZYX", "holds": []},
+   "phalanx1_L": {"hangs_from": "meta_L", "joint": "mtp_L", "head": [-0.654, 0.055, -0.16], "runs": "+X", "length": 0.224, "order": "ZYX", "holds": []},
+   "pes": {"hangs_from": "phalanx1", "joint": "phalanx_1", "head": [-0.43, 0.055, 0.0], "runs": "+X", "length": 0.43, "order": "ZYX", "holds": ["toe3.asc"]},
+   "pes_L": {"hangs_from": "phalanx1_L", "joint": "phalanx_1_L", "head": [-0.43, 0.055, -0.16], "runs": "+X", "length": 0.43, "order": "ZYX", "holds": []},
+   "ground": {"hangs_from": "pes", "joint": "foot", "head": [0.0, 0.0, 0.0], "runs": "+X", "length": 0.3, "order": "YZX", "holds": []},
+   "ground2": {"hangs_from": "pes_L", "joint": "foot_L", "head": [0.0, 0.0, -0.16], "runs": "+X", "length": 0.3, "order": "YZX", "holds": []}
+  },
+  "coordinates": {
+   "toe_roll": {
+    "joint": "foot",
+    "bone": "ground",
+    "range": [-45.0, 45.0],
+    "rest": 0.0,
+    "turns": ["Y", 45.0, -45.0],
+    "carries": {"head_of": "ground", "at_low": [0.0, 0.0, 0.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "toe_roll_L": {
+    "joint": "foot_L",
+    "bone": "ground2",
+    "range": [-45.0, 45.0],
+    "rest": 0.0,
+    "turns": ["Y", -45.0, 45.0],
+    "carries": {"head_of": "ground2", "at_low": [0.0, 0.0, 0.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "phalanx_angle": {
+    "joint": "phalanx_1",
+    "bone": "pes",
+    "range": [-45.0, 0.0],
+    "rest": 0.0,
+    "turns": ["Z", 45.0, 0.0],
+    "carries": {"head_of": "ground", "at_low": [-0.087, 0.32, 0.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "phalanx_angle_L": {
+    "joint": "phalanx_1_L",
+    "bone": "pes_L",
+    "range": [-45.0, 0.0],
+    "rest": 0.0,
+    "turns": ["Z", 45.0, 0.0],
+    "carries": {"head_of": "ground2", "at_low": [-0.087, 0.32, 0.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "mtp_angle": {
+    "joint": "mtp",
+    "bone": "phalanx1",
+    "range": [-45.0, 90.0],
+    "rest": 0.0,
+    "turns": ["Z", 45.0, -90.0],
+    "carries": {"head_of": "ground", "at_low": [-0.153, 0.479, 0.0], "at_high": [-0.709, -0.599, 0.0]}
+   },
+   "mtp_angle_L": {
+    "joint": "mtp_L",
+    "bone": "phalanx1_L",
+    "range": [-45.0, 90.0],
+    "rest": 0.0,
+    "turns": ["Z", 45.0, -90.0],
+    "carries": {"head_of": "ground2", "at_low": [-0.153, 0.479, 0.0], "at_high": [-0.709, -0.599, 0.0]}
+   },
+   "ankle_angle": {
+    "joint": "ankle",
+    "bone": "meta",
+    "range": [-90.0, 0.0],
+    "rest": 0.0,
+    "turns": ["Z", 90.0, 0.0],
+    "carries": {"head_of": "ground", "at_low": [-0.039, 1.509, 0.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "ankle_angle_L": {
+    "joint": "ankle_L",
+    "bone": "meta_L",
+    "range": [-90.0, 0.0],
+    "rest": 0.0,
+    "turns": ["Z", 90.0, 0.0],
+    "carries": {"head_of": "ground2", "at_low": [-0.039, 1.509, 0.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "knee_varus": {
+    "joint": "knee",
+    "bone": "tibiotarsus",
+    "range": [-30.0, 0.0],
+    "rest": 0.0,
+    "turns": ["X", -30.0, 0.0],
+    "carries": {"head_of": "ground", "at_low": [0.0, 0.279, -1.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "knee_angle": {
+    "joint": "knee",
+    "bone": "tibiotarsus",
+    "range": [-10.0, 90.0],
+    "rest": 0.0,
+    "turns": ["Z", 10.0, -90.0],
+    "carries": {"head_of": "ground", "at_low": [0.336, 0.165, 0.0], "at_high": [-2.779, 1.231, 0.0]}
+   },
+   "knee_varus_L": {
+    "joint": "knee_L",
+    "bone": "tibiotarsus_L",
+    "range": [-30.0, 0.0],
+    "rest": 0.0,
+    "turns": ["X", 30.0, 0.0],
+    "carries": {"head_of": "ground2", "at_low": [0.0, 0.279, 1.0], "at_high": [0.0, 0.0, 0.0]}
+   },
+   "knee_angle_L": {
+    "joint": "knee_L",
+    "bone": "tibiotarsus_L",
+    "range": [-10.0, 90.0],
+    "rest": 0.0,
+    "turns": ["Z", 10.0, -90.0],
+    "carries": {"head_of": "ground2", "at_low": [0.336, 0.165, 0.0], "at_high": [-2.779, 1.231, 0.0]}
+   },
+   "hip_abduction": {
+    "joint": "hip",
+    "bone": "femur",
+    "range": [0.0, 45.0],
+    "rest": 0.0,
+    "turns": ["X", 0.0, 45.0],
+    "carries": {"head_of": "ground", "at_low": [0.0, 0.0, 0.0], "at_high": [0.0, 0.93, 2.286]}
+   },
+   "hip_rotation": {
+    "joint": "hip",
+    "bone": "femur",
+    "range": [-30.0, 30.0],
+    "rest": 0.0,
+    "turns": ["Y", -30.0, 30.0],
+    "carries": {"head_of": "ground", "at_low": [-0.114, 0.0, -0.384], "at_high": [-0.094, 0.0, 0.39]}
+   },
+   "hip_extension": {
+    "joint": "hip",
+    "bone": "femur",
+    "range": [-65.0, 45.0],
+    "rest": 0.0,
+    "turns": ["Z", 65.0, -45.0],
+    "carries": {"head_of": "ground", "at_low": [2.476, 2.564, 0.0], "at_high": [-2.507, 0.397, 0.0]}
+   },
+   "hip_abduction_L": {
+    "joint": "hip_L",
+    "bone": "femur_L",
+    "range": [0.0, 45.0],
+    "rest": 0.0,
+    "turns": ["X", 0.0, -45.0],
+    "carries": {"head_of": "ground2", "at_low": [0.0, 0.0, 0.0], "at_high": [0.0, 0.93, -2.286]}
+   },
+   "hip_rotation_L": {
+    "joint": "hip_L",
+    "bone": "femur_L",
+    "range": [-30.0, 30.0],
+    "rest": 0.0,
+    "turns": ["Y", 30.0, -30.0],
+    "carries": {"head_of": "ground2", "at_low": [-0.114, 0.0, 0.384], "at_high": [-0.094, 0.0, -0.39]}
+   },
+   "hip_extension_L": {
+    "joint": "hip_L",
+    "bone": "femur_L",
+    "range": [-65.0, 45.0],
+    "rest": 0.0,
+    "turns": ["Z", 65.0, -45.0],
+    "carries": {"head_of": "ground2", "at_low": [2.476, 2.564, 0.0], "at_high": [-2.507, 0.397, 0.0]}
+   }
+  }
+ },
+ "check": {
+  "blender": "5.2.3 LTS",
+  "bones": 13,
+  "numbers": 18,
+  "drivers": 18,
+  "meshes": 14,
+  "corners": 30094,
+  "poses": {"rest": 1, "alone": 72, "together": 300, "beyond": 36},
+  "tolerance_m": 0.0001,
+  "worst_m": {"rest": 5.667e-07, "alone": 8.356e-07, "together": 1.193e-06, "beyond": 8.356e-07, "bone_matrix": 1.098e-06}
+ }
+}

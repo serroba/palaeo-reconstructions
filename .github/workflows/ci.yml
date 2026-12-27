@@ -197,6 +197,8 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" second-skeleton-check
       - name: Read a made-up animal's skin and bone hulls out of Blender and check what was read
         run: just BLENDER="$HOME/blender/blender" body-direction-check
+      - name: Build a made-up leg as an armature, open the saved file again, check where Blender puts its bones against the reader, and see four faults noticed
+        run: just BLENDER="$HOME/blender/blender" bones-rig-check
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
