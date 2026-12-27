@@ -281,7 +281,8 @@ class PlanTest(unittest.TestCase):
                 # It runs along whichever of the joint's axes points nearest the next joint, for as far as that joint lies along it.
                 reach = rest[bone][:3, :3].T @ (rest[toward][:3, 3] - rest[bone][:3, 3])
                 along = within[:, 1]
-                self.assertEqual(float(np.abs(reach @ axes).max()), abs(float(reach @ along)))
+                # The two are summed in different orders, so they agree to rounding and not to the last bit.
+                self.assertAlmostEqual(float(np.abs(reach @ axes).max()), abs(float(reach @ along)), places=12)
                 self.assertGreater(float(reach @ along), 0.0)
                 self.assertAlmostEqual(named[bone].length, float(reach @ along))
         # Untilted, the plan is what it was: every bone's axes are its frame's own.
