@@ -404,6 +404,16 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V7. How far each joint of that scanned tail turns, measured on the
+# same scan, and pictures drawn of it: see docs/bones/v7/README.md.
+[[annotations]]
+path = ["docs/bones/v7/*.json", "docs/bones/v7/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
