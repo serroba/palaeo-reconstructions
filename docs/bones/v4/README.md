@@ -2,7 +2,7 @@
 
 27 December 2026 · One published model of a pelvis and hind legs · SciPy 1.18.1 and Blender 5.2.3 LTS · Built under `build/`, nothing fitted, nothing published · Specialist review pending
 
-[The table](balance.json) · [What Blender did with the poses](played.json) · [Bones V3: this leg stood on two planted feet](../v3/README.md) · [Bones V2: this leg as an armature](../v2/README.md) · [Bones V1: what the deposits hold and where the leg's joints are](../v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
+[The table](balance.json) · [What Blender did with the poses](played.json) · [Bones V5: this leg walked](../v5/README.md) · [Bones V3: this leg stood on two planted feet](../v3/README.md) · [Bones V2: this leg as an armature](../v2/README.md) · [Bones V1: what the deposits hold and where the leg's joints are](../v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
 
 **Question** — [Bones V3](../v3/README.md) stood a published model of the pelvis and hind legs of one Tyrannosaurus on two planted feet and mapped where its hips can go. That was geometry: nothing there weighed the animal, and the page said most of those places are ones it could not stand in. The joint file gives every segment a mass and a mass centre. Using them, in which of those places does the weight fall over the feet, how far can the hips go before it does not, and does the choice of pose move the weight?
 
@@ -184,7 +184,7 @@ Neither paper of the deposit was read for this study, and neither were the three
 - **The masses are the file's.** Where they come from is not stated in the deposit, and the paper a search found was not read. Three quarters of the mass is one segment with one fixed centre standing in for the tail, body, neck and head, so nothing here can move the tail or the neck to help.
 - **A foot is a line of joint centres.** It has one toe, no width, no claw and no pad. Whether the back of the toe is down is decided by whether its joint is within a millimetre of where it rests. A living foot bears on the ground some other way.
 - **Every pose and no pose are a search's answers.** The marks of balance are poses found and weighed. That nothing lies beyond the farthest poses was tested with random draws, with each leg in its plane and both legs alike. The places held only out of plane were weighed in one pose each.
-- **One stance.** The feet are side by side where the file rests them and the pelvis is level and midway between them. No foot is moved.
+- **One stance.** The feet are side by side where the file rests them and the pelvis is level and midway between them. No foot is moved. [Bones V5](../v5/README.md) has since lifted each foot in turn, with the pelvis carried to the side until the weight is over the other. This page is left as it was written.
 - **The extremes are not stances.** The farthest-forward pose bends the knee backward. Nothing keeps a bone from passing through another or through the ground.
 - **It is not a gait.** The film is a pelvis moved by hand along straight lines over feet that do not move, each frame weighed as if it stood still. No pose in it was measured.
 - **One solver, one reader.** The poses come from SciPy, and the weight is confirmed only by this project's two ways of summing it.

@@ -340,6 +340,18 @@ bones-balance-play LEG *FLAGS:
 bones-balance-view *FLAGS:
     {{ HEADLESS }} tools/bones_balance_view.py -- {{ FLAGS }}
 
+# Walk the published leg a few steps with its weight over the feet that are down at every frame, and find the longest step it can take so: just bones-step "Hutchinson Trex SIMM 2005-2013.zip"
+bones-step LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_step.py --leg {{ quote(LEG) }} {{ FLAGS }}
+
+# Play that walk on the armature, save it, open the saved file again and check that each foot is where its frame says: just bones-step-play "Hutchinson Trex SIMM 2005-2013.zip"
+bones-step-play LEG *FLAGS:
+    {{ HEADLESS }} tools/bones_stand_play.py -- --leg {{ quote(LEG) }} --stood docs/bones/v5/step.json --film build/bones/v5/film.json --blend build/bones/v5/step.blend --out docs/bones/v5/played.json {{ FLAGS }}
+
+# Draw six moments of the walk and the whole of it from above and, with --film, film it: just bones-step-view --publish docs/bones/v5 --film
+bones-step-view *FLAGS:
+    {{ HEADLESS }} tools/bones_step_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

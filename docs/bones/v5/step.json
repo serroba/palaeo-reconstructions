@@ -1,0 +1,76 @@
+{
+ "about": {"units": "metres, kilograms and degrees, in the model's own axes: X forward, Y up, Z to the right, with the ground at Y = 0", "walking": "static walking: every frame is a pose the body would stay in if it stopped there. With both feet down the weight falls inside the outline round both. Before a foot is lifted the weight is brought over the other foot, and it stays there until the lifted foot is down. The pelvis is level at one height throughout and a lifted foot's piece of ground is carried level", "feet": "what of a foot is on the ground, as in the balance study: the centres of the joints of its one toe, so a foot is a line with no width. lines_z is where each foot's line lies across, pes_m the stretch of that line that is down in every pose, at rest", "shift": "with the feet side by side as the file rests them and the hips at drop_m below rest: how far the pelvis is from where it rests, to the right, when the weight falls midway between the feet and when it falls on the line of each foot. needs_m is how far the weight has to move from where it falls at rest to reach each line as it lies at rest, which is not the same to each side because the file puts the body's mass centre to one side", "longest": "at each height, the longest step for which every pose tried of a whole stride was found: the weight brought from the rear foot to the front one, the rear foot swung through to a step in front, and the same again on the other side. A step is the distance from one foot to the other when both are down, so a swung foot travels two. tried is how many poses of each move were tried, fine_m how finely the length was found, and gave_out the move of the next length tried at which no pose was found. dense says whether the longest was then found again through more poses of each move", "walk": "the walk the film plays: step_m long, share of the longest at its height. moves lists what is done in order: lifts is the foot carried, feet where each foot's piece of ground is at its end, forward of where the file rests it, and over which foot the weight is told to fall on at its end, as a share for each foot: all of it on one, or half on each for midway between the middles of both. For each move: the frames, how far the pelvis goes forward and to the right during it, and the least the weight is inside the outline of the feet that are down", "frames": "what the film's poses hold, one for each frame, under build/. by: the pelvis's shift from rest. values: the coordinates. feet: each foot's piece of ground, shifted from where the file rests it. down: the feet on the ground. shares: the share of each foot's middle in where the weight is told to fall, and over that place in this pose, forward and to the right. weight: where it falls. lines: the joints of each foot that would touch the ground, seen from above, whether the foot is down or carried. outline: the corners of the outline round what is down. inside_m: how far inside it the weight falls, which on a line is nothing at best. along_m: with one foot down, how far inside the ends of its line", "film": "least_inside_m: with both feet down, the least the weight is inside their outline. off_line_m: with one foot down, the farthest the weight is from its line. least_along_m: the least it is inside the ends of that line. chosen: the frames whose pose the choosing step ended at, of all", "joints": "for each coordinate of the joint file: range, the range the file gives it. used, the least and the most the walk's poses give it. at_an_end, in how many of the walk's frames it is at an end of its range", "feet_down": "for each foot, of the frames it is on the ground in: all_joints_down, how many have every joint named for it on the ground, which is the toes flat. turns_deg, the least and the most its line is turned on the ground from where it rests, about the upright, positive with its front to the animal's right. A planted foot turns so as the leg over it leans, which is why where the weight is told to fall is read from the pose", "reader": "every pose written, read from the ground under the right foot as the joint file is written and moved to where that foot is: how far the pelvis and the other piece of ground lie from where they were asked for"},
+ "version": "bones-v5",
+ "source": {
+  "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+  "doi": "10.6084/m9.figshare.4982492.v1",
+  "paper": "10.1666/04044.1",
+  "file": "Hutchinson Trex SIMM 2005-2013.zip",
+  "bytes": 1372417,
+  "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+  "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+ },
+ "stance": {
+  "moved": "pelvis",
+  "rests_at": [-0.774, 3.225, -0.03],
+  "turned_about": [-0.774, 3.225, -0.08],
+  "planted": {"ground": [0.0, 0.0, 0.0], "ground2": [0.0, 0.0, -0.16]}
+ },
+ "solver": {"scipy": "1.18.1", "reach": "scipy.optimize.least_squares, method trf, with each coordinate bounded by its range", "choose": "scipy.optimize.minimize, method SLSQP, with the planted segment's place as six equalities", "held_m": 1e-06, "weight_within_m": 1e-07},
+ "weight": {"total_kg": 8302.0, "at_rest": [-0.4126671, 2.734881, -0.2211453]},
+ "feet": {
+  "marks": {"ground": ["foot", "phalanx_1", "mtp"], "ground2": ["foot_L", "phalanx_1_L", "mtp_L"]},
+  "pes_m": [-0.43, 0.0],
+  "middle_m": -0.215,
+  "lines_z": {"ground": 0.0, "ground2": -0.16}
+ },
+ "height": {"drop_m": 0.238, "hip_height_m": 2.987, "clear_m": 0.15},
+ "shift": {
+  "drop_m": 0.238,
+  "needs_m": {"ground": 0.2211453, "ground2": 0.0611453},
+  "midway": {"pelvis_right_m": 0.1508626, "pelvis_forward_m": 0.1933427},
+  "ground": {"pelvis_right_m": 0.2371906, "pelvis_forward_m": 0.1942043},
+  "ground2": {"pelvis_right_m": 0.06512455, "pelvis_forward_m": 0.1927772}
+ },
+ "longest": {
+  "0.1": {"drop_m": 0.1, "step_m": 1.0703, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+  "0.238": {
+   "drop_m": 0.238,
+   "step_m": 1.3516,
+   "tried": 8,
+   "fine_m": 0.01,
+   "stopped_by_the_search": false,
+   "gave_out": "standing with the feet a step apart",
+   "dense": {"tried": 24, "found": true}
+  },
+  "0.5": {"drop_m": 0.5, "step_m": 1.75, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+  "0.8": {"drop_m": 0.8, "step_m": 2.0859, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"}
+ },
+ "walk": {"step_m": 1.01, "share": 0.75, "of_m": 1.3516, "travelled_m": 3.03, "moves": [{"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 0.0}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 0.0008634, "pelvis_right_m": 0.086328, "least_inside_m": 3.43179e-08}, {"says": "left foot forward, half a step", "lifts": "ground2", "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 36, "pelvis_forward_m": -0.0353276, "pelvis_right_m": -0.0002798, "least_inside_m": -2.739432e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.08568, "pelvis_right_m": -0.1719648, "least_inside_m": -4.064794e-08}, {"says": "right foot through, a whole step", "lifts": "ground", "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 48, "pelvis_forward_m": -0.0769943, "pelvis_right_m": -0.0001587, "least_inside_m": -4.942104e-08}, {"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 1.088469, "pelvis_right_m": 0.1721247, "least_inside_m": 1.509487e-09}, {"says": "left foot through, a whole step", "lifts": "ground2", "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 48, "pelvis_forward_m": -0.0771547, "pelvis_right_m": -1.2e-06, "least_inside_m": -2.43903e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.08568, "pelvis_right_m": -0.1719648, "least_inside_m": -4.064794e-08}, {"says": "right foot up beside it, half a step", "lifts": "ground", "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 36, "pelvis_forward_m": -0.0417782, "pelvis_right_m": 0.0001786, "least_inside_m": -4.462006e-08}, {"says": "weight between the feet", "lifts": null, "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.5, "ground2": 0.5}, "frames": 30, "pelvis_forward_m": 0.0005637, "pelvis_right_m": 0.085738, "least_inside_m": 0.0002614033}]},
+ "film": {"fps": 24, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -4.064794e-08, "off_line_m": 4.942104e-08, "least_along_m": 0.2150007, "off_target_m": 1.774964e-07, "chosen": 319, "pelvis_right_m": [0.0647873, 0.2373979], "most_between_frames_deg": 2.593, "coordinate": "ankle_angle"},
+ "joints": {
+  "toe_roll": {"range": [-45.0, 45.0], "used": [2.13266, 7.707095], "at_an_end": 0},
+  "toe_roll_L": {"range": [-45.0, 45.0], "used": [-4.783927, -1.242626], "at_an_end": 0},
+  "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.07541, 0.0], "at_an_end": 31},
+  "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.51304, 0.0], "at_an_end": 50},
+  "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.786257, 32.40005], "at_an_end": 0},
+  "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.705188, 34.1238], "at_an_end": 0},
+  "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.72928, -21.49584], "at_an_end": 0},
+  "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.07867, -20.70388], "at_an_end": 0},
+  "knee_varus": {"range": [-30.0, 0.0], "used": [-7.806455, -2.165105], "at_an_end": 0},
+  "knee_angle": {"range": [-10.0, 90.0], "used": [21.67073, 51.42593], "at_an_end": 0},
+  "knee_varus_L": {"range": [-30.0, 0.0], "used": [0.0, 0.0], "at_an_end": 319},
+  "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.02068, 51.11299], "at_an_end": 0},
+  "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319},
+  "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.569083, 1.576258], "at_an_end": 0},
+  "hip_extension": {"range": [-65.0, 45.0], "used": [-24.26556, 14.67615], "at_an_end": 0},
+  "hip_abduction_L": {"range": [0.0, 45.0], "used": [1.242626, 4.783927], "at_an_end": 0},
+  "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.0], "at_an_end": 0},
+  "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.52683, 14.90143], "at_an_end": 0}
+ },
+ "feet_down": {
+  "ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.9827247, -0.272717]},
+  "ground2": {"frames_down": 237, "all_joints_down": 20, "turns_deg": [-0.580248, -0.1589277]}
+ },
+ "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.34758e-07, "worst_planted_m": 1.036287e-07}
+}
