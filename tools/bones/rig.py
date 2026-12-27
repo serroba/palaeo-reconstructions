@@ -11,7 +11,10 @@ not which of them is still.
 - its head at the centre of the joint to its parent, which must be the
   segment's own origin;
 - its axes the segment's own under other names, so that the bone's Y runs
-  down the segment toward the next joint, as an armature's bones do;
+  down the segment toward the next joint, as an armature's bones do. Where
+  a joint's three axes are tilted from its frame's but square to one
+  another, as a tail's are that follow its curve, the bone's axes are the
+  joint's;
 - three turns about those axes, in the order that brings the segment to
   where the joint file puts it. Each turn is a straight line of one
   coordinate between the ends of the range its authors gave, and stays at
@@ -23,7 +26,8 @@ a plan can be checked against the reader with no armature built.
 What an armature of turning bones cannot hold is refused and not
 approximated: a joint that slides as it turns, one that does not turn about
 the origin of the segment hung from it, one already turned at rest, one
-whose axes are not its frame's own, and joints that close a loop.
+whose axes are neither its frame's own nor square to one another, and
+joints that close a loop.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from . import simm
 from .simm import Array
 
 AXES = "XYZ"
+FORE, LAST = np.array([1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0])
 # How long a bone is drawn when no one bone follows it, in the model's units.
 LEAF = 0.3
 EXACT = 1e-9
@@ -82,6 +87,34 @@ def own_axis(vector: Array) -> tuple[int, float]:
     if abs(abs(float(unit[index])) - 1.0) > EXACT:
         raise ValueError("a direction that is not one of its frame's own axes")
     return index, float(np.sign(unit[index]))
+
+
+def laid(joint: simm.Joint | None) -> Array:
+    """The three directions a segment's bone may run along and turn about, as columns, in the segment's frame.
+
+    They are the frame's own axes when the joint's are, as every joint's of
+    a published leg are. A joint whose axes are tilted from its frame's but
+    square to one another gives its own.
+    """
+    if joint is None:
+        return np.eye(3)
+    axes = np.array(joint.axes, dtype=np.float64).T
+    axes = axes / np.linalg.norm(axes, axis=0)
+    if all(abs(float(np.abs(axes[:, k]).max()) - 1.0) <= EXACT for k in range(3)):
+        return np.eye(3)
+    if float(np.abs(axes.T @ axes - np.eye(3)).max()) > EXACT:
+        raise ValueError(f"the joint {joint.name} turns about axes that are neither its frame's own nor square to one another")
+    return axes
+
+
+def pointing(own: Array, way: Array, but: Array | None = None) -> Array:
+    """Whichever of three directions runs nearest a way, turned to point along it. One of them can be left out."""
+    near = np.abs(way @ own)
+    if but is not None:
+        near[int(np.argmax(np.abs(but @ own)))] = -1.0
+    index = int(np.argmax(near))
+    out: Array = (1.0 if float(way @ own[:, index]) >= 0 else -1.0) * own[:, index] + 0.0
+    return out
 
 
 def tree(model: simm.Model, root: str) -> list[tuple[str, str | None, simm.Joint | None, bool]]:
@@ -143,8 +176,14 @@ def turns(model: simm.Model, joint: simm.Joint, name: str, within: Array, forwar
     return tuple(found)
 
 
-def plan(model: simm.Model, root: str, stand: str | None = None) -> tuple[Bone, ...]:
-    """A bone for every segment, parents first, hung from `root` and standing at rest in `stand`'s frame."""
+def plan(model: simm.Model, root: str, stand: str | None = None, leaf: Array | None = None) -> tuple[Bone, ...]:
+    """A bone for every segment, parents first, hung from `root` and standing at rest in `stand`'s frame.
+
+    A bone with one bone hung from it runs to that bone's joint. Any other
+    has nothing to run to, and runs the way and the length of `leaf`, given
+    in its own segment's frame: forward by `LEAF` unless told otherwise.
+    """
+    leaf = FORE * LEAF if leaf is None else np.asarray(leaf, dtype=np.float64)
     rest = simm.placed(model, None, stand or root)
     hung = tree(model, root)
     after: dict[str, list[str]] = {name: [] for name, *_ in hung}
@@ -154,15 +193,15 @@ def plan(model: simm.Model, root: str, stand: str | None = None) -> tuple[Bone, 
     bones = []
     for name, parent, joint, forward in hung:
         frame, head = rest[name][:3, :3], rest[name][:3, 3]
-        along, length = np.array([1.0, 0.0, 0.0]), LEAF
+        own = laid(joint)
+        along, length = pointing(own, leaf), float(np.linalg.norm(leaf))
         if len(after[name]) == 1:
             # Down the segment toward the next joint, along whichever of its own axes runs nearest.
             reach = frame.T @ (rest[after[name][0]][:3, 3] - head)
-            nearest = int(np.argmax(np.abs(reach)))
-            if abs(float(reach[nearest])) > EXACT:
-                along, length = np.zeros(3), abs(float(reach[nearest]))
-                along[nearest] = np.sign(reach[nearest])
-        up = np.array([1.0, 0.0, 0.0]) if abs(float(along[2])) > 0.5 else np.array([0.0, 0.0, 1.0])
+            nearest = pointing(own, reach)
+            if abs(float(reach @ nearest)) > EXACT:
+                along, length = nearest, abs(float(reach @ nearest))
+        up = pointing(own, FORE if abs(float(along[2])) > 0.5 else LAST, but=along)
         within = np.stack([np.cross(along, up), along, up], axis=1)
         bones.append(
             Bone(

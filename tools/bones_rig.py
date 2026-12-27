@@ -58,6 +58,11 @@ FOUND = ROOT / "docs" / "bones" / "v1" / "bones.json"
 OUT = ROOT / "docs" / "bones" / "v2" / "rig.json"
 BLEND = ROOT / "build" / "bones" / "v2" / "leg.blend"
 ARMATURE = "Legs"
+MADE_BY = "tools/bones_rig.py from the archive's joint file and bone files; nothing fitted"
+LIMITS = "Degrees, as the joint file names and limits it"
+# How near Blender must stand a bone to where the plan stands it, in any entry of its matrix. Blender keeps a bone as
+# single-precision numbers, which holds a bone along its frame's own axes to this and a tilted one to about ten times it.
+STOOD = 1e-6
 BONE = (0.86, 0.82, 0.72, 1.0)
 # How far Blender's corner may lie from the reader's, in metres. Blender keeps positions in single precision.
 TOLERANCE = 1e-4
@@ -166,13 +171,23 @@ def in_blender(matrix: np.ndarray) -> np.ndarray:
     return four(AXES) @ matrix
 
 
-def build(model: simm.Model, meshes: dict[str, simm.Mesh], bones: tuple[rig.Bone, ...], source: dict[str, Any], path: Path) -> None:
+def build(
+    model: simm.Model,
+    meshes: dict[str, simm.Mesh],
+    bones: tuple[rig.Bone, ...],
+    source: dict[str, Any],
+    path: Path,
+    armature: str = ARMATURE,
+    made_by: str = MADE_BY,
+    limits: str = LIMITS,
+    stood: float = STOOD,
+) -> None:
     """Make the armature the plan describes, hang the bone meshes on it and save it."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.unit_settings.system, scene.unit_settings.scale_length = "METRIC", 1.0
-    data = bpy.data.armatures.new(ARMATURE)
-    legs = bpy.data.objects.new(ARMATURE, data)
+    data = bpy.data.armatures.new(armature)
+    legs = bpy.data.objects.new(armature, data)
     scene.collection.objects.link(legs)
     bpy.context.view_layer.objects.active = legs
     bpy.ops.object.mode_set(mode="EDIT")
@@ -188,16 +203,16 @@ def build(model: simm.Model, meshes: dict[str, simm.Mesh], bones: tuple[rig.Bone
     bpy.ops.object.mode_set(mode="OBJECT")
     for bone in bones:
         gap = float(np.abs(np.array(data.bones[bone.name].matrix_local) - in_blender(rig.resting(bone))).max())
-        if gap > 1e-6:
+        if gap > stood:
             raise SystemExit(f"bones rig: Blender stood the bone {bone.name} {gap:.2g} from where the plan stands it")
 
     for name, told in model.coordinates.items():
         legs[name] = float(told.default)
         legs.id_properties_ui(name).update(
-            min=told.low, max=told.high, soft_min=told.low, soft_max=told.high, description="Degrees, as the joint file names and limits it"
+            min=told.low, max=told.high, soft_min=told.low, soft_max=told.high, description=limits
         )
     legs["source"] = f"doi:{source['doi']} · {source['file']} · sha256 {source['sha256']}"
-    legs["made_by"] = "tools/bones_rig.py from the archive's joint file and bone files; nothing fitted"
+    legs["made_by"] = made_by
 
     for bone in bones:
         posed = legs.pose.bones[bone.name]
@@ -265,10 +280,19 @@ def poses(model: simm.Model, together: int) -> dict[str, list[dict[str, float]]]
     return {"rest": [{}], "alone": alone, "together": spread, "beyond": beyond}
 
 
-def check(model: simm.Model, meshes: dict[str, simm.Mesh], bones: tuple[rig.Bone, ...], path: Path, root: str, stand: str, together: int) -> dict[str, Any]:
+def check(
+    model: simm.Model,
+    meshes: dict[str, simm.Mesh],
+    bones: tuple[rig.Bone, ...],
+    path: Path,
+    root: str,
+    stand: str,
+    together: int,
+    armature: str = ARMATURE,
+) -> dict[str, Any]:
     """Open the saved file and compare where it puts every corner with where the reader does."""
     bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
-    legs = bpy.data.objects[ARMATURE]
+    legs = bpy.data.objects[armature]
     drivers = legs.animation_data.drivers if legs.animation_data else []
     if any(curve.driver.type == "SCRIPTED" or not curve.driver.is_valid for curve in drivers):
         raise SystemExit("bones rig: the saved file holds a driver that is a script or does not work")

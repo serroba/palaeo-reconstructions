@@ -148,6 +148,7 @@ Neither paper was read for this study. Each archive's readme and files were, wit
 - **Most of the animal is missing.** There is no skull, neck, back, rib, shoulder or arm, and one toe.
 - **The leg deposit's licence is not settled.** Its two records disagree. This page and its pictures credit it as its DOI record states.
 - **The reading has since been checked and the leg built.** [Bones V2](../v2/README.md) checked how a joint is read against the source of OpenSim's importer for these files, and they agree. It built this leg as a Blender armature of 13 bones, which in the saved file stands within 1.2 micrometres of this reader at 409 poses, and it records which way each coordinate bends. This page is left as it was written.
+- **The tail has since been given joints.** [Bones V6](../v6/README.md) measured 41 joints on this tail, one in front of each vertebra, from the ends of its centra, and built it as an armature. How far a joint could turn is still not known.
 - **No specialist has reviewed this.**
 
 ## Reproduce

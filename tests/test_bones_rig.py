@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import sys
 import unittest
 from itertools import permutations
@@ -64,6 +65,17 @@ beginnaturalcubicspline same
 (360.0, 360.0)
 endnaturalcubicspline
 """
+
+
+def tilted(model: simm.Model, names: tuple[str, ...], by: np.ndarray) -> simm.Model:
+    """The same model with the three axes of some joints turned together, so that they stay square to one another."""
+    joints = tuple(
+        dataclasses.replace(joint, axes=tuple((float(x), float(y), float(z)) for x, y, z in (by @ np.array(axis) for axis in joint.axes)))
+        if joint.name in names
+        else joint
+        for joint in model.joints
+    )
+    return dataclasses.replace(model, joints=joints)
 
 
 def anywhere(model: simm.Model, seed: int) -> dict[str, float]:
@@ -240,6 +252,57 @@ class PlanTest(unittest.TestCase):
         np.testing.assert_allclose(bent["shin"][:3, 3], rest["shin"][:3, 3], atol=1e-12)
 
 
+    def test_a_joint_about_tilted_axes_that_are_square_turns_its_bone_about_them(self) -> None:
+        by = simm.turn((1.0, 2.0, 3.0), 25.0)[:3, :3]
+        # One joint walked against the way it runs, one walked the way it runs, and both with a third.
+        for names in (("knee",), ("tail_base",), ("knee", "tail_base", "hip_L")):
+            model = tilted(self.model, names, by)
+            for stand in ("floor", "hips"):
+                bones = rig.plan(model, "hips", stand)
+                standing = simm.placed(model, None, stand)["hips"]
+                for seed in range(40):
+                    values = anywhere(model, seed)
+                    mine, theirs = rig.segments(bones, values), simm.placed(model, values, "hips")
+                    for name in model.segments:
+                        with self.subTest(joints=names, stand=stand, seed=seed, segment=name):
+                            np.testing.assert_allclose(mine[name], standing @ theirs[name], atol=1e-12)
+        model = tilted(self.model, ("knee", "tail_base"), by)
+        named = {bone.name: bone for bone in rig.plan(model, "hips", "floor")}
+        joints = {joint.name: joint for joint in model.joints}
+        rest = simm.placed(model, None, "floor")
+        for bone, joint, toward in (("shin", "knee", "foot"), ("tail", "tail_base", None)):
+            within, axes = named[bone].within, np.array(joints[joint].axes).T
+            # Each of the bone's own axes is one of the joint's, along it or against it, and the three are right-handed.
+            np.testing.assert_allclose(np.sort(np.abs(within.T @ axes), axis=0), [[0.0] * 3, [0.0] * 3, [1.0] * 3], atol=1e-12)
+            self.assertAlmostEqual(float(np.linalg.det(within)), 1.0)
+            # None of them is one of the frame's.
+            self.assertLess(float(np.abs(within).max()), 0.99)
+            if toward is not None:
+                # It runs along whichever of the joint's axes points nearest the next joint, for as far as that joint lies along it.
+                reach = rest[bone][:3, :3].T @ (rest[toward][:3, 3] - rest[bone][:3, 3])
+                along = within[:, 1]
+                self.assertEqual(float(np.abs(reach @ axes).max()), abs(float(reach @ along)))
+                self.assertGreater(float(reach @ along), 0.0)
+                self.assertAlmostEqual(named[bone].length, float(reach @ along))
+        # Untilted, the plan is what it was: every bone's axes are its frame's own.
+        for bone in self.bones:
+            np.testing.assert_array_equal(np.sort(np.abs(bone.within), axis=0), [[0.0] * 3, [0.0] * 3, [1.0] * 3])
+
+    def test_what_a_bone_may_turn_about_is_its_frames_axes_or_its_joints(self) -> None:
+        joints = {joint.name: joint for joint in self.model.joints}
+        np.testing.assert_array_equal(rig.laid(None), np.eye(3))
+        np.testing.assert_array_equal(rig.laid(joints["knee"]), np.eye(3))
+        by = simm.turn((0.0, 0.0, 1.0), 30.0)[:3, :3]
+        turned = {joint.name: joint for joint in tilted(self.model, ("knee",), by).joints}["knee"]
+        np.testing.assert_allclose(rig.laid(turned), by, atol=1e-15)
+        # Whichever runs nearest a way, pointed along it; and the nearest of the other two when one is left out.
+        np.testing.assert_allclose(rig.pointing(by, np.array([-1.0, -0.2, 0.0])), -by[:, 0], atol=1e-15)
+        np.testing.assert_allclose(rig.pointing(by, np.array([-1.0, -0.2, 0.0]), but=by[:, 0]), by[:, 1], atol=1e-15)
+        np.testing.assert_allclose(rig.pointing(by, np.array([-1.0, -0.9, 0.0]), but=by[:, 0]), -by[:, 1], atol=1e-15)
+        np.testing.assert_array_equal(rig.pointing(np.eye(3), np.array([0.0, -2.0, 1.0])), [0.0, -1.0, 0.0])
+        # No nought comes out with a minus sign, which would stand in a table as -0.
+        self.assertEqual(np.signbit(rig.pointing(np.eye(3), np.array([0.0, -2.0, 1.0]))).tolist(), [False, True, False])
+
 class RefusalTest(unittest.TestCase):
     def refused(self, text: str, said: str, root: str = "hips") -> None:
         with self.assertRaisesRegex(ValueError, said):
@@ -271,7 +334,7 @@ class RefusalTest(unittest.TestCase):
     def test_a_joint_about_an_axis_that_is_not_its_frames_own_is_refused(self) -> None:
         knee = LEG.index("beginjoint knee")
         skew = LEG[:knee] + LEG[knee:].replace("axis3 0.0 0.0 1.0", "axis3 0.0 0.6 0.8", 1)
-        self.refused(skew, "knee turns about a direction that is not one of its frame's own axes")
+        self.refused(skew, "knee turns about axes that are neither its frame's own nor square to one another")
         twice = LEG[:knee] + LEG[knee:].replace("axis2 0.0 1.0 0.0", "axis2 0.0 0.0 1.0", 1)
         self.refused(twice, "two turns of the joint knee share an axis")
 

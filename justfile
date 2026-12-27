@@ -352,6 +352,22 @@ bones-step-play LEG *FLAGS:
 bones-step-view *FLAGS:
     {{ HEADLESS }} tools/bones_step_view.py -- {{ FLAGS }}
 
+# Say where each vertebra of the scanned tail turns on the one in front of it, from the ends of its centra: just bones-tail rsos201441_si_008.zip --build build/bones/v6
+bones-tail TAIL *FLAGS:
+    {{ PYTHON }} -I tools/bones_tail.py --tail {{ quote(TAIL) }} {{ FLAGS }}
+
+# Build the scanned tail as an armature that turns at those joints, save it, open the saved file again and check where Blender puts every bone against the reader. From the bones and joints bones-tail wrote with --build: just bones-tail-rig
+bones-tail-rig *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_rig.py -- {{ FLAGS }}
+
+# Build a made-up tail as an armature and check it the same way, then spoil the saved file three ways and see each noticed, with no scan
+bones-tail-check:
+    {{ HEADLESS }} tools/bones_tail_rig.py -- --self-test
+
+# Draw the tail's joints, the ends they were measured from and the armature bent at them and, with --film, film the bends: just bones-tail-view --publish docs/bones/v6 --film
+bones-tail-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
