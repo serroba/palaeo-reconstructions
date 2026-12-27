@@ -1,0 +1,571 @@
+{
+  "about": {
+    "steps": "The refit chain in order. Each is one of the project's own tools, run as its own process with no setting changed, reading what the step before left for this animal.",
+    "passed": "The tool ran to its end and every check it makes of its own work held. It says nothing of whether the animal is right.",
+    "said": "The tool's own last lines, with Blender's chatter and this machine's folders taken out.",
+    "seconds": "How long the step took on the machine that ran it. It is not compared by --verify.",
+    "borrows": "What the tool reads that the chain did not make for this animal. No flag is given for it, so the tool falls back on the saved file.",
+    "as_saved": "For the Tyrannosaurus alone, the control: whether the table the step left is the one saved beside that step's review page. left_out is what is not compared: where the tables and studies of earlier steps lay and their checksums, since a control run reads them from other folders, and what the saved run made that the chain has no use for. entries_compared is how many numbers, words and truths of the table were compared, and each must be the same as written: no number is let off for being close.",
+    "stopped_at": "The first step that failed. Nothing after it was run, since each step builds on the one before.",
+    "asked_to_stop_after": "The step the run was told to end with, where it was told. Steps after it were not tried."
+  },
+  "version": "second-skeleton-v1",
+  "animal": "Tyrannosaurus",
+  "control": true,
+  "source": {
+    "hulls": "Theropods.zip",
+    "hulls_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a"
+  },
+  "steps_in_the_chain": 16,
+  "steps_run": 12,
+  "steps_passed": 11,
+  "stopped_at": "belly",
+  "asked_to_stop_after": null,
+  "steps": [
+    {
+      "step": "estimate",
+      "title": "The body estimated from the hulls",
+      "tool": "tools/bodyvolume/fossil.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 24,
+      "said": [
+        "Tyrannosaurus: hull 5.28 m3",
+        "bird factors: 8.64 m3, without tail 7.55 m3, 7732 kg",
+        "crocodilian factors: 10.12 m3, without tail 8.95 m3, 9063 kg",
+        "non_avian factors: 9.67 m3, without tail 8.58 m3, 8665 kg"
+      ],
+      "numbers": {},
+      "as_saved": {
+        "compared_with": "docs/body-volume/tyrannosaurus/results.json",
+        "same": true,
+        "entries_compared": 844,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256",
+          "model"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "lengths",
+      "title": "The skeleton's lengths read from the hulls",
+      "tool": "tools/bodyvolume/lengths.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 4,
+      "said": [
+        "head_length: 1.297 m",
+        "head_width: 0.857 m",
+        "metatarsus: 0.706 m",
+        "neck: 1.111 m",
+        "shank: 1.184 m",
+        "tail: 6.947 m",
+        "thigh: 1.338 m",
+        "toe: 0.669 m",
+        "trunk: 2.286 m",
+        "upper_arm: 0.317 m",
+        "whole: 11.522 m",
+        "{\"numbers\": \"build/second-skeleton/tyrannosaurus/lengths/skeleton.json\", \"hulls\": \"build/second-skeleton/tyrannosaurus/lengths/hulls.npz\"}"
+      ],
+      "numbers": {
+        "lengths": {
+          "thigh": 1.338,
+          "shank": 1.184,
+          "metatarsus": 0.7062,
+          "toe": 0.6689,
+          "upper_arm": 0.3166,
+          "forearm": 0.2028,
+          "hand": 0.2982,
+          "trunk": 2.286,
+          "neck": 1.111,
+          "tail": 6.947,
+          "head_length": 1.297,
+          "head_width": 0.8575,
+          "head_height": 0.9579,
+          "whole": 11.52
+        }
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v1/skeleton.json",
+        "same": true,
+        "entries_compared": 71,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "refit",
+      "title": "First refit: lengths",
+      "tool": "tools/rex_refit.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 12,
+      "said": [
+        "refit: one file unit is 10.798 m; 17 lengths within 0.02% of the skeleton's; no bone turned; skin at rest within 6.0e-08",
+        "refit: bones on the original: farthest outside the skin is Tail 4, 1.17 m",
+        "refit: bones on the refit: farthest outside the skin is Head 1, 0.22 m",
+        "refit: 01_Idle: pelvis raised -0.143 to -0.141 m; a planted foot is left up to 4.5 cm off the ground",
+        "refit: 02_Walk: pelvis raised -0.171 to -0.019 m; a planted foot is left up to 16.2 cm off the ground",
+        "refit: 03_Run: pelvis raised -0.182 to +0.017 m; a planted foot is left up to 19.7 cm off the ground",
+        "refit: 04_Attack: pelvis raised -0.192 to -0.142 m; a planted foot is left up to 4.5 cm off the ground",
+        "refit: study saved as build/second-skeleton/tyrannosaurus/refit/adult-refit.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v1/refit.json",
+        "same": true,
+        "entries_compared": 305,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "body",
+      "title": "Second refit: widths and feet",
+      "tool": "tools/rex_body.py",
+      "borrows": "the published factors of living animals, which belongs to no one fossil",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 47,
+      "said": [
+        "body: one file unit is 10.798 m; hips 0.725 m and shoulders 0.641 m apart; trunk 0.868 times as wide, 1.97 m",
+        "body: girths Thigh 1.093, Shank 0.999, MT 0.944, Humeral 0.962, Forearm 0.998",
+        "body: held by their bones short of what was asked: trunk (asked 0.783), Shank (asked 0.676), MT (asked 0.679), Humeral (asked 0.437), Forearm (asked 0.769)",
+        "body: the skin holds 16.8 m³ (original), 15.1 m³ (lengths), 13.2 m³ (body); fitted to the mixed estimate",
+        "body: bones on the original animal: farthest outside the skin is Tail 4, 1.17 m",
+        "body: bones on the lengths animal: farthest outside the skin is Head 1, 0.22 m",
+        "body: bones on the body animal: farthest outside the skin is Head 1, 0.22 m",
+        "body: 01_Idle: a planted foot hangs 4.5 cm with lengths alone, 0.0 cm replanted; thigh turned up to 3.2°, shank 1.9°; straightest leg 0.842",
+        "body: 02_Walk: a planted foot hangs 16.2 cm with lengths alone, 0.0 cm replanted; thigh turned up to 7.8°, shank 7.5°; straightest leg 0.970",
+        "body: 03_Run: a planted foot hangs 19.7 cm with lengths alone, 0.0 cm replanted; thigh turned up to 10.3°, shank 10.4°; straightest leg 0.977",
+        "body: 04_Attack: a planted foot hangs 4.5 cm with lengths alone, 0.0 cm replanted; thigh turned up to 6.8°, shank 4.4°; straightest leg 0.848",
+        "body: study saved as build/second-skeleton/tyrannosaurus/body/adult-body.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v2/refit.json",
+        "same": true,
+        "entries_compared": 726,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "wrap",
+      "title": "Third refit: skin towards the bones",
+      "tool": "tools/rex_wrap.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 10,
+      "said": [
+        "wrap: 11 keys settled in 5 rounds · spine 0.9693 · skin 13.154 to 9.047 m3 for an estimate of 9.047",
+        "wrap: 01_Idle · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "wrap: 02_Walk · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "wrap: 03_Run · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "wrap: 04_Attack · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "wrap: study saved as build/second-skeleton/tyrannosaurus/wrap/adult-wrap.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v3/refit.json",
+        "same": true,
+        "entries_compared": 144,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "parts",
+      "title": "Fourth refit: neck, tail and hips one by one",
+      "tool": "tools/rex_parts.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 20,
+      "said": [
+        "parts: 13 keys settled in 5 rounds · thigh 0.103 · shank 0.651 · mt 0.812 · humeral 0.804 · forearm 0.389 · neck 0.251 · tail 0.704 · trunk 0.871 · skin 13.154 to 9.047 m3 for an estimate of 9.047",
+        "parts: along the body, third to this · head 0.659 to 0.661 · neck 0.515 to 0.773 · torso 6.113 to 6.356 · tail 1.761 to 1.257 · limbs' skin {'legs': {'points': 4669, 'ahead_of_the_trunks_stretch': 0, 'behind_it': 800, 'behind_it_m3': {'second': 0.14984719804014218, 'third': 0.09651100866731274, 'after': 0.0964629407265811}}, 'arms': {'points': 1041, 'ahead_of_the_trunks_stretch': 143, 'behind_it': 0}}",
+        "parts: steps in the move · third {'largest_m': 0.24044157076079326, 'over_5cm': 2654, 'over_10cm': 397} · this {'largest_m': 0.20451480955265822, 'over_5cm': 2072, 'over_10cm': 213}",
+        "parts: across the hips · envelope between them 1.293 m · thigh bones 1.549 m · second 2.082 m · third 2.015 m · after 1.984 m",
+        "parts: 01_Idle · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "parts: 02_Walk · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "parts: 03_Run · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "parts: 04_Attack · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "parts: study saved as build/second-skeleton/tyrannosaurus/parts/adult-parts.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v4/refit.json",
+        "same": true,
+        "entries_compared": 325,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "seat",
+      "title": "Fifth refit: thighs seated on the hips",
+      "tool": "tools/rex_seat.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 21,
+      "said": [
+        "seat: 2540 points of the spine's skin go partly with a thigh, 11.9% of its hold · 5 keys evened 5 times over 3264 points",
+        "seat: 13 keys settled in 5 rounds · thigh 0.372 · shank 0.639 · mt 0.812 · humeral 0.804 · forearm 0.389 · neck 0.251 · tail 0.709 · trunk 0.873 · skin 13.154 to 9.047 m3 for an estimate of 9.047",
+        "seat: along the body, fourth to this · head 0.661 to 0.661 · neck 0.773 to 0.773 · torso 6.356 to 6.356 · tail 1.257 to 1.257 · limbs' skin {'legs': {'points': 4669, 'ahead_of_the_trunks_stretch': 0, 'behind_it': 800, 'behind_it_m3': {'second': 0.14984719804014218, 'fourth': 0.09646294233082478, 'after': 0.09677537106308674}}, 'arms': {'points': 1041, 'ahead_of_the_trunks_stretch': 143, 'behind_it': 0}}",
+        "seat: steps in the move · fourth {'largest_m': 0.2045148065328064, 'over_5cm': 2072, 'over_10cm': 213} · this {'largest_m': 0.16845646100526876, 'over_5cm': 1616, 'over_10cm': 136} · this before its keys were evened {'largest_m': 0.22440299868159158, 'over_5cm': 1929, 'over_10cm': 255}",
+        "seat: across the 859 edges of the hips' seams · fourth {'largest_m': 0.2045148065328064, 'over_5cm': 273, 'over_10cm': 67} · this {'largest_m': 0.0687784403482414, 'over_5cm': 13, 'over_10cm': 0}",
+        "seat: across the hips · envelope 1.293 m · thigh bones 1.549 m · second thighs 2.082 trunk beside them 1.967 · fourth thighs 1.984 trunk beside them 1.502 · after thighs 1.866 trunk beside them 1.669",
+        "seat: 01_Idle · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "seat: 02_Walk · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "seat: 03_Run · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "seat: 04_Attack · body · lowest points 0.00 mm apart · a planted foot left 0.00 mm up",
+        "seat: study saved as build/second-skeleton/tyrannosaurus/seat/adult-seat.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v5/refit.json",
+        "same": true,
+        "entries_compared": 361,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "motion",
+      "title": "The motion check",
+      "tool": "tools/rex_motion.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 785,
+      "said": [
+        "motion: 02_Walk · seat · 72 frames · holds 9.039 to 9.301 m3, up to 1.7 litres of it twice · crosses itself in 176 to 333 pairs, 230 on average, most at frame 44 · 213 on average not the artist's",
+        "motion: 02_Walk · seat · bones farther out than at rest by, m · Pes 0.073 · Shank 0.020 · Torso 0.009 · MT 0.000 · Neck 0.000",
+        "motion: 03_Run · original · 29 frames · holds 16.757 to 17.009 m3, up to 5.7 litres of it twice · crosses itself in 53 to 190 pairs, 121 on average, most at frame 22",
+        "motion: 03_Run · body · 29 frames · holds 12.964 to 13.319 m3, up to 16.7 litres of it twice · crosses itself in 337 to 529 pairs, 416 on average, most at frame 13 · 371 on average not the artist's",
+        "motion: 03_Run · parts · 29 frames · holds 8.906 to 9.204 m3, up to 4.8 litres of it twice · crosses itself in 183 to 385 pairs, 281 on average, most at frame 13 · 252 on average not the artist's",
+        "motion: 03_Run · seat · 29 frames · holds 8.917 to 9.215 m3, up to 5.6 litres of it twice · crosses itself in 191 to 407 pairs, 300 on average, most at frame 13 · 275 on average not the artist's",
+        "motion: 03_Run · seat · bones farther out than at rest by, m · Pes 0.086 · Shank 0.021 · Torso 0.017 · MT 0.000 · Humeral 0.000",
+        "motion: 04_Attack · original · 96 frames · holds 16.419 to 16.838 m3, up to 7.6 litres of it twice · crosses itself in 57 to 191 pairs, 104 on average, most at frame 54",
+        "motion: 04_Attack · body · 96 frames · holds 12.771 to 13.092 m3, up to 62.6 litres of it twice · crosses itself in 326 to 564 pairs, 419 on average, most at frame 48 · 387 on average not the artist's",
+        "motion: 04_Attack · parts · 96 frames · holds 8.695 to 9.020 m3, up to 28.9 litres of it twice · crosses itself in 236 to 435 pairs, 319 on average, most at frame 61 · 288 on average not the artist's",
+        "motion: 04_Attack · seat · 96 frames · holds 8.710 to 9.026 m3, up to 31.5 litres of it twice · crosses itself in 267 to 463 pairs, 338 on average, most at frame 62 · 307 on average not the artist's",
+        "motion: 04_Attack · seat · bones farther out than at rest by, m · Thigh 0.042 · Pes 0.040 · Tail 0.028 · Shank 0.021 · Torso 0.008"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-motion-v1/motion.json",
+        "same": true,
+        "entries_compared": 8319,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "folds",
+      "title": "Sixth refit: folds parted",
+      "tool": "tools/rex_folds.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 640,
+      "said": [
+        "folds: tried · arms keep their shape and count 8 times · 76 pairs, 55 not the first refit's · an upper arm holds 3.50 litres with its keys at 0.818 · farthest 145 mm",
+        "folds: parting and fitting again moves 822 points over 1 cm, the farthest 78 mm · parting alone 804, the farthest 80 mm · steps {'edges': 44033, 'fifth': {'largest_m': 0.16845646631222402, 'over_5cm': 1616, 'over_10cm': 136}, 'after': {'largest_m': 0.16616686520551605, 'over_5cm': 1663, 'over_10cm': 134}, 'parting': {'largest_m': 0.07352221153590358, 'over_5cm': 38, 'over_10cm': 0}}",
+        "folds: the feet stay where the fifth refit has them · 01_Idle 0.00 mm · 02_Walk 0.00 mm · 03_Run 0.00 mm · 04_Attack 0.00 mm",
+        "folds: 01_Idle · seat · 192 frames · up to 4.7 litres held twice · crosses itself in 228 to 310 pairs, 275 on average, 255 on average not the artist's",
+        "folds: 01_Idle · folds · 192 frames · up to 0.1 litres held twice · crosses itself in 44 to 63 pairs, 53 on average, 14 on average not the artist's",
+        "folds: 02_Walk · seat · 72 frames · up to 1.7 litres held twice · crosses itself in 176 to 333 pairs, 230 on average, 213 on average not the artist's",
+        "folds: 02_Walk · folds · 72 frames · up to 0.5 litres held twice · crosses itself in 50 to 176 pairs, 85 on average, 44 on average not the artist's",
+        "folds: 03_Run · seat · 29 frames · up to 5.6 litres held twice · crosses itself in 191 to 407 pairs, 300 on average, 275 on average not the artist's",
+        "folds: 03_Run · folds · 29 frames · up to 3.3 litres held twice · crosses itself in 62 to 269 pairs, 139 on average, 93 on average not the artist's",
+        "folds: 04_Attack · seat · 96 frames · up to 31.5 litres held twice · crosses itself in 267 to 463 pairs, 338 on average, 307 on average not the artist's",
+        "folds: 04_Attack · folds · 96 frames · up to 30.1 litres held twice · crosses itself in 51 to 261 pairs, 125 on average, 76 on average not the artist's",
+        "folds: study saved as build/second-skeleton/tyrannosaurus/folds/adult-folds.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v6/refit.json",
+        "same": true,
+        "entries_compared": 4475,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "weights",
+      "title": "Seventh refit: weights shared across folds",
+      "tool": "tools/rex_weights.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 1639,
+      "said": [
+        "weights: 01_Idle · shared · 192 frames · crosses itself in 43.8 pairs on average and 49 at most · sheets side by side at rest 0.0 and 0 · parts apart at rest 0.0 and 0 · up to 0.0 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 0.0 (0.0) Shank 2.5 (2.5) MT 3.1 (3.1) Humeral 1.1 (1.1) Torso 13.0 (13.0) · corners the rays wrongly call outside in 0 frames by region",
+        "weights: 02_Walk · original · 72 frames · crosses itself in 85.2 pairs on average and 136 at most · sheets side by side at rest 11.9 and 15 · parts apart at rest 0.0 and 0 · up to 0.3 litres held twice",
+        "weights: 02_Walk · folds · 72 frames · crosses itself in 85.4 pairs on average and 176 at most · sheets side by side at rest 17.1 and 75 · parts apart at rest 0.4 and 5 · up to 0.5 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 0.0 (0.0) Shank 4.3 (4.3) MT 3.1 (3.1) Humeral 1.1 (1.1) Torso 13.6 (13.6) · corners the rays wrongly call outside in 0 frames by region",
+        "weights: 02_Walk · shared · 72 frames · crosses itself in 64.2 pairs on average and 88 at most · sheets side by side at rest 0.1 and 4 · parts apart at rest 0.0 and 0 · up to 0.1 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 0.0 (20.0) Shank 4.3 (8.2) MT 3.1 (8.7) Humeral 1.1 (1.1) Torso 13.6 (13.6) · corners the rays wrongly call outside in 18 frames by region",
+        "weights: 03_Run · original · 29 frames · crosses itself in 120.9 pairs on average and 190 at most · sheets side by side at rest 4.6 and 17 · parts apart at rest 1.2 and 10 · up to 5.7 litres held twice",
+        "weights: 03_Run · folds · 29 frames · crosses itself in 138.8 pairs on average and 269 at most · sheets side by side at rest 26.5 and 85 · parts apart at rest 21.1 and 78 · up to 3.3 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 0.0 (0.0) Shank 4.4 (4.4) MT 3.1 (3.1) Humeral 1.1 (1.1) Torso 14.5 (14.5) · corners the rays wrongly call outside in 0 frames by region",
+        "weights: 03_Run · shared · 29 frames · crosses itself in 100.6 pairs on average and 173 at most · sheets side by side at rest 2.0 and 9 · parts apart at rest 16.7 and 73 · up to 2.0 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 0.0 (16.3) Shank 4.4 (6.8) MT 3.1 (4.7) Humeral 1.1 (1.1) Torso 14.5 (14.5) · corners the rays wrongly call outside in 8 frames by region",
+        "weights: 04_Attack · original · 96 frames · crosses itself in 103.8 pairs on average and 191 at most · sheets side by side at rest 12.7 and 35 · parts apart at rest 24.1 and 82 · up to 7.6 litres held twice",
+        "weights: 04_Attack · folds · 96 frames · crosses itself in 125.2 pairs on average and 261 at most · sheets side by side at rest 13.7 and 39 · parts apart at rest 43.7 and 115 · up to 30.1 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 4.2 (4.2) Shank 4.4 (4.4) MT 3.1 (3.1) Humeral 1.1 (1.1) Torso 13.5 (13.5) · corners the rays wrongly call outside in 0 frames by region",
+        "weights: 04_Attack · shared · 96 frames · crosses itself in 108.4 pairs on average and 232 at most · sheets side by side at rest 8.3 and 28 · parts apart at rest 44.2 and 120 · up to 24.8 litres held twice · hulls surely out at most (and by the rays), cm: Thigh 4.1 (15.1) Shank 4.4 (7.8) MT 3.1 (3.1) Humeral 1.1 (2.7) Torso 13.5 (13.5) · corners the rays wrongly call outside in 12 frames by region",
+        "weights: in every frame Blender draws the skin within 0.0029 mm of where its weights and the bones put it by arithmetic",
+        "weights: study saved as build/second-skeleton/tyrannosaurus/weights/adult-weights.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v7/refit.json",
+        "same": true,
+        "entries_compared": 7882,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "knees",
+      "title": "Eighth refit: knees turned out",
+      "tool": "tools/rex_knees.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 470,
+      "said": [
+        "knees: 04_Attack · shared · 96 frames · crosses itself in 108.4 pairs on average and 232 at most · parts apart at rest 44.2 and 120 · sheets side by side at rest 8.3 and 28 · up to 24.8 litres held twice · the bones of a leg come within 7.6 cm (L, frame 49) and 2.1 cm (R, frame 55) of the trunk's",
+        "knees: 04_Attack · knees · 96 frames · crosses itself in 81.0 pairs on average and 162 at most · parts apart at rest 19.0 and 63 · sheets side by side at rest 4.5 and 11 · up to 2.3 litres held twice · the bones of a leg come within 7.6 cm (L, frame 49) and 17.4 cm (R, frame 55) of the trunk's · hulls surely out at most (and by the rays), cm: Thigh 0.0 (17.9) Shank 4.9 (10.9) MT 3.1 (5.0) Humeral 1.1 (2.7) Torso 13.5 (13.5)",
+        "knees: tried · no knee turned more than 8° · 3214 pairs between a limb and a part of the body apart from it at rest · 653 beside it · 24653 in all · 8.0° at most · a knee goes 12 cm at most · the tightest leg's bones within 10.9 cm",
+        "knees: tried · no knee turned more than 16° · 1885 pairs between a limb and a part of the body apart from it at rest · 493 beside it · 23350 in all · 16.0° at most · a knee goes 24 cm at most · the tightest leg's bones within 17.4 cm",
+        "knees: tried · no knee turned more than 24° · 1749 pairs between a limb and a part of the body apart from it at rest · 469 beside it · 23301 in all · 24.0° at most · a knee goes 35 cm at most · the tightest leg's bones within 17.4 cm",
+        "knees: tried · no knee turned more than 32° · 1737 pairs between a limb and a part of the body apart from it at rest · 469 beside it · 23307 in all · 28.0° at most · a knee goes 38 cm at most · the tightest leg's bones within 17.4 cm",
+        "knees: tried · no knee turned more than 40° · 1737 pairs between a limb and a part of the body apart from it at rest · 469 beside it · 23307 in all · 28.0° at most · a knee goes 38 cm at most · the tightest leg's bones within 17.4 cm",
+        "knees: tried · to none at all, no more than 24° · 1127 pairs between a limb and a part of the body apart from it at rest · 428 beside it · 22915 in all · 24.0° at most · a knee goes 36 cm at most · the tightest leg's bones within 24.0 cm",
+        "knees: tried · to none at all, no more than 40° · 471 pairs between a limb and a part of the body apart from it at rest · 198 beside it · 21929 in all · 40.0° at most · a knee goes 59 cm at most · the tightest leg's bones within 24.0 cm",
+        "knees: tried · each frame its own angle · 2070 pairs between a limb and a part of the body apart from it at rest · 495 beside it · 23437 in all · 16.0° at most · a knee goes 24 cm at most · the tightest leg's bones within 16.7 cm",
+        "knees: tried · eased over twice as many frames · 1775 pairs between a limb and a part of the body apart from it at rest · 482 beside it · 23248 in all · 16.0° at most · a knee goes 24 cm at most · the tightest leg's bones within 17.4 cm",
+        "knees: study saved as build/second-skeleton/tyrannosaurus/knees/adult-knees.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 10.798
+      },
+      "as_saved": {
+        "compared_with": "species/tyrannosaurus-rex/reviews/refit-v8/refit.json",
+        "same": true,
+        "entries_compared": 12661,
+        "left_out": [
+          "source.estimate",
+          "source.numbers_of_that",
+          "source.numbers_sha256",
+          "source.estimates_from",
+          "source.estimates_sha256",
+          "source.motion_check",
+          "source.motion_check_sha256",
+          "source.study_of_that_sha256",
+          "source.ninth",
+          "source.ninth_sha256"
+        ],
+        "differs_in": [],
+        "places_that_differ": 0
+      }
+    },
+    {
+      "step": "belly",
+      "title": "Ninth refit: belly brought down to the rule",
+      "tool": "tools/rex_belly.py",
+      "borrows": "the third by-direction study's numbers: the rule learned from three living animals, which belongs to no one fossil, and that study's measurement of the trunk in one saved study of the Tyrannosaurus, the eighth refit's, which this tool checks by checksum is the study it is given",
+      "ran": true,
+      "passed": false,
+      "exit": 1,
+      "seconds": 1,
+      "said": [
+        "rex_belly: docs/body-volume/direction-v3/results.json measured another study than adult-knees.blend"
+      ],
+      "numbers": {}
+    },
+    {
+      "step": "knees_again",
+      "title": "Tenth refit: knees found again",
+      "tool": "tools/rex_knees_again.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "flank",
+      "title": "Eleventh refit: flanks brought out to the rule",
+      "tool": "tools/rex_flank.py",
+      "borrows": "the rule learned from three living animals, which belongs to no one fossil",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_flank",
+      "title": "Twelfth refit: knees found a third time",
+      "tool": "tools/rex_knees_flank.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_held",
+      "title": "Thirteenth refit: knees turned with the thighs held",
+      "tool": "tools/rex_knees_held.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    }
+  ],
+  "steps_as_saved": 11
+}

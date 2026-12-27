@@ -1,0 +1,65 @@
+{
+  "about": {
+    "what": "The second refit run as it is on one animal, with the first refit's `placements` and `outside` watched as it calls them.",
+    "placings": "The trunk's hull is set four times: once for the fit, on the animal whose lengths alone were fitted, and then on each of the three animals.",
+    "before": "The joints and their middle when the hull was set for the fit.",
+    "after": "The same on the animal the second refit made, where the hull is set at the end.",
+    "off_the_mid_plane_m": "How far to one side of the rig's own mid-plane the middle of the left and the right joint lies.",
+    "closer": "How many times as far apart sideways the two joints are after the second refit as before.",
+    "foretold_m": "How far the middle moves if the two joints are brought together about the mid-plane: what it lay off the plane, times one less closer.",
+    "trunk_hull": "How far the hull's corners lie, at most, from where they were set for the fit, and by how much the line from hip to shoulder it is laid along has turned.",
+    "farthest_outside_m": "How far the hull stands out of the fitted skin: as_fitted where the fit held it, as_set_on_the_rig where it is set at the end. The second refit stops if they are more than allowed apart.",
+    "second_refit": "How the second refit ended: passed, or stopped_with its own message. stopped_by_this_check says whether the check of the two distances stopped it, or a later one."
+  },
+  "version": "second-skeleton-v1",
+  "animal": "Tyrannosaurus",
+  "second_refit": {
+    "passed": true,
+    "stopped_with": null,
+    "stopped_by_this_check": false
+  },
+  "metres_for_one_file_unit": 10.7975,
+  "hips": {
+    "before": {
+      "apart_m": 1.25251,
+      "apart_sideways_m": 1.25251,
+      "off_the_mid_plane_m": 0.0
+    },
+    "after": {
+      "apart_m": 0.7247,
+      "apart_sideways_m": 0.7247,
+      "off_the_mid_plane_m": 0.0
+    },
+    "closer": 0.578596,
+    "middle_moved_m": 0.0,
+    "foretold_m": 0.0
+  },
+  "shoulders": {
+    "before": {
+      "apart_m": 1.44719,
+      "apart_sideways_m": 1.44687,
+      "off_the_mid_plane_m": 0.0107976
+    },
+    "after": {
+      "apart_m": 0.6406,
+      "apart_sideways_m": 0.639872,
+      "off_the_mid_plane_m": 0.00477519
+    },
+    "closer": 0.442245,
+    "middle_moved_m": 0.00602241,
+    "foretold_m": 0.00602241
+  },
+  "trunk_hull": {
+    "hulls": 1,
+    "corners": 3159,
+    "hip_to_shoulder_m": 2.2839,
+    "farthest_corner_moved_m": 0.00628256,
+    "line_turned_deg": 0.151083
+  },
+  "farthest_outside_m": {
+    "as_fitted": 0.127793,
+    "as_set_on_the_rig": 0.127553,
+    "apart": 0.000240308,
+    "allowed": 0.001
+  }
+}

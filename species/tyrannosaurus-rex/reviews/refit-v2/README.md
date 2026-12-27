@@ -2,7 +2,7 @@
 
 25 December 2026 · Adult T. rex · Blender 5.2.3 · Local study, not a release candidate · Specialist review pending
 
-[Every number](refit.json) · [First refit, lengths only](../refit-v1/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
+[Every number](refit.json) · [First refit, lengths only](../refit-v1/README.md) · [Third refit: skin towards the bones](../refit-v3/README.md) · [This refit given five other skeletons, and a fault it found here](../../../../docs/second-skeleton/v1/README.md) · [Body estimated from the same bones](../../../../docs/body-volume/tyrannosaurus/README.md) · [Editable master](../../source/adult.blend) · [Roadmap](../../../../ROADMAP.md#w--estimate-a-body-from-its-bones)
 
 **Question** — The [first refit](../refit-v1/README.md) gave a copy of the licensed adult one published skeleton's lengths. It left the copy as wide as the artist made it, and a planted foot hung up to 20 cm off the ground. Can the copy also be brought to the skeleton's widths and to the volumes estimated from its bones, with its legs solved again so both feet stay down?
 
@@ -149,6 +149,7 @@ By this measure this refit covers its bones a little worse than the first. Bring
 - **The legs are solved by geometry.** Nothing checks balance, speed or what a joint could do. The pelvis sits 5 to 18 cm lower than the artist keyed it. No test was run for the thighs crossing the belly or each other.
 - **One skeleton, one set of factors.** Another specimen or another preset gives other numbers. The mixed preset was fitted to living birds and reptiles and is not validated for a dinosaur.
 - **The head, hands and toes** keep the size their lengths give them. The head is still not a skull's shape.
+- **The trunk's bones are not set where the fit held them, as has since been found.** The [other-skeletons study](../../../../docs/second-skeleton/v1/README.md) ran this tool as it is on five other skeletons. It stopped on all five, on three of them at its own check of the trunk's hull. The artist's two shoulders do not mirror each other: their middle lies 10.8 mm to one side of the rig's mid-plane at this animal's size. Bringing the shoulders together moves that middle 6.0 mm, and the hull laid from the hips towards it turns about the hip, so its corners lie up to 6.3 mm from where they lay while the trunk's width was fitted. This animal passed because the one distance the check compares changed by 0.2 mm. The trunk here, and in every refit built on this one, was fitted that way. It is under one per cent of the half width of the trunk's bones, and it is not corrected.
 - **Not checked.** No specialist has seen this. All four clips were looked at as eight frames each and the walk as a film, on a desktop. It has not been viewed on a phone. The copy has not been exported to the web format, and HistEclipse is unchanged.
 
 ## Reproduce

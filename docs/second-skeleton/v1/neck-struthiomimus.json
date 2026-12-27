@@ -1,0 +1,55 @@
+{
+  "about": {
+    "what": "The first refit run as it is on one animal, with its own `measure` watched as it calls it: once on the artist's animal, once on the refitted copy.",
+    "units": "Lengths ending _units are in the model's file units, which are the same for every animal. Those ending _m are in this animal's metres.",
+    "neck": "The neck is read along the line of the back's joints, from the place on that line nearest the shoulders' middle to the joint of the head.",
+    "solved": "The factor the first refit gives the neck's bones. It is the one that makes the neck as long as asked if the shoulder keeps its place along the bones: factor × bones − shoulder_along = asked.",
+    "shoulder_along_the_neck_units": "How far along the line from the first neck joint the place nearest the shoulders lies: before, on the artist's animal, and after, on the copy whose neck was stretched.",
+    "shift": "How far that place moved back along the line. The neck reads longer by exactly this, since its bones are as long as solved.",
+    "miss": "How far the neck read after the refit is from the neck asked for, as a share. allowed is the first refit's own limit.",
+    "shoulder_nearest": "The stretch of the line the shoulders' middle lies nearest, by the first refit's own `beside`: the two joints it runs between, how far along it the place is, how long it is and how far the shoulder is from it.",
+    "first_refit": "How the first refit ended: passed, or stopped_with its own message. stopped_by_this_check says whether its check of the neck stopped it."
+  },
+  "version": "second-skeleton-v1",
+  "animal": "Struthiomimus",
+  "first_refit": {
+    "passed": false,
+    "stopped_with": "refit: the neck is +2.97% off the skeleton's after the refit",
+    "stopped_by_this_check": true
+  },
+  "metres_for_one_file_unit": 4.76112,
+  "neck": {
+    "asked_m": 0.9773,
+    "asked_units": 0.205267,
+    "factor": 1.53082,
+    "bones_units": {
+      "before": 0.160513,
+      "after": 0.245717
+    },
+    "shoulder_along_the_neck_units": {
+      "before": 0.0404498,
+      "after": 0.0343497
+    },
+    "shift_units": 0.00610013,
+    "shift_m": 0.0290434,
+    "read_m": 1.00634,
+    "miss": 0.0297182,
+    "allowed": 0.005
+  },
+  "shoulder_nearest": {
+    "before": {
+      "from_the_joint_of": "DEF-neck.02",
+      "to_the_joint_of": "DEF-neck.03",
+      "along_units": 0.00701921,
+      "long_units": 0.0331872,
+      "shoulder_off_the_line_units": 0.06639
+    },
+    "after": {
+      "from_the_joint_of": "DEF-neck.01",
+      "to_the_joint_of": "DEF-neck.02",
+      "along_units": 0.0343497,
+      "long_units": 0.0511761,
+      "shoulder_off_the_line_units": 0.0667537
+    }
+  }
+}
