@@ -368,6 +368,18 @@ bones-tail-check:
 bones-tail-view *FLAGS:
     {{ HEADLESS }} tools/bones_tail_view.py -- {{ FLAGS }}
 
+# Say how far each joint of the scanned tail turns before its bones stop it, by the published bending experiment of Jones et al. (2021): overlap of the two vertebrae and squeezed or stretched centrum rims, eight runs a joint. From the bones and joints bones-tail wrote with --build: just bones-tail-range --verify
+bones-tail-range *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_range.py -- {{ FLAGS }}
+
+# Bend a made-up joint between two blocks, whose answers have closed forms, then measure three ways wrongly and see each noticed, with no scan
+bones-tail-range-check:
+    {{ HEADLESS }} tools/bones_tail_range.py -- --self-test
+
+# Draw how far each joint of the tail turns, where its bones already overlap at rest, and the tail bent to those angles and, with --film, film the bends: just bones-tail-range-view --publish docs/bones/v7 --film
+bones-tail-range-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_range_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
