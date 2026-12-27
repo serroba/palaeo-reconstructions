@@ -292,6 +292,14 @@ second-skeleton-why *FLAGS:
 second-skeleton-check:
     {{ HEADLESS }} tools/second_skeleton_why.py -- --self-test
 
+# Say what two published deposits of Tyrannosaurus bones hold and where the leg's joint file puts its joints: just bones "Hutchinson Trex SIMM 2005-2013.zip" rsos201441_si_008.zip --build build/bones/v1
+bones LEG TAIL *FLAGS:
+    {{ PYTHON }} -I tools/bones_inventory.py --leg {{ quote(LEG) }} --tail {{ quote(TAIL) }} {{ FLAGS }}
+
+# Draw those bones: just bones-view --bones build/bones/v1/bones.npz --hulls build/tyrannosaurus-rex/refit-v1/hulls.npz --publish docs/bones/v1
+bones-view *FLAGS:
+    {{ HEADLESS }} tools/bones_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
