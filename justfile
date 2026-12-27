@@ -280,6 +280,18 @@ knee-turn-held *FLAGS:
 knee-turn-held-check:
     {{ HEADLESS }} tools/knee_turn_held.py -- --self-test
 
+# Pass other published skeletons down the refit chain with every tool as it is, and record where each stops: just second-skeleton Theropods.zip scripts.zip --every-animal
+second-skeleton HULLS ARCHIVE *FLAGS:
+    {{ PYTHON }} -I tools/second_skeleton.py {{ quote(HULLS) }} {{ quote(ARCHIVE) }} --python {{ quote(PYTHON) }} --blender {{ quote(BLENDER) }} {{ FLAGS }}
+
+# Say why a refit stops on another skeleton. The second: where the trunk's hull is held while its width is fitted and where it is set afterwards. With --neck the first: where the shoulder lies along the neck's bones before and after they are stretched. From what second-skeleton left: just second-skeleton-why --animal Gorgosaurus
+second-skeleton-why *FLAGS:
+    {{ HEADLESS }} tools/second_skeleton_why.py -- {{ FLAGS }}
+
+# Read a made-up rig whose shoulders do not mirror each other, a hull moved out of a made-up skin and a made-up neck stretched past its shoulder, and check each against what was set, with no study
+second-skeleton-check:
+    {{ HEADLESS }} tools/second_skeleton_why.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

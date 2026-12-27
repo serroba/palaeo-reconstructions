@@ -1,0 +1,210 @@
+{
+  "about": {
+    "steps": "The refit chain in order. Each is one of the project's own tools, run as its own process with no setting changed, reading what the step before left for this animal.",
+    "passed": "The tool ran to its end and every check it makes of its own work held. It says nothing of whether the animal is right.",
+    "said": "The tool's own last lines, with Blender's chatter and this machine's folders taken out.",
+    "seconds": "How long the step took on the machine that ran it. It is not compared by --verify.",
+    "borrows": "What the tool reads that the chain did not make for this animal. No flag is given for it, so the tool falls back on the saved file.",
+    "as_saved": "For the Tyrannosaurus alone, the control: whether the table the step left is the one saved beside that step's review page. left_out is what is not compared: where the tables and studies of earlier steps lay and their checksums, since a control run reads them from other folders, and what the saved run made that the chain has no use for. entries_compared is how many numbers, words and truths of the table were compared, and each must be the same as written: no number is let off for being close.",
+    "stopped_at": "The first step that failed. Nothing after it was run, since each step builds on the one before.",
+    "asked_to_stop_after": "The step the run was told to end with, where it was told. Steps after it were not tried."
+  },
+  "version": "second-skeleton-v1",
+  "animal": "Velociraptor",
+  "control": false,
+  "source": {
+    "hulls": "Theropods.zip",
+    "hulls_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a"
+  },
+  "steps_in_the_chain": 16,
+  "steps_run": 3,
+  "steps_passed": 2,
+  "stopped_at": "refit",
+  "asked_to_stop_after": null,
+  "steps": [
+    {
+      "step": "estimate",
+      "title": "The body estimated from the hulls",
+      "tool": "tools/bodyvolume/fossil.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 2,
+      "said": [
+        "Velociraptor: hull 0.01 m3",
+        "bird factors: 0.01 m3, without tail 0.01 m3, 12 kg",
+        "crocodilian factors: 0.02 m3, without tail 0.01 m3, 15 kg",
+        "non_avian factors: 0.02 m3, without tail 0.01 m3, 14 kg"
+      ],
+      "numbers": {}
+    },
+    {
+      "step": "lengths",
+      "title": "The skeleton's lengths read from the hulls",
+      "tool": "tools/bodyvolume/lengths.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 0,
+      "said": [
+        "head_length: 0.220 m",
+        "head_width: 0.083 m",
+        "metatarsus: 0.098 m",
+        "neck: 0.248 m",
+        "shank: 0.215 m",
+        "tail: 1.017 m",
+        "thigh: 0.191 m",
+        "toe: 0.118 m",
+        "trunk: 0.297 m",
+        "upper_arm: 0.154 m",
+        "whole: 1.776 m",
+        "{\"numbers\": \"build/second-skeleton/velociraptor/lengths/skeleton.json\", \"hulls\": \"build/second-skeleton/velociraptor/lengths/hulls.npz\"}"
+      ],
+      "numbers": {
+        "lengths": {
+          "thigh": 0.191,
+          "shank": 0.215,
+          "metatarsus": 0.09792,
+          "toe": 0.1182,
+          "upper_arm": 0.1536,
+          "forearm": 0.09438,
+          "hand": 0.2001,
+          "trunk": 0.2969,
+          "neck": 0.2475,
+          "tail": 1.017,
+          "head_length": 0.2199,
+          "head_width": 0.08293,
+          "head_height": 0.08951,
+          "whole": 1.776
+        }
+      }
+    },
+    {
+      "step": "refit",
+      "title": "First refit: lengths",
+      "tool": "tools/rex_refit.py",
+      "borrows": "",
+      "ran": true,
+      "passed": false,
+      "exit": 1,
+      "seconds": 1,
+      "said": [
+        "Traceback (most recent call last):",
+        "File \"tools/rex_refit.py\", line 1408, in <module>",
+        "main()",
+        "File \"tools/rex_refit.py\", line 1058, in main",
+        "found = maths.factors(before, wanted)",
+        "File \"tools/refit_maths.py\", line 129, in factors",
+        "raise ValueError(f\"the {name} would be scaled {factor:.3g} times\")",
+        "ValueError: the hand.L would be scaled 6.29 times"
+      ],
+      "numbers": {}
+    },
+    {
+      "step": "body",
+      "title": "Second refit: widths and feet",
+      "tool": "tools/rex_body.py",
+      "borrows": "the published factors of living animals, which belongs to no one fossil",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "wrap",
+      "title": "Third refit: skin towards the bones",
+      "tool": "tools/rex_wrap.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "parts",
+      "title": "Fourth refit: neck, tail and hips one by one",
+      "tool": "tools/rex_parts.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "seat",
+      "title": "Fifth refit: thighs seated on the hips",
+      "tool": "tools/rex_seat.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "motion",
+      "title": "The motion check",
+      "tool": "tools/rex_motion.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "folds",
+      "title": "Sixth refit: folds parted",
+      "tool": "tools/rex_folds.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "weights",
+      "title": "Seventh refit: weights shared across folds",
+      "tool": "tools/rex_weights.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees",
+      "title": "Eighth refit: knees turned out",
+      "tool": "tools/rex_knees.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "belly",
+      "title": "Ninth refit: belly brought down to the rule",
+      "tool": "tools/rex_belly.py",
+      "borrows": "the third by-direction study's numbers: the rule learned from three living animals, which belongs to no one fossil, and that study's measurement of the trunk in one saved study of the Tyrannosaurus, the eighth refit's, which this tool checks by checksum is the study it is given",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_again",
+      "title": "Tenth refit: knees found again",
+      "tool": "tools/rex_knees_again.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "flank",
+      "title": "Eleventh refit: flanks brought out to the rule",
+      "tool": "tools/rex_flank.py",
+      "borrows": "the rule learned from three living animals, which belongs to no one fossil",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_flank",
+      "title": "Twelfth refit: knees found a third time",
+      "tool": "tools/rex_knees_flank.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_held",
+      "title": "Thirteenth refit: knees turned with the thighs held",
+      "tool": "tools/rex_knees_held.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    }
+  ]
+}

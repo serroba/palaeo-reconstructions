@@ -1,0 +1,227 @@
+{
+  "about": {
+    "steps": "The refit chain in order. Each is one of the project's own tools, run as its own process with no setting changed, reading what the step before left for this animal.",
+    "passed": "The tool ran to its end and every check it makes of its own work held. It says nothing of whether the animal is right.",
+    "said": "The tool's own last lines, with Blender's chatter and this machine's folders taken out.",
+    "seconds": "How long the step took on the machine that ran it. It is not compared by --verify.",
+    "borrows": "What the tool reads that the chain did not make for this animal. No flag is given for it, so the tool falls back on the saved file.",
+    "as_saved": "For the Tyrannosaurus alone, the control: whether the table the step left is the one saved beside that step's review page. left_out is what is not compared: where the tables and studies of earlier steps lay and their checksums, since a control run reads them from other folders, and what the saved run made that the chain has no use for. entries_compared is how many numbers, words and truths of the table were compared, and each must be the same as written: no number is let off for being close.",
+    "stopped_at": "The first step that failed. Nothing after it was run, since each step builds on the one before.",
+    "asked_to_stop_after": "The step the run was told to end with, where it was told. Steps after it were not tried."
+  },
+  "version": "second-skeleton-v1",
+  "animal": "Dilophosaurus",
+  "control": false,
+  "source": {
+    "hulls": "Theropods.zip",
+    "hulls_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a"
+  },
+  "steps_in_the_chain": 16,
+  "steps_run": 4,
+  "steps_passed": 3,
+  "stopped_at": "body",
+  "asked_to_stop_after": null,
+  "steps": [
+    {
+      "step": "estimate",
+      "title": "The body estimated from the hulls",
+      "tool": "tools/bodyvolume/fossil.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 3,
+      "said": [
+        "Dilophosaurus: hull 0.37 m3",
+        "bird factors: 0.56 m3, without tail 0.50 m3, 497 kg",
+        "crocodilian factors: 0.63 m3, without tail 0.57 m3, 563 kg",
+        "non_avian factors: 0.59 m3, without tail 0.53 m3, 526 kg"
+      ],
+      "numbers": {}
+    },
+    {
+      "step": "lengths",
+      "title": "The skeleton's lengths read from the hulls",
+      "tool": "tools/bodyvolume/lengths.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 1,
+      "said": [
+        "head_length: 0.562 m",
+        "head_width: 0.219 m",
+        "metatarsus: 0.287 m",
+        "neck: 0.789 m",
+        "shank: 0.643 m",
+        "tail: 3.142 m",
+        "thigh: 0.559 m",
+        "toe: 0.280 m",
+        "trunk: 1.280 m",
+        "upper_arm: 0.285 m",
+        "whole: 5.750 m",
+        "{\"numbers\": \"build/second-skeleton/dilophosaurus/lengths/skeleton.json\", \"hulls\": \"build/second-skeleton/dilophosaurus/lengths/hulls.npz\"}"
+      ],
+      "numbers": {
+        "lengths": {
+          "thigh": 0.5589,
+          "shank": 0.6432,
+          "metatarsus": 0.2874,
+          "toe": 0.2796,
+          "upper_arm": 0.285,
+          "forearm": 0.2177,
+          "hand": 0.2672,
+          "trunk": 1.28,
+          "neck": 0.7892,
+          "tail": 3.142,
+          "head_length": 0.5621,
+          "head_width": 0.2192,
+          "head_height": 0.3593,
+          "whole": 5.75
+        }
+      }
+    },
+    {
+      "step": "refit",
+      "title": "First refit: lengths",
+      "tool": "tools/rex_refit.py",
+      "borrows": "",
+      "ran": true,
+      "passed": true,
+      "exit": 0,
+      "seconds": 15,
+      "said": [
+        "refit: one file unit is 6.046 m; 17 lengths within 0.01% of the skeleton's; no bone turned; skin at rest within 6.0e-08",
+        "refit: bones on the original: farthest outside the skin is Hand 2 L, 0.15 m",
+        "refit: bones on the refit: farthest outside the skin is Tail 3, 0.10 m",
+        "refit: 01_Idle: pelvis raised -0.385 to -0.384 m; a planted foot is left up to 2.0 cm off the ground",
+        "refit: 02_Walk: pelvis raised -0.413 to -0.273 m; a planted foot is left up to 15.0 cm off the ground",
+        "refit: 03_Run: pelvis raised -0.413 to -0.244 m; a planted foot is left up to 17.4 cm off the ground",
+        "refit: 04_Attack: pelvis raised -0.399 to -0.367 m; a planted foot is left up to 2.5 cm off the ground",
+        "refit: study saved as build/second-skeleton/dilophosaurus/refit/adult-refit.blend and reopened"
+      ],
+      "numbers": {
+        "metres_for_one_file_unit": 6.0459
+      }
+    },
+    {
+      "step": "body",
+      "title": "Second refit: widths and feet",
+      "tool": "tools/rex_body.py",
+      "borrows": "the published factors of living animals, which belongs to no one fossil",
+      "ran": true,
+      "passed": false,
+      "exit": 1,
+      "seconds": 34,
+      "said": [
+        "body: one file unit is 6.046 m; hips 0.183 m and shoulders 0.345 m apart; trunk 0.568 times as wide, 0.75 m",
+        "body: girths Thigh 1.000, Shank 0.527, MT 1.000, Humeral 0.854, Forearm 1.206",
+        "body: held by their bones short of what was asked: trunk (asked 0.517), Shank (asked 0.430), MT (asked 0.463), Humeral (asked 0.559), Thigh (asked 0.579)",
+        "body: the skin holds 3.0 m³ (original), 2.4 m³ (lengths), 1.4 m³ (body); fitted to the mixed estimate",
+        "body: bones on the original animal: farthest outside the skin is Hand 2 L, 0.15 m",
+        "body: bones on the lengths animal: farthest outside the skin is Tail 3, 0.10 m",
+        "body: bones on the body animal: farthest outside the skin is Tail 3, 0.10 m",
+        "body: 01_Idle: a planted foot hangs 2.0 cm with lengths alone, 0.0 cm replanted; thigh turned up to 9.4°, shank 10.6°; straightest leg 0.842",
+        "body: 02_Walk: a planted foot hangs 15.0 cm with lengths alone, 0.0 cm replanted; thigh turned up to 22.1°, shank 16.6°; straightest leg 0.965",
+        "body: in 03_Run a bone outside the legs is turned 1.1e-05 from the original's"
+      ],
+      "numbers": {}
+    },
+    {
+      "step": "wrap",
+      "title": "Third refit: skin towards the bones",
+      "tool": "tools/rex_wrap.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "parts",
+      "title": "Fourth refit: neck, tail and hips one by one",
+      "tool": "tools/rex_parts.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "seat",
+      "title": "Fifth refit: thighs seated on the hips",
+      "tool": "tools/rex_seat.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "motion",
+      "title": "The motion check",
+      "tool": "tools/rex_motion.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "folds",
+      "title": "Sixth refit: folds parted",
+      "tool": "tools/rex_folds.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "weights",
+      "title": "Seventh refit: weights shared across folds",
+      "tool": "tools/rex_weights.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees",
+      "title": "Eighth refit: knees turned out",
+      "tool": "tools/rex_knees.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "belly",
+      "title": "Ninth refit: belly brought down to the rule",
+      "tool": "tools/rex_belly.py",
+      "borrows": "the third by-direction study's numbers: the rule learned from three living animals, which belongs to no one fossil, and that study's measurement of the trunk in one saved study of the Tyrannosaurus, the eighth refit's, which this tool checks by checksum is the study it is given",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_again",
+      "title": "Tenth refit: knees found again",
+      "tool": "tools/rex_knees_again.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "flank",
+      "title": "Eleventh refit: flanks brought out to the rule",
+      "tool": "tools/rex_flank.py",
+      "borrows": "the rule learned from three living animals, which belongs to no one fossil",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_flank",
+      "title": "Twelfth refit: knees found a third time",
+      "tool": "tools/rex_knees_flank.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    },
+    {
+      "step": "knees_held",
+      "title": "Thirteenth refit: knees turned with the thighs held",
+      "tool": "tools/rex_knees_held.py",
+      "borrows": "",
+      "ran": false,
+      "passed": false
+    }
+  ]
+}
