@@ -2,7 +2,7 @@
 
 27 December 2026 · One published model of a pelvis and hind legs · Blender 5.2.3 LTS · Built under `build/`, nothing fitted, nothing published · Specialist review pending
 
-[The table](rig.json) · [Bones V1: what the deposits hold and where the leg's joints are](../v1/README.md) · [First refit: the rule the refits take their joints from](../../../species/tyrannosaurus-rex/reviews/refit-v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
+[The table](rig.json) · [Bones V3: this armature stood on two planted feet](../v3/README.md) · [Bones V1: what the deposits hold and where the leg's joints are](../v1/README.md) · [First refit: the rule the refits take their joints from](../../../species/tyrannosaurus-rex/reviews/refit-v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
 
 **Question** — The adult moves on an artist's rig of 84 bones, and no verified anatomical skeleton lies under it. [Bones V1](../v1/README.md) read a published model of the pelvis and hind legs of one Tyrannosaurus and found where its authors put each joint, about which axes each turns and through what range. Can that model be built as a Blender armature that moves exactly as its joint file says: the same centres, the same axes, the same order of turns, the same named coordinates and the same ranges?
 
@@ -140,7 +140,7 @@ Neither paper was read for this study, and neither was SIMM's manual. The archiv
 
 - **It is not a gait.** The pictures and the film turn one published coordinate at a time through its published range. No walk, no step and no pose of a living animal is shown.
 - **A range is the file's, and no more.** Neither paper was read, so what its authors meant each range to stand for is not known here. Nothing says the animal could reach the ends, and whether bones pass through each other at any pose was not tested.
-- **The pelvis is held.** The armature hangs from the pelvis, so a foot is not planted: turning a hip swings the whole leg. Standing on a foot with the pelvis free needs the chain solved the other way, which was not built.
+- **The pelvis is held.** The armature hangs from the pelvis, so a foot is not planted: turning a hip swings the whole leg. Standing on a foot with the pelvis free needs the chain solved the other way, which was not built. [Bones V3](../v3/README.md) has since built it: both feet are planted, the pelvis is free, and the poses are played on this armature. This page is left as it was written.
 - **Only joints that turn about a point.** The tool refuses the rest. That fits this model. Many published models have a knee that slides, and those would be refused.
 - **One reading, one program.** The reading agrees with the importer's source as we read it. SIMM was not run and OpenSim was not run.
 - **One specimen's hind legs.** The model is of MOR 555, with the changes its readme says were made after 2005. Its left leg is its right one mirrored by its authors, and across the body its femora pass through each other, as Bones V1 found. There is no tail, back, neck, skull, shoulder or arm in it, and one toe.

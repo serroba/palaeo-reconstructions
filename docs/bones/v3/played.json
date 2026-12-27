@@ -1,0 +1,19 @@
+{
+ "about": {"units": "metres", "frames": "one frame for each pose: the film's first, then the table's named poses, each at the frame given", "keys": "keyed counts what is keyed at every frame: the three numbers of the pelvis bone's place and the four of its turn, and the joint file's coordinates as numbers on the armature", "worst_m": "over every frame of the reopened file, against the reader rooted at the ground under the right foot. planted: how far the two ground bones lie from where they are planted, by four marks in each, its origin and a point half a metre along each of its axes. bone_matrix: the largest difference in any entry of any bone's matrix. corner: how far any corner of any bone mesh lies from where the reader puts it"},
+ "version": "bones-v3",
+ "source": {"doi": "10.6084/m9.figshare.4982492.v1", "file": "Hutchinson Trex SIMM 2005-2013.zip", "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3"},
+ "played": {
+  "blender": "5.2.3 LTS",
+  "bones": 13,
+  "drivers": 18,
+  "constraints": 0,
+  "meshes": 14,
+  "corners": 30094,
+  "frames": 503,
+  "keyed": 25,
+  "tolerance_m": 0.0001,
+  "worst_m": {"planted": 4.76e-06, "bone_matrix": 4.627e-06, "corner": 4.797e-06},
+  "film": [1, 493],
+  "poses": {"rest": 494, "folded": 495, "nearest_rest": 496, "low": 497, "lowest_in_plane": 498, "lowest": 499, "forward": 500, "back": 501, "right": 502, "left": 503}
+ }
+}

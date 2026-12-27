@@ -1,10 +1,14 @@
-"""A made-up leg in SIMM's joint-file format, for the tests and for the armature tool's test of itself.
+"""Made-up legs in SIMM's joint-file format, for the tests and for the tools' tests of themselves.
 
-It stands on its floor, as a published leg does, so that a tree hung from
+`LEG` stands on its floor, as a published leg does, so that a tree hung from
 its hips walks four joints against the way they run. A second thigh hangs
 from the hips by a joint that lists its turns in another order and reverses
 one, and a tail by a joint that runs the way it is walked and carries its
-translation first. The numbers are nobody's measurements.
+translation first.
+
+`PAIR` is two whole legs under one pair of hips, each on a floor of its own
+and each the other's mirror image, so that a model can be stood on two
+planted feet. The numbers are nobody's measurements.
 """
 
 from __future__ import annotations
@@ -154,6 +158,91 @@ endnaturalcubicspline
 beginnaturalcubicspline other
 (-45.0, 45.0)
 (45.0, -45.0)
+endnaturalcubicspline
+"""
+
+
+
+def _side(mark: str, right: float, turn: str) -> str:
+    """One leg of the pair from its floor up to the hips: its segments, joints and coordinates."""
+    segments = "".join(f"beginsegment {name}{mark}\nbone {name}{mark}.asc\nendsegment\n" for name in ("floor", "foot", "shin", "thigh"))
+    ranges = (
+        ("roll", -45.0, 45.0),
+        ("ankle_angle", -90.0, 0.0),
+        ("knee_varus", -30.0, 0.0),
+        ("knee_angle", -10.0, 90.0),
+        ("hip_abduction", 0.0, 45.0),
+        ("hip_rotation", -30.0, 30.0),
+        ("hip_extension", -65.0, 45.0),
+    )
+    coordinates = "".join(f"begingencoord {name}{mark}\nrange {low} {high}\nendgencoord\n" for name, low, high in ranges)
+    return f"""{segments}
+beginjoint sole{mark}
+segments floor{mark} foot{mark}
+order r1 r3 r2 t
+{AXES}
+tx constant -0.4
+ty constant 0.05
+tz constant 0.0
+r1 function {turn}(roll{mark})
+r2 constant 0.0
+r3 constant 0.0
+endjoint
+
+beginjoint ankle{mark}
+segments foot{mark} shin{mark}
+order r3 r1 r2 t
+{AXES}
+tx constant -0.1
+ty constant 0.7
+tz constant {0.02 * right}
+r1 constant 0.0
+r2 constant 0.0
+r3 function same(ankle_angle{mark})
+endjoint
+
+beginjoint knee{mark}
+segments shin{mark} thigh{mark}
+order r3 r1 r2 t
+{AXES}
+tx constant 0.0
+ty constant 1.2
+tz constant 0.0
+r1 function {turn}(knee_varus{mark})
+r2 constant 0.0
+r3 function same(knee_angle{mark})
+endjoint
+
+beginjoint hip{mark}
+segments thigh{mark} hips
+order r3 r1 r2 t
+{AXES}
+tx constant 0.0
+ty constant 0.0
+tz constant {0.05 - 0.1 * right}
+r1 function {turn}(hip_abduction{mark})
+r2 function {turn}(hip_rotation{mark})
+r3 function same(hip_extension{mark})
+endjoint
+
+{coordinates}"""
+
+
+PAIR = f"""name Made-up pair of legs
+
+beginsegment hips
+bone hips.asc
+endsegment
+{_side("", 1.0, "same")}
+{_side("_L", -1.0, "mirror")}
+beginnaturalcubicspline same
+(-360.0, -360.0)
+(360.0, 360.0)
+endnaturalcubicspline
+
+beginnaturalcubicspline mirror
+(-360.0, 360.0)
+(360.0, -360.0)
 endnaturalcubicspline
 """
 
