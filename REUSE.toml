@@ -393,6 +393,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V6. Joints measured on, and pictures drawn of, the scanned hip and
+# tail of van Bijlert et al. (2021), whose two licence records both give
+# CC BY 4.0: see docs/bones/v6/README.md.
+[[annotations]]
+path = ["docs/bones/v6/*.json", "docs/bones/v6/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

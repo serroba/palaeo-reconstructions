@@ -71,6 +71,8 @@ On the left leg every range is the same. Turns about the axis across the body ar
 
 The tool refuses what it cannot build exactly: a joint that slides as it turns, a joint already turned at rest, an axis that is not one of its frame's own, and two turns of one joint about the same axis. This model has none of these. A model with a knee that slides would be refused and not approximated.
 
+Since [Bones V6](../v6/README.md) the planner also takes a joint whose three axes are tilted from its frame's but square to one another, and gives the bone those axes. This leg has no such joint, and its plan is as it was.
+
 ## How the reading was checked
 
 Bones V1 read a joint as: with the order `r3 r1 r2 t`, a point `c` of the upper segment lies at `R3 R1 R2 (c + t)` in the lower one. It inferred that from the model holding together, and said so.

@@ -8,7 +8,11 @@ translation first.
 
 `PAIR` is two whole legs under one pair of hips, each on a floor of its own
 and each the other's mirror image, so that a model can be stood on two
-planted feet. The numbers are nobody's measurements.
+planted feet.
+
+`scanned_tail` is a hip and a tail as a scan gives them: every bone a
+closed surface of its own, the vertebrae round bars whose ends are known,
+with a chevron hung under each joint. The numbers are nobody's measurements.
 """
 
 from __future__ import annotations
@@ -16,6 +20,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 import numpy as np
+from numpy.typing import NDArray
 
 from . import simm
 
@@ -275,3 +280,61 @@ def solid(which: int) -> simm.Mesh:
     """A lopsided four-cornered solid, different for each segment, so that a wrong turn of any kind shows."""
     corners = np.array([[0.0, 0.0, 0.0], [0.3, 0.0, 0.0], [0.0, -0.5, 0.0], [0.0, 0.0, 0.2]]) + 0.01 * which
     return simm.Mesh(corners, ((0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)))
+
+
+# The middle of the made-up hip's end towards its tail.
+HIP_END = np.array([0.06, 0.5, 0.0])
+
+
+def bar(front: NDArray[np.float64], back: NDArray[np.float64], radius: float, hollow: float = 0.0, sides: int = 12) -> NDArray[np.float64]:
+    """A round bar from one end to the other as triangles, wound to face outwards, each end sunk to a point this deep."""
+    way = (back - front) / np.linalg.norm(back - front)
+    one = np.cross(way, [0.0, 0.0, 1.0] if abs(float(way[2])) < 0.9 else [1.0, 0.0, 0.0])
+    one = one / np.linalg.norm(one)
+    other = np.cross(way, one)
+    round_ = [radius * (np.cos(turn) * one + np.sin(turn) * other) for turn in np.linspace(0.0, 2 * np.pi, sides, endpoint=False)]
+    fore, aft = [front + spoke for spoke in round_], [back + spoke for spoke in round_]
+    sunk_fore, sunk_aft = front + hollow * way, back - hollow * way
+    triangles = []
+    for k in range(sides):
+        after = (k + 1) % sides
+        triangles += [(fore[k], fore[after], aft[k]), (fore[after], aft[after], aft[k]), (sunk_fore, fore[after], fore[k]), (sunk_aft, aft[k], aft[after])]
+    return np.array(triangles, dtype=np.float64)
+
+
+def tail_pieces(count: int = 7) -> tuple[dict[str, NDArray[np.float64]], list[tuple[NDArray[np.float64], NDArray[np.float64], float, float]]]:
+    """A made-up hip, vertebrae and chevrons, each as triangles under its name, and each vertebra's ends as it was made.
+
+    The tail runs back along X, droops and swings a little to one side, and
+    its bones shrink towards the tip. Every vertebra's front end is hollow
+    and its back end flat, and a chevron hangs under every joint between
+    two vertebrae. What is known of each vertebra is the middle of the rim
+    of its front end, the middle of its back end, its radius and how deep
+    its front end is sunk. The hip's end towards the tail is at `HIP_END`.
+    """
+    pieces = {"hip": bar(np.array([0.9, 0.5, 0.0]), HIP_END, 0.2, sides=40)}
+    made = []
+    front = np.array([0.0, 0.5, 0.0])
+    for k in range(count):
+        way, next_way = (np.array([-1.0, -0.04 * n, 0.03 * n]) / np.linalg.norm([-1.0, -0.04 * n, 0.03 * n]) for n in (k, k + 1))
+        long, radius = 0.4 - 0.03 * k, 0.12 - 0.01 * k
+        back = front + long * way
+        made.append((front, back, radius, 0.3 * radius))
+        one = bar(front, back, radius, sides=12)
+        # The front end is sunk on the bar itself: the first fan of its triangles is moved, the back one left flat.
+        one[2::4, 0] = front + 0.3 * radius * way
+        pieces[f"vertebra_{k + 1}"] = one
+        between = (way + next_way) / np.linalg.norm(way + next_way)
+        if k < count - 1:
+            # A chevron: a small four-cornered solid hung under the joint behind this vertebra.
+            top = back + 0.02 * between - np.array([0.0, 1.4 * radius, 0.0])
+            corners = [top, top + [0.03, -0.1, 0.0], top + [-0.03, -0.1, 0.02], top + [-0.03, -0.1, -0.02]]
+            pieces[f"chevron_{k + 1}"] = np.array([[corners[a], corners[b], corners[c]] for a, b, c in ((0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3))])
+        front = back + 0.04 * between
+    return pieces, made
+
+
+def scanned_tail(count: int = 7) -> tuple[NDArray[np.float64], list[tuple[NDArray[np.float64], NDArray[np.float64], float, float]]]:
+    """The made-up tail as a scan gives one: a single soup of triangles with nothing named, and each vertebra's ends as it was made."""
+    pieces, made = tail_pieces(count)
+    return np.concatenate(list(pieces.values())), made
