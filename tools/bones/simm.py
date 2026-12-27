@@ -10,13 +10,23 @@ named coordinate.
 Only what a published model needs to be placed is read: segments, joints,
 coordinates and functions. Muscles, cameras and materials are passed over.
 
-How a joint is read here was not taken from the SIMM manual, which was not
-read. It is the reading under which the published Tyrannosaurus leg holds
-together, and `centre` is the test of it: with `order r3 r1 r2 t`, a point
-`c` in the child's frame lies at `R3 R1 R2 (c + t)` in the parent's. The
-parent's origin is then the one point that stays where it is in both frames
-at every angle, which is what a joint centre is. Read the other way, with
-the translation outside the rotations, the knee would turn about the hip.
+How a joint is read here was first inferred, as the reading under which
+the published Tyrannosaurus leg holds together, and `centre` is the test of
+that: with `order r3 r1 r2 t`, a point `c` in the child's frame lies at
+`R3 R1 R2 (c + t)` in the parent's. The parent's origin is then the one
+point that stays where it is in both frames at every angle, which is what a
+joint centre is. Read the other way, with the translation outside the
+rotations, the knee would turn about the hip.
+
+It has since been checked against the source of the SIMM importer that
+OpenSim 4.1 ships, `OpenSim/Utilities/simmToOpenSim`: `convert.c` builds a
+joint from row vectors, each rotation carrying the axes along and the
+translation taken along the axes as they stand at its turn, which is the
+product above written the other way round; angles are degrees; a rotation
+is counter-clockwise seen down its axis; and `function.c` carries a
+function past its last point at its end slope. `tests/test_bones_rig.py`
+writes that way of composing out again and holds this reader to it in all
+24 orders. SIMM itself was not run, and its manual was not read.
 """
 
 from __future__ import annotations

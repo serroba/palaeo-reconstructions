@@ -175,6 +175,21 @@ def draw(path: Path, camera, width: int, height: int, webp: Path | None = None) 
         scene.render.image_settings.file_format = "PNG"
 
 
+def studio() -> bpy.types.Scene:
+    """Set the scene to draw plain solids on paper, each in its object's colour."""
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.light, scene.display.shading.color_type = "STUDIO", "OBJECT"
+    scene.display.shading.show_cavity, scene.display.shading.cavity_type = True, "BOTH"
+    scene.display.shading.show_shadows = False
+    scene.display.render_aa = "16"
+    scene.view_settings.view_transform = "Standard"
+    scene.world = bpy.data.worlds.new("Paper")
+    scene.world.color = PAPER
+    scene.render.film_transparent = False
+    return scene
+
+
 def main() -> None:
     args = arguments()
     table = json.loads(args.table.read_text(encoding="utf-8"))
@@ -189,16 +204,7 @@ def main() -> None:
         raise SystemExit("bones view: the leg's bones are not the table's")
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene
-    scene.render.engine = "BLENDER_WORKBENCH"
-    scene.display.shading.light, scene.display.shading.color_type = "STUDIO", "OBJECT"
-    scene.display.shading.show_cavity, scene.display.shading.cavity_type = True, "BOTH"
-    scene.display.shading.show_shadows = False
-    scene.display.render_aa = "16"
-    scene.view_settings.view_transform = "Standard"
-    scene.world = bpy.data.worlds.new("Paper")
-    scene.world.color = PAPER
-    scene.render.film_transparent = False
+    scene = studio()
     args.out.mkdir(parents=True, exist_ok=True)
 
     centres = {name[7:]: held[name] for name in held.files if name.startswith("centre.")}

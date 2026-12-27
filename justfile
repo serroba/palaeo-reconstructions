@@ -300,6 +300,18 @@ bones LEG TAIL *FLAGS:
 bones-view *FLAGS:
     {{ HEADLESS }} tools/bones_view.py -- {{ FLAGS }}
 
+# Build the published leg as an armature, save it, open the saved file again and check where Blender puts every bone against the reader: just bones-rig "Hutchinson Trex SIMM 2005-2013.zip"
+bones-rig LEG *FLAGS:
+    {{ HEADLESS }} tools/bones_rig.py -- --leg {{ quote(LEG) }} {{ FLAGS }}
+
+# Build a made-up leg as an armature and check it the same way, spoil the saved file four ways and see each noticed, and see a wrong archive refused, with no archive of bones
+bones-rig-check:
+    {{ HEADLESS }} tools/bones_rig.py -- --self-test
+
+# Draw that armature at rest and at the ends of each joint's range and, with --film, film each joint turning: just bones-rig-view --publish docs/bones/v2 --film
+bones-rig-view *FLAGS:
+    {{ HEADLESS }} tools/bones_rig_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
