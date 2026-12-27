@@ -335,6 +335,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V1. Numbers read from, and pictures drawn of, two published
+# deposits of Tyrannosaurus bones, beside the hulls of Dempsey (2025). The
+# leg deposit's DataCite record gives CC BY 4.0 and its figshare record
+# states no licence: see docs/bones/v1/README.md.
+[[annotations]]
+path = ["docs/bones/v1/*.json", "docs/bones/v1/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2025 Matthew Dempsey", "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

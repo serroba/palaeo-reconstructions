@@ -1,0 +1,101 @@
+{
+ "about": {"units": "metres. The leg is in its model's own axes, X forward, Y up, Z to the right, with the ground at Y = 0. The tail is in the same axes, turned from the scan's without mirroring, with its own origin", "reference_pose": "every coordinate of the joint file at zero, which stands the leg straight", "centre": "the point of a joint that keeps its place in both segments at every angle", "joint_to_joint": "the drop from one joint's centre to the next at the reference pose", "rule_on_bones": "the first refit's rule applied to these bones: the hip at the top of the femur, each other joint half way between the bottom of one segment's bones and the top of the next's. The rule wants a limb hanging straight, and the model's toe lies flat, so it is applied as far as the ankle", "hulls": "the same rule on the hulls of Dempsey (2025), as the first refit saved it", "kind": "bone: a mesh of a bone. stand-in: a plain box or plane drawn in its place", "mirror_of": "the bone file whose corners, mirrored left to right, are this one's, in whatever order the file lists them", "surfaces": "how many separate connected surfaces the mesh holds", "closed": "whether every edge of a surface is shared by exactly two triangles", "rule_joints": "how far the rule's joints lie from the published centres on the same bones", "thigh_over_shank": "the thigh's length over the shank's, each way", "rows": "the scan does not name its bones. The largest surface is taken as the hip; the rest are sorted into an upper row, vertebrae, and a lower row, chevrons: the eight nearest the hip by the widest gap in their heights, and each one after into the row whose last two bones point nearer to it", "bone_row": "place behind the front of the hip part, height, then the bone's length, width and height, and its corners"},
+ "version": "bones-v1",
+ "sources": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"},
+   "folder": "Hutchinson Trex SIMM 2005-2013",
+   "joints": "trex J42.jnt",
+   "units": "metres, judged from the sizes of its bones; no file read states a unit"
+  },
+  "tail": {
+   "what": "articulated scans of the iliosacrum and caudal skeleton of RGM.792000, deposited by van Bijlert, van Soest & Schulp (2021)",
+   "doi": "10.6084/m9.figshare.14387081.v1",
+   "paper": "10.1098/rsos.201441",
+   "file": "rsos201441_si_008.zip",
+   "bytes": 7402316,
+   "sha256": "42c24966ad713bacccb65a9da64bd9ef5496c3654ecdaeada331725ba61fc645",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "CC BY 4.0", "readme": "none stated", "read_on": "2026-12-27"},
+   "mesh": "3D model/RGM.792000 caudal skeleton + iliosacrum.stl",
+   "units": "millimetres, as its readme says",
+   "other_specimen": "its readme says missing elements were supplemented with scans of BHI 3033; the mesh does not mark which"
+  },
+  "hulls": {"archive_sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a", "file": "Tyrannosaurus.obj", "doi": "10.6084/m9.figshare.27283401.v2", "licence": "CC-BY-4.0"}
+ },
+ "leg": {
+  "name": "Tyrannosaurus right hindlimb 42",
+  "bone_files": {
+   "femur.asc": {"kind": "bone", "segment": "femur", "corners": 2502, "faces": 5000, "surfaces": 1, "size": [0.263, 1.367, 0.4201], "mirror_of": null},
+   "femur_L.asc": {"kind": "bone", "segment": "femur_L", "corners": 2502, "faces": 5000, "surfaces": 1, "size": [0.263, 1.367, 0.4201], "mirror_of": "femur.asc"},
+   "fibula4.asc": {"kind": "bone", "segment": "tibiotarsus", "corners": 378, "faces": 750, "surfaces": 2, "size": [0.2684, 0.9956, 0.2202], "mirror_of": null},
+   "fibula4_L.asc": {"kind": "bone", "segment": "tibiotarsus_L", "corners": 378, "faces": 750, "surfaces": 2, "size": [0.2684, 0.9956, 0.2202], "mirror_of": "fibula4.asc"},
+   "floor1.asc": {"kind": "stand-in", "segment": null, "corners": 88, "faces": 34, "surfaces": 1, "size": [1.7, 0.0, 0.4], "mirror_of": null},
+   "floor1.in.asc": {"kind": "stand-in", "segment": null, "corners": 88, "faces": 34, "surfaces": 1, "size": [1.7, 0.0, 0.4], "mirror_of": null},
+   "floor2.asc": {"kind": "stand-in", "segment": null, "corners": 88, "faces": 34, "surfaces": 1, "size": [1.7, 0.0, 0.4], "mirror_of": null},
+   "floor2.in.asc": {"kind": "stand-in", "segment": null, "corners": 88, "faces": 34, "surfaces": 1, "size": [1.7, 0.0, 0.4], "mirror_of": null},
+   "ilium_L3.asc": {"kind": "bone", "segment": "pelvis", "corners": 1139, "faces": 2017, "surfaces": 1, "size": [1.515, 0.8044, 0.2971], "mirror_of": null},
+   "ilium_R3.asc": {"kind": "bone", "segment": "pelvis", "corners": 1139, "faces": 2017, "surfaces": 1, "size": [1.515, 0.7991, 0.304], "mirror_of": null},
+   "ischium_L3.asc": {"kind": "bone", "segment": "pelvis", "corners": 1002, "faces": 2000, "surfaces": 1, "size": [0.9735, 0.8363, 0.1399], "mirror_of": null},
+   "ischium_R3.asc": {"kind": "bone", "segment": "pelvis", "corners": 1002, "faces": 2000, "surfaces": 1, "size": [0.9736, 0.837, 0.1375], "mirror_of": null},
+   "meta3.asc": {"kind": "bone", "segment": "meta", "corners": 1879, "faces": 3746, "surfaces": 3, "size": [0.2653, 0.7048, 0.34], "mirror_of": null},
+   "meta3_L.asc": {"kind": "bone", "segment": "meta_L", "corners": 1879, "faces": 3746, "surfaces": 3, "size": [0.2653, 0.7048, 0.34], "mirror_of": "meta3.asc"},
+   "pes.asc": {"kind": "stand-in", "segment": null, "corners": 8, "faces": 6, "surfaces": 1, "size": [0.554, 0.1, 0.2], "mirror_of": null},
+   "pes2.asc": {"kind": "stand-in", "segment": null, "corners": 8, "faces": 6, "surfaces": 1, "size": [0.3642, 0.15, 0.15], "mirror_of": null},
+   "pes2_L.asc": {"kind": "stand-in", "segment": "pes_L", "corners": 8, "faces": 6, "surfaces": 1, "size": [0.3642, 0.15, 0.15], "mirror_of": "pes2.asc"},
+   "phalanx1C.asc": {"kind": "stand-in", "segment": null, "corners": 8, "faces": 6, "surfaces": 1, "size": [0.224, 0.15, 0.15], "mirror_of": null},
+   "phalanx1C_L.asc": {"kind": "stand-in", "segment": "phalanx1_L", "corners": 8, "faces": 6, "surfaces": 1, "size": [0.224, 0.15, 0.15], "mirror_of": "phalanx1C.asc"},
+   "pubis3.asc": {"kind": "bone", "segment": "pelvis", "corners": 1530, "faces": 2999, "surfaces": 1, "size": [1.007, 1.249, 0.1543], "mirror_of": null},
+   "tibia4.asc": {"kind": "bone", "segment": "tibiotarsus", "corners": 1630, "faces": 3249, "surfaces": 3, "size": [0.3666, 1.198, 0.3449], "mirror_of": null},
+   "tibia4_L.asc": {"kind": "bone", "segment": "tibiotarsus_L", "corners": 1630, "faces": 3249, "surfaces": 3, "size": [0.3666, 1.198, 0.3449], "mirror_of": "tibia4.asc"},
+   "toe3.asc": {"kind": "bone", "segment": "pes", "corners": 11504, "faces": 22994, "surfaces": 3, "size": [0.6023, 0.201, 0.1469], "mirror_of": null}
+  },
+  "segments": {"ground": [], "ground2": [], "pes": ["toe3.asc"], "pes_L": ["pes2_L.asc"], "phalanx1": [], "phalanx1_L": ["phalanx1C_L.asc"], "meta": ["meta3.asc"], "meta_L": ["meta3_L.asc"], "tibiotarsus": ["tibia4.asc", "fibula4.asc"], "tibiotarsus_L": ["tibia4_L.asc", "fibula4_L.asc"], "femur": ["femur.asc"], "femur_L": ["femur_L.asc"], "pelvis": ["ilium_R3.asc", "ilium_L3.asc", "pubis3.asc", "ischium_R3.asc", "ischium_L3.asc"]},
+  "joints": {
+   "foot": {"from": "ground", "to": "pes", "order": "r1 r3 r2 t", "translation": [-0.43, 0.055, 0.0], "turns_by": ["toe_roll"], "centre": [0.0, 0.0, 0.0]},
+   "foot_L": {"from": "ground2", "to": "pes_L", "order": "r1 r3 r2 t", "translation": [-0.43, 0.055, 0.0], "turns_by": ["toe_roll_L"], "centre": [-5.551e-17, -1.735e-16, -0.16]},
+   "phalanx_1": {"from": "pes", "to": "phalanx1", "order": "r3 r1 r2 t", "translation": [-0.224, 0.0, 0.0], "turns_by": ["phalanx_angle"], "centre": [-0.43, 0.055, 0.0]},
+   "phalanx_1_L": {"from": "pes_L", "to": "phalanx1_L", "order": "r3 r1 r2 t", "translation": [-0.224, 0.0, 0.0], "turns_by": ["phalanx_angle_L"], "centre": [-0.43, 0.055, -0.16]},
+   "mtp": {"from": "phalanx1", "to": "meta", "order": "r3 r1 r2 t", "translation": [-0.12, 0.68, 0.02], "turns_by": ["mtp_angle"], "centre": [-0.654, 0.055, 0.0]},
+   "mtp_L": {"from": "phalanx1_L", "to": "meta_L", "order": "r3 r1 r2 t", "translation": [-0.12, 0.68, -0.02], "turns_by": ["mtp_angle_L"], "centre": [-0.654, 0.055, -0.16]},
+   "ankle": {"from": "meta", "to": "tibiotarsus", "order": "r3 r1 r2 t", "translation": [0.0, 1.27, 0.0], "turns_by": ["ankle_angle"], "centre": [-0.774, 0.735, 0.02]},
+   "ankle_L": {"from": "meta_L", "to": "tibiotarsus_L", "order": "r3 r1 r2 t", "translation": [0.0, 1.27, 0.0], "turns_by": ["ankle_angle_L"], "centre": [-0.774, 0.735, -0.18]},
+   "knee": {"from": "tibiotarsus", "to": "femur", "order": "r3 r1 r2 t", "translation": [0.0, 1.22, 0.0], "turns_by": ["knee_varus", "knee_angle"], "centre": [-0.774, 2.005, 0.02]},
+   "knee_L": {"from": "tibiotarsus_L", "to": "femur_L", "order": "r3 r1 r2 t", "translation": [0.0, 1.22, 0.0], "turns_by": ["knee_varus_L", "knee_angle_L"], "centre": [-0.774, 2.005, -0.18]},
+   "hip": {"from": "femur", "to": "pelvis", "order": "r3 r1 r2 t", "translation": [0.0, 0.0, -0.05], "turns_by": ["hip_abduction", "hip_rotation", "hip_extension"], "centre": [-0.774, 3.225, 0.02]},
+   "hip_L": {"from": "femur_L", "to": "pelvis", "order": "r3 r1 r2 t", "translation": [0.0, 0.0, 0.15], "turns_by": ["hip_abduction_L", "hip_rotation_L", "hip_extension_L"], "centre": [-0.774, 3.225, -0.18]}
+  },
+  "coordinates": {"toe_roll": [-45.0, 45.0], "toe_roll_L": [-45.0, 45.0], "phalanx_angle": [-45.0, 0.0], "phalanx_angle_L": [-45.0, 0.0], "mtp_angle": [-45.0, 90.0], "mtp_angle_L": [-45.0, 90.0], "ankle_angle": [-90.0, 0.0], "ankle_angle_L": [-90.0, 0.0], "knee_varus": [-30.0, 0.0], "knee_angle": [-10.0, 90.0], "knee_varus_L": [-30.0, 0.0], "knee_angle_L": [-10.0, 90.0], "hip_abduction": [0.0, 45.0], "hip_rotation": [-30.0, 30.0], "hip_extension": [-65.0, 45.0], "hip_abduction_L": [0.0, 45.0], "hip_rotation_L": [-30.0, 30.0], "hip_extension_L": [-65.0, 45.0]},
+  "joint_to_joint": {"thigh": 1.22, "shank": 1.27, "metatarsus": 0.68, "metatarsus_straight": 0.6908, "hip_above_ground": 3.225},
+  "rule_on_bones": {"thigh": 1.374, "shank": 1.22},
+  "rule_joints": {"hip_above_centre": 0.09539, "knee_below_centre": 0.05897, "ankle_below_centre": 0.008965},
+  "bone_ends": {"femur_top_above_hip": 0.09539, "femur_bottom_below_knee": 0.05209, "shank_top_below_knee": 0.06585, "shank_bottom_above_ankle": 0.006478, "metatarsus_top_below_ankle": 0.02441, "metatarsus_bottom_below_toe_base": 0.04918},
+  "across": {"hips_apart": 0.2, "right_femur_past_the_middle": 0.04921, "pelvis_width": 0.4466}
+ },
+ "tail": {
+  "triangles": 308798,
+  "surfaces": 79,
+  "closed_surfaces": 78,
+  "not_closed": ["hip part 1"],
+  "hip_part": {"corners": 46009, "length": 1.572, "width": 0.6256, "height": 0.8102},
+  "vertebrae": 41,
+  "chevrons": 37,
+  "series": {"fore_and_aft": 6.316, "through_the_centres": 6.156, "tip_behind_front_of_hip_part": 7.613, "first_centre_behind_front_of_hip_part": 1.468, "drop_from_first_centre_to_last": 0.2811},
+  "vertebra_rows": [[1.468, 0.3522, 0.3412, 0.4385, 0.6047, 3134], [1.67, 0.368, 0.3288, 0.4697, 0.5431, 3210], [1.854, 0.3522, 0.2969, 0.4273, 0.5303, 16084], [2.071, 0.341, 0.2802, 0.3651, 0.5273, 3969], [2.292, 0.3262, 0.2761, 0.3549, 0.4884, 4751], [2.506, 0.3171, 0.2385, 0.3509, 0.4579, 5011], [2.711, 0.3088, 0.2298, 0.3265, 0.4292, 4605], [2.912, 0.3157, 0.2233, 0.314, 0.4269, 4014], [3.102, 0.2857, 0.2537, 0.2897, 0.3835, 3816], [3.29, 0.2773, 0.2115, 0.294, 0.3793, 3517], [3.478, 0.274, 0.2178, 0.2712, 0.3645, 3981], [3.67, 0.2555, 0.2144, 0.2805, 0.3434, 3188], [3.873, 0.2442, 0.2219, 0.2478, 0.3214, 3383], [4.075, 0.2117, 0.2386, 0.2295, 0.274, 2911], [4.289, 0.1873, 0.2382, 0.1988, 0.2837, 2698], [4.485, 0.1658, 0.2339, 0.1631, 0.2573, 2226], [4.665, 0.1519, 0.2373, 0.1349, 0.2392, 1895], [4.843, 0.1442, 0.2349, 0.1368, 0.2294, 1878], [5.017, 0.1228, 0.2388, 0.1279, 0.2027, 1948], [5.202, 0.1187, 0.2356, 0.1226, 0.1984, 1621], [5.373, 0.1086, 0.2415, 0.1181, 0.1839, 1549], [5.541, 0.107, 0.2336, 0.1147, 0.1716, 1419], [5.709, 0.1118, 0.2331, 0.1149, 0.16, 1308], [5.872, 0.1192, 0.228, 0.1087, 0.1588, 1150], [6.021, 0.1223, 0.2291, 0.1071, 0.1453, 1092], [6.163, 0.131, 0.2262, 0.1012, 0.1371, 962], [6.316, 0.1372, 0.2177, 0.09708, 0.1224, 874], [6.451, 0.1406, 0.2201, 0.08825, 0.1142, 829], [6.585, 0.1462, 0.1965, 0.07992, 0.1123, 755], [6.727, 0.1465, 0.18, 0.07314, 0.1048, 699], [6.833, 0.1402, 0.1551, 0.07044, 0.09478, 537], [6.956, 0.1331, 0.171, 0.06939, 0.09624, 567], [7.059, 0.1199, 0.1494, 0.06523, 0.08358, 416], [7.149, 0.1114, 0.1462, 0.05268, 0.07393, 404], [7.239, 0.1045, 0.1246, 0.04963, 0.05674, 295], [7.311, 0.1001, 0.1031, 0.03951, 0.0516, 234], [7.379, 0.09625, 0.09779, 0.03881, 0.04514, 206], [7.444, 0.0917, 0.07766, 0.04018, 0.03814, 153], [7.497, 0.08498, 0.06344, 0.02679, 0.03189, 112], [7.549, 0.07843, 0.05005, 0.01882, 0.02962, 76], [7.596, 0.07117, 0.03345, 0.01619, 0.01575, 39]],
+  "chevron_rows": [[1.647, 0.01072, 0.2445, 0.1247, 0.21, 696], [1.857, -0.007758, 0.2223, 0.1081, 0.2577, 621], [2.046, -0.0162, 0.209, 0.1361, 0.2945, 849], [2.282, -0.03228, 0.214, 0.1309, 0.29, 898], [2.496, -0.029, 0.208, 0.1283, 0.2754, 844], [2.694, -0.01755, 0.2213, 0.1186, 0.2644, 936], [2.886, -0.01145, 0.2097, 0.1103, 0.2524, 755], [3.06, 0.005782, 0.2025, 0.1104, 0.2239, 775], [3.251, 0.002122, 0.1868, 0.1099, 0.1983, 706], [3.436, 0.01674, 0.1874, 0.1135, 0.1802, 804], [3.609, 0.02669, 0.1775, 0.09948, 0.1737, 716], [3.795, 0.01429, 0.1588, 0.1061, 0.1652, 635], [3.992, 0.02203, 0.1592, 0.09651, 0.1587, 583], [4.181, 0.009409, 0.1396, 0.09916, 0.1599, 570], [4.379, -0.01027, 0.1366, 0.09433, 0.1586, 528], [4.591, -0.01776, 0.1345, 0.09249, 0.1492, 492], [4.748, -0.01568, 0.1373, 0.08447, 0.1328, 451], [4.929, -0.006934, 0.1414, 0.07952, 0.12, 418], [5.125, -0.01171, 0.1635, 0.07928, 0.1024, 425], [5.305, -0.01305, 0.1602, 0.07062, 0.09108, 400], [5.485, -0.006936, 0.1499, 0.06531, 0.08927, 384], [5.649, 0.002558, 0.1492, 0.08009, 0.08315, 369], [5.811, 0.01445, 0.1523, 0.06801, 0.07938, 398], [5.971, 0.02622, 0.1319, 0.06778, 0.07595, 352], [6.119, 0.03783, 0.1279, 0.06824, 0.06888, 355], [6.267, 0.0529, 0.1237, 0.05932, 0.06911, 335], [6.408, 0.06326, 0.122, 0.05764, 0.06652, 324], [6.545, 0.07327, 0.1152, 0.05908, 0.06041, 309], [6.68, 0.08089, 0.1144, 0.0516, 0.05065, 233], [6.798, 0.07925, 0.109, 0.04321, 0.04604, 218], [6.907, 0.08249, 0.09153, 0.03482, 0.04011, 115], [7.015, 0.07724, 0.07374, 0.03156, 0.0334, 99], [7.119, 0.07015, 0.07261, 0.02054, 0.02649, 94], [7.211, 0.06583, 0.07318, 0.02109, 0.01846, 89], [7.286, 0.07009, 0.06061, 0.01982, 0.01686, 69], [7.361, 0.06812, 0.05563, 0.01979, 0.02309, 67], [7.427, 0.06683, 0.04903, 0.01879, 0.01588, 48]]
+ },
+ "beside": {
+  "thigh": {"joint_to_joint": 1.22, "rule_on_bones": 1.374, "hulls": 1.338, "rule_over_joints": 1.127, "hulls_over_joints": 1.097, "hulls_over_rule": 0.9735},
+  "shank": {"joint_to_joint": 1.27, "rule_on_bones": 1.22, "hulls": 1.184, "rule_over_joints": 0.9606, "hulls_over_joints": 0.9323, "hulls_over_rule": 0.9705},
+  "thigh_over_shank": {"joint_to_joint": 0.9606, "rule_on_bones": 1.127, "hulls": 1.13},
+  "hip_to_ankle": {"joint_to_joint": 2.49, "rule_on_bones": 2.594, "hulls": 2.522, "rule_over_joints": 1.042, "hulls_over_joints": 1.013},
+  "metatarsus": {"joint_to_joint": 0.68, "hulls": 0.7062, "hulls_over_joints": 1.039},
+  "knee_below_hip": {"joint_to_joint": 1.22, "hulls": 1.338, "hulls_lower_by": 0.118},
+  "hips_apart": {"model": 0.2, "hulls": 0.7247}
+ }
+}
