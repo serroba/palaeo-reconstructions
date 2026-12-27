@@ -328,6 +328,18 @@ bones-stand-check:
 bones-stand-view *FLAGS:
     {{ HEADLESS }} tools/bones_stand_view.py -- {{ FLAGS }}
 
+# Weigh the published leg by the masses its joint file gives, and say where the hips can be with the weight over the feet: just bones-balance "Hutchinson Trex SIMM 2005-2013.zip"
+bones-balance LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_balance.py --leg {{ quote(LEG) }} {{ FLAGS }}
+
+# Play the weighed poses on the armature, save it, open the saved file again and check that both feet stay planted: just bones-balance-play "Hutchinson Trex SIMM 2005-2013.zip"
+bones-balance-play LEG *FLAGS:
+    {{ HEADLESS }} tools/bones_stand_play.py -- --leg {{ quote(LEG) }} --stood docs/bones/v4/balance.json --film build/bones/v4/film.json --blend build/bones/v4/balance.blend --out docs/bones/v4/played.json {{ FLAGS }}
+
+# Draw where the weight falls in those poses and the map of where the hips can be with it over the feet and, with --film, film the weight leaving the feet and coming back: just bones-balance-view --publish docs/bones/v4 --film
+bones-balance-view *FLAGS:
+    {{ HEADLESS }} tools/bones_balance_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

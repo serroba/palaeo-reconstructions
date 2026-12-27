@@ -2,7 +2,7 @@
 
 27 December 2026 · One published model of a pelvis and hind legs · SciPy 1.18.1 and Blender 5.2.3 LTS · Built under `build/`, nothing fitted, nothing published · Specialist review pending
 
-[The table](stand.json) · [What Blender did with the poses](played.json) · [Bones V2: this leg as an armature](../v2/README.md) · [Bones V1: what the deposits hold and where the leg's joints are](../v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
+[The table](stand.json) · [What Blender did with the poses](played.json) · [Bones V4: this stance weighed](../v4/README.md) · [Bones V2: this leg as an armature](../v2/README.md) · [Bones V1: what the deposits hold and where the leg's joints are](../v1/README.md) · [Tools others have published for this work](../../animal-reconstruction-tools.md)
 
 **Question** — [Bones V2](../v2/README.md) built a published model of the pelvis and hind legs of one Tyrannosaurus as a Blender armature that hangs from its pelvis. Turning a hip there swings a whole leg through the air, and no foot is planted. An animal stands the other way round: its feet stay on the ground and its body moves over them. Can this leg stand on two planted feet with the pelvis free, using only the joint file's own coordinates inside the file's own ranges? Where can the hips then go, and what decides the pose?
 
@@ -156,7 +156,7 @@ Neither paper of the deposit was read for this study, and neither were the two p
 
 ## Limits
 
-- **Geometry only.** No mass, no force and no balance. The joint file gives each segment a mass, and it was not used. Most of the places marked on the map would not keep the animal up, and the search found reported for Gatesy, Bäker and Hutchinson (2009) is that geometry alone does not settle a standing pose.
+- **Geometry only.** No mass, no force and no balance. The joint file gives each segment a mass, and it was not used. Most of the places marked on the map would not keep the animal up, and the search found reported for Gatesy, Bäker and Hutchinson (2009) is that geometry alone does not settle a standing pose. [Bones V4](../v4/README.md) has since weighed these poses with those masses and says which places keep the weight over the feet. This page is left as it was written.
 - **The pose is one of many.** Three coordinates of each leg are to spare. The rule that chooses is this study's, and another rule gives another leg under the same hips, as the second and third panels show.
 - **A mark is a pose found, and a blank is not a proof.** Every marked place has a pose that was checked. A blank is a search that found nothing, begun from each pose found beside it and then from five fresh starts.
 - **One stance.** The feet are where the file rests them, side by side and 0.16 m apart. No foot is moved, so there is no stride and no step, and the map is for a level pelvis midway between them. The pelvis is tipped and turned only along six lines.

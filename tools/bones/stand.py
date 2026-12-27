@@ -42,7 +42,7 @@ measures, `moved` and `apart`, and not its solvers.
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Callable, Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from math import radians
 
@@ -67,9 +67,13 @@ BESIDE = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))
 ASKS = 120
 # How many times the choosing solver is begun again from where it stopped before a pose counts as not chosen.
 ROUNDS = 3
+# How fast one of the six numbers of a foot's place has to change with some coordinate to count as saying anything.
+SAYS = 1e-9
 
 Link = tuple[simm.Joint, bool]
 Cell = tuple[int, int]
+# Something to make least in place of the departure from a pose: given coordinates, its value and how fast it changes with each, per degree.
+Aim = Callable[[Mapping[str, float]], tuple[float, Mapping[str, float]]]
 
 
 @dataclass(frozen=True)
@@ -140,8 +144,8 @@ def spin(axis: tuple[float, float, float]) -> Array:
     return out
 
 
-def chained(pieces: Sequence[tuple[Array, Mapping[str, Array]]]) -> tuple[Array, dict[str, Array]]:
-    """The product of matrices, and how fast it changes with each coordinate, from each matrix and how fast it does."""
+def running(pieces: Sequence[tuple[Array, Mapping[str, Array]]]) -> Iterator[tuple[Array, dict[str, Array]]]:
+    """The product of matrices so far, and how fast it changes with each coordinate, after each matrix in turn."""
     total = np.eye(4)
     slopes: dict[str, Array] = {}
     for piece, change in pieces:
@@ -149,6 +153,15 @@ def chained(pieces: Sequence[tuple[Array, Mapping[str, Array]]]) -> tuple[Array,
         for name, grown in change.items():
             slopes[name] = slopes.get(name, np.zeros((4, 4))) + total @ grown
         total = total @ piece
+        yield total, slopes
+
+
+def chained(pieces: Sequence[tuple[Array, Mapping[str, Array]]]) -> tuple[Array, dict[str, Array]]:
+    """The product of matrices, and how fast it changes with each coordinate, from each matrix and how fast it does."""
+    total = np.eye(4)
+    slopes: dict[str, Array] = {}
+    for after in running(pieces):
+        total, slopes = after
     return total, slopes
 
 
@@ -174,8 +187,8 @@ def sloped(model: simm.Model, joint: simm.Joint, values: Mapping[str, float]) ->
     return chained(pieces)
 
 
-def through_sloped(model: simm.Model, links: Sequence[Link], values: Mapping[str, float]) -> tuple[Array, dict[str, Array]]:
-    """What `through` gives, and how fast it changes with each coordinate of the chain, per degree."""
+def crossed(model: simm.Model, links: Sequence[Link], values: Mapping[str, float]) -> list[tuple[Array, dict[str, Array]]]:
+    """Each joint of a chain as it is walked: its matrix, and how fast that changes with each coordinate it reads, per degree."""
     pieces: list[tuple[Array, dict[str, Array]]] = []
     for joint, forward in links:
         step, change = sloped(model, joint, values)
@@ -183,7 +196,12 @@ def through_sloped(model: simm.Model, links: Sequence[Link], values: Mapping[str
             step = np.linalg.inv(step)
             change = {name: -step @ grown @ step for name, grown in change.items()}
         pieces.append((step, change))
-    return chained(pieces)
+    return pieces
+
+
+def through_sloped(model: simm.Model, links: Sequence[Link], values: Mapping[str, float]) -> tuple[Array, dict[str, Array]]:
+    """What `through` gives, and how fast it changes with each coordinate of the chain, per degree."""
+    return chained(crossed(model, links, values))
 
 
 def turned_by(model: simm.Model, links: Sequence[Link]) -> tuple[str, ...]:
@@ -256,6 +274,7 @@ def plant(
     choose: bool = True,
     wide: bool = False,
     tries: int = TRIES,
+    aim: Aim | None = None,
 ) -> Held:
     """The coordinates between `root`, standing at `at`, and `foot` that keep `foot` at `where`.
 
@@ -264,6 +283,13 @@ def plant(
     reach starts from `start`, then from the pose leant toward, then from
     `tries` made-up poses, and stops at the first that holds unless it is
     to look `wide`.
+
+    Given an `aim`, the choosing step makes that least in place of the
+    departure from the pose leant toward, and `least` then says whether
+    that search ended. With coordinates pinned, some of the six numbers
+    that say a foot is in its place can be zero whatever the others are,
+    and SLSQP stops at equalities that say nothing. With an aim those are
+    left out. Without one the step is as it was.
     """
     from scipy.optimize import least_squares, minimize
 
@@ -337,19 +363,50 @@ def plant(
 
     span = high - low
 
+    asked: dict[bytes, tuple[float, Mapping[str, float]]] = {}
+
+    def aimed(q: Array) -> tuple[float, Mapping[str, float]]:
+        """The aim at a pose, kept from one asking to the next: SLSQP asks for the value and for its slope apart."""
+        assert aim is not None
+        key = np.asarray(q, dtype=np.float64).tobytes()
+        if key not in asked:
+            asked.clear()
+            asked[key] = aim(given(q))
+        return asked[key]
+
     def cost(q: Array) -> float:
+        if aim is not None:
+            return float(aimed(q)[0])
         return float((((q - rest) / span) ** 2).sum())
 
     def cost_slope(q: Array) -> Array:
+        if aim is not None:
+            grows = aimed(q)[1]
+            return np.array([grows.get(name, 0.0) for name in names])
         down: Array = 2.0 * (q - rest) / span**2
         return down
 
-    def placed(q: Array) -> Array:
+    def all_six(q: Array) -> Array:
         return six(at @ through(model, links, given(q)), where)
 
-    def placed_slope(q: Array) -> Array:
+    def all_six_slope(q: Array) -> Array:
         slopes = through_sloped(model, links, given(q))[1]
         return np.stack([six(at @ slopes.get(name, np.zeros((4, 4))), nowhere) for name in names], axis=1)
+
+    telling = np.arange(6)
+    if aim is not None:
+        said = np.zeros(6, dtype=bool)
+        for first in (*reached, *starts):
+            said |= np.abs(all_six_slope(np.clip(first, low, high))).max(axis=1) > SAYS
+        telling = np.flatnonzero(said)
+
+    def placed(q: Array) -> Array:
+        some: Array = all_six(q)[telling]
+        return some
+
+    def placed_slope(q: Array) -> Array:
+        some: Array = all_six_slope(q)[telling]
+        return some
 
     def chosen_from(first: Array) -> Array | None:
         """The least departing pose SLSQP finds from one that holds the foot, or None if it does not say it has ended."""
@@ -397,11 +454,13 @@ def hold(
     choose: bool = True,
     wide: bool = False,
     tries: int = TRIES,
+    aims: Mapping[str, Aim] | None = None,
 ) -> Held:
     """The coordinates that keep every planted segment at its place while `root` stands at `at`.
 
     Without choosing, the search stops at the first planted segment it cannot
     hold, and the answer then has the coordinates of the segments tried.
+    `aims` gives a planted segment something of its own to make least.
     """
     claimed: dict[str, str] = {}
     for foot in plants:
@@ -411,7 +470,7 @@ def hold(
             claimed[name] = foot
     found: list[Held] = []
     for foot, where in plants.items():
-        found.append(plant(model, root, at, foot, where, lean=lean, start=start, pinned=pinned, choose=choose, wide=wide, tries=tries))
+        found.append(plant(model, root, at, foot, where, lean=lean, start=start, pinned=pinned, choose=choose, wide=wide, tries=tries, aim=(aims or {}).get(foot)))
         if not choose and not found[-1].held:
             break
     values = {name: value for one in found for name, value in one.values.items()}
