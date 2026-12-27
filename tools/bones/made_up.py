@@ -13,6 +13,8 @@ planted feet. The numbers are nobody's measurements.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 import numpy as np
 
 from . import simm
@@ -245,6 +247,28 @@ beginnaturalcubicspline mirror
 (360.0, -360.0)
 endnaturalcubicspline
 """
+
+
+def weighing(text: str, masses: Mapping[str, tuple[float, tuple[float, float, float]]]) -> str:
+    """A joint file with a mass and a mass centre written into each segment named."""
+    for name, (mass, centre) in masses.items():
+        head = f"beginsegment {name}\n"
+        if text.count(head) != 1:
+            raise ValueError(f"{name} is not a segment of this joint file")
+        text = text.replace(head, f"{head}mass {mass}\nmasscenter {centre[0]} {centre[1]} {centre[2]}\n")
+    return text
+
+
+# The pair of legs, weighed: heavy hips whose mass centre lies ahead of the joints, and legs that are each other's mirror image.
+HEAVY = weighing(
+    PAIR,
+    {
+        "hips": (60.0, (0.3, -0.1, 0.0)),
+        **{f"thigh{mark}": (8.0, (0.02, -0.5, 0.01 * side)) for mark, side in (("", 1.0), ("_L", -1.0))},
+        **{f"shin{mark}": (3.0, (0.01, 0.6, 0.0)) for mark in ("", "_L")},
+        **{f"foot{mark}": (1.0, (0.2, 0.0, 0.0)) for mark in ("", "_L")},
+    },
+)
 
 
 def solid(which: int) -> simm.Mesh:

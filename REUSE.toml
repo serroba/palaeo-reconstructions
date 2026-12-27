@@ -370,6 +370,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V4. The same stance weighed with the masses the leg deposit's joint
+# file gives its segments, and pictures drawn of it. Its two licence records
+# disagree, as above: see docs/bones/v4/README.md.
+[[annotations]]
+path = ["docs/bones/v4/*.json", "docs/bones/v4/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

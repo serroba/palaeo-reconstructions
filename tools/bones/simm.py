@@ -61,6 +61,8 @@ class Segment:
     name: str
     bones: tuple[str, ...]
     mass: float
+    # Where the file puts the segment's mass centre, in the segment's own frame.
+    centre: tuple[float, float, float] = (0.0, 0.0, 0.0)
 
 
 @dataclass(frozen=True)
@@ -158,7 +160,10 @@ def read_joints(text: str) -> Model:
     for name, lines in blocks(text, "segment"):
         bones = tuple(line.split()[1] for line in lines if line.split()[0] == "bone")
         mass = next((float(line.split()[1]) for line in lines if line.split()[0] == "mass"), 0.0)
-        segments[name] = Segment(name, bones, mass)
+        put = next((line.split()[1:] for line in lines if line.split()[0] == "masscenter"), ["0", "0", "0"])
+        if len(put) != 3:
+            raise ValueError(f"the segment {name} gives its mass centre {len(put)} numbers, not three")
+        segments[name] = Segment(name, bones, mass, (float(put[0]), float(put[1]), float(put[2])))
     joints: list[Joint] = []
     for name, lines in blocks(text, "joint"):
         told = {line.split()[0]: line.split()[1:] for line in lines}

@@ -26,13 +26,22 @@ The armature hangs from the pelvis and the reader stands on a foot, so the
 two agree only if the pelvis was put where the poses say and every joint
 between turns as the file says.
 
+A pose may say where its feet are. `--stood` and `--film` take another
+study's poses in place of the standing study's, and a pose of a study that
+moves a foot carries `feet`: how far each planted piece of ground is from
+where the file rests it. The reader is then moved with the foot it stands
+on, and each ground bone is measured against where that pose puts it.
+
 `--verify` writes no table and fails unless the saved one is what it finds.
 
 `--self-test` needs no archive and no solver. It stands a made-up pair of
 legs in poses made by folding both legs alike, which leaves both floors
 where they are, plays and checks them the same way, then spoils the saved
 file five ways and fails unless the check notices each where it should, and
-three more ways and fails unless the check refuses each file.
+three more ways and fails unless the check refuses each file. It then
+carries the whole pair along from frame to frame, with each pose saying
+where its floors are, and fails unless that file checks and unless a floor
+said a centimetre from where it is shows in the planted measure alone.
 """
 
 from __future__ import annotations
@@ -75,6 +84,11 @@ ABOUT = {
     " along each of its axes. bone_matrix: the largest difference in any entry of any bone's matrix. corner: how far any corner of any"
     " bone mesh lies from where the reader puts it",
 }
+# What is added when the poses played say where their feet are, as those of a study that moves a foot do.
+MOVING = {
+    "feet": "each pose says how far each planted piece of ground is from where the file rests it. The reader is moved with the foot it stands"
+    " on, and planted measures each ground bone against where that pose puts it",
+}
 
 
 def arguments() -> argparse.Namespace:
@@ -93,6 +107,14 @@ def arguments() -> argparse.Namespace:
 def asked(rest: np.ndarray, one: Mapping[str, Any], about: Sequence[float] | None = None) -> np.ndarray:
     """Where a pose puts the moved segment: shifted, and turned about its own origin or about the point given."""
     return stand.moved(rest, one["by"], one["turn"][0], one["turn"][1], one["turn"][2], about)
+
+
+def shifted(at: np.ndarray, by: Sequence[float] | None) -> np.ndarray:
+    """A place moved without being turned, or left where it is."""
+    out = np.array(at, dtype=np.float64)
+    if by is not None:
+        out[:3, 3] += np.asarray(by, dtype=np.float64)
+    return out
 
 
 def play(model: simm.Model, bones: tuple[rig.Bone, ...], rest: np.ndarray, shown: Sequence[Mapping[str, Any]], path: Path, about: Sequence[float] | None = None) -> None:
@@ -136,7 +158,12 @@ def check(
     plants: Mapping[str, np.ndarray],
     shown: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Open the saved file, step through its frames and measure it against the reader rooted where the joint file is."""
+    """Open the saved file, step through its frames and measure it against the reader rooted where the joint file is.
+
+    A pose that says where its feet are moves the reader with the foot it
+    stands on, and each planted bone is measured against where the pose
+    puts it.
+    """
     bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
     legs, scene = bpy.data.objects[ARMATURE], bpy.context.scene
     drivers = legs.animation_data.drivers if legs.animation_data else []
@@ -153,7 +180,8 @@ def check(
     for frame, one in enumerate(shown, start=1):
         scene.frame_set(frame)
         graph = bpy.context.evaluated_depsgraph_get()
-        reader = simm.placed(model, one["values"], stands_in)
+        feet = one.get("feet") or {}
+        reader = {name: shifted(at, feet.get(stands_in)) for name, at in simm.placed(model, one["values"], stands_in).items()}
         stands = legs.evaluated_get(graph)
         world = np.array(stands.matrix_world)
         for bone in bones:
@@ -161,7 +189,7 @@ def check(
             worst["bone_matrix"] = max(worst["bone_matrix"], float(np.abs(seen - in_blender(reader[bone.name] @ inside[bone.name])).max()))
             if bone.name in plants:
                 segment = out_of_blender @ seen @ np.linalg.inv(inside[bone.name])
-                worst["planted"] = max(worst["planted"], stand.apart(segment, plants[bone.name]))
+                worst["planted"] = max(worst["planted"], stand.apart(segment, shifted(plants[bone.name], feet.get(bone.name))))
         for stem, (name, segment_name) in held.items():
             thing = bpy.data.objects[stem].evaluated_get(graph)
             corners = np.empty(len(thing.data.vertices) * 3, dtype=np.float32)
@@ -205,7 +233,7 @@ def folded_alike(model: simm.Model, moved: str, stands_in: str, folds: Sequence[
 
 
 def self_test() -> None:
-    """Play and check a made-up pair of legs, then spoil the saved file five ways and see each noticed, and three more and see each refused."""
+    """Play and check a made-up pair of legs, spoil the saved file five ways and see each noticed, and three more and see each refused. Then carry the pair along."""
     model = simm.read_joints(made_up.PAIR)
     meshes = {bone: made_up.solid(k) for k, one in enumerate(model.segments.values()) for bone in one.bones}
     bones = rig.plan(model, "hips", "floor")
@@ -296,10 +324,26 @@ def self_test() -> None:
                     raise SystemExit(f"bones stand play: a file with {said} was refused for another reason: {stopped}") from stopped
             else:
                 raise SystemExit(f"bones stand play: a file with {said} should be refused and was checked")
+        # The same poses with the whole pair carried along, each saying where its floors are.
+        carried = []
+        for k, one in enumerate(shown):
+            along = [0.02 * k, 0.001 * k, -0.003 * k]
+            carried.append({**one, "by": [one["by"][axis] + along[axis] for axis in range(3)], "feet": {name: along for name in plants}})
+        play(model, bones, rest["hips"], carried, good)
+        walked = check(model, meshes, bones, good, "floor", plants, carried)
+        if apart(walked["worst_m"]):
+            raise SystemExit(f"bones stand play: the made-up pair, carried along, does not stand where its poses say its floors are: {walked}")
+        if apart(check(model, meshes, bones, good, "floor", plants, shown)["worst_m"]) != MEASURES:
+            raise SystemExit("bones stand play: a pair carried along should not pass for one whose floors are where they rest")
+        amiss = [{**one, "feet": {**one["feet"], "floor_L": [one["feet"]["floor_L"][0] + 0.01, *one["feet"]["floor_L"][1:]]}} for one in carried]
+        noticed = apart(check(model, meshes, bones, good, "floor", plants, amiss)["worst_m"])
+        if noticed != ("planted",):
+            raise SystemExit(f"bones stand play: a floor said a centimetre from where it is should show in planted alone and showed in {', '.join(noticed) or 'nothing'}")
     print(
         f"bones stand play: a made-up pair of legs keeps both floors planted through {len(shown)} frames, within"
         f" {1e6 * found['worst_m']['planted']:.2g} micrometres, the check notices {len(spoiled)} faults where it should,"
-        f" and it refuses {len(refused)} files it should not measure"
+        f" it refuses {len(refused)} files it should not measure, and carried along it stays within"
+        f" {1e6 * walked['worst_m']['planted']:.2g} micrometres of where each pose says its floors are"
     )
 
 
@@ -321,7 +365,7 @@ def main() -> None:
     bones = rig.plan(model, moved, stands_in)
     rest = simm.placed(model, None, stands_in)
     plants = {name: rest[name] for name in stood["stance"]["planted"]}
-    named = dict(stood["poses"].items())
+    named = dict(stood.get("poses", {}).items())
     shown = [*film["frames"], *named.values()]
     bones_rig.build(model, meshes, bones, source, args.blend)
     play(model, bones, rest[moved], shown, args.blend, stood["stance"]["turned_about"])
@@ -331,8 +375,9 @@ def main() -> None:
     first = len(film["frames"])
     whole = tidy(
         {
-            "about": ABOUT,
-            "version": VERSION,
+            "about": {**ABOUT, **(MOVING if any("feet" in one for one in shown) else {})},
+            # The table of poses played says which study they are: the standing study's own, or one that hands its poses over to be played.
+            "version": stood["version"],
             "source": {key: source[key] for key in ("doi", "file", "sha256")},
             "played": {**checked, "film": [1, first], "poses": {name: first + k for k, name in enumerate(named, start=1)}},
         }
