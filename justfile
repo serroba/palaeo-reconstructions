@@ -312,6 +312,22 @@ bones-rig-check:
 bones-rig-view *FLAGS:
     {{ HEADLESS }} tools/bones_rig_view.py -- {{ FLAGS }}
 
+# Stand the published leg on two planted feet with its pelvis free, and say where the hips can then go: just bones-stand "Hutchinson Trex SIMM 2005-2013.zip"
+bones-stand LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_stand.py --leg {{ quote(LEG) }} {{ FLAGS }}
+
+# Play those poses on the armature, save it, open the saved file again and check that both feet stay planted: just bones-stand-play "Hutchinson Trex SIMM 2005-2013.zip"
+bones-stand-play LEG *FLAGS:
+    {{ HEADLESS }} tools/bones_stand_play.py -- --leg {{ quote(LEG) }} {{ FLAGS }}
+
+# Play a made-up pair of legs the same way, spoil the saved file five ways and see each noticed and three more and see each refused, with no archive of bones and no solver
+bones-stand-check:
+    {{ HEADLESS }} tools/bones_stand_play.py -- --self-test
+
+# Draw the standing poses and the map of where the hips can go and, with --film, film the pelvis moving over the planted feet: just bones-stand-view --publish docs/bones/v3 --film
+bones-stand-view *FLAGS:
+    {{ HEADLESS }} tools/bones_stand_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

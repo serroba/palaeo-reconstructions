@@ -1,0 +1,215 @@
+{
+ "about": {"units": "metres and degrees, in the model's own axes: X forward, Y up, Z to the right, with the ground at Y = 0", "planted": "the two pieces of ground the joint file ends in, each kept where the file rests it. The foot above each may still roll on it and lift at its toe joints, as the file's coordinates let it", "moved": "the pelvis, put where it is asked: shifted from where it rests and turned about the point of it midway between the feet, which is its own origin set 5 cm to the left. yaw about up, pitch about the axis to the right, roll about forward", "held": "both pieces of ground count as held when four marks fixed in each, its origin and a point half a metre along each of its axes, lie within held_m of where they are planted", "spare": "a planted foot fixes six of the coordinates between it and the pelvis. The rest are to spare, so many poses hold the same feet", "own_height": "how far below rest the fold rule puts the hips when it is given the height to choose as well: the level, centred place where its pose is nearest the pose it leans toward. It is where the film and the edges start from, and it is the rule's choice, not a measured stance", "lean": "the pose a rule stays nearest. rest: every coordinate where the file rests it. fold: the four joints that fold the leg at the middle of their ranges and the others at rest. Nearness is the sum over coordinates of the square of each one's share of its range", "solver": "starts: how many poses a search for a foot's pose may begin from, the pose beside it, the pose leant toward and four drawn from the ranges. rounds: how many times the choosing solver is begun again where it stopped before a pose counts as held and not chosen", "rows": "box_m: how far from where they rest the hips were tried, back, forward, down and up, and cells how many places that is. A place is tried only if it is beside a held one, corners included, or is one of every fifth each way tried from nothing. across and high: the first and last column and row written, in cells from rest. The rows: where the hips can go with the pelvis level and midway between the feet, top row highest, each row from farthest back to farthest forward. # a pose was found that holds both feet with the sideways coordinates at rest; + one was found only by using them; . none was found", "sampled": "the right leg's hinges stepped through their ranges with no solver, the hip set to keep the pelvis level, and each pose's hips set beside the # cells. outside: the poses none of whose four nearest cells is marked, which can happen at the rim, and farthest_outside_m how far the farthest of them lies from a marked cell. cells_reached: the marked cells some stepped pose lies beside", "edges": "the farthest the pelvis goes along one line before a foot is lost, to within fine_m or fine_deg. at_an_end: the coordinates the pose there has taken to within half a degree of an end of their range, leaving out the ones that rest at that end", "poses": "by: the pelvis's shift from rest, forward, up and right. turn: yaw, pitch and roll. values: the coordinates found. departs: how far they are from the pose leant toward. chosen: whether the choosing step ended, which at the very edge of reach it may not", "film": "the pelvis's way through the film: each stop as what the film says while going there, a shift and a turn, the share of the fold rule leant toward, and the seconds taken to reach it. most_between_frames_deg: the most any coordinate changes from one frame to the next", "reader": "every pose written, read from the ground under the right foot as the joint file is written: how far the pelvis and the other piece of ground then lie from where they were asked for, by the same four marks"},
+ "version": "bones-v3",
+ "source": {
+  "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+  "doi": "10.6084/m9.figshare.4982492.v1",
+  "paper": "10.1666/04044.1",
+  "file": "Hutchinson Trex SIMM 2005-2013.zip",
+  "bytes": 1372417,
+  "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+  "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+ },
+ "stance": {
+  "moved": "pelvis",
+  "rests_at": [-0.774, 3.225, -0.03],
+  "turned_about": [-0.774, 3.225, -0.08],
+  "planted": {"ground": [0.0, 0.0, 0.0], "ground2": [0.0, 0.0, -0.16]}
+ },
+ "solver": {
+  "scipy": "1.18.1",
+  "reach": "scipy.optimize.least_squares, method trf, with each coordinate bounded by its range",
+  "choose": "scipy.optimize.minimize, method SLSQP, with the planted segment's place as six equalities",
+  "held_m": 1e-06,
+  "marks_m": 0.5,
+  "starts": 6,
+  "rounds": 3,
+  "lean": {
+   "rest": {"mtp_angle": 0.0, "mtp_angle_L": 0.0, "ankle_angle": 0.0, "ankle_angle_L": 0.0, "knee_angle": 0.0, "knee_angle_L": 0.0, "hip_extension": 0.0, "hip_extension_L": 0.0},
+   "fold": {"mtp_angle": 22.5, "mtp_angle_L": 22.5, "ankle_angle": -45.0, "ankle_angle_L": -45.0, "knee_angle": 40.0, "knee_angle_L": 40.0, "hip_extension": -10.0, "hip_extension_L": -10.0}
+  }
+ },
+ "spare": {
+  "ground": {"coordinates": 9, "fixed_by_planting": 6},
+  "ground2": {"coordinates": 9, "fixed_by_planting": 6}
+ },
+ "reach": {
+  "cell_m": 0.1,
+  "box_m": [-3.6, 3.6, -3.2, 0.4],
+  "cells": 2701,
+  "across": [-30, 30],
+  "high": [-29, 2],
+  "rows": [
+   ".............................................................",
+   "..........................#############......................",
+   "......................####################...................",
+   "....................#########################................",
+   "..................#############################..............",
+   "................#################################............",
+   "..............####################################...........",
+   ".............#######################################.........",
+   "............#########################################........",
+   "...........###########################################.......",
+   "..........#############################################......",
+   ".........###############################################.....",
+   "........###################+++++++++#####################....",
+   ".......#################+.............++#################....",
+   "......###############....................+################...",
+   "......##############.......................+###############..",
+   ".....###########............................+##############..",
+   "....##########...............................+#############..",
+   "....#####......................................#############.",
+   "...####.........................................############.",
+   "...###..........................................+###########.",
+   "..###............................................+##########.",
+   "..##...............................................#########.",
+   "..#................................................#########.",
+   "..#.................................................########.",
+   ".#..................................................########.",
+   ".....................................................#######.",
+   ".....................................................#######.",
+   ".....................................................######..",
+   ".......................................................####..",
+   "........................................................##...",
+   "............................................................."
+  ],
+  "held": {"in_plane": 679, "every": 697},
+  "at_the_box": 0,
+  "sampled": {
+   "stepped": {"phalanx_angle": 7, "mtp_angle": 19, "ankle_angle": 13, "knee_angle": 14},
+   "levelled_by": "hip_extension",
+   "poses": 24206,
+   "level": 14180,
+   "outside": 2,
+   "farthest_outside_m": 0.146,
+   "cells_reached": 676,
+   "cells_held": 679
+  }
+ },
+ "own_height": {"drop_m": 0.238, "hip_height_m": 2.987, "rest_hip_height_m": 3.225, "departs": 0.0032},
+ "edges": {
+  "fine_m": 0.001,
+  "fine_deg": 0.05,
+  "down": {
+   "in_plane": {"reached": 0.9516, "stopped_by_the_search": false, "at_an_end": ["ankle_angle", "ankle_angle_L", "knee_angle", "knee_angle_L"]},
+   "every": {"reached": 1.0102, "stopped_by_the_search": false, "at_an_end": ["ankle_angle", "ankle_angle_L", "knee_varus", "knee_angle", "knee_varus_L", "knee_angle_L"]}
+  },
+  "up": {"reached": 0.1563, "stopped_by_the_search": false, "at_an_end": ["phalanx_angle", "phalanx_angle_L"]},
+  "from_own_height": {
+   "forward": {"reached": 1.7281, "stopped_by_the_search": false, "at_an_end": ["phalanx_angle", "phalanx_angle_L"]},
+   "back": {"reached": 1.3563, "stopped_by_the_search": false, "at_an_end": ["phalanx_angle", "phalanx_angle_L"]},
+   "right": {"reached": 1.0227, "stopped_by_the_search": false, "at_an_end": ["knee_varus"]},
+   "left": {"reached": 1.0227, "stopped_by_the_search": false, "at_an_end": ["knee_varus_L"]},
+   "yaw_right": {"reached": 38.1641, "stopped_by_the_search": false, "at_an_end": ["knee_varus_L", "knee_angle_L", "hip_rotation", "hip_rotation_L"]},
+   "yaw_left": {"reached": 38.1641, "stopped_by_the_search": false, "at_an_end": ["knee_varus", "knee_angle", "hip_rotation", "hip_rotation_L"]},
+   "pitch_up": {"reached": 86.0547, "stopped_by_the_search": false, "at_an_end": ["phalanx_angle", "phalanx_angle_L", "hip_extension", "hip_extension_L"]},
+   "pitch_down": {"reached": 80.0391, "stopped_by_the_search": false, "at_an_end": ["knee_angle", "knee_angle_L", "hip_extension", "hip_extension_L"]},
+   "roll_right": {"reached": 18.4375, "stopped_by_the_search": false, "at_an_end": ["knee_varus_L"]},
+   "roll_left": {"reached": 18.4375, "stopped_by_the_search": false, "at_an_end": ["knee_varus"]}
+  }
+ },
+ "poses": {
+  "rest": {
+   "by": [0.0, 0.0, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "rest",
+   "in_plane": false,
+   "values": {"toe_roll": 0.0, "toe_roll_L": 0.0, "phalanx_angle": 0.0, "phalanx_angle_L": 0.0, "mtp_angle": 0.0, "mtp_angle_L": 0.0, "ankle_angle": 0.0, "ankle_angle_L": 0.0, "knee_varus": 0.0, "knee_angle": 0.0, "knee_varus_L": 0.0, "knee_angle_L": 0.0, "hip_abduction": 0.0, "hip_rotation": 0.0, "hip_extension": 0.0, "hip_abduction_L": 0.0, "hip_rotation_L": 0.0, "hip_extension_L": 0.0},
+   "departs": 0.0,
+   "chosen": true,
+   "at_an_end": []
+  },
+  "folded": {
+   "by": [0.0, -0.238, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": 0.0, "toe_roll_L": 0.0, "phalanx_angle": -0.113793, "phalanx_angle_L": -0.113793, "mtp_angle": 21.49008, "mtp_angle_L": 21.49008, "ankle_angle": -45.82821, "ankle_angle_L": -45.82821, "knee_varus": 0.0, "knee_angle": 38.01418, "knee_varus_L": 0.0, "knee_angle_L": 38.01418, "hip_abduction": 0.0, "hip_rotation": 0.0, "hip_extension": -13.56225, "hip_abduction_L": 0.0, "hip_rotation_L": 0.0, "hip_extension_L": -13.56225},
+   "departs": 0.0032,
+   "chosen": true,
+   "at_an_end": []
+  },
+  "nearest_rest": {
+   "by": [0.0, -0.238, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "rest",
+   "in_plane": false,
+   "values": {"toe_roll": 0.041541, "toe_roll_L": 0.041541, "phalanx_angle": 0.0, "phalanx_angle_L": 0.0, "mtp_angle": 35.93252, "mtp_angle_L": 35.93252, "ankle_angle": -39.75664, "ankle_angle_L": -39.75664, "knee_varus": -0.101708, "knee_angle": -10.0, "knee_varus_L": -0.101708, "knee_angle_L": -10.0, "hip_abduction": 0.057221, "hip_rotation": -0.024302, "hip_extension": 13.82413, "hip_abduction_L": 0.057221, "hip_rotation_L": -0.024302, "hip_extension_L": 13.82413},
+   "departs": 0.5836,
+   "chosen": true,
+   "at_an_end": ["knee_angle", "knee_angle_L"]
+  },
+  "low": {
+   "by": [0.0, -0.571, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": 0.024311, "toe_roll_L": 0.024311, "phalanx_angle": 0.0, "phalanx_angle_L": 0.0, "mtp_angle": 26.65815, "mtp_angle_L": 26.65815, "ankle_angle": -67.95994, "ankle_angle_L": -67.95994, "knee_varus": -0.052887, "knee_angle": 67.88231, "knee_varus_L": -0.052887, "knee_angle_L": 67.88231, "hip_abduction": 0.022986, "hip_rotation": 0.023665, "hip_extension": -26.58052, "hip_abduction_L": 0.022986, "hip_rotation_L": 0.023665, "hip_extension_L": -26.58052},
+   "departs": 0.333,
+   "chosen": true,
+   "at_an_end": []
+  },
+  "lowest_in_plane": {
+   "by": [0.0, -0.9516, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": true,
+   "values": {"toe_roll": 0.0, "toe_roll_L": 0.0, "phalanx_angle": -0.183494, "phalanx_angle_L": -0.183494, "mtp_angle": 34.46594, "mtp_angle_L": 34.46594, "ankle_angle": -90.0, "ankle_angle_L": -90.0, "knee_varus": 0.0, "knee_angle": 89.99967, "knee_varus_L": 0.0, "knee_angle_L": 89.99967, "hip_abduction": 0.0, "hip_rotation": 0.0, "hip_extension": -34.28211, "hip_abduction_L": 0.0, "hip_rotation_L": 0.0, "hip_extension_L": -34.28211},
+   "departs": 1.1132,
+   "chosen": false,
+   "at_an_end": ["ankle_angle", "ankle_angle_L", "knee_angle", "knee_angle_L"]
+  },
+  "lowest": {
+   "by": [0.0, -1.0102, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": 15.89963, "toe_roll_L": 15.89963, "phalanx_angle": 0.0, "phalanx_angle_L": 0.0, "mtp_angle": 36.7931, "mtp_angle_L": 36.7931, "ankle_angle": -90.0, "ankle_angle_L": -90.0, "knee_varus": -29.86539, "knee_angle": 90.0, "knee_varus_L": -29.86539, "knee_angle_L": 90.0, "hip_abduction": 8.391961, "hip_rotation": 17.54604, "hip_extension": -35.60883, "hip_abduction_L": 8.391961, "hip_rotation_L": 17.54604, "hip_extension_L": -35.60883},
+   "departs": 3.4159,
+   "chosen": true,
+   "at_an_end": ["ankle_angle", "ankle_angle_L", "knee_varus", "knee_angle", "knee_varus_L", "knee_angle_L"]
+  },
+  "forward": {
+   "by": [1.037, -0.238, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": 0.0, "toe_roll_L": 0.0, "phalanx_angle": -6.612422, "phalanx_angle_L": -6.612422, "mtp_angle": 0.33847, "mtp_angle_L": 0.338469, "ankle_angle": -30.84299, "ankle_angle_L": -30.84299, "knee_varus": 0.0, "knee_angle": 27.96212, "knee_varus_L": 0.0, "knee_angle_L": 27.96212, "hip_abduction": 0.0, "hip_rotation": 0.0, "hip_extension": 9.154826, "hip_abduction_L": 0.0, "hip_rotation_L": 0.0, "hip_extension_L": 9.154826},
+   "departs": 0.2362,
+   "chosen": true,
+   "at_an_end": []
+  },
+  "back": {
+   "by": [-0.814, -0.238, 0.0],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": 0.0, "toe_roll_L": 0.0, "phalanx_angle": -2.333963, "phalanx_angle_L": -2.333963, "mtp_angle": 30.90601, "mtp_angle_L": 30.90601, "ankle_angle": -28.3849, "ankle_angle_L": -28.3849, "knee_varus": 0.0, "knee_angle": 23.97818, "knee_varus_L": 0.0, "knee_angle_L": 23.97818, "hip_abduction": 0.0, "hip_rotation": 0.0, "hip_extension": -24.16532, "hip_abduction_L": 0.0, "hip_rotation_L": 0.0, "hip_extension_L": -24.16532},
+   "departs": 0.1658,
+   "chosen": true,
+   "at_an_end": []
+  },
+  "right": {
+   "by": [0.0, -0.238, 0.614],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": 19.22403, "toe_roll_L": -11.62348, "phalanx_angle": -2.52277, "phalanx_angle_L": -1.479451, "mtp_angle": 21.1068, "mtp_angle_L": 19.91474, "ankle_angle": -35.15569, "ankle_angle_L": -39.68227, "knee_varus": -19.38127, "knee_angle": 24.16035, "knee_varus_L": 0.0, "knee_angle_L": 33.14022, "hip_abduction": 0.0, "hip_rotation": 2.511774, "hip_extension": -7.163241, "hip_abduction_L": 11.62348, "hip_rotation_L": 0.0, "hip_extension_L": -11.89324},
+   "departs": 0.5991,
+   "chosen": true,
+   "at_an_end": []
+  },
+  "left": {
+   "by": [0.0, -0.238, -0.614],
+   "turn": [0.0, 0.0, 0.0],
+   "lean": "fold",
+   "in_plane": false,
+   "values": {"toe_roll": -11.62348, "toe_roll_L": 19.22403, "phalanx_angle": -1.479451, "phalanx_angle_L": -2.52277, "mtp_angle": 19.91474, "mtp_angle_L": 21.1068, "ankle_angle": -39.68227, "ankle_angle_L": -35.15569, "knee_varus": 0.0, "knee_angle": 33.14022, "knee_varus_L": -19.38127, "knee_angle_L": 24.16035, "hip_abduction": 11.62348, "hip_rotation": 0.0, "hip_extension": -11.89324, "hip_abduction_L": 0.0, "hip_rotation_L": 2.511774, "hip_extension_L": -7.163241},
+   "departs": 0.5991,
+   "chosen": true,
+   "at_an_end": []
+  }
+ },
+ "film": {"fps": 24, "frames": 493, "share_of_reach": 0.6, "stops": [{"says": "as the file rests it", "by": [0.0, 0.0, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 0.0, "seconds": 0.0}, {"says": "folding", "by": [0.0, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.5}, {"says": "sinking", "by": [0.0, -0.571, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.5}, {"says": "rising", "by": [0.0, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.5}, {"says": "hips forward", "by": [1.037, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.5}, {"says": "hips back", "by": [-0.814, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 2.5}, {"says": "to the middle", "by": [0.0, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.5}, {"says": "hips to its right", "by": [0.0, -0.238, 0.614], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.25}, {"says": "hips to its left", "by": [0.0, -0.238, -0.614], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 2.0}, {"says": "to the middle", "by": [0.0, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.25}, {"says": "turning to its right", "by": [0.0, -0.238, 0.0], "turn": [-22.898, 0.0, 0.0], "fold": 1.0, "seconds": 1.25}, {"says": "turning to its left", "by": [0.0, -0.238, 0.0], "turn": [22.898, 0.0, 0.0], "fold": 1.0, "seconds": 2.0}, {"says": "to the middle", "by": [0.0, -0.238, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 1.0, "seconds": 1.25}, {"says": "unfolding", "by": [0.0, 0.0, 0.0], "turn": [0.0, 0.0, 0.0], "fold": 0.0, "seconds": 1.5}], "most_between_frames_deg": 2.633, "coordinate": "knee_angle_L"},
+ "reader": {"read_from": "ground", "poses": 503, "worst_pelvis_m": 5.296379e-07, "worst_planted_m": 9.373352e-08}
+}
