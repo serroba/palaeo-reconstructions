@@ -1,0 +1,179 @@
+{
+ "about": {"method": "a sphere is fitted to the wall of a socket and its centre is where the socket puts the joint, after Gatesy and others (2022), who pick the wall by hand. Here it is picked by a rule. The sphere is the one that leaves the least sum of squares of how far the points counted lie from it, and only the share of the points that lie nearest to it is counted", "plan": "the choices this study made: how many directions a place looks in, how far off a wall can stand, the share of points counted, how near a point of the scan has to lie to a carried point, how many points are spread over each surface, and what is tried beside each of them", "model": "of each side of the leg model: the sphere fitted to what the joint file's hip joint centre sees of that side's ilium and ischium and of the pubis. from_file_cm is from the file's centre to the sphere's, along the body, up and across, and its length. seen_of and counted_of say how many of the points seen and of the points counted are of each bone, nearest_cm_of how near the nearest point seen of each bone lies to the sphere, covered the share of all directions, from the place last looked from, in which the point seen was counted, off_cm how far the points counted lie from the sphere. ilium_alone is the sphere fitted to the ilium's counted points and nothing else, and as_the_scan_is_asked the sphere fitted to the model's own ilium by the steps the scan is asked with, with the part shifted each of six ways as it is on the scan. strays_cm is the farthest the centre went from where it settled in ten turns more. tried lists the sphere found with each other share and reach, whether the place settled, and lost where it moved until it saw no wall. farthest_cm is the farthest any centre that settled lies from the one used. every_point_counted is the same search with no point left out, which is not the rule. squares_cm is how far the centre of the sphere trimesh fits to the same points lies from it", "scan": "of each side of the scanned hip: carried is the model's centres as Bones V10's placing puts them, the file's and the model's own socket's. roof is the sphere fitted to the scan's own surface within the short way of the carried part of the model's ilium. from_carried_file_cm and from_carried_socket_cm are from those carried centres to the roof's. tried lists the sphere found with each other share and short way, with the carried part shifted each of six ways and with each wedge of the roof left out, and farthest_cm says for each kind how far the farthest of its centres lies from the one used. reach_cm is the least and the most of those centres along each axis, from the one used. follows is how far the centre moves for a shift of the carried part, as a share of the shift", "both": "of the two sides together: how far apart the two centres are, for the model's file, the model's own sockets, the centres carried to the scan and the scan's own roofs, and for the last the least and the most over everything tried, each side's in turn with the other side's as used, and both sides' together where the same thing was tried on both. left_ahead_cm, left_higher_cm and across_m split the line between the scan's two centres. off_square_deg is how far that line is from square to the long axis of the scan's own vertebrae. mirrored lays the mirror image of the scan's right side on its left side, for each choice of how far from the middle a side begins and each share of points counted: endings lists how many startings ended at each placing and what was left between the counted points, image_ahead_cm is how far the placing moves the mirror image of the right side's carried centre, left_from_image_cm is from where that image lands to the left side's own centre, for the centres carried and for the roofs', and apart_by_image_m is how far apart the scan's own two sides put the joints when the right centre and its image are taken, and when the left and its image are. mirrored_reach gives the least and the most of those over the rows"},
+ "version": "bones-v13",
+ "source": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tail": {
+   "what": "articulated scans of the iliosacrum and caudal skeleton of RGM.792000, deposited by van Bijlert, van Soest & Schulp (2021)",
+   "doi": "10.6084/m9.figshare.14387081.v1",
+   "paper": "10.1098/rsos.201441",
+   "file": "rsos201441_si_008.zip",
+   "bytes": 7402316,
+   "sha256": "42c24966ad713bacccb65a9da64bd9ef5496c3654ecdaeada331725ba61fc645",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "CC BY 4.0", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tables": {"found": "bones-v1", "join": "bones-v10"},
+  "laid": "build/bones/v10/joined.npz"
+ },
+ "plan": {
+  "directions": 6000,
+  "reach_m": 0.3,
+  "share": 0.8,
+  "near_m": 0.02,
+  "still_m": 0.001,
+  "wedges": 8,
+  "spread": {"each_model_bone": 150000, "scanned_hip": 600000},
+  "tried": {"shares": [0.6, 0.7, 0.8, 0.9, 1.0], "nears_m": [0.01, 0.02, 0.03], "reaches_m": [0.25, 0.3, 0.35], "shift_m": 0.03},
+  "mirrored": {
+   "outside_m": [0.0, 0.08, 0.12],
+   "margin_m": 0.03,
+   "shares": [0.6, 0.8],
+   "points": 6000,
+   "onto_spread": 400000,
+   "starts": {"along": [-0.1, -0.05, 0.0, 0.05, 0.1], "up": [-0.05, 0.0, 0.05]},
+   "steps": 3000,
+   "same_m": 0.01,
+   "drawn_row": 1
+  }
+ },
+ "model": {
+  "right": {
+   "file_centre": [-0.774, 3.225, 0.02],
+   "centre": [-0.76142, 3.22722, 0.0191216],
+   "radius_m": 0.152152,
+   "points": 1945,
+   "counted": 1556,
+   "off_cm": {"median": 0.669599, "most": 1.96065},
+   "fitted": 11,
+   "settled": true,
+   "seen_within_reach": 1945,
+   "seen_of": {"ilium": 1553, "pubis": 87, "ischium": 305},
+   "counted_of": {"ilium": 1361, "pubis": 0, "ischium": 195},
+   "nearest_cm_of": {"ilium": 0.00117714, "pubis": 6.8765, "ischium": 0.00661061},
+   "covered": 0.259333,
+   "turns": 3,
+   "strays_cm": 0.0462933,
+   "from_file_cm": {"along": 1.25796, "up": 0.222331, "across": -0.0878362, "length": 1.28047},
+   "ilium_alone": {
+    "centre": [-0.759851, 3.23158, 0.0146156],
+    "radius_m": 0.1487,
+    "from_whole_cm": {"along": 0.15695, "up": 0.436038, "across": -0.450603, "length": 0.646379}
+   },
+   "as_the_scan_is_asked": {
+    "centre": [-0.755805, 3.23133, 0.0223942],
+    "radius_m": 0.153728,
+    "points": 14523,
+    "from_whole_cm": {"along": 0.561502, "up": 0.41102, "across": 0.327254, "length": 0.768972},
+    "shifted_cm": {"-along": 3.34998, "+along": 2.65574, "-up": 1.36919, "+up": 1.39524, "-across": 4.0955, "+across": 0.479338},
+    "follows": {"-along": 1.11666, "+along": 0.885247, "-up": 0.456396, "+up": 0.465081, "-across": 1.36517, "+across": 0.159779}
+   },
+   "tried": [{"share": 0.6, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.755742, 3.22505, 0.0285146], "radius_m": 0.155245, "strays_cm": 0.341281}, {"share": 0.7, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.758437, 3.22591, 0.0252379], "radius_m": 0.153995, "strays_cm": 0.225397}, {"share": 0.8, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.76142, 3.22722, 0.0191216], "radius_m": 0.152152, "strays_cm": 0.0462933}, {"share": 0.9, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.762961, 3.22584, 0.0164639], "radius_m": 0.154648, "strays_cm": 0.228069}, {"share": 0.8, "reach_m": 0.25, "settled": true, "lost": false, "centre": [-0.76115, 3.22719, 0.0209406], "radius_m": 0.152266, "strays_cm": 0.112501}, {"share": 0.8, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.76142, 3.22722, 0.0191216], "radius_m": 0.152152, "strays_cm": 0.0462933}, {"share": 0.8, "reach_m": 0.35, "settled": true, "lost": false, "centre": [-0.761519, 3.22711, 0.0191159], "radius_m": 0.152261, "strays_cm": 0.0173563}],
+   "settled_of_tried": [7, 7],
+   "every_point_counted": {"share": 1.0, "reach_m": 0.3, "settled": false, "lost": true, "centre": null, "radius_m": null, "strays_cm": null, "from_used_cm": null},
+   "farthest_cm": 1.11884,
+   "squares_cm": 0.387445
+  },
+  "left": {
+   "file_centre": [-0.774, 3.225, -0.18],
+   "centre": [-0.759543, 3.2341, -0.172008],
+   "radius_m": 0.15813,
+   "points": 1841,
+   "counted": 1472,
+   "off_cm": {"median": 0.710692, "most": 1.9102},
+   "fitted": 8,
+   "settled": true,
+   "seen_within_reach": 1841,
+   "seen_of": {"ilium": 1461, "pubis": 77, "ischium": 303},
+   "counted_of": {"ilium": 1265, "pubis": 0, "ischium": 207},
+   "nearest_cm_of": {"ilium": 0.000421498, "pubis": 6.92312, "ischium": 0.00203522},
+   "covered": 0.245333,
+   "turns": 3,
+   "strays_cm": 0.0703268,
+   "from_file_cm": {"along": 1.44573, "up": 0.910228, "across": 0.799203, "length": 1.8861},
+   "ilium_alone": {
+    "centre": [-0.758251, 3.23952, -0.164697],
+    "radius_m": 0.153284,
+    "from_whole_cm": {"along": 0.129148, "up": 0.541542, "across": 0.73108, "length": 0.918926}
+   },
+   "as_the_scan_is_asked": {
+    "centre": [-0.752891, 3.24069, -0.169502],
+    "radius_m": 0.15784,
+    "points": 14687,
+    "from_whole_cm": {"along": 0.665157, "up": 0.658708, "across": 0.250647, "length": 0.969099},
+    "shifted_cm": {"-along": 4.12269, "+along": 3.76091, "-up": 1.6958, "+up": 1.41695, "-across": 0.623068, "+across": 4.68675},
+    "follows": {"-along": 1.37423, "+along": 1.25364, "-up": 0.565267, "+up": 0.472317, "-across": 0.207689, "+across": 1.56225}
+   },
+   "tried": [{"share": 0.6, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.752509, 3.23148, -0.18182], "radius_m": 0.16181, "strays_cm": 0.13581}, {"share": 0.7, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.755557, 3.23263, -0.17746], "radius_m": 0.160472, "strays_cm": 0.255993}, {"share": 0.8, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.759543, 3.2341, -0.172008], "radius_m": 0.15813, "strays_cm": 0.0703268}, {"share": 0.9, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.761227, 3.23417, -0.166445], "radius_m": 0.159199, "strays_cm": 0.133251}, {"share": 0.8, "reach_m": 0.25, "settled": true, "lost": false, "centre": [-0.759416, 3.23397, -0.170955], "radius_m": 0.157376, "strays_cm": 0.0707891}, {"share": 0.8, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.759543, 3.2341, -0.172008], "radius_m": 0.15813, "strays_cm": 0.0703268}, {"share": 0.8, "reach_m": 0.35, "settled": true, "lost": false, "centre": [-0.759776, 3.23422, -0.170202], "radius_m": 0.157827, "strays_cm": 0.0634816}],
+   "settled_of_tried": [7, 7],
+   "every_point_counted": {"share": 1.0, "reach_m": 0.3, "settled": true, "lost": false, "centre": [-0.729349, 3.21129, -0.332595], "radius_m": 0.25739, "strays_cm": 0.90435, "from_used_cm": 16.4985},
+   "farthest_cm": 1.23549,
+   "squares_cm": 0.464848
+  }
+ },
+ "scan": {
+  "right": {
+   "carried": {"file_centre": [0.656561, 0.120176, 0.173858], "socket_centre": [0.669229, 0.121815, 0.172954]},
+   "roof": {
+    "centre": [0.673307, 0.12325, 0.182974],
+    "radius_m": 0.171735,
+    "points": 6480,
+    "counted": 5184,
+    "off_cm": {"median": 0.723999, "most": 1.62037},
+    "fitted": 24,
+    "settled": true,
+    "covered": 0.0763333,
+    "carried_part_points": 1361
+   },
+   "from_carried_file_cm": {"along": 1.67457, "up": 0.307367, "across": 0.911559, "length": 1.93122},
+   "from_carried_socket_cm": {"along": 0.407854, "up": 0.14349, "across": 1.00198, "length": 1.09128},
+   "tried": [{"kind": "share", "what": 0.6, "centre": [0.673458, 0.114285, 0.199163], "radius_m": 0.179137, "from_used_cm": 1.85055, "settled": true}, {"kind": "share", "what": 0.7, "centre": [0.673889, 0.12253, 0.188526], "radius_m": 0.174275, "from_used_cm": 0.562823, "settled": true}, {"kind": "share", "what": 0.8, "centre": [0.673307, 0.12325, 0.182974], "radius_m": 0.171735, "from_used_cm": 0.0, "settled": true}, {"kind": "share", "what": 0.9, "centre": [0.671964, 0.121667, 0.179269], "radius_m": 0.169815, "from_used_cm": 0.424708, "settled": true}, {"kind": "share", "what": 1.0, "centre": [0.67241, 0.112916, 0.17489], "radius_m": 0.169654, "from_used_cm": 1.31507, "settled": true}, {"kind": "near", "what": 0.01, "centre": [0.671526, 0.106202, 0.191933], "radius_m": 0.175321, "from_used_cm": 1.93411, "settled": true}, {"kind": "near", "what": 0.02, "centre": [0.673307, 0.12325, 0.182974], "radius_m": 0.171735, "from_used_cm": 0.0, "settled": true}, {"kind": "near", "what": 0.03, "centre": [0.674751, 0.119785, 0.183079], "radius_m": 0.176664, "from_used_cm": 0.375493, "settled": true}, {"kind": "shifted", "what": "-along", "centre": [0.653083, 0.134008, 0.189612], "radius_m": 0.16406, "from_used_cm": 2.38494, "settled": true}, {"kind": "shifted", "what": "+along", "centre": [0.719901, 0.124892, 0.155494], "radius_m": 0.140645, "from_used_cm": 5.41188, "settled": true}, {"kind": "shifted", "what": "-up", "centre": [0.682862, 0.0685132, 0.188338], "radius_m": 0.183178, "from_used_cm": 5.58226, "settled": true}, {"kind": "shifted", "what": "+up", "centre": [0.672652, 0.146344, 0.176802], "radius_m": 0.16762, "from_used_cm": 2.39137, "settled": true}, {"kind": "shifted", "what": "-across", "centre": [0.684339, 0.104555, 0.133011], "radius_m": 0.167126, "from_used_cm": 5.44749, "settled": true}, {"kind": "shifted", "what": "+across", "centre": [0.666331, 0.102387, 0.207628], "radius_m": 0.178974, "from_used_cm": 3.30418, "settled": true}, {"kind": "without", "what": 0, "centre": [0.675813, 0.125091, 0.189331], "radius_m": 0.175878, "from_used_cm": 0.707745, "settled": true}, {"kind": "without", "what": 1, "centre": [0.672438, 0.11382, 0.194208], "radius_m": 0.177217, "from_used_cm": 1.46932, "settled": true}, {"kind": "without", "what": 2, "centre": [0.6696, 0.125759, 0.185995], "radius_m": 0.16959, "from_used_cm": 0.540068, "settled": true}, {"kind": "without", "what": 3, "centre": [0.673902, 0.122044, 0.182504], "radius_m": 0.172305, "from_used_cm": 0.142461, "settled": true}, {"kind": "without", "what": 4, "centre": [0.673307, 0.12325, 0.182974], "radius_m": 0.171735, "from_used_cm": 0.0, "settled": true}, {"kind": "without", "what": 5, "centre": [0.66369, 0.121033, 0.168751], "radius_m": 0.172593, "from_used_cm": 1.73113, "settled": true}, {"kind": "without", "what": 6, "centre": [0.673831, 0.124797, 0.175166], "radius_m": 0.167507, "from_used_cm": 0.797649, "settled": true}, {"kind": "without", "what": 7, "centre": [0.674081, 0.121686, 0.17227], "radius_m": 0.167136, "from_used_cm": 1.08454, "settled": true}],
+   "farthest_cm": {"share": 1.85055, "near": 1.93411, "shifted": 5.58226, "without": 1.73113},
+   "reach_cm": {"along": [-2.02238, 4.65936], "up": [-5.47366, 2.30941], "across": [-4.99631, 2.46542]},
+   "follows": {"-along": 0.794981, "+along": 1.80396, "-up": 1.86075, "+up": 0.797123, "-across": 1.81583, "+across": 1.10139},
+   "squares_cm": 0.58769
+  },
+  "left": {
+   "carried": {"file_centre": [0.726821, 0.13409, -0.197069], "socket_centre": [0.74117, 0.142643, -0.188311]},
+   "roof": {
+    "centre": [0.746128, 0.140623, -0.157094],
+    "radius_m": 0.153173,
+    "points": 11878,
+    "counted": 9502,
+    "off_cm": {"median": 0.701071, "most": 1.68754},
+    "fitted": 23,
+    "settled": true,
+    "covered": 0.1795,
+    "carried_part_points": 1265
+   },
+   "from_carried_file_cm": {"along": 1.93068, "up": 0.653358, "across": 3.99748, "length": 4.48712},
+   "from_carried_socket_cm": {"along": 0.495808, "up": -0.201952, "across": 3.12171, "length": 3.16729},
+   "tried": [{"kind": "share", "what": 0.6, "centre": [0.749129, 0.152452, -0.128143], "radius_m": 0.137144, "from_used_cm": 3.1418, "settled": true}, {"kind": "share", "what": 0.7, "centre": [0.74762, 0.146623, -0.142388], "radius_m": 0.144688, "from_used_cm": 1.59528, "settled": true}, {"kind": "share", "what": 0.8, "centre": [0.746128, 0.140623, -0.157094], "radius_m": 0.153173, "from_used_cm": 0.0, "settled": true}, {"kind": "share", "what": 0.9, "centre": [0.745597, 0.137213, -0.169709], "radius_m": 0.160287, "from_used_cm": 1.30784, "settled": true}, {"kind": "share", "what": 1.0, "centre": [0.744966, 0.134415, -0.18358], "radius_m": 0.168087, "from_used_cm": 2.72283, "settled": true}, {"kind": "near", "what": 0.01, "centre": [0.752865, 0.131457, -0.200117], "radius_m": 0.17229, "from_used_cm": 4.45016, "settled": true}, {"kind": "near", "what": 0.02, "centre": [0.746128, 0.140623, -0.157094], "radius_m": 0.153173, "from_used_cm": 0.0, "settled": true}, {"kind": "near", "what": 0.03, "centre": [0.743599, 0.137095, -0.154173], "radius_m": 0.156984, "from_used_cm": 0.523207, "settled": true}, {"kind": "shifted", "what": "-along", "centre": [0.723121, 0.100233, -0.216665], "radius_m": 0.20152, "from_used_cm": 7.55604, "settled": true}, {"kind": "shifted", "what": "+along", "centre": [0.752636, 0.133821, -0.187349], "radius_m": 0.169243, "from_used_cm": 3.16856, "settled": true}, {"kind": "shifted", "what": "-up", "centre": [0.74339, 0.121651, -0.18548], "radius_m": 0.165675, "from_used_cm": 3.4252, "settled": true}, {"kind": "shifted", "what": "+up", "centre": [0.760898, 0.148332, -0.216023], "radius_m": 0.182827, "from_used_cm": 6.1239, "settled": true}, {"kind": "shifted", "what": "-across", "centre": [0.741899, 0.130963, -0.200367], "radius_m": 0.165731, "from_used_cm": 4.45398, "settled": true}, {"kind": "shifted", "what": "+across", "centre": [0.747035, 0.148711, -0.106522], "radius_m": 0.140551, "from_used_cm": 5.12221, "settled": true}, {"kind": "without", "what": 0, "centre": [0.746111, 0.138495, -0.16064], "radius_m": 0.155212, "from_used_cm": 0.413566, "settled": true}, {"kind": "without", "what": 1, "centre": [0.748833, 0.12316, -0.20225], "radius_m": 0.177146, "from_used_cm": 4.84903, "settled": true}, {"kind": "without", "what": 2, "centre": [0.746465, 0.14372, -0.153185], "radius_m": 0.150605, "from_used_cm": 0.499837, "settled": true}, {"kind": "without", "what": 3, "centre": [0.746214, 0.141113, -0.15707], "radius_m": 0.15304, "from_used_cm": 0.0498331, "settled": true}, {"kind": "without", "what": 4, "centre": [0.746109, 0.142449, -0.150611], "radius_m": 0.149986, "from_used_cm": 0.673493, "settled": true}, {"kind": "without", "what": 5, "centre": [0.748928, 0.150405, -0.13591], "radius_m": 0.140886, "from_used_cm": 2.35006, "settled": true}, {"kind": "without", "what": 6, "centre": [0.740409, 0.1394, -0.152363], "radius_m": 0.155512, "from_used_cm": 0.752173, "settled": true}, {"kind": "without", "what": 7, "centre": [0.746485, 0.137328, -0.163853], "radius_m": 0.156537, "from_used_cm": 0.75278, "settled": true}],
+   "farthest_cm": {"share": 3.1418, "near": 4.45016, "shifted": 7.55604, "without": 4.84903},
+   "reach_cm": {"along": [-2.30072, 1.47701], "up": [-4.03902, 1.18292], "across": [-5.95707, 5.05714]},
+   "follows": {"-along": 2.51868, "+along": 1.05619, "-up": 1.14173, "+up": 2.0413, "-across": 1.48466, "+across": 1.7074},
+   "squares_cm": 0.392457
+  }
+ },
+ "both": {
+  "apart_m": {"model_file": 0.2, "model_sockets": 0.191263, "carried_file": 0.377779, "carried_sockets": 0.368947, "scan_roofs": 0.348211, "scan_roofs_tried": [0.298797, 0.41365]},
+  "left_ahead_cm": 7.28207,
+  "left_higher_cm": 1.73733,
+  "across_m": 0.340068,
+  "midway_from_middle_cm": 1.06687,
+  "long_axis": {"direction": [0.999221, -0.0390663, 0.00556918], "through": [0.9316, 0.373309, 0.00341367], "middle_across_m": 0.0022714, "half_width_m": 0.06},
+  "off_square_deg": {"scan_roofs": 11.6292, "carried_file": 10.3074, "carried_sockets": 10.7883},
+  "mirrored": [{"outside_m": 0.0, "share": 0.6, "points": 6000, "onto_points": 242336, "startings": 15, "settled": 15, "endings": [[15, 0.699071]], "turn_deg": [2.4726, -1.89033, -0.689477], "apart_cm": {"median": 1.01587, "nine_in_ten": 3.65594}, "carried_file": {"image": [0.668287, 0.146088, -0.177301], "image_ahead_cm": {"along": 1.17254, "up": 2.59116, "across": -0.798559, "length": 2.95409}, "left_from_image_cm": {"along": 5.85342, "up": -1.19982, "across": -1.97674, "length": 6.29361}, "apart_by_image_m": {"right_and_its_image": 0.352309, "left_and_its_image": 0.393154}}, "scan_roofs": {"image": [0.68536, 0.149336, -0.185722], "image_ahead_cm": {"along": 1.20528, "up": 2.60865, "across": -0.72911, "length": 2.96469}, "left_from_image_cm": {"along": 6.07679, "up": -0.871321, "across": 2.86285, "length": 6.77366}, "apart_by_image_m": {"right_and_its_image": 0.369814, "left_and_its_image": 0.314251}}}, {"outside_m": 0.0, "share": 0.8, "points": 6000, "onto_points": 242336, "startings": 15, "settled": 15, "endings": [[15, 1.04819]], "turn_deg": [1.97958, -1.35681, -0.711916], "apart_cm": {"median": 1.01567, "nine_in_ten": 3.55991}, "carried_file": {"image": [0.670354, 0.148017, -0.174019], "image_ahead_cm": {"along": 1.37922, "up": 2.78413, "across": -0.470363, "length": 3.14243}, "left_from_image_cm": {"along": 5.64673, "up": -1.39279, "across": -2.30494, "length": 6.25605}, "apart_by_image_m": {"right_and_its_image": 0.349262, "left_and_its_image": 0.396068}}, "scan_roofs": {"image": [0.687348, 0.151188, -0.182627], "image_ahead_cm": {"along": 1.40409, "up": 2.79379, "across": -0.419619, "length": 3.15481}, "left_from_image_cm": {"along": 5.87797, "up": -1.05646, "across": 2.55336, "length": 6.4951}, "apart_by_image_m": {"right_and_its_image": 0.366936, "left_and_its_image": 0.316975}}}, {"outside_m": 0.08, "share": 0.6, "points": 6000, "onto_points": 142071, "startings": 15, "settled": 15, "endings": [[10, 0.66035], [5, 0.692899]], "turn_deg": [0.480941, -2.20772, 2.31334], "apart_cm": {"median": 0.957414, "nine_in_ten": 3.77992}, "carried_file": {"image": [0.689312, 0.159175, -0.158223], "image_ahead_cm": {"along": 3.27507, "up": 3.89984, "across": 1.10929, "length": 5.21204}, "left_from_image_cm": {"along": 3.75089, "up": -2.5085, "across": -3.88459, "length": 5.95414}, "apart_by_image_m": {"right_and_its_image": 0.335963, "left_and_its_image": 0.414478}}, "scan_roofs": {"image": [0.706257, 0.163002, -0.16666], "image_ahead_cm": {"along": 3.29496, "up": 3.97524, "across": 1.17711, "length": 5.29574}, "left_from_image_cm": {"along": 3.9871, "up": -2.23791, "across": 0.956625, "length": 4.67123}, "apart_by_image_m": {"right_and_its_image": 0.353426, "left_and_its_image": 0.336068}}}, {"outside_m": 0.08, "share": 0.8, "points": 6000, "onto_points": 142071, "startings": 15, "settled": 15, "endings": [[15, 1.02268]], "turn_deg": [1.11424, -1.6589, 0.259646], "apart_cm": {"median": 1.01857, "nine_in_ten": 3.75802}, "carried_file": {"image": [0.6814, 0.153883, -0.166763], "image_ahead_cm": {"along": 2.48381, "up": 3.37072, "across": 0.255256, "length": 4.19478}, "left_from_image_cm": {"along": 4.54215, "up": -1.97937, "across": -3.03055, "length": 5.80804}, "apart_by_image_m": {"right_and_its_image": 0.343185, "left_and_its_image": 0.404444}}, "scan_roofs": {"image": [0.698387, 0.157205, -0.175328], "image_ahead_cm": {"along": 2.50796, "up": 3.39555, "across": 0.310315, "length": 4.23272}, "left_from_image_cm": {"along": 4.77411, "up": -1.65822, "across": 1.82342, "length": 5.37277}, "apart_by_image_m": {"right_and_its_image": 0.36078, "left_and_its_image": 0.325602}}}, {"outside_m": 0.12, "share": 0.6, "points": 6000, "onto_points": 94729, "startings": 15, "settled": 15, "endings": [[8, 0.56608], [7, 0.63834]], "turn_deg": [-1.30521, -2.29764, 2.1023], "apart_cm": {"median": 0.809918, "nine_in_ten": 2.99139}, "carried_file": {"image": [0.692585, 0.16251, -0.1507], "image_ahead_cm": {"along": 3.6023, "up": 4.23334, "across": 1.86157, "length": 5.86201}, "left_from_image_cm": {"along": 3.42366, "up": -2.842, "across": -4.63687, "length": 6.42642}, "apart_by_image_m": {"right_and_its_image": 0.329284, "left_and_its_image": 0.423201}}, "scan_roofs": {"image": [0.709563, 0.166001, -0.159214], "image_ahead_cm": {"along": 3.62561, "up": 4.27514, "across": 1.92173, "length": 5.92579}, "left_from_image_cm": {"along": 3.65645, "up": -2.53781, "across": 0.212008, "length": 4.4559}, "apart_by_image_m": {"right_and_its_image": 0.346749, "left_and_its_image": 0.344847}}}, {"outside_m": 0.12, "share": 0.8, "points": 6000, "onto_points": 94729, "startings": 15, "settled": 15, "endings": [[15, 0.871578]], "turn_deg": [-0.244308, -2.32705, 1.9453], "apart_cm": {"median": 0.857319, "nine_in_ten": 2.79584}, "carried_file": {"image": [0.690027, 0.164705, -0.157902], "image_ahead_cm": {"along": 3.34656, "up": 4.45293, "across": 1.14133, "length": 5.686}, "left_from_image_cm": {"along": 3.6794, "up": -3.06158, "across": -3.91663, "length": 6.18476}, "apart_by_image_m": {"right_and_its_image": 0.336404, "left_and_its_image": 0.415754}}, "scan_roofs": {"image": [0.707016, 0.168314, -0.166347], "image_ahead_cm": {"along": 3.37088, "up": 4.50646, "across": 1.20842, "length": 5.75598}, "left_from_image_cm": {"along": 3.91118, "up": -2.76913, "across": 0.925313, "length": 4.88074}, "apart_by_image_m": {"right_and_its_image": 0.353825, "left_and_its_image": 0.337487}}}],
+  "mirrored_reach": {
+   "carried_file": {"image_ahead_cm": [1.17254, 3.6023], "left_ahead_of_image_cm": [3.42366, 5.85342], "left_from_image_cm": [5.80804, 6.42642], "apart_by_image_m": [0.329284, 0.423201]},
+   "scan_roofs": {"image_ahead_cm": [1.20528, 3.62561], "left_ahead_of_image_cm": [3.65645, 6.07679], "left_from_image_cm": [4.4559, 6.77366], "apart_by_image_m": [0.314251, 0.369814]}
+  }
+ }
+}

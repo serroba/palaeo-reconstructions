@@ -429,6 +429,18 @@ bones-clear-view *FLAGS:
 bones-clear-check:
     {{ HEADLESS }} tools/bones_clear_view.py -- --self-test
 
+# Fit a sphere to each socket of the published leg model and to each socket's roof on the scanned hip, and say how far each hip joint centre lies from its sphere's centre and how far apart the scan's own sockets put the joints. Needs the bones and the laid ilia under build/. About two minutes: just bones-socket, or just bones-socket --verify
+bones-socket *FLAGS:
+    {{ PYTHON }} -I tools/bones_socket.py {{ FLAGS }}
+
+# Draw the scanned hip with the sphere fitted to each socket's roof and the centres carried there, and the leg model's own sockets and, with --film, film the hip turning once around: just bones-socket-view --publish docs/bones/v13 --film
+bones-socket-view *FLAGS:
+    {{ HEADLESS }} tools/bones_socket_view.py -- {{ FLAGS }}
+
+# Stage a made-up hip with a sphere on each socket, open the saved file again, hold every mark against its table, and see eleven spoiled scenes noticed, with no deposit
+bones-socket-check:
+    {{ HEADLESS }} tools/bones_socket_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
