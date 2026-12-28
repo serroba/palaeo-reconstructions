@@ -34,6 +34,8 @@ from test_bones_facets import BACK, GAP, HIGH, LONG, LOW, OVER, PLACE, TILT, WID
 # by 0.425 of the gap, which is a pair with the least overlap as it is and none with the least set to a half.
 FIRST, SECOND = 0.035, 0.012
 NAMES = [way.name for way in bend.WAYS]
+# Which tail a table is of, the tables it was made from by name, and how the bones were posed.
+SOURCE = {"tail": {"doi": "made up"}, "joints": "folder/joints.json", "turns": "folder/turns.json", "posed": "every bone as made up"}
 COUNT = bend.steps()
 # The faces of a block whose two ends are diamonds, each with a corner up, down, right and left: two triangles towards
 # the tip, two towards the hip, then the four sides. An end has one highest corner, so its marks are not left to chance.
@@ -306,10 +308,18 @@ class StudyTest(Files):
         self.assertNotAlmostEqual(nearer, first)
 
     def test_the_table_says_what_it_was_made_with(self) -> None:
-        table = tool.whole(self.pairs, self.bones, self.measured, self.was, {"doi": "made up"})
+        table = tool.whole(self.pairs, self.bones, self.measured, self.was, SOURCE)
         self.assertEqual(list(table), ["about", "version", "source", "rule", "bends", "rest", "reach", "facets_alone", "with_chevrons", "by_side", "series", "steadiness"])
         self.assertEqual(table["version"], "bones-v8")
-        self.assertEqual(table["source"], {"tail": {"doi": "made up"}, "joints": "docs/bones/v6/tail.json", "turns": "docs/bones/v7/range.json"})
+        self.assertEqual(table["source"], {"tail": {"doi": "made up"}, "joints": "folder/joints.json", "turns": "folder/turns.json"})
+        # What it was made from is told with the tables' own names and with how the bones were posed, and nothing is left to be filled in.
+        about = table["about"]
+        self.assertEqual(about["from"], "the joints of folder/joints.json and the turns folder/turns.json was made from, with every bone as made up")
+        self.assertTrue(about["runs"].startswith("eight to a side found, as in folder/turns.json, with a run's share"))
+        self.assertEqual(about["before"], "the same joints in folder/turns.json, with the facets not looked at")
+        self.assertEqual(list(about), list(tool.ABOUT))
+        self.assertFalse([key for key, says in about.items() if "{" in says or "}" in says])
+        self.assertEqual({key for key, says in tool.ABOUT.items() if "{" in says}, {"from", "runs", "before"})
         rule = table["rule"]
         self.assertEqual((rule["step_deg"], rule["cap_deg"], rule["runs_a_side"], rule["near"], rule["least"]), (0.5, 45.0, 8, 0.5, 0.25))
         self.assertEqual((rule["gap_wider_by"], rule["overlap_may_grow_by"], rule["rims_and_facets_may_move_by"]), ([-0.1, 0.1], [0.0025, 0.005], [0.45, 0.55]))
@@ -342,10 +352,24 @@ class MainTest(Files):
         self.assertIn("3 joints · a pair of marks on both sides of 1, on one side of 1 and on neither of 1", said)
         self.assertIn("wrote facets.json", said)
         table = json.loads(self.out.read_text(encoding="utf-8"))
-        self.assertEqual(table, tool.whole(self.pairs, self.bones, self.turns(), tool.before(self.turns()), {"doi": "made up"}))
+        # Tables that lie outside the repository are told of by their names alone, and bones that no table says were moved as the scan has them.
+        source = {"tail": {"doi": "made up"}, "joints": "tail.json", "turns": "range.json", "posed": tool.AS_SCANNED}
+        self.assertEqual(table, tool.whole(self.pairs, self.bones, self.turns(), tool.before(self.turns()), source))
+        self.assertTrue(table["about"]["from"].endswith("with every bone where the scan has it"))
         written = self.out.read_bytes()
         self.assertIn("agrees with facets.json", self.run_tool("--verify"))
         self.assertEqual(self.out.read_bytes(), written)
+
+    def test_a_tail_whose_table_says_it_was_posed_is_told_of_as_posed(self) -> None:
+        self.run_tool()
+        plain = json.loads(self.out.read_text(encoding="utf-8"))
+        self.joints.write_text(json.dumps({**self.table, "pose": {"share": 0.5, "says": "every bone moved half of the way"}}), encoding="utf-8")
+        self.run_tool()
+        posed = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(posed["about"]["from"], "the joints of tail.json and the turns range.json was made from, with every bone moved half of the way")
+        # Nothing else is changed by being told so.
+        self.assertEqual({key: value for key, value in posed.items() if key != "about"}, {key: value for key, value in plain.items() if key != "about"})
+        self.assertEqual({key: says for key, says in posed["about"].items() if key != "from"}, {key: says for key, says in plain["about"].items() if key != "from"})
 
     def test_the_sums_said_are_the_tables(self) -> None:
         said = self.run_tool()

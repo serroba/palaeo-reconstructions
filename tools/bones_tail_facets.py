@@ -21,8 +21,11 @@ first makes the range study's own rows again from what it reads, and
 stops unless they are the saved ones.
 
 Nothing is fitted and no bone is moved from where the scan's authors put
-it. `--verify` reads everything again and fails unless the table is the
-saved one.
+it. A tail whose bones another tool has moved first is read the same way
+when its bones, its joints' table, its turns and its range table are
+handed over: the joints' table then says how it was posed, and what is
+written here says so after it. `--verify` reads everything again and
+fails unless the table is the saved one.
 """
 
 from __future__ import annotations
@@ -40,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from bones import bend, facets
 from bones.chain import Shapes
-from bones.table import differing, dump, tidy
+from bones.table import differing, dump, named, tidy
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "bones-v8"
@@ -51,6 +54,8 @@ SWEEPS = ROOT / "build" / "bones" / "v7" / "sweeps.npz"
 OUT = ROOT / "docs" / "bones" / "v8" / "facets.json"
 # How near the joints handed over must be to the ones the table holds, which are written to four figures.
 SAME = 1e-3
+# Where the bones are when the joints' table does not say that they were moved.
+AS_SCANNED = "every bone where the scan has it"
 
 Turns = dict[str, dict[float, tuple[bend.Swept, bend.Swept]]]
 
@@ -58,7 +63,7 @@ ABOUT = {
     "units": "degrees, and shares of a distance; metres where a length or a place is given",
     "experiment": "the bending experiment of Jones, Brocklehurst & Pierce (2021, doi:10.1093/iob/obab026), as their paper and their published code give it;"
     " their code was read, not run and not copied",
-    "from": "the joints of docs/bones/v6/tail.json and the turns docs/bones/v7/range.json was made from, with every bone where the scan has it",
+    "from": "the joints of {joints} and the turns {turns} was made from, with {posed}",
     "bend": "its name, the turn of the joint it is and whether that turn's positive way, and what it does",
     "marks": "on each side of a joint, the foremost corner of the process of the vertebra behind that reaches forward past the joint's centre above its own centrum end,"
     " and the rearmost corner of the vertebra in front that lies near that process. The experiment's authors place theirs by hand, on the left",
@@ -66,14 +71,14 @@ ABOUT = {
     "least": "a side whose two marks overlap along the tail by less than this share of the gap is taken to have no pair, and the limit is not applied on it",
     "rest_row": "for each joint, its left side and then its right: nothing where no pair is found, or else how far the two marks overlap along the tail,"
     " how many corners the process has, and where the mark on the vertebra behind and the mark on the vertebra in front lie",
-    "runs": "eight to a side found, as in docs/bones/v7/range.json, with a run's share for the rims used for the facets too; a joint with no pair has its eight runs of the other limits",
+    "runs": "eight to a side found, as in {turns}, with a run's share for the rims used for the facets too; a joint with no pair has its eight runs of the other limits",
     "reach": "the last angle, in half degrees from rest, at which nothing has gone too far",
     "reach_row": "for each joint: the least, the mean and the greatest reach of its runs,"
     " and how many of them were stopped by overlap, by squeezed rims, by stretched rims, by the facets and by nothing before 45 degrees",
     "facets_alone_row": "the same with the facets the only limit, over the four runs a side that leaves: least, mean, greatest, and how many nothing stopped. Nothing where no pair is found",
     "with_chevrons_row": "as reach_row, with the overlap of every chevron either side of the joint counted too",
     "by_side_row": "the mean reach of the eight runs of the left side and of the right, or nothing where that side has no pair",
-    "before": "the same joints in docs/bones/v7/range.json, with the facets not looked at",
+    "before": "the same joints in {turns}, with the facets not looked at",
     "summed_by_side": "the sum along the tail of each joint's mean reach had one side alone been marked: the left where it has a pair and else the right, then the right and else the left",
     "sides_differ": "over the joints with a pair on both sides: the median and the greatest difference between the two sides' mean reach, and the joint with the greatest",
     "steadiness": "what the study comes to with what is near and the least overlap each set lower and higher",
@@ -149,12 +154,13 @@ def steadiness(pairs: Sequence[bend.Pair], shapes: Shapes, turns: Sequence[Turns
 
 
 def whole(pairs: Sequence[bend.Pair], shapes: Shapes, turns: Sequence[Turns], was: Mapping[str, Mapping[str, Sequence[Sequence[float]]]], source: Mapping[str, Any]) -> dict[str, Any]:
-    """The table."""
+    """The table. `source` says which tail it is, the joints' table and the range table by name, and how the bones were posed."""
+    told = {"joints": source["joints"], "turns": source["turns"], "posed": source["posed"]}
     made: dict[str, Any] = tidy(
         {
-            "about": ABOUT,
+            "about": {key: says.format(**told) if key in ("from", "runs", "before") else says for key, says in ABOUT.items()},
             "version": VERSION,
-            "source": {"tail": source, "joints": "docs/bones/v6/tail.json", "turns": "docs/bones/v7/range.json"},
+            "source": {"tail": source["tail"], "joints": source["joints"], "turns": source["turns"]},
             "rule": {
                 "step_deg": bend.STEP,
                 "cap_deg": bend.CAP,
@@ -193,7 +199,8 @@ def main(argv: list[str] | None = None) -> None:
     gap = differing(tidy(was), {kind: earlier[kind] for kind in bend.KINDS})
     if gap:
         raise SystemExit(f"bones tail facets: the turns in {args.sweeps.name} are not the ones {args.range.name} was made from: {gap}")
-    made = whole(pairs, shapes, turns, was, joints["source"]["tail"])
+    source = {"tail": joints["source"]["tail"], "joints": named(args.joints, ROOT), "turns": named(args.range, ROOT), "posed": joints.get("pose", {}).get("says", AS_SCANNED)}
+    made = whole(pairs, shapes, turns, was, source)
     series = made["series"]
     summed, earlier_sum = series["reach_summed"], series["reach_summed_before"]
     said = (

@@ -388,6 +388,19 @@ bones-tail-facets *FLAGS:
 bones-tail-facets-view *FLAGS:
     {{ HEADLESS }} tools/bones_tail_facets_view.py -- {{ FLAGS }}
 
+# Set the scanned tail's joints straight by a rule, each vertebra's front end parallel to the end in front of it and in line with it, and say what that does to the tail by two measures of an end. With --build, also write the tail posed half of the way and all of the way for the tools that bend a tail. From the bones and joints bones-tail wrote with --build: just bones-tail-straight --verify
+bones-tail-straight *FLAGS:
+    {{ PYTHON }} -I tools/bones_tail_straight.py {{ FLAGS }}
+
+# Bend one of the two posed tails that bones-tail-straight --build wrote, as bones-tail-range bent the scan, and apply the limit on the zygapophyses to it, as bones-tail-facets did. About fifteen minutes: just bones-tail-straight-bent half, or with --verify after it
+bones-tail-straight-bent POSE *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_range.py -- --shapes build/bones/v9/{{ POSE }}.npz --table docs/bones/v9/{{ POSE }}.json --out docs/bones/v9/{{ POSE }}-range.json --sweeps build/bones/v9/{{ POSE }}-sweeps.npz {{ FLAGS }}
+    {{ PYTHON }} -I tools/bones_tail_facets.py --shapes build/bones/v9/{{ POSE }}.npz --sweeps build/bones/v9/{{ POSE }}-sweeps.npz --joints docs/bones/v9/{{ POSE }}.json --range docs/bones/v9/{{ POSE }}-range.json --out docs/bones/v9/{{ POSE }}-facets.json {{ FLAGS }}
+
+# Draw the tail as the scan has it and set half of the way and all of the way, how well the ends at each joint are known, and how far the joints bend from each pose and, with --film, film the tail going there and back: just bones-tail-straight-view --publish docs/bones/v9 --film
+bones-tail-straight-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_straight_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
