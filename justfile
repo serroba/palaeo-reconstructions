@@ -401,6 +401,14 @@ bones-tail-straight-bent POSE *FLAGS:
 bones-tail-straight-view *FLAGS:
     {{ HEADLESS }} tools/bones_tail_straight_view.py -- {{ FLAGS }}
 
+# Lay each ilium of the published leg model on the scanned hip, with no change of size, and say where the model's hip joint centres fall on it and how far apart. With --build, also write every bone of both deposits in the scan's frame. About ten minutes: just bones-hip-join --build build/bones/v10, or just bones-hip-join --verify
+bones-hip-join *FLAGS:
+    {{ PYTHON }} -I tools/bones_hip_join.py {{ FLAGS }}
+
+# Draw the two ilia as they were laid on the scanned hip and the published legs hung on the scanned hip and tail and, with --film, film the joined bones turning once around: just bones-hip-join-view --publish docs/bones/v10 --film
+bones-hip-join-view *FLAGS:
+    {{ HEADLESS }} tools/bones_hip_join_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

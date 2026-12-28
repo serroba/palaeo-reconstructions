@@ -1,0 +1,79 @@
+{
+ "about": {"units": "metres and degrees unless a name says centimetres or millimetres; x forward, y up and z to the animal's right, in the scan's frame", "method": "each of the model's ilia is laid on the scanned hip by trimmed iterative closest point, turned and shifted and not changed in size: points spread over the ilium are each matched to the nearest point of the hip, the closest share of them is counted, the turn and shift that bring those pairs closest are found, and this is repeated until nothing moves", "hip": "the scanned hip is its corners and points spread over its surface; own_surface says how far a point of its own surface lies from the nearest of them", "starts": "a fit is started with the ilium's middle on the middle of its side of the hip, shifted by each of the steps along, up and across and rolled about the length of the body by each of the rolls; endings lists where the startings that settled end, the closest first, with how many end within `same` of each by where the hip centre is carried", "left_between": "how far the ilium's points end from the nearest point of the hip: the root mean square of the share counted, and of all of them the median, nine in ten and the most", "centre": "the model's hip joint centre, carried with its ilium; to_own_ilium and to_scanned_hip are to the nearest corner and the nearest point, and inside says whether it lies within the scanned hip's surface", "moved_when": "the fit started again from its ending with one thing changed, and how far the hip centre then goes; a size found with only the closest share counted is no measure of the bone, since a smaller bone can always lie closer", "feet_apart": "between the two foot centres with every coordinate of the model at zero: as the model has them, with each leg carried whole by its own ilium's placing, and with both legs turned alike by the turn midway between the two", "limits": "two animals: the model is of MOR 555 and the scan of RGM.792000, with parts of BHI 3033 that the mesh does not mark; the distance to the nearest point is small for any sheet laid on a sheet and does not say that two outlines agree; the scanned hip has no joint marked, so nothing here checks the centre against a socket; found by a rule, and nobody who knows these bones has looked"},
+ "version": "bones-v10",
+ "source": {
+  "bones": "docs/bones/v1/bones.json",
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tail": {
+   "what": "articulated scans of the iliosacrum and caudal skeleton of RGM.792000, deposited by van Bijlert, van Soest & Schulp (2021)",
+   "doi": "10.6084/m9.figshare.14387081.v1",
+   "paper": "10.1098/rsos.201441",
+   "file": "rsos201441_si_008.zip",
+   "sha256": "42c24966ad713bacccb65a9da64bd9ef5496c3654ecdaeada331725ba61fc645",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "CC BY 4.0", "readme": "none stated", "read_on": "2026-12-27"},
+   "other_specimen": "its readme says missing elements were supplemented with scans of BHI 3033; the mesh does not mark which"
+  }
+ },
+ "plan": {
+  "points": 6000,
+  "hip_points": 446009,
+  "keep": 0.8,
+  "steps": 5000,
+  "same": 0.01,
+  "shifts": {"along": [-0.2, -0.1, 0.0, 0.1, 0.2], "up": [-0.1, 0.0, 0.1], "across": [-0.1, 0.0, 0.1]},
+  "rolls": [-20.0, 0.0, 20.0]
+ },
+ "hip": {"corners": 46009, "open_edges": 6, "own_surface_median_cm": 0.1459},
+ "right": {
+  "bone": "leg.ilium_R3.asc",
+  "points": 6000,
+  "starts": {"tried": 135, "settled": 135, "agree": 12, "steps": [313.0, 851]},
+  "endings": [{"count": 12, "counted_rms_cm": 0.8016, "centre_from_closest_cm": 0.0}, {"count": 54, "counted_rms_cm": 0.8256, "centre_from_closest_cm": 3.092}, {"count": 1, "counted_rms_cm": 1.971, "centre_from_closest_cm": 20.67}, {"count": 8, "counted_rms_cm": 1.973, "centre_from_closest_cm": 21.54}, {"count": 3, "counted_rms_cm": 2.112, "centre_from_closest_cm": 9.893}],
+  "placing": {"turn": [-5.141, -0.6692, -2.288], "turned": 5.667, "shift": [1.3, -3.122, 0.4525]},
+  "left_between": {"counted_rms_cm": 0.8016, "median_cm": 0.7862, "nine_in_ten_cm": 2.951, "most_cm": 12.24},
+  "centre": {"model": [-0.774, 3.225, 0.02], "carried": [0.6566, 0.1202, 0.1739], "to_own_ilium_cm": 13.0, "to_scanned_hip_cm": 7.887, "inside": false},
+  "femur": {"corners": 2502, "inside": 0, "to_own_ilium_cm": 5.712, "to_scanned_hip_cm": 2.246},
+  "moved_when": {
+   "fewer_counted": {"centre_moves_cm": 0.3849, "counted_rms_cm": 0.5449, "settled": true, "share": 0.6},
+   "all_counted": {"centre_moves_cm": 3.862, "counted_rms_cm": 1.702, "settled": true},
+   "other_points": {"centre_moves_cm": 0.2227, "counted_rms_cm": 0.8045, "settled": true},
+   "size_free": {"centre_moves_cm": 1.821, "counted_rms_cm": 0.7558, "settled": true, "size": 0.9424}
+  }
+ },
+ "left": {
+  "bone": "leg.ilium_L3.asc",
+  "points": 6000,
+  "starts": {"tried": 135, "settled": 135, "agree": 86, "steps": [277.0, 701]},
+  "endings": [{"count": 86, "counted_rms_cm": 0.9061, "centre_from_closest_cm": 0.0}, {"count": 1, "counted_rms_cm": 1.947, "centre_from_closest_cm": 17.64}, {"count": 2, "counted_rms_cm": 1.953, "centre_from_closest_cm": 15.84}, {"count": 1, "counted_rms_cm": 2.166, "centre_from_closest_cm": 19.32}, {"count": 1, "counted_rms_cm": 2.175, "centre_from_closest_cm": 20.65}],
+  "placing": {"turn": [7.872, 1.785, 2.397], "turned": 8.42, "shift": [1.633, -3.048, -0.4842]},
+  "left_between": {"counted_rms_cm": 0.9061, "median_cm": 0.8887, "nine_in_ten_cm": 2.916, "most_cm": 11.35},
+  "centre": {"model": [-0.774, 3.225, -0.18], "carried": [0.7268, 0.1341, -0.1971], "to_own_ilium_cm": 13.7, "to_scanned_hip_cm": 13.99, "inside": false},
+  "femur": {"corners": 2502, "inside": 0, "to_own_ilium_cm": 7.298, "to_scanned_hip_cm": 6.268},
+  "moved_when": {
+   "fewer_counted": {"centre_moves_cm": 0.1374, "counted_rms_cm": 0.6145, "settled": true, "share": 0.6},
+   "all_counted": {"centre_moves_cm": 2.521, "counted_rms_cm": 1.884, "settled": true},
+   "other_points": {"centre_moves_cm": 0.1104, "counted_rms_cm": 0.9317, "settled": true},
+   "size_free": {"centre_moves_cm": 2.272, "counted_rms_cm": 0.8142, "settled": true, "size": 0.8884}
+  }
+ },
+ "both": {
+  "hip_centres_apart": {"model": 0.2, "carried": 0.3778, "scanned_hip_wide": 0.6256},
+  "sides_differ": {
+   "along_cm": 7.026,
+   "up_cm": 1.391,
+   "from_the_middle_cm": {"right": 17.16, "left": 19.93},
+   "turn_between": 14.05
+  },
+  "model_sides": {"left_ilium_from_right_mirrored_mm": 0.0002383, "left_centre_from_right_mirrored_cm": 2.439},
+  "feet_apart": {"model": 0.16, "carried_whole": 1.147, "turned_alike": 0.3386},
+  "femora_least_apart_cm": {"model": 0.1124, "carried_whole": 28.67, "turned_alike": 8.176},
+  "turned_alike": {"turn": [1.366, 0.5581, 0.05377], "turned": 1.476}
+ }
+}
