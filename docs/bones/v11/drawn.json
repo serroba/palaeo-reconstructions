@@ -1,0 +1,25 @@
+{
+  "about": "what the picture tool found when it opened its saved scene again, before it drew anything from it: how many segments it held against the matrices the walking tool wrote, at which frames, the most any was off in metres, and how far off stops the tool",
+  "version": "bones-v11",
+  "blender": "5.2.3 LTS",
+  "walks": [
+    "file",
+    "wide.0",
+    "wide_midline.0",
+    "wide_midline.4"
+  ],
+  "from_the_side": "wide_midline.4",
+  "pictures_show_frame": 49,
+  "frames": 319,
+  "reopened": {
+    "segments": 40,
+    "at_frames": [
+      1,
+      49,
+      160,
+      319
+    ],
+    "worst_m": 3.4e-07,
+    "stops_above_m": 0.0001
+  }
+}

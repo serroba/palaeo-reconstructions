@@ -449,6 +449,20 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V11. The leg deposit's model walked with its hips as far apart as
+# the scanned hip of the tail deposit puts them, and pictures drawn of
+# its legs under that hip and tail. Seven figures of a trackway paper are
+# in the table: facts, credited in CREDITS.md. The leg deposit's two
+# licence records disagree, as above: see docs/bones/v11/README.md.
+[[annotations]]
+path = ["docs/bones/v11/*.json", "docs/bones/v11/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

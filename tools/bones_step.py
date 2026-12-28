@@ -423,6 +423,24 @@ def trodden(w: Scales, frames: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def filmed(frames: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """What a walk's frames say of it as a whole: how many there are, how well the weight is kept over the feet that are down and how far the pelvis goes to a side."""
+    both = [one for one in frames if len(one["down"]) == 2]
+    single = [one for one in frames if len(one["down"]) == 1]
+    return {
+        "frames": len(frames),
+        "both_down": len(both),
+        "one_down": len(single),
+        "least_inside_m": min(one["inside_m"] for one in both),
+        "off_line_m": max(-one["inside_m"] for one in single),
+        "least_along_m": min(one["along_m"] for one in single),
+        "off_target_m": max(max(abs(one["weight"][0] - one["over"][0]), abs(one["weight"][2] - one["over"][1])) for one in frames),
+        "chosen": sum(one["chosen"] for one in frames),
+        "pelvis_right_m": [min(one["by"][2] for one in frames), max(one["by"][2] for one in frames)],
+        **bones_stand.steadiness(frames),
+    }
+
+
 def summed(frames: Sequence[Mapping[str, Any]], moves: Sequence[Move], counts: Sequence[int]) -> list[dict[str, Any]]:
     """Each move of the walk: what it is, and what the pelvis and the weight do during it."""
     out = []
@@ -476,8 +494,6 @@ def study(model: simm.Model, stood: Mapping[str, Any], weighed: Mapping[str, Any
     if lost is not None:
         raise SystemExit(f"bones step: no pose was found for frame {len(solved) + 1} of the walk, during: {moves[lost].says if lost >= 0 else 'standing'}")
     frames = [frame(w, one, moves[one["move"]].says if one["move"] >= 0 else "standing") for one in solved]
-    both = [one for one in frames if len(one["down"]) == 2]
-    single = [one for one in frames if len(one["down"]) == 1]
     table = {
         "stance": stood["stance"],
         "solver": {"scipy": scipy.__version__, "reach": stood["solver"]["reach"], "choose": stood["solver"]["choose"], "held_m": stand.HELD, "weight_within_m": TIGHT},
@@ -487,19 +503,7 @@ def study(model: simm.Model, stood: Mapping[str, Any], weighed: Mapping[str, Any
         "shift": shift,
         "longest": found_longest,
         "walk": {"step_m": length, "share": SHARE, "of_m": own["step_m"], "travelled_m": 3 * length, "moves": summed(frames, moves, counts)},
-        "film": {
-            "fps": FPS,
-            "frames": len(frames),
-            "both_down": len(both),
-            "one_down": len(single),
-            "least_inside_m": min(one["inside_m"] for one in both),
-            "off_line_m": max(-one["inside_m"] for one in single),
-            "least_along_m": min(one["along_m"] for one in single),
-            "off_target_m": max(max(abs(one["weight"][0] - one["over"][0]), abs(one["weight"][2] - one["over"][1])) for one in frames),
-            "chosen": sum(one["chosen"] for one in frames),
-            "pelvis_right_m": [min(one["by"][2] for one in frames), max(one["by"][2] for one in frames)],
-            **bones_stand.steadiness(frames),
-        },
+        "film": {"fps": FPS, **filmed(frames)},
         "joints": used(model, frames),
         "feet_down": trodden(w, frames),
         "reader": read_back(w, frames),
