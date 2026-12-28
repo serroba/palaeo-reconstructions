@@ -106,7 +106,7 @@ With `--build` the tool writes every bone in the scan's frame under `build/`: th
 
 - **Two animals.** The legs are of MOR 555 and the hip and tail of RGM.792000, with elements of BHI 3033 that the mesh does not mark. Nothing here says that the two were alike beyond how close the two ilia lie.
 - **Close is not the same.** How far a point is from the nearest point of another bone is small for any sheet laid on a sheet. It does not say that the outlines of the two ilia agree, and the farthest points are 12 cm and 11 cm off.
-- **Nothing checks a centre against a socket.** The scanned hip has no joint marked, the scan holds no femur, and no shape was fitted to the socket's roof. The centres are the model's, and how its authors placed them was not read.
+- **Nothing checks a centre against a socket.** The scanned hip has no joint marked, the scan holds no femur, and no shape was fitted to the socket's roof. The centres are the model's, and how its authors placed them was not read. [Bones V13](../v13/README.md) has since fitted spheres to the roofs of the scanned hip's sockets and set the carried centres against them.
 - **The two sides disagree by 7.0 cm along the body**, and on the right two placings 3.1 cm apart are almost equally close.
 - **The share counted is a choice.** With all the points counted the centres move 3.9 cm and 2.5 cm.
 - **The scanned hip is one surface.** Its ilia are not parted from its vertebrae, so each ilium is laid on the whole of it.

@@ -1,0 +1,23 @@
+{
+ "about": "what tools/bones_socket_view.py found when it opened its saved scene again and set every mark against the table",
+ "version": "bones-v13",
+ "blender": "5.2.3 LTS",
+ "faults": 0,
+ "marks": 24,
+ "roof_faces": {
+  "right": 542,
+  "left": 1078
+ },
+ "model_points": {
+  "right": {
+   "ilium": 1361,
+   "pubis": 0,
+   "ischium": 195
+  },
+  "left": {
+   "ilium": 1265,
+   "pubis": 0,
+   "ischium": 207
+  }
+ }
+}
