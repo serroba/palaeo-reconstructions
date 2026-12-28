@@ -1,0 +1,36 @@
+{
+  "about": "what the picture tool found when it opened its saved scene again, before it drew anything from it: how many parts it held against the matrices the walking tool wrote and at which frames, the most any was off in metres and how far off stops the tool, how many bones it held against the colour the measures give them, and for how many pairs of bones it asked Blender's own search whether their triangles overlap. differ lists the pairs on which that search and the measures do not agree whether the two cross, and any stops the tool. The counts of pairs of triangles are told and not held to each other: those the measures count as crossing, those the measures find only grazing, which share less than the floor, and those Blender's search finds. pairs_of_bones_only_grazing counts the pairs of bones that only graze and nowhere cross, which that search may have either way",
+  "version": "bones-v12",
+  "blender": "5.2.3 LTS",
+  "walks": [
+    "file",
+    "wide_midline.0",
+    "wide_midline.2",
+    "wide_midline.4"
+  ],
+  "pictures_show_frames": {
+    "standing": 1,
+    "passing": 199
+  },
+  "frames": 319,
+  "reopened": {
+    "segments": 108,
+    "bones": 156,
+    "at_frames": [
+      1,
+      160,
+      199,
+      319
+    ],
+    "worst_m": 9.4e-07,
+    "stops_above_m": 0.0001,
+    "off_colour": [],
+    "pairs_asked": 1344,
+    "pairs_crossing_by_the_measures": 34809,
+    "pairs_grazing_by_the_measures": 2581,
+    "pairs_overlapping_by_blender": 36671,
+    "pairs_of_bones_only_grazing": 0,
+    "of_them_blender_finds_crossing": 0,
+    "differ": []
+  }
+}
