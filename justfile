@@ -409,6 +409,14 @@ bones-hip-join *FLAGS:
 bones-hip-join-view *FLAGS:
     {{ HEADLESS }} tools/bones_hip_join_view.py -- {{ FLAGS }}
 
+# Walk the published leg with its hips as far apart as the scanned hip puts them, and with its feet set towards one line. A few minutes: just bones-hip-walk "Hutchinson Trex SIMM 2005-2013.zip", or with --verify after it to check the saved table and write nothing
+bones-hip-walk LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_hip_walk.py --leg {{ quote(LEG) }} {{ FLAGS }}
+
+# Draw those walks side by side from in front, and one from the side under the scanned hip and tail, and, with --film, film them: just bones-hip-walk-view --publish docs/bones/v11 --film
+bones-hip-walk-view *FLAGS:
+    {{ HEADLESS }} tools/bones_hip_walk_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

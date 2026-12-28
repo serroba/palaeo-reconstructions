@@ -1,0 +1,309 @@
+{
+ "about": {"units": "metres, kilograms and degrees, in the model's own axes: X forward, Y up, Z to the right, with the ground at Y = 0", "walking": "static walking, as in the walking study: every frame is a pose the body would stay in if it stopped there. With both feet down the weight falls inside the outline round both. Before a foot is lifted the weight is brought over the other foot, and it stays there until the lifted foot is down. The pelvis is level at one height throughout and a lifted foot's piece of ground is carried level and straight forward", "hips": "the two joints the legs hang from and the segment both hang from. file_m: how far apart the joint file holds them. scanned_m: how far apart the joining study found the two hip joint centres once each ilium had carried its own to the scanned hip. each_out_m: how far each joint is moved out to give the model that distance. midway: where midway between them lies across, in that segment's frame. mass_centre: where the segment's mass centre lies across in that frame as the file gives it, and where this study puts it for the cases named midline", "cases": "four models, each put through the walking study whole and told as that study's table tells it: hips_m apart, and the pelvis's mass centre where the file has it or on the midline. carried_m is how far the pelvis goes from side to side through the walk, the difference of film.pelvis_right_m. In every case the feet are where the model rests them, each as far inside its hip as the file sets it", "control": "the case named file is the model untouched, and its table is held against the walking study's own, key by key, numbers within the share given. differs is where the two first differ, and the tool writes nothing unless it is null", "track": "each case with the hips at the scanned width walked again, in steps of step_m, with its feet set to a track. track_m is how far apart the two feet's lines are across, and set_in_m how far each foot's piece of ground is moved towards the other foot to make it so: none for the first, which is the case's own walk, and half the first track for the last, which has both feet on one line. For each: the frames asked for and found and the move at which none was found, if any, then what the walking study says of a walk, with carried_m as above and hips_held_m the least and the most the two hip joints are apart through the walk's poses. first_differs is where the first walk's film differs from the case's own, which has to be null", "riding": "how the scanned hip and tail are drawn on the walking pelvis. turn is the turn the joining study turned both legs alike by, which takes the model's directions to the scan's. scan_point is midway between the two hip joint centres as that study carried them, in the scan's frame, and pelvis_point midway between the model's hip joints, in the pelvis's frame. scan_to_pelvis is the matrix that takes a place in the scan's frame to the pelvis's: turned back by the turn, with the one point put at the other. carried_apart_m is how far apart the two carried centres are, whole and along each of the model's axes. joint_from_carried_cm is how far each hip joint of the model, set scanned_m apart, then lies from where that side's ilium carried its centre", "trackway": "a fossil trackway read for how far apart its two feet's lines were, and this study's arithmetic on it, which is no figure of the paper. read holds what was read from the paper's first table and its text: two paces in a row and the stride between their ends, in centimetres, the pace angulation the table prints for them, the mean width of a footprint and the two hip heights the paper estimates for the trackmaker, hip_height_straight_m with the leg straight and hip_height_m with the knee and the ankle bent. lines_apart_m is how far the middle footprint lies from the line through the other two, which in a straight trackway is how far apart the left foot's line and the right foot's are, and angulation_deg the angle between the two paces at the middle footprint: both follow from the three lengths alone. lines_apart_if_stride_rounded_m is the same with the stride longer and shorter by half of the last figure the table gives. of_hip_height is lines_apart_m as a share of the trackmaker's estimated hip height with the leg bent and of_hip_height_straight as a share of the one with the leg straight. here holds the model's hip height at the height it is walked at, how far apart its feet's lines are as the file sets them and with the hips at the scanned width, and each as a share of that hip height", "film": "what the picture tool reads, under build/: for each walk named, the untouched case as file and the others as their case and their place in its list of tracks, every frame's matrix from each segment's own frame to the ground's, the place of the mass centre, which feet are down and the pelvis's shift from rest. rest holds the same matrices for the model as the file gives it at rest, which is how the inventory placed the bones it wrote"},
+ "version": "bones-v11",
+ "source": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tail": {
+   "what": "articulated scans of the iliosacrum and caudal skeleton of RGM.792000, deposited by van Bijlert, van Soest & Schulp (2021)",
+   "doi": "10.6084/m9.figshare.14387081.v1",
+   "paper": "10.1098/rsos.201441",
+   "file": "rsos201441_si_008.zip",
+   "sha256": "42c24966ad713bacccb65a9da64bd9ef5496c3654ecdaeada331725ba61fc645",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "CC BY 4.0", "readme": "none stated", "read_on": "2026-12-27"},
+   "other_specimen": "its readme says missing elements were supplemented with scans of BHI 3033; the mesh does not mark which"
+  },
+  "tables": {"stood": "bones-v3", "walked": "bones-v5", "joined": "bones-v10"}
+ },
+ "solver": {"scipy": "1.18.1", "reach": "scipy.optimize.least_squares, method trf, with each coordinate bounded by its range", "choose": "scipy.optimize.minimize, method SLSQP, with the planted segment's place as six equalities", "held_m": 1e-06, "weight_within_m": 1e-07},
+ "height": {"drop_m": 0.238, "hip_height_m": 2.987, "clear_m": 0.15},
+ "hips": {
+  "joints": ["hip", "hip_L"],
+  "hang_from": "pelvis",
+  "file_m": 0.2,
+  "scanned_m": 0.3778,
+  "each_out_m": 0.0889,
+  "midway": -0.05,
+  "mass_centre": {"file": -0.251, "midline": -0.05},
+  "mass_kg": 6148.0
+ },
+ "cases": {
+  "file": {
+   "hips_m": 0.2,
+   "mass_centre": "file",
+   "carried_m": 0.1726106,
+   "weight": {"total_kg": 8302.0, "at_rest": [-0.4126671, 2.734881, -0.2211453]},
+   "feet": {
+    "marks": {"ground": ["foot", "phalanx_1", "mtp"], "ground2": ["foot_L", "phalanx_1_L", "mtp_L"]},
+    "pes_m": [-0.43, 0.0],
+    "middle_m": -0.215,
+    "lines_z": {"ground": 0.0, "ground2": -0.16}
+   },
+   "shift": {
+    "drop_m": 0.238,
+    "needs_m": {"ground": 0.2211453, "ground2": 0.06114527},
+    "midway": {"pelvis_right_m": 0.1508626, "pelvis_forward_m": 0.1933427},
+    "ground": {"pelvis_right_m": 0.2371906, "pelvis_forward_m": 0.1942043},
+    "ground2": {"pelvis_right_m": 0.06512455, "pelvis_forward_m": 0.1927772}
+   },
+   "longest": {
+    "0.1": {"drop_m": 0.1, "step_m": 1.0703, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.238": {
+     "drop_m": 0.238,
+     "step_m": 1.3516,
+     "tried": 8,
+     "fine_m": 0.01,
+     "stopped_by_the_search": false,
+     "gave_out": "standing with the feet a step apart",
+     "dense": {"tried": 24, "found": true}
+    },
+    "0.5": {"drop_m": 0.5, "step_m": 1.75, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.8": {"drop_m": 0.8, "step_m": 2.0859, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"}
+   },
+   "walk": {"step_m": 1.01, "share": 0.75, "of_m": 1.3516, "travelled_m": 3.03, "moves": [{"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 0.0}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 0.0008634, "pelvis_right_m": 0.086328, "least_inside_m": 3.43179e-08}, {"says": "left foot forward, half a step", "lifts": "ground2", "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 36, "pelvis_forward_m": -0.0353276, "pelvis_right_m": -0.0002798, "least_inside_m": -2.739432e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.08568, "pelvis_right_m": -0.1719648, "least_inside_m": -4.064794e-08}, {"says": "right foot through, a whole step", "lifts": "ground", "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 48, "pelvis_forward_m": -0.0769943, "pelvis_right_m": -0.0001587, "least_inside_m": -4.942104e-08}, {"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 1.088469, "pelvis_right_m": 0.1721247, "least_inside_m": 1.509487e-09}, {"says": "left foot through, a whole step", "lifts": "ground2", "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 48, "pelvis_forward_m": -0.0771547, "pelvis_right_m": -1.2e-06, "least_inside_m": -2.43903e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.08568, "pelvis_right_m": -0.1719648, "least_inside_m": -4.064794e-08}, {"says": "right foot up beside it, half a step", "lifts": "ground", "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 36, "pelvis_forward_m": -0.0417782, "pelvis_right_m": 0.0001786, "least_inside_m": -4.462006e-08}, {"says": "weight between the feet", "lifts": null, "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.5, "ground2": 0.5}, "frames": 30, "pelvis_forward_m": 0.0005637, "pelvis_right_m": 0.085738, "least_inside_m": 0.0002614033}]},
+   "film": {"fps": 24, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -4.064794e-08, "off_line_m": 4.942104e-08, "least_along_m": 0.2150007, "off_target_m": 1.774964e-07, "chosen": 319, "pelvis_right_m": [0.0647873, 0.2373979], "most_between_frames_deg": 2.593, "coordinate": "ankle_angle"},
+   "joints": {
+    "toe_roll": {"range": [-45.0, 45.0], "used": [2.13266, 7.707095], "at_an_end": 0},
+    "toe_roll_L": {"range": [-45.0, 45.0], "used": [-4.783927, -1.242626], "at_an_end": 0},
+    "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.07541, 0.0], "at_an_end": 31},
+    "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.51304, 0.0], "at_an_end": 50},
+    "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.786257, 32.40005], "at_an_end": 0},
+    "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.705188, 34.1238], "at_an_end": 0},
+    "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.72928, -21.49584], "at_an_end": 0},
+    "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.07867, -20.70388], "at_an_end": 0},
+    "knee_varus": {"range": [-30.0, 0.0], "used": [-7.806455, -2.165105], "at_an_end": 0},
+    "knee_angle": {"range": [-10.0, 90.0], "used": [21.67073, 51.42593], "at_an_end": 0},
+    "knee_varus_L": {"range": [-30.0, 0.0], "used": [0.0, 0.0], "at_an_end": 319},
+    "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.02068, 51.11299], "at_an_end": 0},
+    "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319},
+    "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.569083, 1.576258], "at_an_end": 0},
+    "hip_extension": {"range": [-65.0, 45.0], "used": [-24.26556, 14.67615], "at_an_end": 0},
+    "hip_abduction_L": {"range": [0.0, 45.0], "used": [1.242626, 4.783927], "at_an_end": 0},
+    "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.0], "at_an_end": 0},
+    "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.52683, 14.90143], "at_an_end": 0}
+   },
+   "feet_down": {
+    "ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.9827247, -0.272717]},
+    "ground2": {"frames_down": 237, "all_joints_down": 20, "turns_deg": [-0.580248, -0.1589277]}
+   },
+   "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.34758e-07, "worst_planted_m": 1.036287e-07}
+  },
+  "wide": {
+   "hips_m": 0.3778,
+   "mass_centre": "file",
+   "carried_m": 0.3626126,
+   "weight": {"total_kg": 8302.0, "at_rest": [-0.4126671, 2.734881, -0.3100453]},
+   "feet": {
+    "marks": {"ground": ["foot", "phalanx_1", "mtp"], "ground2": ["foot_L", "phalanx_1_L", "mtp_L"]},
+    "pes_m": [-0.43, 0.0],
+    "middle_m": -0.215,
+    "lines_z": {"ground": 0.0, "ground2": -0.3378}
+   },
+   "shift": {
+    "drop_m": 0.238,
+    "needs_m": {"ground": 0.3100453, "ground2": -0.02775473},
+    "midway": {"pelvis_right_m": 0.1508626, "pelvis_forward_m": 0.1933427},
+    "ground": {"pelvis_right_m": 0.3325262, "pelvis_forward_m": 0.1953306},
+    "ground2": {"pelvis_right_m": -0.02976664, "pelvis_forward_m": 0.1926335}
+   },
+   "longest": {
+    "0.1": {"drop_m": 0.1, "step_m": 1.0703, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.238": {
+     "drop_m": 0.238,
+     "step_m": 1.3516,
+     "tried": 8,
+     "fine_m": 0.01,
+     "stopped_by_the_search": false,
+     "gave_out": "standing with the feet a step apart",
+     "dense": {"tried": 24, "found": true}
+    },
+    "0.5": {"drop_m": 0.5, "step_m": 1.75, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.8": {"drop_m": 0.8, "step_m": 2.0859, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"}
+   },
+   "walk": {"step_m": 1.01, "share": 0.75, "of_m": 1.3516, "travelled_m": 3.03, "moves": [{"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 0.0}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 0.0019881, "pelvis_right_m": 0.1816635, "least_inside_m": 4.616957e-08}, {"says": "left foot forward, half a step", "lifts": "ground2", "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 36, "pelvis_forward_m": -0.0353188, "pelvis_right_m": -0.0003843, "least_inside_m": -2.753486e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.084656, "pelvis_right_m": -0.3618753, "least_inside_m": 4.238678e-09}, {"says": "right foot through, a whole step", "lifts": "ground", "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 48, "pelvis_forward_m": -0.0773939, "pelvis_right_m": 3e-06, "least_inside_m": -1.782059e-08}, {"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 1.089709, "pelvis_right_m": 0.3618508, "least_inside_m": 4.852857e-09}, {"says": "left foot through, a whole step", "lifts": "ground2", "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 48, "pelvis_forward_m": -0.0769705, "pelvis_right_m": 2.15e-05, "least_inside_m": -3.055074e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.084655, "pelvis_right_m": -0.3618753, "least_inside_m": 4.238678e-09}, {"says": "right foot up beside it, half a step", "lifts": "ground", "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 36, "pelvis_forward_m": -0.0420312, "pelvis_right_m": -3.32e-05, "least_inside_m": -1.558391e-08}, {"says": "weight between the feet", "lifts": null, "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.5, "ground2": 0.5}, "frames": 30, "pelvis_forward_m": 0.0007069, "pelvis_right_m": 0.1806293, "least_inside_m": 0.0005507387}]},
+   "film": {"fps": 24, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -1.589805e-08, "off_line_m": 3.055074e-08, "least_along_m": 0.2150004, "off_target_m": 1.534931e-07, "chosen": 319, "pelvis_right_m": [-0.0297953, 0.3328173], "most_between_frames_deg": 2.613, "coordinate": "ankle_angle_L"},
+   "joints": {
+    "toe_roll": {"range": [-45.0, 45.0], "used": [-0.601738, 10.7212], "at_an_end": 0},
+    "toe_roll_L": {"range": [-45.0, 45.0], "used": [-6.692729, 0.97633], "at_an_end": 0},
+    "phalanx_angle": {"range": [-45.0, 0.0], "used": [-10.91227, 0.0], "at_an_end": 32},
+    "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-12.18649, 0.0], "at_an_end": 49},
+    "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.756836, 32.16185], "at_an_end": 0},
+    "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.60248, 33.76013], "at_an_end": 0},
+    "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.64875, -21.80456], "at_an_end": 0},
+    "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-57.45335, -19.545], "at_an_end": 0},
+    "knee_varus": {"range": [-30.0, 0.0], "used": [-10.82882, 0.0], "at_an_end": 108},
+    "knee_angle": {"range": [-10.0, 90.0], "used": [21.77534, 51.85755], "at_an_end": 0},
+    "knee_varus_L": {"range": [-30.0, 0.0], "used": [-0.993028, 0.0], "at_an_end": 211},
+    "knee_angle_L": {"range": [-10.0, 90.0], "used": [20.23034, 50.31576], "at_an_end": 0},
+    "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.601738], "at_an_end": 211},
+    "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.273586, 1.751049], "at_an_end": 0},
+    "hip_extension": {"range": [-65.0, 45.0], "used": [-24.51418, 14.69832], "at_an_end": 0},
+    "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 6.692729], "at_an_end": 108},
+    "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.184352], "at_an_end": 0},
+    "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.16594, 15.10363], "at_an_end": 0}
+   },
+   "feet_down": {
+    "ground": {"frames_down": 237, "all_joints_down": 10, "turns_deg": [-1.363071, 0.07303057]},
+    "ground2": {"frames_down": 237, "all_joints_down": 20, "turns_deg": [-0.8110796, 0.1248737]}
+   },
+   "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.272567e-07, "worst_planted_m": 1.373343e-07}
+  },
+  "file_midline": {
+   "hips_m": 0.2,
+   "mass_centre": "midline",
+   "carried_m": 0.1717567,
+   "weight": {"total_kg": 8302.0, "at_rest": [-0.4126671, 2.734881, -0.07229583]},
+   "feet": {
+    "marks": {"ground": ["foot", "phalanx_1", "mtp"], "ground2": ["foot_L", "phalanx_1_L", "mtp_L"]},
+    "pes_m": [-0.43, 0.0],
+    "middle_m": -0.215,
+    "lines_z": {"ground": 0.0, "ground2": -0.16}
+   },
+   "shift": {
+    "drop_m": 0.238,
+    "needs_m": {"ground": 0.07229583, "ground2": -0.08770417},
+    "midway": {"pelvis_right_m": -0.008233881, "pelvis_forward_m": 0.1926166},
+    "ground": {"pelvis_right_m": 0.07753861, "pelvis_forward_m": 0.1928358},
+    "ground2": {"pelvis_right_m": -0.09406037, "pelvis_forward_m": 0.1928504}
+   },
+   "longest": {
+    "0.1": {"drop_m": 0.1, "step_m": 1.0703, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.238": {
+     "drop_m": 0.238,
+     "step_m": 1.3516,
+     "tried": 8,
+     "fine_m": 0.01,
+     "stopped_by_the_search": false,
+     "gave_out": "standing with the feet a step apart",
+     "dense": {"tried": 24, "found": true}
+    },
+    "0.5": {"drop_m": 0.5, "step_m": 1.75, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.8": {"drop_m": 0.8, "step_m": 2.0859, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"}
+   },
+   "walk": {"step_m": 1.01, "share": 0.75, "of_m": 1.3516, "travelled_m": 3.03, "moves": [{"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 0.0}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 0.0002214, "pelvis_right_m": 0.0857725, "least_inside_m": 1.022257e-08}, {"says": "left foot forward, half a step", "lifts": "ground2", "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 36, "pelvis_forward_m": -0.0353538, "pelvis_right_m": -9.39e-05, "least_inside_m": -2.518159e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.087374, "pelvis_right_m": -0.1713994, "least_inside_m": 9.744128e-09}, {"says": "right foot through, a whole step", "lifts": "ground", "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 48, "pelvis_forward_m": -0.0773633, "pelvis_right_m": 8.1e-06, "least_inside_m": -1.870866e-08}, {"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 1.087354, "pelvis_right_m": 0.1713983, "least_inside_m": -1.560561e-08}, {"says": "left foot through, a whole step", "lifts": "ground2", "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 48, "pelvis_forward_m": -0.0773662, "pelvis_right_m": -7e-06, "least_inside_m": -2.617398e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.087375, "pelvis_right_m": -0.1713994, "least_inside_m": 9.744128e-09}, {"says": "right foot up beside it, half a step", "lifts": "ground", "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 36, "pelvis_forward_m": -0.0420062, "pelvis_right_m": -0.0001057, "least_inside_m": -1.536312e-08}, {"says": "weight between the feet", "lifts": null, "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.5, "ground2": 0.5}, "frames": 30, "pelvis_forward_m": -0.0002341, "pelvis_right_m": 0.0858265, "least_inside_m": 0.0002616913}]},
+   "film": {"fps": 24, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -1.560561e-08, "off_line_m": 2.617398e-08, "least_along_m": 0.2150033, "off_target_m": 1.367499e-07, "chosen": 319, "pelvis_right_m": [-0.0941505, 0.0776062], "most_between_frames_deg": 2.587, "coordinate": "ankle_angle"},
+   "joints": {
+    "toe_roll": {"range": [-45.0, 45.0], "used": [-1.900962, 2.540652], "at_an_end": 0},
+    "toe_roll_L": {"range": [-45.0, 45.0], "used": [-1.566791, 3.080273], "at_an_end": 0},
+    "phalanx_angle": {"range": [-45.0, 0.0], "used": [-10.98, 0.0], "at_an_end": 34},
+    "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-10.95457, 0.0], "at_an_end": 55},
+    "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.753205, 32.11493], "at_an_end": 0},
+    "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.755706, 34.43247], "at_an_end": 0},
+    "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.58409, -21.67713], "at_an_end": 0},
+    "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.6102, -21.7252], "at_an_end": 0},
+    "knee_varus": {"range": [-30.0, 0.0], "used": [-2.583204, 0.0], "at_an_end": 167},
+    "knee_angle": {"range": [-10.0, 90.0], "used": [21.68778, 51.77224], "at_an_end": 0},
+    "knee_varus_L": {"range": [-30.0, 0.0], "used": [-3.130503, 0.0], "at_an_end": 152},
+    "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.72085, 51.80663], "at_an_end": 0},
+    "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 1.900962], "at_an_end": 152},
+    "hip_rotation": {"range": [-30.0, 30.0], "used": [0.0, 0.472817], "at_an_end": 0},
+    "hip_extension": {"range": [-65.0, 45.0], "used": [-24.48612, 14.72256], "at_an_end": 0},
+    "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 1.566791], "at_an_end": 167},
+    "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.003774, 0.569007], "at_an_end": 0},
+    "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.84824, 14.71463], "at_an_end": 0}
+   },
+   "feet_down": {
+    "ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.3248571, 0.2306835]},
+    "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [-0.1901911, 0.3937929]}
+   },
+   "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.3839e-07, "worst_planted_m": 1.347566e-07}
+  },
+  "wide_midline": {
+   "hips_m": 0.3778,
+   "mass_centre": "midline",
+   "carried_m": 0.3626199,
+   "weight": {"total_kg": 8302.0, "at_rest": [-0.4126671, 2.734881, -0.1611958]},
+   "feet": {
+    "marks": {"ground": ["foot", "phalanx_1", "mtp"], "ground2": ["foot_L", "phalanx_1_L", "mtp_L"]},
+    "pes_m": [-0.43, 0.0],
+    "middle_m": -0.215,
+    "lines_z": {"ground": 0.0, "ground2": -0.3378}
+   },
+   "shift": {
+    "drop_m": 0.238,
+    "needs_m": {"ground": 0.1611958, "ground2": -0.1766042},
+    "midway": {"pelvis_right_m": -0.008233881, "pelvis_forward_m": 0.1926166},
+    "ground": {"pelvis_right_m": 0.1728906, "pelvis_forward_m": 0.1935405},
+    "ground2": {"pelvis_right_m": -0.1893995, "pelvis_forward_m": 0.1935543}
+   },
+   "longest": {
+    "0.1": {"drop_m": 0.1, "step_m": 1.0703, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.238": {
+     "drop_m": 0.238,
+     "step_m": 1.3516,
+     "tried": 8,
+     "fine_m": 0.01,
+     "stopped_by_the_search": false,
+     "gave_out": "standing with the feet a step apart",
+     "dense": {"tried": 24, "found": true}
+    },
+    "0.5": {"drop_m": 0.5, "step_m": 1.75, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"},
+    "0.8": {"drop_m": 0.8, "step_m": 2.0859, "tried": 8, "fine_m": 0.01, "stopped_by_the_search": false, "gave_out": "standing with the feet a step apart"}
+   },
+   "walk": {"step_m": 1.01, "share": 0.75, "of_m": 1.3516, "travelled_m": 3.03, "moves": [{"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 0.0}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 0.0009239, "pelvis_right_m": 0.1811244, "least_inside_m": 4.368221e-08}, {"says": "left foot forward, half a step", "lifts": "ground2", "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 36, "pelvis_forward_m": -0.0353379, "pelvis_right_m": -0.0002065, "least_inside_m": -2.330475e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 0.0, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.087265, "pelvis_right_m": -0.3618652, "least_inside_m": 8.340355e-09}, {"says": "right foot through, a whole step", "lifts": "ground", "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 48, "pelvis_forward_m": -0.0772554, "pelvis_right_m": 7.5e-06, "least_inside_m": -1.615737e-08}, {"says": "weight onto the right foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 1.01}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 30, "pelvis_forward_m": 1.08725, "pelvis_right_m": 0.3618657, "least_inside_m": -1.929468e-08}, {"says": "left foot through, a whole step", "lifts": "ground2", "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 1.0, "ground2": 0.0}, "frames": 48, "pelvis_forward_m": -0.0772598, "pelvis_right_m": -8e-06, "least_inside_m": -2.627377e-08}, {"says": "weight onto the left foot", "lifts": null, "feet": {"ground": 2.02, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 30, "pelvis_forward_m": 1.087265, "pelvis_right_m": -0.3618652, "least_inside_m": 8.340355e-09}, {"says": "right foot up beside it, half a step", "lifts": "ground", "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.0, "ground2": 1.0}, "frames": 36, "pelvis_forward_m": -0.0419101, "pelvis_right_m": -0.0002184, "least_inside_m": -1.763592e-08}, {"says": "weight between the feet", "lifts": null, "feet": {"ground": 3.03, "ground2": 3.03}, "over": {"ground": 0.5, "ground2": 0.5}, "frames": 30, "pelvis_forward_m": -0.0009387, "pelvis_right_m": 0.1811657, "least_inside_m": 0.0005523724}]},
+   "film": {"fps": 24, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -1.929468e-08, "off_line_m": 2.627377e-08, "least_along_m": 0.2150168, "off_target_m": 1.515683e-07, "chosen": 319, "pelvis_right_m": [-0.1895784, 0.1730415], "most_between_frames_deg": 2.604, "coordinate": "ankle_angle"},
+   "joints": {
+    "toe_roll": {"range": [-45.0, 45.0], "used": [-3.82388, 5.641221], "at_an_end": 0},
+    "toe_roll_L": {"range": [-45.0, 45.0], "used": [-3.490531, 6.17384], "at_an_end": 0},
+    "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.27154, 0.0], "at_an_end": 33},
+    "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.20787, 0.0], "at_an_end": 56},
+    "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.729352, 31.91767], "at_an_end": 0},
+    "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.7374, 34.29125], "at_an_end": 0},
+    "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.30378, -21.13787], "at_an_end": 0},
+    "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.36837, -21.25493], "at_an_end": 0},
+    "knee_varus": {"range": [-30.0, 0.0], "used": [-5.724315, 0.0], "at_an_end": 165},
+    "knee_angle": {"range": [-10.0, 90.0], "used": [21.31774, 51.40517], "at_an_end": 0},
+    "knee_varus_L": {"range": [-30.0, 0.0], "used": [-6.260704, 0.0], "at_an_end": 154},
+    "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.39805, 51.48916], "at_an_end": 0},
+    "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 3.82388], "at_an_end": 154},
+    "hip_rotation": {"range": [-30.0, 30.0], "used": [0.0, 0.987928], "at_an_end": 0},
+    "hip_extension": {"range": [-65.0, 45.0], "used": [-24.36787, 14.82103], "at_an_end": 0},
+    "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 3.490531], "at_an_end": 165},
+    "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.003774, 1.066035], "at_an_end": 0},
+    "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.70026, 14.80215], "at_an_end": 0}
+   },
+   "feet_down": {
+    "ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.7203484, 0.4638437]},
+    "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [-0.4235475, 0.7881004]}
+   },
+   "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.256772e-07, "worst_planted_m": 1.191437e-07}
+  }
+ },
+ "control": {"case": "file", "keys": ["weight", "feet", "shift", "longest", "walk", "film", "joints", "feet_down", "reader"], "within": 0.0001, "differs": null},
+ "track": {
+  "step_m": 1.01,
+  "series": {
+   "wide": {"first_differs": null, "walks": [{"track_m": 0.3378, "set_in_m": 0.0, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -1.589805e-08, "off_line_m": 3.055074e-08, "least_along_m": 0.2150004, "off_target_m": 1.534931e-07, "chosen": 319, "pelvis_right_m": [-0.0297953, 0.3328173], "most_between_frames_deg": 2.613, "coordinate": "ankle_angle_L", "carried_m": 0.3626126, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [-0.601738, 10.7212], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [-6.692729, 0.97633], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-10.91227, 0.0], "at_an_end": 32}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-12.18649, 0.0], "at_an_end": 49}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.756836, 32.16185], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.60248, 33.76013], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.64875, -21.80456], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-57.45335, -19.545], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-10.82882, 0.0], "at_an_end": 108}, "knee_angle": {"range": [-10.0, 90.0], "used": [21.77534, 51.85755], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-0.993028, 0.0], "at_an_end": 211}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [20.23034, 50.31576], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.601738], "at_an_end": 211}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.273586, 1.751049], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-24.51418, 14.69832], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 6.692729], "at_an_end": 108}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.184352], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.16594, 15.10363], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 10, "turns_deg": [-1.363071, 0.07303057]}, "ground2": {"frames_down": 237, "all_joints_down": 20, "turns_deg": [-0.8110796, 0.1248737]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.272567e-07, "worst_planted_m": 1.373343e-07}}, {"track_m": 0.25, "set_in_m": 0.0439, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -2.525919e-08, "off_line_m": 4.793194e-08, "least_along_m": 0.2150003, "off_target_m": 1.389391e-07, "chosen": 319, "pelvis_right_m": [0.0159129, 0.2854311], "most_between_frames_deg": 2.591, "coordinate": "ankle_angle", "carried_m": 0.2695182, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [1.968943, 10.61267], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [-4.866864, 0.918549], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.05546, 0.0], "at_an_end": 28}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.56162, 0.0], "at_an_end": 54}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.782126, 32.36287], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.712972, 34.10021], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.71356, -21.5329], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.05628, -20.62133], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-10.72284, -1.999002], "at_an_end": 0}, "knee_angle": {"range": [-10.0, 90.0], "used": [21.68085, 51.48244], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-0.934794, 0.0], "at_an_end": 207}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [20.96472, 51.08434], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.593618, 1.95878], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-24.29951, 14.68059], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 4.866864], "at_an_end": 112}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.17352], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.50414, 14.9312], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 10, "turns_deg": [-1.349437, -0.2517904]}, "ground2": {"frames_down": 237, "all_joints_down": 20, "turns_deg": [-0.5902889, 0.1174841]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.455079e-07, "worst_planted_m": 1.026062e-07}}, {"track_m": 0.16, "set_in_m": 0.0889, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -1.463695e-08, "off_line_m": 4.964627e-08, "least_along_m": 0.2150003, "off_target_m": 1.394096e-07, "chosen": 319, "pelvis_right_m": [0.0620062, 0.2368517], "most_between_frames_deg": 2.625, "coordinate": "ankle_angle", "carried_m": 0.1748455, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [4.948298, 10.50313], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [-2.985323, 0.88264], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.63741, 0.0], "at_an_end": 27}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.16426, 0.0], "at_an_end": 54}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.90386, 33.38762], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.766933, 34.31989], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-59.13137, -20.47057], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.4531, -21.34183], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-10.61471, -5.016457], "at_an_end": 0}, "knee_angle": {"range": [-10.0, 90.0], "used": [20.77168, 49.88025], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-0.898199, 0.0], "at_an_end": 201}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.45855, 51.60041], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-1.301458, 2.390423], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-23.3477, 14.54818], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 2.985323], "at_an_end": 118}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.166465], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.73369, 14.81447], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 10, "turns_deg": [-1.33567, -0.6321097]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [-0.3622916, 0.1128907]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.53595e-07, "worst_planted_m": 1.153127e-07}}, {"track_m": 0.08, "set_in_m": 0.1289, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -2.572075e-08, "off_line_m": 5.113757e-08, "least_along_m": 0.2150002, "off_target_m": 1.377999e-07, "chosen": 319, "pelvis_right_m": [0.1031018, 0.1936689], "most_between_frames_deg": 2.675, "coordinate": "ankle_angle", "carried_m": 0.0905671, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [7.565628, 10.40662], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [-1.30767, 0.84665], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-12.57258, 0.0], "at_an_end": 25}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-10.99455, 0.0], "at_an_end": 57}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-4.009852, 34.53932], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.785802, 34.41496], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-59.44318, -18.88746], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.62555, -21.65835], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-10.51989, -7.655128], "at_an_end": 0}, "knee_angle": {"range": [-10.0, 90.0], "used": [18.5303, 47.70407], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-0.861514, 0.0], "at_an_end": 187}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.67604, 51.82732], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-1.971602, 3.229784], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-22.09519, 14.36304], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 1.30767], "at_an_end": 132}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [0.0, 0.159351], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.83498, 14.76266], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 9, "turns_deg": [-1.323537, -0.9647957]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [-0.1587427, 0.1082878]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.414768e-07, "worst_planted_m": 1.174995e-07}}, {"track_m": 0.0, "set_in_m": 0.1689, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -2.049451e-08, "off_line_m": 5.345868e-08, "least_along_m": 0.2150002, "off_target_m": 1.500992e-07, "chosen": 319, "pelvis_right_m": [0.1442988, 0.1510056], "most_between_frames_deg": 2.74, "coordinate": "ankle_angle", "carried_m": 0.0067068, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [10.14275, 11.17351], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [0.589893, 0.807331], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-13.98339, 0.0], "at_an_end": 20}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-10.99874, 0.0], "at_an_end": 55}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-4.021814, 35.44425], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.789296, 34.4527], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-59.37283, -16.75534], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.63979, -21.65058], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-11.5564, -10.16755], "at_an_end": 0}, "knee_angle": {"range": [-10.0, 90.0], "used": [15.86072, 45.21261], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-0.821444, -0.598999], "at_an_end": 0}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.68058, 51.8036], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-2.619042, 4.029127], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-20.70315, 14.16077], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.156931, 0.329598], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.80203, 14.75722], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 9, "turns_deg": [-1.339295, -1.290345]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [0.07545047, 0.1032596]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.321517e-07, "worst_planted_m": 1.139061e-07}}]},
+   "wide_midline": {"first_differs": null, "walks": [{"track_m": 0.3378, "set_in_m": 0.0, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -1.929468e-08, "off_line_m": 2.627377e-08, "least_along_m": 0.2150168, "off_target_m": 1.515683e-07, "chosen": 319, "pelvis_right_m": [-0.1895784, 0.1730415], "most_between_frames_deg": 2.604, "coordinate": "ankle_angle", "carried_m": 0.3626199, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [-3.82388, 5.641221], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [-3.490531, 6.17384], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.27154, 0.0], "at_an_end": 33}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.20787, 0.0], "at_an_end": 56}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.729352, 31.91767], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.7374, 34.29125], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.30378, -21.13787], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.36837, -21.25493], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-5.724315, 0.0], "at_an_end": 165}, "knee_angle": {"range": [-10.0, 90.0], "used": [21.31774, 51.40517], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-6.260704, 0.0], "at_an_end": 154}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.39805, 51.48916], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 3.82388], "at_an_end": 154}, "hip_rotation": {"range": [-30.0, 30.0], "used": [0.0, 0.987928], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-24.36787, 14.82103], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 3.490531], "at_an_end": 165}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.003774, 1.066035], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.70026, 14.80215], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.7203484, 0.4638437]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [-0.4235475, 0.7881004]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.256772e-07, "worst_planted_m": 1.191437e-07}}, {"track_m": 0.25, "set_in_m": 0.0439, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -6.081644e-09, "off_line_m": 2.835555e-08, "least_along_m": 0.2150162, "off_target_m": 1.710881e-07, "chosen": 319, "pelvis_right_m": [-0.1421925, 0.1256476], "most_between_frames_deg": 2.589, "coordinate": "ankle_angle", "carried_m": 0.2678401, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [-1.98454, 5.531011], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [-1.650341, 6.06348], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.00333, 0.0], "at_an_end": 32}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-10.97643, 0.0], "at_an_end": 53}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.76055, 32.10361], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.763403, 34.4216], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.57643, -21.63578], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.60419, -21.68649], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-5.61456, 0.0], "at_an_end": 141}, "knee_angle": {"range": [-10.0, 90.0], "used": [21.65968, 51.76228], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-6.152908, 0.0], "at_an_end": 133}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.69456, 51.79882], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 1.98454], "at_an_end": 178}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.027141, 0.971925], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-24.47754, 14.73997], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 1.650341], "at_an_end": 186}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.049942, 1.050784], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.83819, 14.73176], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.7063208, 0.2408189]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [-0.2003317, 0.7740673]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.332331e-07, "worst_planted_m": 1.317179e-07}}, {"track_m": 0.16, "set_in_m": 0.0889, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -2.312867e-08, "off_line_m": 4.946456e-08, "least_along_m": 0.2150156, "off_target_m": 1.828872e-07, "chosen": 319, "pelvis_right_m": [-0.093612, 0.0773975], "most_between_frames_deg": 2.585, "coordinate": "ankle_angle", "carried_m": 0.1710095, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [-0.095147, 5.43013], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [0.379146, 5.953579], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-10.93419, 0.0], "at_an_end": 33}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-10.9491, 0.0], "at_an_end": 53}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.767402, 32.15234], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.767945, 34.45327], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.64683, -21.76604], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.63923, -21.73757], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-5.513533, 0.0], "at_an_end": 80}, "knee_angle": {"range": [-10.0, 90.0], "used": [21.74928, 51.8552], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-6.042559, -0.385042], "at_an_end": 0}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.73374, 51.82789], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.102103], "at_an_end": 223}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.164686, 0.991775], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-24.50642, 14.71836], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.23527, 1.119006], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-25.84205, 14.72054], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.6934784, 0.01154974]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [0.04849497, 0.7600905]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.181815e-07, "worst_planted_m": 1.262344e-07}}, {"track_m": 0.08, "set_in_m": 0.1289, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -2.277418e-08, "off_line_m": 4.52813e-08, "least_along_m": 0.2150153, "off_target_m": 1.483873e-07, "chosen": 319, "pelvis_right_m": [-0.0525622, 0.0365336], "most_between_frames_deg": 2.612, "coordinate": "ankle_angle_L", "carried_m": 0.0890958, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [2.511323, 5.401104], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [3.039111, 5.920467], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.14798, 0.0], "at_an_end": 32}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.23559, 0.0], "at_an_end": 53}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.80867, 32.48968], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.829332, 35.28166], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-58.76988, -21.36355], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-58.83689, -21.20159], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-5.483533, -2.549068], "at_an_end": 0}, "knee_angle": {"range": [-10.0, 90.0], "used": [21.62155, 51.27908], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-6.008986, -3.084125], "at_an_end": 0}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [21.57679, 51.04251], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-0.665323, 1.31683], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-24.17036, 14.68392], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-0.804588, 1.62095], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-24.91663, 14.66816], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.6897828, -0.3211095]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [0.388536, 0.7558774]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.311909e-07, "worst_planted_m": 1.091779e-07}}, {"track_m": 0.0, "set_in_m": 0.1689, "asked": 319, "found": 319, "gave_out": null, "frames": 319, "both_down": 155, "one_down": 164, "least_inside_m": -2.237675e-08, "off_line_m": 5.686431e-08, "least_along_m": 0.2150151, "off_target_m": 1.390601e-07, "chosen": 319, "pelvis_right_m": [-0.0115751, -0.0045335], "most_between_frames_deg": 2.771, "coordinate": "ankle_angle_L", "carried_m": 0.0070416, "hips_held_m": [0.3778, 0.3778], "joints": {"toe_roll": {"range": [-45.0, 45.0], "used": [5.156417, 5.749712], "at_an_end": 0}, "toe_roll_L": {"range": [-45.0, 45.0], "used": [5.67908, 6.498394], "at_an_end": 0}, "phalanx_angle": {"range": [-45.0, 0.0], "used": [-11.71778, 0.0], "at_an_end": 31}, "phalanx_angle_L": {"range": [-45.0, 0.0], "used": [-11.88385, 0.0], "at_an_end": 48}, "mtp_angle": {"range": [-45.0, 90.0], "used": [-3.923229, 33.47243], "at_an_end": 0}, "mtp_angle_L": {"range": [-45.0, 90.0], "used": [-3.950635, 36.94853], "at_an_end": 0}, "ankle_angle": {"range": [-90.0, 0.0], "used": [-59.16232, -20.33164], "at_an_end": 0}, "ankle_angle_L": {"range": [-90.0, 0.0], "used": [-59.24119, -20.04296], "at_an_end": 0}, "knee_varus": {"range": [-30.0, 0.0], "used": [-6.099482, -5.201649], "at_an_end": 0}, "knee_angle": {"range": [-10.0, 90.0], "used": [20.64152, 49.72724], "at_an_end": 0}, "knee_varus_L": {"range": [-30.0, 0.0], "used": [-7.027778, -5.722003], "at_an_end": 0}, "knee_angle_L": {"range": [-10.0, 90.0], "used": [20.22176, 49.32218], "at_an_end": 0}, "hip_abduction": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation": {"range": [-30.0, 30.0], "used": [-1.357163, 2.333645], "at_an_end": 0}, "hip_extension": {"range": [-65.0, 45.0], "used": [-23.25145, 14.55394], "at_an_end": 0}, "hip_abduction_L": {"range": [0.0, 45.0], "used": [0.0, 0.0], "at_an_end": 319}, "hip_rotation_L": {"range": [-30.0, 30.0], "used": [-1.492795, 2.733278], "at_an_end": 0}, "hip_extension_L": {"range": [-65.0, 45.0], "used": [-23.08015, 14.52565], "at_an_end": 0}}, "feet_down": {"ground": {"frames_down": 237, "all_joints_down": 11, "turns_deg": [-0.6913811, -0.6586227]}, "ground2": {"frames_down": 237, "all_joints_down": 22, "turns_deg": [0.725166, 0.7603647]}}, "reader": {"read_from": "ground", "poses": 319, "worst_pelvis_m": 1.295125e-07, "worst_planted_m": 1.19007e-07}}]}
+  }
+ },
+ "trackway": {
+  "read": {"work": "McCrea, Buckley, Farlow, Lockley, Currie, Matthews and Pemberton (2014)", "doi": "10.1371/journal.pone.0103613", "trackway": "A", "pace_cm": [174.0, 173.0], "stride_cm": 346.0, "pace_angulation_printed_deg": 117.0, "footprint_wide_cm": 51.9, "hip_height_m": 2.3, "hip_height_straight_m": 2.87},
+  "angulation_deg": 171.2982,
+  "lines_apart_m": 0.1316239,
+  "lines_apart_if_stride_rounded_m": [0.09310573, 0.1611475],
+  "of_hip_height": 0.05722779,
+  "of_hip_height_straight": 0.04586199,
+  "here": {
+   "hip_height_m": 2.987,
+   "feet_m": {"file": 0.16, "wide": 0.3378},
+   "of_hip_height": {"file": 0.05356545, "wide": 0.1130901}
+  }
+ },
+ "riding": {
+  "turn": [1.366, 0.5581, 0.05377],
+  "scan_point": [0.6917, 0.12715, -0.0116],
+  "pelvis_point": [0.0, 0.0, -0.05],
+  "scan_to_pelvis": [[0.9999521, 0.001054468, -0.009728418, -0.6919138], [-0.0008222513, 0.9997154, 0.02384313, -0.1262685], [0.009750791, -0.02383399, 0.9996684, -0.04211798], [0.0, 0.0, 0.0, 1.0]],
+  "carried_apart_m": {"whole": 0.3778389, "along": 0.07382054, "up": 0.004992521, "across": 0.3705238},
+  "joint_from_carried_cm": {"right": 3.717304, "left": 3.717304}
+ },
+ "film": {"fps": 24, "walks": ["file", "wide.0", "wide.1", "wide.2", "wide.3", "wide.4", "wide_midline.0", "wide_midline.1", "wide_midline.2", "wide_midline.3", "wide_midline.4"], "segments": 13, "bones": 16}
+}
