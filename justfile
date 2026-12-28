@@ -417,6 +417,18 @@ bones-hip-walk LEG *FLAGS:
 bones-hip-walk-view *FLAGS:
     {{ HEADLESS }} tools/bones_hip_walk_view.py -- {{ FLAGS }}
 
+# Measure, in every frame of those walks, whether a bone of one leg passes through a bone of the other leg or of the pelvis, and by how much. Needs the bones and the walks' poses under build/. About six minutes: just bones-clear --jobs 8, or just bones-clear --jobs 8 --verify
+bones-clear *FLAGS:
+    {{ PYTHON }} -I tools/bones_clear.py {{ FLAGS }}
+
+# Draw four of those walks from in front with every bone that passes through another marked and, with --film, film them: just bones-clear-view --publish docs/bones/v12 --film
+bones-clear-view *FLAGS:
+    {{ HEADLESS }} tools/bones_clear_view.py -- {{ FLAGS }}
+
+# Move made-up blocks through each other, hold their measures against Blender's own search for triangles that overlap in the saved scene, and see three spoiled scenes noticed, with no deposit
+bones-clear-check:
+    {{ HEADLESS }} tools/bones_clear_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

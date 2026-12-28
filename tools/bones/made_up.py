@@ -13,6 +13,9 @@ planted feet.
 `scanned_tail` is a hip and a tail as a scan gives them: every bone a
 closed surface of its own, the vertebrae round bars whose ends are known,
 with a chevron hung under each joint. The numbers are nobody's measurements.
+
+`block` is a box with corners all over its faces, so that what is asked of
+a surface's corners can be asked of a shape whose answer is known.
 """
 
 from __future__ import annotations
@@ -338,3 +341,26 @@ def scanned_tail(count: int = 7) -> tuple[NDArray[np.float64], list[tuple[NDArra
     """The made-up tail as a scan gives one: a single soup of triangles with nothing named, and each vertebra's ends as it was made."""
     pieces, made = tail_pieces(count)
     return np.concatenate(list(pieces.values())), made
+
+
+def block(low: tuple[float, float, float], high: tuple[float, float, float], parts: int = 4) -> tuple[NDArray[np.float64], NDArray[np.int64]]:
+    """A box as a closed surface: each face cut into so many squares a side, each square into two triangles that face out. Its corners and its triangles."""
+    first, last = np.asarray(low, dtype=np.float64), np.asarray(high, dtype=np.float64)
+    numbered: dict[tuple[int, ...], int] = {}
+    triangles: list[list[int]] = []
+
+    def corner(axis: int, end: int, across: int, up: int) -> int:
+        place = [0, 0, 0]
+        place[axis] = end
+        place[(axis + 1) % 3], place[(axis + 2) % 3] = across, up
+        return numbered.setdefault(tuple(place), len(numbered))
+
+    for axis in range(3):
+        for end in (0, parts):
+            for across in range(parts):
+                for up in range(parts):
+                    a, b, c, d = (corner(axis, end, across + i, up + j) for i, j in ((0, 0), (1, 0), (1, 1), (0, 1)))
+                    # Seen from outside the far face runs the one way round and the near face the other.
+                    triangles += [[a, b, c], [a, c, d]] if end else [[a, c, b], [a, d, c]]
+    corners = first + (last - first) * np.array(sorted(numbered, key=numbered.__getitem__), dtype=np.float64) / parts
+    return corners, np.array(triangles, dtype=np.int64)

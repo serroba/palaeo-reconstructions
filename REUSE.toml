@@ -463,6 +463,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V12. Whether the leg deposit's bones pass through each other in
+# the walks of Bones V11, measured from its meshes, and pictures drawn of
+# its legs and pelvis. No bone of the tail deposit is measured or drawn.
+# The leg deposit's two licence records disagree, as above: see
+# docs/bones/v12/README.md.
+[[annotations]]
+path = ["docs/bones/v12/*.json", "docs/bones/v12/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

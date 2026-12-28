@@ -1,0 +1,1013 @@
+{
+ "about": {"what": "whether the bones of the published Tyrannosaurus leg model clear each other in every frame of the walks the hip walk study found: each leg's against the other's, and each leg's against the pelvis's", "walks": "the hip walk study's eleven: the leg as its file has it, then with its hips at the scanned width and each foot's ground moved in by steps until both feet are on one line, as the file weighs the pelvis and with the pelvis's mass centre on the midline", "pair": "under pairs, a bone-bearing part of the right leg and one of the left, named right/left. A part's bones are taken as one surface", "through_frames": "frames in which a triangle of one crosses a triangle of the other, which is no pose the bones could take", "most_crossing": "the most pairs of triangles, one of each, that share a line longer than the floor in any frame", "floor_m": "under measure, how long a line two triangles must share to be counted as crossing. Two that share less only graze: where one leg is the mirror image of the other, triangles of the two meet at a point on the plane between them, and the length found for such a pair is what rounding leaves", "grazes": "of each walk, what the floor leaves out: the frames in which any two triangles only graze, the most such pairs of triangles in one frame, how often a pair of bones only grazes in a frame and crosses nowhere, and the frames in which bones only graze and none crosses, which without the floor would have been counted as frames a bone passes through another", "by_floor_m": "of each walk, the frames in which a part of one leg passes through a part of the other, and the frames in which a part of a leg passes through a bone of the pelvis, if two triangles are counted as crossing where they share more than each of five floors: none, this study's, and the three longer ones the crossing depth study counted with", "longest_cut_m": "the most those lines come to together in any frame, which is how long the line is along which the two surfaces cut each other, and longest_cut_frame the frame", "least_apart_m": "the least distance from a corner of one to a corner of the other. The surfaces are never farther apart and may be nearer by about a triangle's side", "seen_together_frames": "frames in which the two are seen in the same square from the side", "least_beside_m": "the least sideways gap over those frames: the right bone's least sideways place in a square less the left bone's greatest, the least over the squares they share. Nothing or more and the two cannot touch. Less than nothing is how far one leg's bones would have to be moved to its own side, as they are, to pass wholly outside the other's", "overlap_frames": "frames in which that gap is less than nothing", "groups": "the same summed over the two thighs, over a thigh and a part below the other knee, and over the parts below both knees. A group's longest cut is the most its pairs' cuts come to together in one frame", "stretches": "the walk cut where the feet on the ground change. Of each stretch: its first and last frame, which feet are down, in how many of its frames any part of one leg passes through any part of the other, the least sideways gap of any pair in it with the pair and the frame, and in how many of its frames a part of a leg passes through a bone of the pelvis", "rest": "the same of the one pose the file sets with every coordinate at nothing, taken as a walk of one frame with both feet down. It is the file's own, with the hips as far apart as the file has them", "legs": "frames in which any part of one leg passes through any part of the other, and frames in which none does", "pelvis": "each part of each leg against each bone of the pelvis, named part/bone, with no sideways gap. through_frames counts the frames in which any part passes through any bone of it. Under bones, of each bone of the pelvis: the frames in which any part of a leg passes through it, and the least distance from a corner of it to a corner of any part. Only the pairs that cross in some frame of the walk are listed, and of the pairs that never do, the one that comes nearest. The thigh is jointed to the pelvis, so the two are also summed apart: thighs for the two thighs, below_the_knee for the six parts that are jointed to no bone of the pelvis, each split by leg", "cut_below_hip_m": "how far below the centre of its leg's hip joint the part's triangles that cross lie, from the highest in any frame to the lowest. A cut lies within a triangle's side of that. It tells a cut where a thigh is jointed to the pelvis from one far down the thigh", "wide_m": "under bones, how wide a part or a bone of the pelvis is from side to side as the file sets it at rest", "sideways_m": "under bones, from where to where it then reaches sideways, counted to the animal's right from the place midway between the two hip joints' centres", "clear_frames": "frames in which no part of a leg passes through a part of the other leg or a bone of the pelvis", "mirrored_from": "a part whose bones the deposit does not hold and which carries the mirror image of the other leg's", "not": "a walk. Every frame is a pose the hip walk study found, which would stay up if it stopped. A sideways gap is a measure of an overlap and not a pose, each foot has one toe of three, the left foot's is a mirror image, the pelvis's bones are where the file has them in every walk, and the scanned hip is not measured"},
+ "version": "bones-v12",
+ "source": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tables": {"found": "bones-v1", "walked": "bones-v11"},
+  "poses": {"from": "build/bones/v11/film.npz", "walks": 11, "sha256_of_matrices": "0621c26181ba87e52576bd936238db1d7e1c22e0047c1623035db6d565937a58"}
+ },
+ "measure": {"square_m": 0.02, "points_within_m": 0.01, "sideways": "z", "floor_m": 1e-06},
+ "bones": {
+  "femur": {"files": ["femur.asc"], "corners": 2502, "triangles": 5000, "open_edges": 0, "holds_m3": 0.03008368, "longest_side_m": 0.08808899, "wide_m": 0.4200772, "sideways_m": [-0.0492121, 0.3708651]},
+  "femur_L": {"files": ["femur_L.asc"], "corners": 2502, "triangles": 5000, "open_edges": 0, "holds_m3": 0.03008368, "longest_side_m": 0.08808899, "wide_m": 0.4200772, "sideways_m": [-0.3708651, 0.0492121]},
+  "tibiotarsus": {"files": ["tibia4.asc", "fibula4.asc"], "corners": 2008, "triangles": 3999, "open_edges": 9, "holds_m3": 0.02880697, "longest_side_m": 0.1071273, "wide_m": 0.3888524, "sideways_m": [-0.067836, 0.3210164]},
+  "tibiotarsus_L": {"files": ["tibia4_L.asc", "fibula4_L.asc"], "corners": 2008, "triangles": 3999, "open_edges": 9, "holds_m3": 0.02883615, "longest_side_m": 0.1071273, "wide_m": 0.3888524, "sideways_m": [-0.3210164, 0.067836]},
+  "meta": {"files": ["meta3.asc"], "corners": 1879, "triangles": 3746, "open_edges": 0, "holds_m3": 0.01394388, "longest_side_m": 0.06469544, "wide_m": 0.340017, "sideways_m": [-0.0869166, 0.2531004]},
+  "meta_L": {"files": ["meta3_L.asc"], "corners": 1879, "triangles": 3746, "open_edges": 0, "holds_m3": 0.01394388, "longest_side_m": 0.06469544, "wide_m": 0.340017, "sideways_m": [-0.2531004, 0.0869166]},
+  "pes": {"files": ["toe3.asc"], "corners": 11504, "triangles": 22994, "open_edges": 0, "holds_m3": 0.002409141, "longest_side_m": 0.01880558, "wide_m": 0.1468971, "sideways_m": [-0.0138487, 0.1330484]},
+  "pes_L": {"files": [], "mirrored_from": "pes", "corners": 11504, "triangles": 22994, "open_edges": 0, "holds_m3": 0.002409141, "longest_side_m": 0.01880558, "wide_m": 0.1468971, "sideways_m": [-0.1330484, 0.0138487]},
+  "ilium_R3": {"files": ["ilium_R3.asc"], "of": "pelvis", "corners": 1139, "triangles": 2017, "open_edges": 259, "holds_m3": 0.02139125, "longest_side_m": 0.1134052, "wide_m": 0.3039717, "sideways_m": [-0.0644597, 0.239512]},
+  "ilium_L3": {"files": ["ilium_L3.asc"], "of": "pelvis", "corners": 1139, "triangles": 2017, "open_edges": 259, "holds_m3": 0.03922496, "longest_side_m": 0.1134052, "wide_m": 0.2970933, "sideways_m": [-0.2070543, 0.090039]},
+  "pubis3": {"files": ["pubis3.asc"], "of": "pelvis", "corners": 1530, "triangles": 2999, "open_edges": 59, "holds_m3": 0.02504715, "longest_side_m": 0.1152685, "wide_m": 0.1543064, "sideways_m": [-0.0576098, 0.0966966]},
+  "ischium_R3": {"files": ["ischium_R3.asc"], "of": "pelvis", "corners": 1002, "triangles": 2000, "open_edges": 0, "holds_m3": 0.004366656, "longest_side_m": 0.0744875, "wide_m": 0.1374917, "sideways_m": [-0.0039983, 0.1334934]},
+  "ischium_L3": {"files": ["ischium_L3.asc"], "of": "pelvis", "corners": 1002, "triangles": 2000, "open_edges": 0, "holds_m3": 0.004366608, "longest_side_m": 0.07448741, "wide_m": 0.1399479, "sideways_m": [-0.1376991, 0.0022488]}
+ },
+ "pairs": [
+  "femur/femur_L",
+  "femur/tibiotarsus_L",
+  "femur/meta_L",
+  "femur/pes_L",
+  "tibiotarsus/femur_L",
+  "tibiotarsus/tibiotarsus_L",
+  "tibiotarsus/meta_L",
+  "tibiotarsus/pes_L",
+  "meta/femur_L",
+  "meta/tibiotarsus_L",
+  "meta/meta_L",
+  "meta/pes_L",
+  "pes/femur_L",
+  "pes/tibiotarsus_L",
+  "pes/meta_L",
+  "pes/pes_L"
+ ],
+ "groups": {"thighs": ["femur/femur_L"], "thigh_and_below": ["femur/tibiotarsus_L", "femur/meta_L", "femur/pes_L", "tibiotarsus/femur_L", "meta/femur_L", "pes/femur_L"], "below_the_knee": ["tibiotarsus/tibiotarsus_L", "tibiotarsus/meta_L", "tibiotarsus/pes_L", "meta/tibiotarsus_L", "meta/meta_L", "meta/pes_L", "pes/tibiotarsus_L", "pes/meta_L", "pes/pes_L"]},
+ "pelvis_pairs": [
+  "femur/ilium_R3",
+  "femur/ilium_L3",
+  "femur/pubis3",
+  "femur/ischium_R3",
+  "femur/ischium_L3",
+  "tibiotarsus/ilium_R3",
+  "tibiotarsus/ilium_L3",
+  "tibiotarsus/pubis3",
+  "tibiotarsus/ischium_R3",
+  "tibiotarsus/ischium_L3",
+  "meta/ilium_R3",
+  "meta/ilium_L3",
+  "meta/pubis3",
+  "meta/ischium_R3",
+  "meta/ischium_L3",
+  "pes/ilium_R3",
+  "pes/ilium_L3",
+  "pes/pubis3",
+  "pes/ischium_R3",
+  "pes/ischium_L3",
+  "femur_L/ilium_R3",
+  "femur_L/ilium_L3",
+  "femur_L/pubis3",
+  "femur_L/ischium_R3",
+  "femur_L/ischium_L3",
+  "tibiotarsus_L/ilium_R3",
+  "tibiotarsus_L/ilium_L3",
+  "tibiotarsus_L/pubis3",
+  "tibiotarsus_L/ischium_R3",
+  "tibiotarsus_L/ischium_L3",
+  "meta_L/ilium_R3",
+  "meta_L/ilium_L3",
+  "meta_L/pubis3",
+  "meta_L/ischium_R3",
+  "meta_L/ischium_L3",
+  "pes_L/ilium_R3",
+  "pes_L/ilium_L3",
+  "pes_L/pubis3",
+  "pes_L/ischium_R3",
+  "pes_L/ischium_L3"
+ ],
+ "rest": {
+  "frames": 1,
+  "feet_down": {"both": 1, "one": 0},
+  "clear_frames": 0,
+  "legs": {"through_frames": 1, "clear_frames": 0},
+  "grazes": {"frames": 1, "most_in_a_frame": 379, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+  "by_floor_m": {
+   "0": {"legs_through_frames": 1, "pelvis_through_frames": 1},
+   "1e-06": {"legs_through_frames": 1, "pelvis_through_frames": 1},
+   "1e-05": {"legs_through_frames": 1, "pelvis_through_frames": 1},
+   "0.0001": {"legs_through_frames": 1, "pelvis_through_frames": 1},
+   "0.001": {"legs_through_frames": 1, "pelvis_through_frames": 1}
+  },
+  "stretches": [{"from": 1, "to": 1, "down": "both", "through_frames": 1, "least_beside_m": -0.1738332, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 1}],
+  "groups": {
+   "thighs": {"pairs": 1, "through_frames": 1, "longest_cut_m": 1.974393, "longest_cut_frame": 1, "least_apart_m": 0.0011236, "overlap_frames": 1, "least_beside_m": -0.0984242, "least_beside_frame": 1, "least_beside_pair": "femur/femur_L"},
+   "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.05463416, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null, "least_beside_pair": null},
+   "below_the_knee": {"pairs": 9, "through_frames": 1, "longest_cut_m": 9.195721, "longest_cut_frame": 1, "least_apart_m": 2.48e-05, "overlap_frames": 1, "least_beside_m": -0.1738332, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L"}
+  },
+  "pairs": {
+   "femur/femur_L": {"through_frames": 1, "most_crossing": 390, "longest_cut_m": 1.974393, "longest_cut_frame": 1, "least_apart_m": 0.0011236, "least_apart_frame": 1, "seen_together_frames": 1, "overlap_frames": 1, "least_beside_m": -0.0984242, "least_beside_frame": 1},
+   "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.05463416, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.257924, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.875452, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.05463416, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "tibiotarsus/tibiotarsus_L": {"through_frames": 1, "most_crossing": 1059, "longest_cut_m": 5.86308, "longest_cut_frame": 1, "least_apart_m": 0.000452, "least_apart_frame": 1, "seen_together_frames": 1, "overlap_frames": 1, "least_beside_m": -0.135672, "least_beside_frame": 1},
+   "tibiotarsus/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.03558506, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.6783787, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.257924, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "meta/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.03558506, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "meta/meta_L": {"through_frames": 1, "most_crossing": 429, "longest_cut_m": 2.915819, "longest_cut_frame": 1, "least_apart_m": 8.74e-05, "least_apart_frame": 1, "seen_together_frames": 1, "overlap_frames": 1, "least_beside_m": -0.1738332, "least_beside_frame": 1},
+   "meta/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.02375465, "least_apart_frame": 1, "seen_together_frames": 1, "overlap_frames": 0, "least_beside_m": 0.0166992, "least_beside_frame": 1},
+   "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.875452, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.6783787, "least_apart_frame": 1, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+   "pes/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.02375465, "least_apart_frame": 1, "seen_together_frames": 1, "overlap_frames": 0, "least_beside_m": 0.0166992, "least_beside_frame": 1},
+   "pes/pes_L": {"through_frames": 1, "most_crossing": 257, "longest_cut_m": 0.4168219, "longest_cut_frame": 1, "least_apart_m": 2.48e-05, "least_apart_frame": 1, "seen_together_frames": 1, "overlap_frames": 1, "least_beside_m": -0.0276974, "least_beside_frame": 1}
+  },
+  "pelvis": {
+   "through_frames": 1,
+   "bones": {
+    "ilium_R3": {"through_frames": 0, "least_apart_m": 0.05711985},
+    "ilium_L3": {"through_frames": 0, "least_apart_m": 0.0518946},
+    "pubis3": {"through_frames": 1, "least_apart_m": 0.001177579},
+    "ischium_R3": {"through_frames": 0, "least_apart_m": 0.04705787},
+    "ischium_L3": {"through_frames": 0, "least_apart_m": 0.04446251}
+   },
+   "groups": {
+    "thighs": {
+     "pairs": 10,
+     "through_frames": 1,
+     "longest_cut_m": 0.4203684,
+     "longest_cut_frame": 1,
+     "least_apart_m": 0.001177579,
+     "cut_below_hip_m": [1.186913, 1.247584],
+     "by_leg": {"right": 1, "left": 1}
+    },
+    "below_the_knee": {
+     "pairs": 30,
+     "through_frames": 1,
+     "longest_cut_m": 0.535218,
+     "longest_cut_frame": 1,
+     "least_apart_m": 0.003963047,
+     "cut_below_hip_m": [1.285848, 1.39769],
+     "by_leg": {"right": 1, "left": 1}
+    }
+   },
+   "pairs": {
+    "femur/pubis3": {"through_frames": 1, "most_crossing": 49, "longest_cut_m": 0.2221262, "longest_cut_frame": 1, "least_apart_m": 0.001177579, "least_apart_frame": 1, "cut_below_hip_m": [1.186913, 1.247584]},
+    "tibiotarsus/pubis3": {"through_frames": 1, "most_crossing": 31, "longest_cut_m": 0.1590423, "longest_cut_frame": 1, "least_apart_m": 0.004166203, "least_apart_frame": 1, "cut_below_hip_m": [1.331716, 1.396908]},
+    "femur_L/pubis3": {"through_frames": 1, "most_crossing": 43, "longest_cut_m": 0.1982422, "longest_cut_frame": 1, "least_apart_m": 0.002317267, "least_apart_frame": 1, "cut_below_hip_m": [1.186913, 1.238417]},
+    "tibiotarsus_L/pubis3": {"through_frames": 1, "most_crossing": 81, "longest_cut_m": 0.3761757, "longest_cut_frame": 1, "least_apart_m": 0.003963047, "least_apart_frame": 1, "cut_below_hip_m": [1.285848, 1.39769]}
+   },
+   "nearest_that_never_crosses": {"pair": "femur_L/ischium_L3", "least_apart_m": 0.04446251, "least_apart_frame": 1}
+  }
+ },
+ "walks": {
+  "file": {
+   "hips_m": 0.2,
+   "mass_centre": "file",
+   "feet_lines_m": 0.16,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 0,
+   "legs": {"through_frames": 127, "clear_frames": 192},
+   "grazes": {"frames": 46, "most_in_a_frame": 5, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 127, "pelvis_through_frames": 319},
+    "1e-06": {"legs_through_frames": 127, "pelvis_through_frames": 319},
+    "1e-05": {"legs_through_frames": 127, "pelvis_through_frames": 319},
+    "0.0001": {"legs_through_frames": 127, "pelvis_through_frames": 319},
+    "0.001": {"legs_through_frames": 127, "pelvis_through_frames": 319}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.1634133, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 9, "least_beside_m": -0.1646884, "least_beside_frame": 35, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.1089801, "least_beside_frame": 67, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 98, "to": 144, "down": "left", "through_frames": 23, "least_beside_m": -0.1288706, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.02576372, "least_beside_frame": 147, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 11, "least_beside_m": -0.1237262, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.1089801, "least_beside_frame": 223, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 254, "to": 288, "down": "left", "through_frames": 22, "least_beside_m": -0.1713373, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.1714944, "least_beside_frame": 289, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 102, "longest_cut_m": 0.9592005, "longest_cut_frame": 289, "least_apart_m": 0.001189848, "overlap_frames": 108, "least_beside_m": -0.07155078, "least_beside_frame": 287, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 22, "longest_cut_m": 0.2204567, "longest_cut_frame": 124, "least_apart_m": 0.001036167, "overlap_frames": 32, "least_beside_m": -0.01955966, "least_beside_frame": 124, "least_beside_pair": "tibiotarsus/femur_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 124, "longest_cut_m": 6.500378, "longest_cut_frame": 289, "least_apart_m": 8.793429e-05, "overlap_frames": 130, "least_beside_m": -0.1714944, "least_beside_frame": 289, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 102, "most_crossing": 233, "longest_cut_m": 0.9592005, "longest_cut_frame": 289, "least_apart_m": 0.001189848, "least_apart_frame": 285, "seen_together_frames": 319, "overlap_frames": 108, "least_beside_m": -0.07155078, "least_beside_frame": 287},
+    "femur/tibiotarsus_L": {"through_frames": 9, "most_crossing": 26, "longest_cut_m": 0.1213753, "longest_cut_frame": 270, "least_apart_m": 0.001128035, "least_apart_frame": 111, "seen_together_frames": 73, "overlap_frames": 17, "least_beside_m": -0.01670803, "least_beside_frame": 268},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.062602, "least_apart_frame": 48, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.532758, "least_apart_frame": 201, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 13, "most_crossing": 47, "longest_cut_m": 0.2204567, "longest_cut_frame": 124, "least_apart_m": 0.001036167, "least_apart_frame": 127, "seen_together_frames": 33, "overlap_frames": 15, "least_beside_m": -0.01955966, "least_beside_frame": 124},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 120, "most_crossing": 722, "longest_cut_m": 3.459458, "longest_cut_frame": 289, "least_apart_m": 0.0004417932, "least_apart_frame": 308, "seen_together_frames": 176, "overlap_frames": 122, "least_beside_m": -0.1236486, "least_beside_frame": 289},
+    "tibiotarsus/meta_L": {"through_frames": 4, "most_crossing": 77, "longest_cut_m": 0.2726575, "longest_cut_frame": 199, "least_apart_m": 0.003965604, "least_apart_frame": 200, "seen_together_frames": 82, "overlap_frames": 4, "least_beside_m": -0.05256634, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4753526, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.058855, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 6, "most_crossing": 178, "longest_cut_m": 0.7678353, "longest_cut_frame": 121, "least_apart_m": 0.002426521, "least_apart_frame": 120, "seen_together_frames": 16, "overlap_frames": 11, "least_beside_m": -0.1026076, "least_beside_frame": 121},
+    "meta/meta_L": {"through_frames": 89, "most_crossing": 556, "longest_cut_m": 2.760739, "longest_cut_frame": 288, "least_apart_m": 0.0009268743, "least_apart_frame": 199, "seen_together_frames": 103, "overlap_frames": 93, "least_beside_m": -0.1714944, "least_beside_frame": 289},
+    "meta/pes_L": {"through_frames": 7, "most_crossing": 368, "longest_cut_m": 0.5972157, "longest_cut_frame": 195, "least_apart_m": 0.0004790515, "least_apart_frame": 197, "seen_together_frames": 81, "overlap_frames": 9, "least_beside_m": -0.06991127, "least_beside_frame": 194},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.504775, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4355765, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 27, "most_crossing": 597, "longest_cut_m": 0.9380161, "longest_cut_frame": 117, "least_apart_m": 0.0003223133, "least_apart_frame": 276, "seen_together_frames": 106, "overlap_frames": 33, "least_beside_m": -0.104435, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 75, "most_crossing": 400, "longest_cut_m": 0.3668506, "longest_cut_frame": 34, "least_apart_m": 8.793429e-05, "least_apart_frame": 286, "seen_together_frames": 115, "overlap_frames": 81, "least_beside_m": -0.02954731, "least_beside_frame": 33}
+   },
+   "pelvis": {
+    "through_frames": 319,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.05267094},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.04173331},
+     "pubis3": {"through_frames": 319, "least_apart_m": 0.0006051848},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.04063896},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.04184699}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 319,
+      "longest_cut_m": 3.352737,
+      "longest_cut_frame": 145,
+      "least_apart_m": 0.0008727229,
+      "cut_below_hip_m": [0.5851511, 1.251821],
+      "by_leg": {"right": 261, "left": 177}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 319,
+      "longest_cut_m": 3.417257,
+      "longest_cut_frame": 129,
+      "least_apart_m": 0.0006051848,
+      "cut_below_hip_m": [1.138096, 1.447967],
+      "by_leg": {"right": 248, "left": 174}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 261, "most_crossing": 417, "longest_cut_m": 2.421156, "longest_cut_frame": 145, "least_apart_m": 0.0009830627, "least_apart_frame": 149, "cut_below_hip_m": [0.5851511, 1.248625]},
+     "tibiotarsus/pubis3": {"through_frames": 248, "most_crossing": 365, "longest_cut_m": 2.565779, "longest_cut_frame": 127, "least_apart_m": 0.0006051848, "least_apart_frame": 228, "cut_below_hip_m": [1.138096, 1.447967]},
+     "femur_L/pubis3": {"through_frames": 177, "most_crossing": 175, "longest_cut_m": 0.9315817, "longest_cut_frame": 145, "least_apart_m": 0.0008727229, "least_apart_frame": 298, "cut_below_hip_m": [1.045557, 1.251821]},
+     "tibiotarsus_L/pubis3": {"through_frames": 174, "most_crossing": 168, "longest_cut_m": 0.949336, "longest_cut_frame": 90, "least_apart_m": 0.001793798, "least_apart_frame": 92, "cut_below_hip_m": [1.214059, 1.433344]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur/ischium_R3", "least_apart_m": 0.04063896, "least_apart_frame": 97}
+   }
+  },
+  "wide.0": {
+   "hips_m": 0.3778,
+   "mass_centre": "file",
+   "feet_lines_m": 0.3378,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 68,
+   "legs": {"through_frames": 0, "clear_frames": 319},
+   "grazes": {"frames": 2, "most_in_a_frame": 1, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 0, "pelvis_through_frames": 251},
+    "1e-06": {"legs_through_frames": 0, "pelvis_through_frames": 251},
+    "1e-05": {"legs_through_frames": 0, "pelvis_through_frames": 251},
+    "0.0001": {"legs_through_frames": 0, "pelvis_through_frames": 251},
+    "0.001": {"legs_through_frames": 0, "pelvis_through_frames": 251}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 0, "least_beside_m": 0.0143867, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 0, "least_beside_m": 0.02169321, "least_beside_frame": 36, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2864981, "least_beside_frame": 67, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 0, "least_beside_m": 0.04953791, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 27}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.1883354, "least_beside_frame": 147, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 0, "least_beside_m": 0.0589192, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2864981, "least_beside_frame": 223, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 0, "least_beside_m": 0.004670374, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 19}, {"from": 289, "to": 319, "down": "both", "through_frames": 0, "least_beside_m": 0.004011863, "least_beside_frame": 297, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08019956, "overlap_frames": 0, "least_beside_m": 0.08019951, "least_beside_frame": 297, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1430962, "overlap_frames": 0, "least_beside_m": 0.1423624, "least_beside_frame": 125, "least_beside_pair": "tibiotarsus/femur_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.004023821, "overlap_frames": 0, "least_beside_m": 0.004011863, "least_beside_frame": 297, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08019956, "least_apart_frame": 297, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08019951, "least_beside_frame": 297},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1458646, "least_apart_frame": 112, "seen_together_frames": 86, "overlap_frames": 0, "least_beside_m": 0.1449647, "least_beside_frame": 111},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.126711, "least_apart_frame": 106, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.603388, "least_apart_frame": 200, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1430962, "least_apart_frame": 125, "seen_together_frames": 33, "overlap_frames": 0, "least_beside_m": 0.1423624, "least_beside_frame": 125},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.04249391, "least_apart_frame": 297, "seen_together_frames": 175, "overlap_frames": 0, "least_beside_m": 0.04249301, "least_beside_frame": 297},
+    "tibiotarsus/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1170815, "least_apart_frame": 296, "seen_together_frames": 69, "overlap_frames": 0, "least_beside_m": 0.1456505, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.5658654, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.088329, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.07580249, "least_apart_frame": 121, "seen_together_frames": 19, "overlap_frames": 0, "least_beside_m": 0.07743166, "least_beside_frame": 121},
+    "meta/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.004023821, "least_apart_frame": 297, "seen_together_frames": 103, "overlap_frames": 0, "least_beside_m": 0.004011863, "least_beside_frame": 297},
+    "meta/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1173879, "least_apart_frame": 195, "seen_together_frames": 81, "overlap_frames": 0, "least_beside_m": 0.1207333, "least_beside_frame": 195},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.530867, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.491484, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08225825, "least_apart_frame": 117, "seen_together_frames": 106, "overlap_frames": 0, "least_beside_m": 0.08002722, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1489153, "least_apart_frame": 11, "seen_together_frames": 115, "overlap_frames": 0, "least_beside_m": 0.1480104, "least_beside_frame": 34}
+   },
+   "pelvis": {
+    "through_frames": 251,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08743047},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1062945},
+     "pubis3": {"through_frames": 251, "least_apart_m": 0.001344463},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1002853},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1097899}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 231,
+      "longest_cut_m": 0.4524399,
+      "longest_cut_frame": 151,
+      "least_apart_m": 0.001344463,
+      "cut_below_hip_m": [0.8898553, 1.247766],
+      "by_leg": {"right": 231, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 220,
+      "longest_cut_m": 0.6624463,
+      "longest_cut_frame": 167,
+      "least_apart_m": 0.002129326,
+      "cut_below_hip_m": [1.210488, 1.44454],
+      "by_leg": {"right": 220, "left": 0}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 231, "most_crossing": 76, "longest_cut_m": 0.4524399, "longest_cut_frame": 151, "least_apart_m": 0.001344463, "least_apart_frame": 116, "cut_below_hip_m": [0.8898553, 1.247766]},
+     "tibiotarsus/pubis3": {"through_frames": 220, "most_crossing": 106, "longest_cut_m": 0.6624463, "longest_cut_frame": 167, "least_apart_m": 0.002129326, "least_apart_frame": 80, "cut_below_hip_m": [1.210488, 1.44454]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.0132229, "least_apart_frame": 150}
+   }
+  },
+  "wide.1": {
+   "hips_m": 0.3778,
+   "mass_centre": "file",
+   "feet_lines_m": 0.25,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 61,
+   "legs": {"through_frames": 83, "clear_frames": 236},
+   "grazes": {"frames": 3, "most_in_a_frame": 2, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 83, "pelvis_through_frames": 258},
+    "1e-06": {"legs_through_frames": 83, "pelvis_through_frames": 258},
+    "1e-05": {"legs_through_frames": 83, "pelvis_through_frames": 258},
+    "0.0001": {"legs_through_frames": 83, "pelvis_through_frames": 258},
+    "0.001": {"legs_through_frames": 83, "pelvis_through_frames": 258}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.07204224, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 8, "least_beside_m": -0.06480632, "least_beside_frame": 35, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2868326, "least_beside_frame": 67, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 4, "least_beside_m": -0.03305964, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 33}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.1793611, "least_beside_frame": 147, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 2, "least_beside_m": -0.02660804, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2868326, "least_beside_frame": 223, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 7, "least_beside_m": -0.07844504, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 20}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.07844533, "least_beside_frame": 291, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08179399, "overlap_frames": 0, "least_beside_m": 0.08174061, "least_beside_frame": 297, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1326581, "overlap_frames": 0, "least_beside_m": 0.1328693, "least_beside_frame": 111, "least_beside_pair": "femur/tibiotarsus_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 83, "longest_cut_m": 0.6354149, "longest_cut_frame": 289, "least_apart_m": 0.001023919, "overlap_frames": 89, "least_beside_m": -0.07844533, "least_beside_frame": 291, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08179399, "least_apart_frame": 290, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08174061, "least_beside_frame": 297},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1340147, "least_apart_frame": 269, "seen_together_frames": 89, "overlap_frames": 0, "least_beside_m": 0.1328693, "least_beside_frame": 111},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.113281, "least_apart_frame": 48, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.573903, "least_apart_frame": 200, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1326581, "least_apart_frame": 123, "seen_together_frames": 33, "overlap_frames": 0, "least_beside_m": 0.1334554, "least_beside_frame": 124},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 14, "most_crossing": 16, "longest_cut_m": 0.03686987, "longest_cut_frame": 289, "least_apart_m": 0.001707809, "least_apart_frame": 300, "seen_together_frames": 175, "overlap_frames": 17, "least_beside_m": -0.006868221, "least_beside_frame": 289},
+    "tibiotarsus/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0745161, "least_apart_frame": 200, "seen_together_frames": 82, "overlap_frames": 0, "least_beside_m": 0.07436371, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.5226526, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.077445, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0211324, "least_apart_frame": 122, "seen_together_frames": 18, "overlap_frames": 0, "least_beside_m": 0.01732871, "least_beside_frame": 121},
+    "meta/meta_L": {"through_frames": 81, "most_crossing": 132, "longest_cut_m": 0.598545, "longest_cut_frame": 289, "least_apart_m": 0.001023919, "least_apart_frame": 13, "seen_together_frames": 103, "overlap_frames": 85, "least_beside_m": -0.07844533, "least_beside_frame": 291},
+    "meta/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.03442502, "least_apart_frame": 194, "seen_together_frames": 81, "overlap_frames": 0, "least_beside_m": 0.03040141, "least_beside_frame": 195},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.517388, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4614722, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 2, "most_crossing": 39, "longest_cut_m": 0.07075307, "longest_cut_frame": 117, "least_apart_m": 0.001331299, "least_apart_frame": 116, "seen_together_frames": 106, "overlap_frames": 4, "least_beside_m": -0.01075056, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.05945566, "least_apart_frame": 289, "seen_together_frames": 115, "overlap_frames": 0, "least_beside_m": 0.05822074, "least_beside_frame": 33}
+   },
+   "pelvis": {
+    "through_frames": 258,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08787821},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.10777},
+     "pubis3": {"through_frames": 258, "least_apart_m": 0.001245512},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.09996522},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1083337}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 234,
+      "longest_cut_m": 0.3682039,
+      "longest_cut_frame": 279,
+      "least_apart_m": 0.001245512,
+      "cut_below_hip_m": [0.9344944, 1.247878],
+      "by_leg": {"right": 234, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 251,
+      "longest_cut_m": 0.776311,
+      "longest_cut_frame": 123,
+      "least_apart_m": 0.001608711,
+      "cut_below_hip_m": [1.202182, 1.442284],
+      "by_leg": {"right": 251, "left": 0}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 234, "most_crossing": 69, "longest_cut_m": 0.3682039, "longest_cut_frame": 279, "least_apart_m": 0.001245512, "least_apart_frame": 117, "cut_below_hip_m": [0.9344944, 1.247878]},
+     "tibiotarsus/pubis3": {"through_frames": 251, "most_crossing": 111, "longest_cut_m": 0.776311, "longest_cut_frame": 123, "least_apart_m": 0.001608711, "least_apart_frame": 285, "cut_below_hip_m": [1.202182, 1.442284]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.01225845, "least_apart_frame": 151}
+   }
+  },
+  "wide.2": {
+   "hips_m": 0.3778,
+   "mass_centre": "file",
+   "feet_lines_m": 0.16,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 58,
+   "legs": {"through_frames": 114, "clear_frames": 205},
+   "grazes": {"frames": 25, "most_in_a_frame": 2, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 114, "pelvis_through_frames": 258},
+    "1e-06": {"legs_through_frames": 114, "pelvis_through_frames": 258},
+    "1e-05": {"legs_through_frames": 114, "pelvis_through_frames": 258},
+    "0.0001": {"legs_through_frames": 114, "pelvis_through_frames": 258},
+    "0.001": {"legs_through_frames": 114, "pelvis_through_frames": 258}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.1587376, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 8, "least_beside_m": -0.1551809, "least_beside_frame": 35, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2868398, "least_beside_frame": 97, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 13, "least_beside_m": -0.1094131, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 33}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.1671542, "least_beside_frame": 145, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 9, "least_beside_m": -0.1070308, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2868398, "least_beside_frame": 253, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 22, "least_beside_m": -0.1630629, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 20}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.1630633, "least_beside_frame": 289, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0844742, "overlap_frames": 0, "least_beside_m": 0.08421495, "least_beside_frame": 298, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1338961, "overlap_frames": 0, "least_beside_m": 0.1328122, "least_beside_frame": 268, "least_beside_pair": "femur/tibiotarsus_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 114, "longest_cut_m": 2.78548, "longest_cut_frame": 298, "least_apart_m": 7.540935e-05, "overlap_frames": 116, "least_beside_m": -0.1630633, "least_beside_frame": 289, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0844742, "least_apart_frame": 118, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08421495, "least_beside_frame": 298},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1339417, "least_apart_frame": 269, "seen_together_frames": 109, "overlap_frames": 0, "least_beside_m": 0.1328122, "least_beside_frame": 268},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.086606, "least_apart_frame": 48, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.548424, "least_apart_frame": 200, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1338961, "least_apart_frame": 121, "seen_together_frames": 42, "overlap_frames": 0, "least_beside_m": 0.136564, "least_beside_frame": 122},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 75, "most_crossing": 143, "longest_cut_m": 0.5547575, "longest_cut_frame": 287, "least_apart_m": 0.0007215635, "least_apart_frame": 123, "seen_together_frames": 183, "overlap_frames": 78, "least_beside_m": -0.05515435, "least_beside_frame": 300},
+    "tibiotarsus/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.006931434, "least_apart_frame": 200, "seen_together_frames": 84, "overlap_frames": 0, "least_beside_m": 0.001267226, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4870384, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.080459, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 3, "most_crossing": 80, "longest_cut_m": 0.3222448, "longest_cut_frame": 121, "least_apart_m": 0.003919274, "least_apart_frame": 121, "seen_together_frames": 18, "overlap_frames": 3, "least_beside_m": -0.03914626, "least_beside_frame": 122},
+    "meta/meta_L": {"through_frames": 87, "most_crossing": 395, "longest_cut_m": 1.894024, "longest_cut_frame": 287, "least_apart_m": 0.0005116514, "least_apart_frame": 15, "seen_together_frames": 104, "overlap_frames": 90, "least_beside_m": -0.1630633, "least_beside_frame": 289},
+    "meta/pes_L": {"through_frames": 7, "most_crossing": 369, "longest_cut_m": 0.563365, "longest_cut_frame": 195, "least_apart_m": 0.0005184251, "least_apart_frame": 195, "seen_together_frames": 82, "overlap_frames": 7, "least_beside_m": -0.06277662, "least_beside_frame": 195},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.508538, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4412976, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 27, "most_crossing": 521, "longest_cut_m": 0.8063907, "longest_cut_frame": 117, "least_apart_m": 0.0005369573, "least_apart_frame": 113, "seen_together_frames": 106, "overlap_frames": 30, "least_beside_m": -0.103864, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 76, "most_crossing": 462, "longest_cut_m": 0.4133679, "longest_cut_frame": 34, "least_apart_m": 7.540935e-05, "least_apart_frame": 3, "seen_together_frames": 115, "overlap_frames": 82, "least_beside_m": -0.03392003, "least_beside_frame": 33}
+   },
+   "pelvis": {
+    "through_frames": 258,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08793876},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1091897},
+     "pubis3": {"through_frames": 258, "least_apart_m": 0.001192649},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1002121},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1068348}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 213,
+      "longest_cut_m": 0.3576177,
+      "longest_cut_frame": 280,
+      "least_apart_m": 0.002154853,
+      "cut_below_hip_m": [1.102975, 1.247993],
+      "by_leg": {"right": 213, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 252,
+      "longest_cut_m": 0.8326956,
+      "longest_cut_frame": 122,
+      "least_apart_m": 0.001192649,
+      "cut_below_hip_m": [1.216403, 1.443759],
+      "by_leg": {"right": 252, "left": 0}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 213, "most_crossing": 70, "longest_cut_m": 0.3576177, "longest_cut_frame": 280, "least_apart_m": 0.002154853, "least_apart_frame": 282, "cut_below_hip_m": [1.102975, 1.247993]},
+     "tibiotarsus/pubis3": {"through_frames": 252, "most_crossing": 121, "longest_cut_m": 0.8326956, "longest_cut_frame": 122, "least_apart_m": 0.001192649, "least_apart_frame": 167, "cut_below_hip_m": [1.216403, 1.443759]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.009240557, "least_apart_frame": 152}
+   }
+  },
+  "wide.3": {
+   "hips_m": 0.3778,
+   "mass_centre": "file",
+   "feet_lines_m": 0.08,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 57,
+   "legs": {"through_frames": 123, "clear_frames": 196},
+   "grazes": {"frames": 80, "most_in_a_frame": 11, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 123, "pelvis_through_frames": 258},
+    "1e-06": {"legs_through_frames": 123, "pelvis_through_frames": 258},
+    "1e-05": {"legs_through_frames": 123, "pelvis_through_frames": 258},
+    "0.0001": {"legs_through_frames": 123, "pelvis_through_frames": 258},
+    "0.001": {"legs_through_frames": 123, "pelvis_through_frames": 258}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.2347548, "least_beside_frame": 1, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 10, "least_beside_m": -0.2329642, "least_beside_frame": 35, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2867071, "least_beside_frame": 97, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 16, "least_beside_m": -0.1863399, "least_beside_frame": 117, "least_beside_pair": "pes/meta_L", "pelvis_through_frames": 33}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.1515381, "least_beside_frame": 146, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 13, "least_beside_m": -0.1833483, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2867071, "least_beside_frame": 253, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 22, "least_beside_m": -0.23793, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 20}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.2379301, "least_beside_frame": 289, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08624793, "overlap_frames": 0, "least_beside_m": 0.08587542, "least_beside_frame": 305, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1324696, "overlap_frames": 0, "least_beside_m": 0.1327587, "least_beside_frame": 268, "least_beside_pair": "femur/tibiotarsus_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 123, "longest_cut_m": 8.542851, "longest_cut_frame": 290, "least_apart_m": 9.428651e-05, "overlap_frames": 126, "least_beside_m": -0.2379301, "least_beside_frame": 289, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08624793, "least_apart_frame": 302, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08587542, "least_beside_frame": 305},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1338452, "least_apart_frame": 269, "seen_together_frames": 142, "overlap_frames": 0, "least_beside_m": 0.1327587, "least_beside_frame": 268},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.066213, "least_apart_frame": 48, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.529996, "least_apart_frame": 200, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1324696, "least_apart_frame": 121, "seen_together_frames": 50, "overlap_frames": 0, "least_beside_m": 0.1383122, "least_beside_frame": 124},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 85, "most_crossing": 295, "longest_cut_m": 1.192118, "longest_cut_frame": 286, "least_apart_m": 0.001446558, "least_apart_frame": 283, "seen_together_frames": 186, "overlap_frames": 88, "least_beside_m": -0.09840524, "least_beside_frame": 305},
+    "tibiotarsus/meta_L": {"through_frames": 4, "most_crossing": 120, "longest_cut_m": 0.5074782, "longest_cut_frame": 199, "least_apart_m": 0.00273673, "least_apart_frame": 198, "seen_together_frames": 85, "overlap_frames": 5, "least_beside_m": -0.06439109, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4638114, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.090148, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 5, "most_crossing": 162, "longest_cut_m": 0.6639856, "longest_cut_frame": 121, "least_apart_m": 0.002877525, "least_apart_frame": 121, "seen_together_frames": 19, "overlap_frames": 9, "least_beside_m": -0.09251394, "least_beside_frame": 123},
+    "meta/meta_L": {"through_frames": 93, "most_crossing": 819, "longest_cut_m": 4.134205, "longest_cut_frame": 288, "least_apart_m": 0.0005211502, "least_apart_frame": 314, "seen_together_frames": 104, "overlap_frames": 96, "least_beside_m": -0.2379301, "least_beside_frame": 289},
+    "meta/pes_L": {"through_frames": 24, "most_crossing": 884, "longest_cut_m": 1.36218, "longest_cut_frame": 196, "least_apart_m": 0.0005853776, "least_apart_frame": 291, "seen_together_frames": 82, "overlap_frames": 79, "least_beside_m": -0.1456659, "least_beside_frame": 195},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.500218, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4342387, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 103, "most_crossing": 1053, "longest_cut_m": 1.569841, "longest_cut_frame": 118, "least_apart_m": 0.0003316953, "least_apart_frame": 267, "seen_together_frames": 106, "overlap_frames": 106, "least_beside_m": -0.1863399, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 106, "most_crossing": 3405, "longest_cut_m": 3.204755, "longest_cut_frame": 289, "least_apart_m": 9.428651e-05, "least_apart_frame": 14, "seen_together_frames": 115, "overlap_frames": 110, "least_beside_m": -0.115568, "least_beside_frame": 32}
+   },
+   "pelvis": {
+    "through_frames": 258,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08812196},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1105595},
+     "pubis3": {"through_frames": 258, "least_apart_m": 0.0006931308},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1004881},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1055036}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 214,
+      "longest_cut_m": 0.3493895,
+      "longest_cut_frame": 280,
+      "least_apart_m": 0.001635801,
+      "cut_below_hip_m": [1.107337, 1.248209],
+      "by_leg": {"right": 214, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 253,
+      "longest_cut_m": 0.8186347,
+      "longest_cut_frame": 121,
+      "least_apart_m": 0.0006931308,
+      "cut_below_hip_m": [1.217736, 1.433152],
+      "by_leg": {"right": 253, "left": 0}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 214, "most_crossing": 71, "longest_cut_m": 0.3493895, "longest_cut_frame": 280, "least_apart_m": 0.001635801, "least_apart_frame": 77, "cut_below_hip_m": [1.107337, 1.248209]},
+     "tibiotarsus/pubis3": {"through_frames": 253, "most_crossing": 111, "longest_cut_m": 0.8186347, "longest_cut_frame": 121, "least_apart_m": 0.0006931308, "least_apart_frame": 161, "cut_below_hip_m": [1.217736, 1.433152]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.006171145, "least_apart_frame": 157}
+   }
+  },
+  "wide.4": {
+   "hips_m": 0.3778,
+   "mass_centre": "file",
+   "feet_lines_m": 0.0,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 58,
+   "legs": {"through_frames": 127, "clear_frames": 192},
+   "grazes": {"frames": 89, "most_in_a_frame": 868, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 127, "pelvis_through_frames": 256},
+    "1e-06": {"legs_through_frames": 127, "pelvis_through_frames": 256},
+    "1e-05": {"legs_through_frames": 127, "pelvis_through_frames": 256},
+    "0.0001": {"legs_through_frames": 127, "pelvis_through_frames": 256},
+    "0.001": {"legs_through_frames": 127, "pelvis_through_frames": 256}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.3091613, "least_beside_frame": 2, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 11, "least_beside_m": -0.3104281, "least_beside_frame": 34, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2865882, "least_beside_frame": 96, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 17, "least_beside_m": -0.2685359, "least_beside_frame": 117, "least_beside_pair": "pes/meta_L", "pelvis_through_frames": 32}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.1423201, "least_beside_frame": 147, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 16, "least_beside_m": -0.2608184, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2865882, "least_beside_frame": 252, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 21, "least_beside_m": -0.3097753, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 19}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.3119153, "least_beside_frame": 290, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08604019, "overlap_frames": 0, "least_beside_m": 0.08571358, "least_beside_frame": 195, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1269128, "overlap_frames": 0, "least_beside_m": 0.1308454, "least_beside_frame": 188, "least_beside_pair": "tibiotarsus/femur_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 127, "longest_cut_m": 15.80284, "longest_cut_frame": 290, "least_apart_m": 9.629468e-06, "overlap_frames": 130, "least_beside_m": -0.3119153, "least_beside_frame": 290, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08604019, "least_apart_frame": 194, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08571358, "least_beside_frame": 195},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1339095, "least_apart_frame": 112, "seen_together_frames": 144, "overlap_frames": 0, "least_beside_m": 0.1327071, "least_beside_frame": 268},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.0504, "least_apart_frame": 48, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.515673, "least_apart_frame": 200, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1269128, "least_apart_frame": 193, "seen_together_frames": 50, "overlap_frames": 0, "least_beside_m": 0.1308454, "least_beside_frame": 188},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 93, "most_crossing": 804, "longest_cut_m": 3.056376, "longest_cut_frame": 290, "least_apart_m": 0.000914538, "least_apart_frame": 1, "seen_together_frames": 189, "overlap_frames": 96, "least_beside_m": -0.1438772, "least_beside_frame": 34},
+    "tibiotarsus/meta_L": {"through_frames": 5, "most_crossing": 239, "longest_cut_m": 0.9956774, "longest_cut_frame": 200, "least_apart_m": 0.003121442, "least_apart_frame": 201, "seen_together_frames": 87, "overlap_frames": 6, "least_beside_m": -0.126066, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4523092, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.100992, "least_apart_frame": 184, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 8, "most_crossing": 233, "longest_cut_m": 0.9603227, "longest_cut_frame": 121, "least_apart_m": 0.001898491, "least_apart_frame": 121, "seen_together_frames": 69, "overlap_frames": 11, "least_beside_m": -0.1458599, "least_beside_frame": 123},
+    "meta/meta_L": {"through_frames": 97, "most_crossing": 1802, "longest_cut_m": 8.373641, "longest_cut_frame": 32, "least_apart_m": 0.0004283485, "least_apart_frame": 286, "seen_together_frames": 104, "overlap_frames": 99, "least_beside_m": -0.3119153, "least_beside_frame": 290},
+    "meta/pes_L": {"through_frames": 77, "most_crossing": 1278, "longest_cut_m": 1.968435, "longest_cut_frame": 196, "least_apart_m": 0.0003358691, "least_apart_frame": 197, "seen_together_frames": 82, "overlap_frames": 82, "least_beside_m": -0.2272861, "least_beside_frame": 195},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.492189, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4348833, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 103, "most_crossing": 1268, "longest_cut_m": 1.942783, "longest_cut_frame": 118, "least_apart_m": 0.0004712915, "least_apart_frame": 274, "seen_together_frames": 106, "overlap_frames": 106, "least_beside_m": -0.2685359, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 108, "most_crossing": 3409, "longest_cut_m": 4.061025, "longest_cut_frame": 22, "least_apart_m": 9.629468e-06, "least_apart_frame": 289, "seen_together_frames": 115, "overlap_frames": 115, "least_beside_m": -0.1974539, "least_beside_frame": 287}
+   },
+   "pelvis": {
+    "through_frames": 256,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08841182},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.111705},
+     "pubis3": {"through_frames": 256, "least_apart_m": 0.001485651},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1007778},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1045079}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 213,
+      "longest_cut_m": 0.3423618,
+      "longest_cut_frame": 184,
+      "least_apart_m": 0.001614419,
+      "cut_below_hip_m": [1.109475, 1.248189],
+      "by_leg": {"right": 213, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 256,
+      "longest_cut_m": 0.8154227,
+      "longest_cut_frame": 48,
+      "least_apart_m": 0.001485651,
+      "cut_below_hip_m": [1.216103, 1.441544],
+      "by_leg": {"right": 256, "left": 15}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 213, "most_crossing": 69, "longest_cut_m": 0.3423618, "longest_cut_frame": 184, "least_apart_m": 0.001614419, "least_apart_frame": 274, "cut_below_hip_m": [1.109475, 1.248189]},
+     "tibiotarsus/pubis3": {"through_frames": 256, "most_crossing": 105, "longest_cut_m": 0.7752559, "longest_cut_frame": 127, "least_apart_m": 0.001485651, "least_apart_frame": 281, "cut_below_hip_m": [1.216103, 1.441544]},
+     "tibiotarsus_L/pubis3": {"through_frames": 15, "most_crossing": 33, "longest_cut_m": 0.2250145, "longest_cut_frame": 48, "least_apart_m": 0.003671462, "least_apart_frame": 57, "cut_below_hip_m": [1.283153, 1.406455]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.004116023, "least_apart_frame": 157}
+   }
+  },
+  "wide_midline.0": {
+   "hips_m": 0.3778,
+   "mass_centre": "midline",
+   "feet_lines_m": 0.3378,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 151,
+   "legs": {"through_frames": 0, "clear_frames": 319},
+   "grazes": {"frames": 4, "most_in_a_frame": 1, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 0, "pelvis_through_frames": 168},
+    "1e-06": {"legs_through_frames": 0, "pelvis_through_frames": 168},
+    "1e-05": {"legs_through_frames": 0, "pelvis_through_frames": 168},
+    "0.0001": {"legs_through_frames": 0, "pelvis_through_frames": 168},
+    "0.001": {"legs_through_frames": 0, "pelvis_through_frames": 168}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 0, "least_beside_m": 0.00397892, "least_beside_frame": 5, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 0, "least_beside_m": 0.01072006, "least_beside_frame": 35, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2869401, "least_beside_frame": 72, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 0, "least_beside_m": 0.05761683, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 0}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.2869279, "least_beside_frame": 151, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 18}, {"from": 176, "to": 222, "down": "right", "through_frames": 0, "least_beside_m": 0.0534512, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2869401, "least_beside_frame": 228, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 0, "least_beside_m": 0.01028096, "least_beside_frame": 286, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 0}, {"from": 289, "to": 319, "down": "both", "through_frames": 0, "least_beside_m": 0.004154804, "least_beside_frame": 319, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 7}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0795979, "overlap_frames": 0, "least_beside_m": 0.0795979, "least_beside_frame": 5, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1508807, "overlap_frames": 0, "least_beside_m": 0.203609, "least_beside_frame": 189, "least_beside_pair": "tibiotarsus/femur_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.003979782, "overlap_frames": 0, "least_beside_m": 0.00397892, "least_beside_frame": 5, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0795979, "least_apart_frame": 5, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.0795979, "least_beside_frame": 5},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1509471, "least_apart_frame": 5, "seen_together_frames": 74, "overlap_frames": 0, "least_beside_m": 0.2062835, "least_beside_frame": 203},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.100737, "least_apart_frame": 49, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.559648, "least_apart_frame": 201, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1508807, "least_apart_frame": 5, "seen_together_frames": 33, "overlap_frames": 0, "least_beside_m": 0.203609, "least_beside_frame": 189},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.04222645, "least_apart_frame": 5, "seen_together_frames": 177, "overlap_frames": 0, "least_beside_m": 0.04222639, "least_beside_frame": 5},
+    "tibiotarsus/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1115091, "least_apart_frame": 200, "seen_together_frames": 37, "overlap_frames": 0, "least_beside_m": 0.1113275, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.5309642, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.118153, "least_apart_frame": 184, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1150076, "least_apart_frame": 122, "seen_together_frames": 41, "overlap_frames": 0, "least_beside_m": 0.1147448, "least_beside_frame": 122},
+    "meta/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.003979782, "least_apart_frame": 5, "seen_together_frames": 104, "overlap_frames": 0, "least_beside_m": 0.00397892, "least_beside_frame": 5},
+    "meta/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.09726249, "least_apart_frame": 195, "seen_together_frames": 82, "overlap_frames": 0, "least_beside_m": 0.1022962, "least_beside_frame": 194},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.56358, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.5248095, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.09916612, "least_apart_frame": 117, "seen_together_frames": 106, "overlap_frames": 0, "least_beside_m": 0.1024185, "least_beside_frame": 280},
+    "pes/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1487964, "least_apart_frame": 287, "seen_together_frames": 114, "overlap_frames": 0, "least_beside_m": 0.1483504, "least_beside_frame": 33}
+   },
+   "pelvis": {
+    "through_frames": 168,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08517688},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1087966},
+     "pubis3": {"through_frames": 168, "least_apart_m": 0.00139121},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1025536},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1072666}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 160,
+      "longest_cut_m": 0.3692887,
+      "longest_cut_frame": 5,
+      "least_apart_m": 0.002226458,
+      "cut_below_hip_m": [1.101523, 1.248153],
+      "by_leg": {"right": 160, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 162,
+      "longest_cut_m": 0.552224,
+      "longest_cut_frame": 161,
+      "least_apart_m": 0.00139121,
+      "cut_below_hip_m": [1.243081, 1.422824],
+      "by_leg": {"right": 162, "left": 0}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 160, "most_crossing": 70, "longest_cut_m": 0.3692887, "longest_cut_frame": 5, "least_apart_m": 0.002226458, "least_apart_frame": 228, "cut_below_hip_m": [1.101523, 1.248153]},
+     "tibiotarsus/pubis3": {"through_frames": 162, "most_crossing": 95, "longest_cut_m": 0.552224, "longest_cut_frame": 161, "least_apart_m": 0.00139121, "least_apart_frame": 77, "cut_below_hip_m": [1.243081, 1.422824]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.004606329, "least_apart_frame": 157}
+   }
+  },
+  "wide_midline.1": {
+   "hips_m": 0.3778,
+   "mass_centre": "midline",
+   "feet_lines_m": 0.25,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 113,
+   "legs": {"through_frames": 80, "clear_frames": 239},
+   "grazes": {"frames": 1, "most_in_a_frame": 2, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 80, "pelvis_through_frames": 182},
+    "1e-06": {"legs_through_frames": 80, "pelvis_through_frames": 182},
+    "1e-05": {"legs_through_frames": 80, "pelvis_through_frames": 182},
+    "0.0001": {"legs_through_frames": 80, "pelvis_through_frames": 182},
+    "0.001": {"legs_through_frames": 80, "pelvis_through_frames": 182}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.07895984, "least_beside_frame": 5, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 7, "least_beside_m": -0.07600223, "least_beside_frame": 34, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2871011, "least_beside_frame": 73, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 2, "least_beside_m": -0.0247093, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 0}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.2870809, "least_beside_frame": 152, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 23}, {"from": 176, "to": 222, "down": "right", "through_frames": 2, "least_beside_m": -0.02632239, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2871011, "least_beside_frame": 229, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 7, "least_beside_m": -0.07534842, "least_beside_frame": 286, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 0}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.07895665, "least_beside_frame": 319, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 16}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08179406, "overlap_frames": 0, "least_beside_m": 0.08174333, "least_beside_frame": 13, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1467245, "overlap_frames": 0, "least_beside_m": 0.1657679, "least_beside_frame": 189, "least_beside_pair": "tibiotarsus/femur_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 80, "longest_cut_m": 0.6554203, "longest_cut_frame": 5, "least_apart_m": 0.0007624985, "overlap_frames": 84, "least_beside_m": -0.07895984, "least_beside_frame": 5, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08179406, "least_apart_frame": 5, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08174333, "least_beside_frame": 13},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1467245, "least_apart_frame": 309, "seen_together_frames": 73, "overlap_frames": 0, "least_beside_m": 0.1678094, "least_beside_frame": 203},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.077496, "least_apart_frame": 49, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.538385, "least_apart_frame": 201, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1468831, "least_apart_frame": 14, "seen_together_frames": 33, "overlap_frames": 0, "least_beside_m": 0.1657679, "least_beside_frame": 189},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 28, "most_crossing": 16, "longest_cut_m": 0.03769072, "longest_cut_frame": 6, "least_apart_m": 0.0009853791, "least_apart_frame": 6, "seen_together_frames": 176, "overlap_frames": 35, "least_beside_m": -0.006873423, "least_beside_frame": 5},
+    "tibiotarsus/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.04050056, "least_apart_frame": 200, "seen_together_frames": 35, "overlap_frames": 0, "least_beside_m": 0.03999882, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4945502, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.09757, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.04392576, "least_apart_frame": 122, "seen_together_frames": 50, "overlap_frames": 0, "least_beside_m": 0.04352348, "least_beside_frame": 122},
+    "meta/meta_L": {"through_frames": 80, "most_crossing": 132, "longest_cut_m": 0.6177339, "longest_cut_frame": 5, "least_apart_m": 0.0007624985, "least_apart_frame": 6, "seen_together_frames": 104, "overlap_frames": 84, "least_beside_m": -0.07895984, "least_beside_frame": 5},
+    "meta/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.01645789, "least_apart_frame": 194, "seen_together_frames": 82, "overlap_frames": 0, "least_beside_m": 0.01182989, "least_beside_frame": 194},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.541438, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4870839, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0175002, "least_apart_frame": 280, "seen_together_frames": 106, "overlap_frames": 0, "least_beside_m": 0.01231113, "least_beside_frame": 116},
+    "pes/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.0592142, "least_apart_frame": 287, "seen_together_frames": 115, "overlap_frames": 0, "least_beside_m": 0.05862172, "least_beside_frame": 287}
+   },
+   "pelvis": {
+    "through_frames": 182,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08643626},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1102718},
+     "pubis3": {"through_frames": 182, "least_apart_m": 0.001571499},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1012451},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1058043}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 170,
+      "longest_cut_m": 0.3691043,
+      "longest_cut_frame": 309,
+      "least_apart_m": 0.001571499,
+      "cut_below_hip_m": [1.047823, 1.248186],
+      "by_leg": {"right": 170, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 176,
+      "longest_cut_m": 0.5984165,
+      "longest_cut_frame": 158,
+      "least_apart_m": 0.00251095,
+      "cut_below_hip_m": [1.230609, 1.425813],
+      "by_leg": {"right": 176, "left": 0}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 170, "most_crossing": 69, "longest_cut_m": 0.3691043, "longest_cut_frame": 309, "least_apart_m": 0.001571499, "least_apart_frame": 234, "cut_below_hip_m": [1.047823, 1.248186]},
+     "tibiotarsus/pubis3": {"through_frames": 176, "most_crossing": 90, "longest_cut_m": 0.5984165, "longest_cut_frame": 158, "least_apart_m": 0.00251095, "least_apart_frame": 170, "cut_below_hip_m": [1.230609, 1.425813]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.004260461, "least_apart_frame": 157}
+   }
+  },
+  "wide_midline.2": {
+   "hips_m": 0.3778,
+   "mass_centre": "midline",
+   "feet_lines_m": 0.16,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 60,
+   "legs": {"through_frames": 111, "clear_frames": 208},
+   "grazes": {"frames": 39, "most_in_a_frame": 3, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 111, "pelvis_through_frames": 258},
+    "1e-06": {"legs_through_frames": 111, "pelvis_through_frames": 258},
+    "1e-05": {"legs_through_frames": 111, "pelvis_through_frames": 258},
+    "0.0001": {"legs_through_frames": 111, "pelvis_through_frames": 258},
+    "0.001": {"legs_through_frames": 111, "pelvis_through_frames": 258}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.1637555, "least_beside_frame": 7, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 8, "least_beside_m": -0.1632311, "least_beside_frame": 33, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2872729, "least_beside_frame": 97, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 10, "least_beside_m": -0.1124526, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 33}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.2872341, "least_beside_frame": 170, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 10, "least_beside_m": -0.1136913, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2872729, "least_beside_frame": 253, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 21, "least_beside_m": -0.1629905, "least_beside_frame": 287, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 20}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.1637522, "least_beside_frame": 319, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08413102, "overlap_frames": 0, "least_beside_m": 0.08376418, "least_beside_frame": 31, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1326094, "overlap_frames": 0, "least_beside_m": 0.1331741, "least_beside_frame": 189, "least_beside_pair": "tibiotarsus/femur_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 111, "longest_cut_m": 2.844013, "longest_cut_frame": 7, "least_apart_m": 9.658651e-05, "overlap_frames": 119, "least_beside_m": -0.1637555, "least_beside_frame": 7, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08413102, "least_apart_frame": 7, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08376418, "least_beside_frame": 31},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.134106, "least_apart_frame": 270, "seen_together_frames": 75, "overlap_frames": 0, "least_beside_m": 0.1339767, "least_beside_frame": 202},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.05871, "least_apart_frame": 49, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.521686, "least_apart_frame": 201, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1326094, "least_apart_frame": 190, "seen_together_frames": 32, "overlap_frames": 0, "least_beside_m": 0.1331741, "least_beside_frame": 189},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 78, "most_crossing": 140, "longest_cut_m": 0.5384715, "longest_cut_frame": 293, "least_apart_m": 0.0002749513, "least_apart_frame": 7, "seen_together_frames": 175, "overlap_frames": 84, "least_beside_m": -0.05703027, "least_beside_frame": 306},
+    "tibiotarsus/meta_L": {"through_frames": 3, "most_crossing": 46, "longest_cut_m": 0.2025517, "longest_cut_frame": 200, "least_apart_m": 0.005563234, "least_apart_frame": 200, "seen_together_frames": 65, "overlap_frames": 3, "least_beside_m": -0.03136666, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4667775, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.078513, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 3, "most_crossing": 50, "longest_cut_m": 0.1947497, "longest_cut_frame": 122, "least_apart_m": 0.004099378, "least_apart_frame": 122, "seen_together_frames": 62, "overlap_frames": 3, "least_beside_m": -0.02939061, "least_beside_frame": 122},
+    "meta/meta_L": {"through_frames": 87, "most_crossing": 412, "longest_cut_m": 1.944639, "longest_cut_frame": 7, "least_apart_m": 9.658651e-05, "least_apart_frame": 7, "seen_together_frames": 104, "overlap_frames": 90, "least_beside_m": -0.1637555, "least_beside_frame": 7},
+    "meta/pes_L": {"through_frames": 7, "most_crossing": 436, "longest_cut_m": 0.6826521, "longest_cut_frame": 195, "least_apart_m": 0.0007947538, "least_apart_frame": 195, "seen_together_frames": 82, "overlap_frames": 10, "least_beside_m": -0.08146766, "least_beside_frame": 194},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.52381, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4581217, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 22, "most_crossing": 416, "longest_cut_m": 0.6618486, "longest_cut_frame": 117, "least_apart_m": 0.0004069201, "least_apart_frame": 278, "seen_together_frames": 106, "overlap_frames": 27, "least_beside_m": -0.07912096, "least_beside_frame": 116},
+    "pes/pes_L": {"through_frames": 74, "most_crossing": 504, "longest_cut_m": 0.4751278, "longest_cut_frame": 7, "least_apart_m": 0.0001517721, "least_apart_frame": 7, "seen_together_frames": 115, "overlap_frames": 76, "least_beside_m": -0.03340219, "least_beside_frame": 7}
+   },
+   "pelvis": {
+    "through_frames": 258,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08780929},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1117008},
+     "pubis3": {"through_frames": 258, "least_apart_m": 0.001103403},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.09991351},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.104523}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 242,
+      "longest_cut_m": 0.465779,
+      "longest_cut_frame": 148,
+      "least_apart_m": 0.001103403,
+      "cut_below_hip_m": [0.8798469, 1.248236],
+      "by_leg": {"right": 242, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 248,
+      "longest_cut_m": 0.702055,
+      "longest_cut_frame": 126,
+      "least_apart_m": 0.00259074,
+      "cut_below_hip_m": [1.202552, 1.444433],
+      "by_leg": {"right": 246, "left": 19}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 242, "most_crossing": 77, "longest_cut_m": 0.465779, "longest_cut_frame": 148, "least_apart_m": 0.001103403, "least_apart_frame": 78, "cut_below_hip_m": [0.8798469, 1.248236]},
+     "tibiotarsus/pubis3": {"through_frames": 246, "most_crossing": 101, "longest_cut_m": 0.702055, "longest_cut_frame": 126, "least_apart_m": 0.00259074, "least_apart_frame": 144, "cut_below_hip_m": [1.202552, 1.444433]},
+     "tibiotarsus_L/pubis3": {"through_frames": 19, "most_crossing": 34, "longest_cut_m": 0.2227737, "longest_cut_frame": 48, "least_apart_m": 0.003321849, "least_apart_frame": 57, "cut_below_hip_m": [1.283337, 1.406802]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.004256003, "least_apart_frame": 157}
+   }
+  },
+  "wide_midline.3": {
+   "hips_m": 0.3778,
+   "mass_centre": "midline",
+   "feet_lines_m": 0.08,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 58,
+   "legs": {"through_frames": 122, "clear_frames": 197},
+   "grazes": {"frames": 83, "most_in_a_frame": 28, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 122, "pelvis_through_frames": 258},
+    "1e-06": {"legs_through_frames": 122, "pelvis_through_frames": 258},
+    "1e-05": {"legs_through_frames": 122, "pelvis_through_frames": 258},
+    "0.0001": {"legs_through_frames": 122, "pelvis_through_frames": 258},
+    "0.001": {"legs_through_frames": 122, "pelvis_through_frames": 258}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.2389607, "least_beside_frame": 9, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 10, "least_beside_m": -0.2389433, "least_beside_frame": 33, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.2871281, "least_beside_frame": 97, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 14, "least_beside_m": -0.1843537, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 33}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.2174358, "least_beside_frame": 146, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 14, "least_beside_m": -0.1822304, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.2871281, "least_beside_frame": 253, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 22, "least_beside_m": -0.2388289, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 20}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.2389577, "least_beside_frame": 319, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08553647, "overlap_frames": 0, "least_beside_m": 0.08533026, "least_beside_frame": 280, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1323858, "overlap_frames": 0, "least_beside_m": 0.1319815, "least_beside_frame": 268, "least_beside_pair": "femur/tibiotarsus_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 122, "longest_cut_m": 9.736459, "longest_cut_frame": 9, "least_apart_m": 1.761037e-05, "overlap_frames": 125, "least_beside_m": -0.2389607, "least_beside_frame": 9, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08553647, "least_apart_frame": 282, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08533026, "least_beside_frame": 280},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1323858, "least_apart_frame": 269, "seen_together_frames": 76, "overlap_frames": 0, "least_beside_m": 0.1319815, "least_beside_frame": 268},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.055459, "least_apart_frame": 49, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.511105, "least_apart_frame": 201, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.132619, "least_apart_frame": 190, "seen_together_frames": 32, "overlap_frames": 0, "least_beside_m": 0.1331108, "least_beside_frame": 190},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 87, "most_crossing": 373, "longest_cut_m": 1.544786, "longest_cut_frame": 9, "least_apart_m": 0.0004006965, "least_apart_frame": 40, "seen_together_frames": 183, "overlap_frames": 87, "least_beside_m": -0.1016066, "least_beside_frame": 9},
+    "tibiotarsus/meta_L": {"through_frames": 4, "most_crossing": 164, "longest_cut_m": 0.6721731, "longest_cut_frame": 199, "least_apart_m": 0.00348213, "least_apart_frame": 199, "seen_together_frames": 83, "overlap_frames": 5, "least_beside_m": -0.08257205, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4521048, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.071727, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 4, "most_crossing": 157, "longest_cut_m": 0.6670912, "longest_cut_frame": 121, "least_apart_m": 0.002983348, "least_apart_frame": 122, "seen_together_frames": 79, "overlap_frames": 7, "least_beside_m": -0.08150372, "least_beside_frame": 122},
+    "meta/meta_L": {"through_frames": 93, "most_crossing": 832, "longest_cut_m": 4.25191, "longest_cut_frame": 9, "least_apart_m": 0.0007381589, "least_apart_frame": 119, "seen_together_frames": 105, "overlap_frames": 94, "least_beside_m": -0.2389607, "least_beside_frame": 9},
+    "meta/pes_L": {"through_frames": 74, "most_crossing": 966, "longest_cut_m": 1.47758, "longest_cut_frame": 196, "least_apart_m": 0.0003697117, "least_apart_frame": 196, "seen_together_frames": 82, "overlap_frames": 81, "least_beside_m": -0.1648889, "least_beside_frame": 194},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.512427, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4424225, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 102, "most_crossing": 979, "longest_cut_m": 1.471777, "longest_cut_frame": 118, "least_apart_m": 0.0006284495, "least_apart_frame": 286, "seen_together_frames": 106, "overlap_frames": 106, "least_beside_m": -0.1643048, "least_beside_frame": 116},
+    "pes/pes_L": {"through_frames": 106, "most_crossing": 3986, "longest_cut_m": 3.803503, "longest_cut_frame": 9, "least_apart_m": 1.761037e-05, "least_apart_frame": 9, "seen_together_frames": 115, "overlap_frames": 110, "least_beside_m": -0.1157954, "least_beside_frame": 9}
+   },
+   "pelvis": {
+    "through_frames": 258,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08788126},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1115686},
+     "pubis3": {"through_frames": 258, "least_apart_m": 0.001222562},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.09998745},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1047321}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 228,
+      "longest_cut_m": 0.3663381,
+      "longest_cut_frame": 279,
+      "least_apart_m": 0.002172993,
+      "cut_below_hip_m": [0.9490912, 1.247628],
+      "by_leg": {"right": 228, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 253,
+      "longest_cut_m": 0.769723,
+      "longest_cut_frame": 123,
+      "least_apart_m": 0.001222562,
+      "cut_below_hip_m": [1.20657, 1.441918],
+      "by_leg": {"right": 249, "left": 29}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 228, "most_crossing": 70, "longest_cut_m": 0.3663381, "longest_cut_frame": 279, "least_apart_m": 0.002172993, "least_apart_frame": 80, "cut_below_hip_m": [0.9490912, 1.247628]},
+     "tibiotarsus/pubis3": {"through_frames": 249, "most_crossing": 106, "longest_cut_m": 0.769723, "longest_cut_frame": 123, "least_apart_m": 0.001222562, "least_apart_frame": 127, "cut_below_hip_m": [1.20657, 1.441918]},
+     "tibiotarsus_L/pubis3": {"through_frames": 29, "most_crossing": 30, "longest_cut_m": 0.2448582, "longest_cut_frame": 49, "least_apart_m": 0.001353582, "least_apart_frame": 54, "cut_below_hip_m": [1.282272, 1.425825]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.005038832, "least_apart_frame": 157}
+   }
+  },
+  "wide_midline.4": {
+   "hips_m": 0.3778,
+   "mass_centre": "midline",
+   "feet_lines_m": 0.0,
+   "frames": 319,
+   "feet_down": {"both": 155, "one": 164},
+   "clear_frames": 58,
+   "legs": {"through_frames": 127, "clear_frames": 192},
+   "grazes": {"frames": 91, "most_in_a_frame": 876, "pairs_of_bones_only_grazing": 0, "frames_only_grazing": 0},
+   "by_floor_m": {
+    "0": {"legs_through_frames": 127, "pelvis_through_frames": 258},
+    "1e-06": {"legs_through_frames": 127, "pelvis_through_frames": 258},
+    "1e-05": {"legs_through_frames": 127, "pelvis_through_frames": 258},
+    "0.0001": {"legs_through_frames": 127, "pelvis_through_frames": 258},
+    "0.001": {"legs_through_frames": 127, "pelvis_through_frames": 258}
+   },
+   "stretches": [{"from": 1, "to": 31, "down": "both", "through_frames": 31, "least_beside_m": -0.3140081, "least_beside_frame": 31, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}, {"from": 32, "to": 66, "down": "right", "through_frames": 12, "least_beside_m": -0.3140956, "least_beside_frame": 33, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 35}, {"from": 67, "to": 97, "down": "both", "through_frames": 0, "least_beside_m": 0.1769124, "least_beside_frame": 67, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 98, "to": 144, "down": "left", "through_frames": 16, "least_beside_m": -0.2525222, "least_beside_frame": 121, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 33}, {"from": 145, "to": 175, "down": "both", "through_frames": 0, "least_beside_m": 0.1845304, "least_beside_frame": 146, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 31}, {"from": 176, "to": 222, "down": "right", "through_frames": 16, "least_beside_m": -0.2535291, "least_beside_frame": 199, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 47}, {"from": 223, "to": 253, "down": "both", "through_frames": 0, "least_beside_m": 0.1769122, "least_beside_frame": 223, "least_beside_pair": "femur/femur_L", "pelvis_through_frames": 15}, {"from": 254, "to": 288, "down": "left", "through_frames": 21, "least_beside_m": -0.314003, "least_beside_frame": 288, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 20}, {"from": 289, "to": 319, "down": "both", "through_frames": 31, "least_beside_m": -0.3140063, "least_beside_frame": 316, "least_beside_pair": "meta/meta_L", "pelvis_through_frames": 31}],
+   "groups": {
+    "thighs": {"pairs": 1, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08743001, "overlap_frames": 0, "least_beside_m": 0.08708476, "least_beside_frame": 282, "least_beside_pair": "femur/femur_L"},
+    "thigh_and_below": {"pairs": 6, "through_frames": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1324105, "overlap_frames": 0, "least_beside_m": 0.1319411, "least_beside_frame": 268, "least_beside_pair": "femur/tibiotarsus_L"},
+    "below_the_knee": {"pairs": 9, "through_frames": 127, "longest_cut_m": 16.53057, "longest_cut_frame": 31, "least_apart_m": 1.766229e-05, "overlap_frames": 129, "least_beside_m": -0.3140956, "least_beside_frame": 33, "least_beside_pair": "meta/meta_L"}
+   },
+   "pairs": {
+    "femur/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.08743001, "least_apart_frame": 284, "seen_together_frames": 319, "overlap_frames": 0, "least_beside_m": 0.08708476, "least_beside_frame": 282},
+    "femur/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1324105, "least_apart_frame": 112, "seen_together_frames": 82, "overlap_frames": 0, "least_beside_m": 0.1319411, "least_beside_frame": 268},
+    "femur/meta_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.063216, "least_apart_frame": 48, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "femur/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.504527, "least_apart_frame": 201, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "tibiotarsus/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.1326898, "least_apart_frame": 190, "seen_together_frames": 35, "overlap_frames": 0, "least_beside_m": 0.1331019, "least_beside_frame": 190},
+    "tibiotarsus/tibiotarsus_L": {"through_frames": 92, "most_crossing": 948, "longest_cut_m": 3.391105, "longest_cut_frame": 31, "least_apart_m": 0.0002713156, "least_apart_frame": 31, "seen_together_frames": 205, "overlap_frames": 95, "least_beside_m": -0.1463134, "least_beside_frame": 33},
+    "tibiotarsus/meta_L": {"through_frames": 6, "most_crossing": 221, "longest_cut_m": 0.9582932, "longest_cut_frame": 199, "least_apart_m": 0.001974203, "least_apart_frame": 201, "seen_together_frames": 84, "overlap_frames": 6, "least_beside_m": -0.1346025, "least_beside_frame": 200},
+    "tibiotarsus/pes_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.4457773, "least_apart_frame": 194, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.075478, "least_apart_frame": 126, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "meta/tibiotarsus_L": {"through_frames": 9, "most_crossing": 229, "longest_cut_m": 0.9411973, "longest_cut_frame": 121, "least_apart_m": 0.002302982, "least_apart_frame": 123, "seen_together_frames": 88, "overlap_frames": 10, "least_beside_m": -0.1335451, "least_beside_frame": 122},
+    "meta/meta_L": {"through_frames": 97, "most_crossing": 1827, "longest_cut_m": 8.742096, "longest_cut_frame": 31, "least_apart_m": 5.210713e-05, "least_apart_frame": 30, "seen_together_frames": 107, "overlap_frames": 101, "least_beside_m": -0.3140956, "least_beside_frame": 33},
+    "meta/pes_L": {"through_frames": 78, "most_crossing": 1310, "longest_cut_m": 1.996772, "longest_cut_frame": 196, "least_apart_m": 0.0003307385, "least_apart_frame": 196, "seen_together_frames": 82, "overlap_frames": 82, "least_beside_m": -0.2498368, "least_beside_frame": 195},
+    "pes/femur_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 1.505043, "least_apart_frame": 123, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/tibiotarsus_L": {"through_frames": 0, "most_crossing": 0, "longest_cut_m": 0.0, "longest_cut_frame": null, "least_apart_m": 0.437869, "least_apart_frame": 273, "seen_together_frames": 0, "overlap_frames": 0, "least_beside_m": null, "least_beside_frame": null},
+    "pes/meta_L": {"through_frames": 103, "most_crossing": 1325, "longest_cut_m": 1.999506, "longest_cut_frame": 118, "least_apart_m": 0.0003340401, "least_apart_frame": 120, "seen_together_frames": 106, "overlap_frames": 106, "least_beside_m": -0.2469219, "least_beside_frame": 117},
+    "pes/pes_L": {"through_frames": 108, "most_crossing": 3415, "longest_cut_m": 4.061574, "longest_cut_frame": 311, "least_apart_m": 1.766229e-05, "least_apart_frame": 29, "seen_together_frames": 115, "overlap_frames": 115, "least_beside_m": -0.1980895, "least_beside_frame": 33}
+   },
+   "pelvis": {
+    "through_frames": 258,
+    "bones": {
+     "ilium_R3": {"through_frames": 0, "least_apart_m": 0.08794888},
+     "ilium_L3": {"through_frames": 0, "least_apart_m": 0.1115649},
+     "pubis3": {"through_frames": 258, "least_apart_m": 0.001118491},
+     "ischium_R3": {"through_frames": 0, "least_apart_m": 0.1002178},
+     "ischium_L3": {"through_frames": 0, "least_apart_m": 0.1050127}
+    },
+    "groups": {
+     "thighs": {
+      "pairs": 10,
+      "through_frames": 213,
+      "longest_cut_m": 0.3570904,
+      "longest_cut_frame": 73,
+      "least_apart_m": 0.001763818,
+      "cut_below_hip_m": [1.10288, 1.247911],
+      "by_leg": {"right": 213, "left": 0}
+     },
+     "below_the_knee": {
+      "pairs": 30,
+      "through_frames": 254,
+      "longest_cut_m": 0.8315152,
+      "longest_cut_frame": 122,
+      "least_apart_m": 0.001118491,
+      "cut_below_hip_m": [1.216217, 1.444271],
+      "by_leg": {"right": 252, "left": 49}
+     }
+    },
+    "pairs": {
+     "femur/pubis3": {"through_frames": 213, "most_crossing": 70, "longest_cut_m": 0.3570904, "longest_cut_frame": 73, "least_apart_m": 0.001763818, "least_apart_frame": 236, "cut_below_hip_m": [1.10288, 1.247911]},
+     "tibiotarsus/pubis3": {"through_frames": 252, "most_crossing": 123, "longest_cut_m": 0.8315152, "longest_cut_frame": 122, "least_apart_m": 0.001118491, "least_apart_frame": 167, "cut_below_hip_m": [1.216217, 1.444271]},
+     "tibiotarsus_L/pubis3": {"through_frames": 49, "most_crossing": 46, "longest_cut_m": 0.3586829, "longest_cut_frame": 48, "least_apart_m": 0.00242349, "least_apart_frame": 57, "cut_below_hip_m": [1.273733, 1.43824]}
+    },
+    "nearest_that_never_crosses": {"pair": "femur_L/pubis3", "least_apart_m": 0.005519266, "least_apart_frame": 192}
+   }
+  }
+ }
+}
