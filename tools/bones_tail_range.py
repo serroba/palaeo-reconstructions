@@ -38,7 +38,10 @@ down and up are therefore given too large: see `tools/bones/bend.py`.
 closed forms, then measures three ways wrongly and sees each noticed.
 `--verify` bends the tail again and fails unless the table is the saved
 one, which takes about fifteen minutes. With `--only 2,12,40` it bends
-those joints alone and compares their rows, which takes one.
+those joints alone and compares their rows, which takes one. `--sweeps`
+also saves every overlap as it was measured at every step, so that
+`tools/bones_tail_facets.py` can apply the limit on the zygapophyses
+without bending the tail again.
 """
 
 from __future__ import annotations
@@ -56,7 +59,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bpy
 import numpy as np
-from bones import bend, chain
+from bones import bend
 from bones.simm import Array
 from bones.table import differing, dump, tidy
 from mathutils import Matrix
@@ -159,10 +162,9 @@ def overlaps(bench: Bench, pair: bend.Pair, matrix: Matrix) -> tuple[float, floa
 def swept(bench: Bench, pair: bend.Pair, way: bend.Way, wider: float) -> tuple[bend.Swept, bend.Swept]:
     """One turn of a joint measured a step at a time with its gap changed by a share: the vertebrae alone, and with the chevrons."""
     slide = bend.spaced(wider, pair.gap, pair.axes[:, 0])
-    centre = pair.centre + bench.midway * slide
     axis = pair.axes[:, bend.ABOUT[way.turn]]
     count = bend.steps()
-    squeeze, stretch = bend.strains(way, pair.front_marks, pair.hind_marks + slide, centre, pair.axes, count)
+    squeeze, stretch = bend.strained(pair, way, wider, count, bench.midway)
     most = max(bend.ALLOWANCES)
     alone: list[float] = []
     both: list[float] = []
@@ -175,16 +177,36 @@ def swept(bench: Bench, pair: bend.Pair, way: bend.Way, wider: float) -> tuple[b
     return bend.Swept(np.array(alone), squeeze, stretch), bend.Swept(np.array(both), squeeze, stretch)
 
 
-def bent(bench: Bench, pair: bend.Pair) -> dict[str, dict[str, list[float | int]]]:
-    """What the eight runs come to for each way a joint turns: with every limit, the bones alone, the rims alone, and with the chevrons."""
-    out: dict[str, dict[str, list[float | int]]] = {"reach": {}, "bones_alone": {}, "rims_alone": {}, "with_chevrons": {}}
-    for way in bend.WAYS:
-        turns = {wider: swept(bench, pair, way, wider) for wider in bend.SPACINGS}
-        out["reach"][way.name] = bend.summed([bend.reach(turns[wider][0], allowance, strain) for wider, allowance, strain in bend.runs()])
-        bones = bend.summed([bend.reach(turns[wider][0], allowance, None) for wider in bend.SPACINGS for allowance in bend.ALLOWANCES])
-        out["bones_alone"][way.name] = [*bones[:3], bones[6]]
-        out["rims_alone"][way.name] = bend.summed([bend.reach(turns[wider][0], None, strain) for wider in bend.SPACINGS for strain in bend.STRAINS])[:3]
-        out["with_chevrons"][way.name] = bend.summed([bend.reach(turns[wider][1], allowance, strain) for wider, allowance, strain in bend.runs()])
+Turns = dict[str, dict[float, tuple[bend.Swept, bend.Swept]]]
+
+
+def bent(bench: Bench, pair: bend.Pair, keep: list[Turns] | None = None) -> dict[str, dict[str, list[float | int]]]:
+    """What the eight runs come to for each way a joint turns: with every limit, the bones alone, the rims alone, and with the chevrons.
+
+    Every turn as it was measured is added to `keep`, if one is given.
+    """
+    out: dict[str, dict[str, list[float | int]]] = {kind: {} for kind in bend.KINDS}
+    turns: Turns = {way.name: {wider: swept(bench, pair, way, wider) for wider in bend.SPACINGS} for way in bend.WAYS}
+    for name, measured in turns.items():
+        for kind, row in bend.rows(measured).items():
+            out[kind][name] = row
+    if keep is not None:
+        keep.append(turns)
+    return out
+
+
+def sweeps(kept: Sequence[Turns]) -> dict[str, Array]:
+    """Every overlap measured, a joint, a way, a gap and a step at a time: between the vertebrae alone, and with the chevrons.
+
+    A turn is measured only until its overlap has passed every allowance.
+    The steps after that are not numbers.
+    """
+    out = {name: np.full((len(kept), len(bend.WAYS), len(bend.SPACINGS), bend.steps() + 1), np.nan) for name in ("alone", "both")}
+    for j, turns in enumerate(kept):
+        for w, way in enumerate(bend.WAYS):
+            for s, wider in enumerate(bend.SPACINGS):
+                for name, one in zip(("alone", "both"), turns[way.name][wider], strict=True):
+                    out[name][j, w, s, : len(one.overlap)] = one.overlap
     return out
 
 
@@ -194,10 +216,10 @@ def rested(bench: Bench, pair: bend.Pair) -> list[float]:
     return [alone, both, pair.area, *(float(far) for far in bend.apart(pair.front_marks, pair.hind_marks))]
 
 
-def study(bench: Bench, found: Sequence[bend.Pair]) -> dict[str, Any]:
+def study(bench: Bench, found: Sequence[bend.Pair], keep: list[Turns] | None = None) -> dict[str, Any]:
     """The table's rows for every joint, and what they come to along the tail."""
     rest = [rested(bench, pair) for pair in found]
-    each = [bent(bench, pair) for pair in found]
+    each = [bent(bench, pair, keep) for pair in found]
     rows = {kind: {way.name: [one[kind][way.name] for one in each] for way in bend.WAYS} for kind in bend.KINDS}
     series = bend.along(rest, rows, [pair.gap for pair in found])
     return {
@@ -221,15 +243,13 @@ def study(bench: Bench, found: Sequence[bend.Pair]) -> dict[str, Any]:
 def read(path: Path, table: dict[str, Any]) -> tuple[Bench, list[bend.Pair]]:
     """The bones and joints handed over, if they are the ones the table was written from, set out to be bent."""
     try:
-        centres, axes, holds, shapes = chain.handed(path, np.array([row[:3] for row in table["joints"]]), table["model"]["allow_deg"], SAME)
+        found, shapes = bend.handed(path, table, SAME)
     except ValueError as error:
         raise SystemExit(f"bones tail range: {error}") from error
-    with np.load(path, allow_pickle=False) as data:
-        ends = bend.ends(data, holds)
     bench = Bench()
     for name, (points, faces) in shapes.items():
         bench.add(name, points, faces)
-    return bench, bend.pairs(centres, axes, [row[3] for row in table["joints"]], holds, shapes, ends)
+    return bench, found
 
 
 # The made-up joint: two blocks with a gap between them. The block in front is wider and higher than the one behind
@@ -358,6 +378,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--verify", action="store_true", help="bend the tail again, and fail unless the table is the saved one")
     parser.add_argument("--only", help="with --verify, bend these joints alone and compare their rows, which takes a minute and not fifteen: 2,12,40")
+    parser.add_argument("--sweeps", type=Path, help="also save every overlap as it was measured at every step, for tools/bones_tail_facets.py")
     parser.add_argument("--self-test", action="store_true", help="bend a made-up joint and measure it wrongly three ways, with no scan")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
@@ -391,9 +412,15 @@ def main() -> None:
     table = json.loads(args.table.read_text(encoding="utf-8"))
     bench, found = read(args.shapes, table)
     if args.only:
+        if args.sweeps:
+            raise SystemExit("bones tail range: --sweeps saves the whole tail's turns, and --only bends a few joints")
         some(args, bench, found)
         return
-    whole = tidy({"about": ABOUT, "version": VERSION, "source": {"tail": table["source"]["tail"], "found_by": "docs/bones/v6/tail.json"}, **study(bench, found)})
+    kept: list[Turns] = []
+    whole = tidy({"about": ABOUT, "version": VERSION, "source": {"tail": table["source"]["tail"], "found_by": "docs/bones/v6/tail.json"}, **study(bench, found, kept)})
+    if args.sweeps:
+        args.sweeps.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(args.sweeps, ways=np.array([way.name for way in bend.WAYS]), gap_wider_by=np.array(bend.SPACINGS), step_deg=np.array(bend.STEP), **sweeps(kept))
     series = whole["series"]
     said = (
         f"bones tail range: {series['joints']} joints bent six ways, {whole['rule']['runs']} runs each ·"

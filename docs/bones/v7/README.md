@@ -171,6 +171,7 @@ The bones lie as the scan's authors articulated them. The experiment counts an o
 - **The last joints.** The last vertebrae have few triangles, the last 39 corners in all, and at joint 41 nothing stops most turns.
 - **Two specimens in one mesh.** Which bones are from BHI 3033 is not marked, so a joint may lie between bones of two animals.
 - **Not reviewed by a specialist.**
+- **The limit on the zygapophyses has since been applied.** [Bones V8](../v8/README.md) finds the marks from the bones and bends each joint down and up again. Its figures are not how far a tail bent either: see its limits.
 
 ## Reproduce
 

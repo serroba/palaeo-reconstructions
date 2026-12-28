@@ -27,6 +27,7 @@ Their third limit, on how far the facets of the zygapophyses slide over
 each other, needs two more marks placed by hand on each joint. It is not
 here, and their own trials found it the limit that most often stops a bend
 down or up. What this gives for those two ways is therefore too large.
+`facets.py` adds it, with marks that are found and not placed.
 
 The answer for one setting is the last angle at which nothing has gone too
 far. Their code reports the next step, half a degree on. As they do, the
@@ -43,11 +44,13 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from itertools import product
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
 
+from . import chain
 from .chain import Shapes
 from .simm import Array
 
@@ -249,6 +252,34 @@ class Pair:
     area: float
 
 
+def strained(pair: Pair, way: Way, wider: float, count: int, midway: float = 0.5) -> tuple[Array, Array]:
+    """How far the rims of a joint are squeezed and stretched at each step of a turn, with its gap changed by a share.
+
+    The bone behind is slid along the tail to change the gap, and the
+    joint's centre goes `midway` of the way with it.
+    """
+    slide = spaced(wider, pair.gap, pair.axes[:, 0])
+    return strains(way, pair.front_marks, pair.hind_marks + slide, pair.centre + midway * slide, pair.axes, count)
+
+
+def rows(turns: Mapping[float, tuple[Swept, Swept]]) -> dict[str, list[float | int]]:
+    """What the runs of one way come to, from the turn measured with each gap between the vertebrae alone and with the chevrons.
+
+    With every limit over the eight runs, the bones alone and the rims
+    alone over the four that each leaves, and with the chevrons over the
+    eight.
+    """
+    if sorted(turns) != sorted(SPACINGS):
+        raise ValueError("a way is measured once with each gap")
+    bones = summed([reach(turns[wider][0], allowance, None) for wider in SPACINGS for allowance in ALLOWANCES])
+    return {
+        "reach": summed([reach(turns[wider][0], allowance, strain) for wider, allowance, strain in runs()]),
+        "bones_alone": [*bones[:3], bones[6]],
+        "rims_alone": summed([reach(turns[wider][0], None, strain) for wider in SPACINGS for strain in STRAINS])[:3],
+        "with_chevrons": summed([reach(turns[wider][1], allowance, strain) for wider, allowance, strain in runs()]),
+    }
+
+
 def ends(data: Mapping[str, Any], holds: Sequence[Sequence[str]]) -> dict[str, tuple[Any, Any]]:
     """The triangles of the front end and the back end of the first bone of each link of a chain. The root has no front end."""
     return {held[0]: (data[f"{held[0]}.front"] if k else None, data[f"{held[0]}.back"]) for k, held in enumerate(holds)}
@@ -268,6 +299,14 @@ def pairs(centres: Array, axes: Array, gaps: Sequence[float], holds: Sequence[Se
         share_of = areas[hind] if k == 0 else (areas[front] + areas[hind]) / 2
         out.append(Pair(tuple(holds[k]), tuple(holds[k + 1]), centres[k], axes[k], float(gaps[k]), marks(behind, centres[k], axes[k]), marks(before, centres[k], axes[k]), share_of))
     return out
+
+
+def handed(path: Path, table: Mapping[str, Any], same: float) -> tuple[list[Pair], dict[str, tuple[Array, Any]]]:
+    """The joints a tail's table tells of as pairs to bend, and the bones, if the file handed over holds the ones the table was written from."""
+    centres, axes, holds, shapes = chain.handed(path, np.array([row[:3] for row in table["joints"]]), table["model"]["allow_deg"], same)
+    with np.load(path, allow_pickle=False) as data:
+        found = ends(data, holds)
+    return pairs(centres, axes, [row[3] for row in table["joints"]], holds, shapes, found), shapes
 
 
 def along(rest: Sequence[Sequence[float]], rows: Mapping[str, Mapping[str, Sequence[Sequence[float]]]], gaps: Sequence[float]) -> dict[str, Any]:

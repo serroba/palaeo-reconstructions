@@ -380,6 +380,14 @@ bones-tail-range-check:
 bones-tail-range-view *FLAGS:
     {{ HEADLESS }} tools/bones_tail_range_view.py -- {{ FLAGS }}
 
+# Say how far each joint of the scanned tail bends down and up once the experiment's third limit, on the zygapophyses, is applied, on marks found from the bones. Bends nothing: reads the turns that just bones-tail-range --verify --sweeps build/bones/v7/sweeps.npz saved: just bones-tail-facets --verify
+bones-tail-facets *FLAGS:
+    {{ PYTHON }} -I tools/bones_tail_facets.py {{ FLAGS }}
+
+# Draw the marks found on the tail's joints, how far each joint bends with them counted, and the tail bent to those angles beside the range study's and, with --film, film the two: just bones-tail-facets-view --publish docs/bones/v8 --film
+bones-tail-facets-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_facets_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
