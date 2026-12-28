@@ -381,6 +381,24 @@ class PageTest(unittest.TestCase):
             with self.subTest(figure=figure):
                 self.assertIn(figure, PAGE)
 
+    def test_what_the_page_says_of_the_joints_behind_the_thirteenth_vertebra_is_what_the_tables_hold(self) -> None:
+        # The scan's authors report no pronounced zygapophyseal joints behind about the 13th caudal: joints 14 to 41 here, if the numbering is theirs.
+        summed = SERIES["reach_summed"]
+        for name in BENDS:
+            self.assertAlmostEqual(sum(row[1] for row in TABLE["reach"][name]), summed[name][1], delta=41 * WITHIN)
+        behind = {name: sum(row[1] for row in TABLE["reach"][name][13:]) for name in BENDS}
+        left_off = {name: sum(row[1] for row in TABLE["reach"][name][:13]) + sum(row[1] for row in RANGE["reach"][name][13:]) for name in BENDS}
+        self.assertIn(
+            f"Those joints give {whole(behind['down'])} of the {whole(summed['down'][1])} down and {whole(behind['up'])} of the {whole(summed['up'][1])} up."
+            f" With the limit left off them the sums would be {whole(left_off['down'])} down and {whole(left_off['up'])} up.",
+            PAGE,
+        )
+        self.assertIn("the limit is applied at joints 14 to 41 to processes that may never have met as a joint", PAGE)
+        self.assertIn("which was not checked", PAGE)
+        for name in BENDS:
+            self.assertGreater(left_off[name], summed[name][1])
+            self.assertLess(left_off[name], SERIES["reach_summed_before"][name][1])
+
     def test_what_the_page_says_of_the_joint_that_bends_least_is_so(self) -> None:
         least_share, least_at = SERIES["least_overlap_at_rest"]
         laps = {(joint, side[0]) for joint in range(1, 42) for side in sides(joint)}

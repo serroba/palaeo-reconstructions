@@ -16,7 +16,10 @@ The bones are bent from where the scan has them. No bone is first set
 straight, and at many joints the two vertebrae already pass through each
 other a little before anything is turned. How much is in the table. The
 experiment counts an overlap from what it is at rest, so those joints are
-bent like the others.
+bent like the others. A tail whose bones another tool has moved first is
+bent the same way when its bones and its joints' table are handed over
+with `--shapes` and `--table`: the table then says how it was posed, and
+what is written here says so after it.
 
 How much two bones overlap is measured as Blender measures it: the area
 of the surface of the solid that lies in both, which its Boolean modifier
@@ -61,7 +64,7 @@ import bpy
 import numpy as np
 from bones import bend
 from bones.simm import Array
-from bones.table import differing, dump, tidy
+from bones.table import differing, dump, named, tidy
 from mathutils import Matrix
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,12 +76,14 @@ OUT = ROOT / "docs" / "bones" / "v7" / "range.json"
 SAME = 1e-3
 # Blender keeps a matrix as single-precision numbers, so a corner it places agrees with the arithmetic to about this.
 PLACED = 1e-5
+# Where the bones are when the joints' table does not say that they were moved.
+AS_SCANNED = "every bone where the scan has it: no bone is set straight first"
 
 ABOUT = {
     "units": "degrees, and shares of a surface or of a distance; metres where a length is given",
     "experiment": "the bending experiment of Jones, Brocklehurst & Pierce (2021, doi:10.1093/iob/obab026), as their paper and their published code give it;"
     " their code was read, not run and not copied",
-    "from": "the joints of docs/bones/v6/tail.json, with every bone where the scan has it: no bone is set straight first",
+    "from": "the joints of {found_by}, with {posed}",
     "way": "its name, the turn of the joint it is and whether that turn's positive way, and what it does",
     "overlap": "the area of the surface of what lies in both bones, as a share of the mean of the two vertebrae's areas."
     " At the first joint the bone in front is the hip part, which is no vertebra, and the share is of the first vertebra's own area",
@@ -417,7 +422,9 @@ def main() -> None:
         some(args, bench, found)
         return
     kept: list[Turns] = []
-    whole = tidy({"about": ABOUT, "version": VERSION, "source": {"tail": table["source"]["tail"], "found_by": "docs/bones/v6/tail.json"}, **study(bench, found, kept)})
+    found_by = named(args.table, ROOT)
+    about = {**ABOUT, "from": ABOUT["from"].format(found_by=found_by, posed=table.get("pose", {}).get("says", AS_SCANNED))}
+    whole = tidy({"about": about, "version": VERSION, "source": {"tail": table["source"]["tail"], "found_by": found_by}, **study(bench, found, kept)})
     if args.sweeps:
         args.sweeps.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(args.sweeps, ways=np.array([way.name for way in bend.WAYS]), gap_wider_by=np.array(bend.SPACINGS), step_deg=np.array(bend.STEP), **sweeps(kept))

@@ -540,6 +540,11 @@ class TableTest(unittest.TestCase):
         self.assertEqual(table.differing({"a": 1}, {"a": 1, "c": 2}), "c: only in one")
         self.assertEqual(table.differing({"a": [1, 2]}, {"a": [1]}), "a: [1, 2] for [1]")
         self.assertIsNone(table.differing({"a": 1000.0}, {"a": 1000.05}, within=1e-4))
+        # A file is told of by its path from a root, with strokes between its parts, or by its name alone when it lies outside.
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(table.named(root / "docs" / "bones" / "v6" / "tail.json", root), "docs/bones/v6/tail.json")
+        self.assertEqual(table.named(root / "docs" / ".." / "docs" / "tail.json", root), "docs/tail.json")
+        self.assertEqual(table.named(root.parent / "elsewhere" / "tail.json", root), "tail.json")
         self.assertEqual(table.differing({"a": 1000.0}, {"a": 1000.2}, within=1e-4), "a: 1000.0 for 1000.2")
         # Near nothing the share is of one, so that two small numbers are not held to their own size.
         self.assertIsNone(table.differing({"a": 1e-9}, {"a": 5e-5}, within=1e-4))

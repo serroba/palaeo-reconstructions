@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 
@@ -44,3 +45,11 @@ def differing(mine: Any, theirs: Any, at: str = "", within: float = 0.0) -> str 
     if within and all(isinstance(one, int | float) and not isinstance(one, bool) for one in (mine, theirs)) and abs(mine - theirs) <= within * max(1.0, abs(mine), abs(theirs)):
         return None
     return None if mine == theirs else f"{at[:-1]}: {mine!r} for {theirs!r}"
+
+
+def named(path: Path, root: Path) -> str:
+    """How a file is told of in a table: its path from a root with strokes between its parts, or its name alone when it lies outside."""
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return path.name
