@@ -138,9 +138,18 @@ class MarksTest(unittest.TestCase):
     def test_the_marks_go_with_the_joint_when_it_is_moved_and_turned_as_a_whole(self) -> None:
         plain, tilted = found(), found(axes=TILT, centre=PLACE)
         assert plain is not None and tilted is not None
-        np.testing.assert_allclose(tilted.tip, plain.tip @ TILT.T + PLACE, atol=1e-12)
-        np.testing.assert_allclose(tilted.rear, plain.rear @ TILT.T + PLACE, atol=1e-12)
+        # Four corners end the bar behind and two of those near it end the bar in front, each as far along the tail as
+        # the others. Which of them is taken hangs on the last bit of a sum, and that differs between machines. So each
+        # mark is compared, in the joint's own axes, with what the rule says of it: how far forward it lies, how high
+        # and on which side.
+        ends = ((plain.tip, tilted.tip, REACH, (LOW, LOW + THICK)), (plain.rear, tilted.rear, BACK, (OVER,)))
+        for still, moved, forward, heights in ends:
+            for own in (still, (moved - PLACE) @ TILT):
+                self.assertAlmostEqual(float(own[0]), forward)
+                self.assertTrue(any(abs(float(own[1]) - height) < 1e-9 for height in heights), own)
+                self.assertTrue(any(abs(float(own[2]) - aside) < 1e-9 for aside in (INNER, OUTER)), own)
         self.assertAlmostEqual(facets.lap(tilted, TILT), REACH - BACK)
+        self.assertAlmostEqual(facets.lap(plain, PLAIN), REACH - BACK)
 
     def test_no_pair_is_found_without_a_process_or_with_nothing_near_it(self) -> None:
         # A bar that stops short of the centre, a side with no bars, and a bar in front that ends far forward of the process.
