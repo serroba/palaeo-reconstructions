@@ -7,7 +7,9 @@ scan is read and no surface is measured: the overlap is given as numbers.
 
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from math import asin, atan, degrees, floor, hypot, radians, sin, sqrt
 from pathlib import Path
@@ -448,6 +450,113 @@ class AlongTest(unittest.TestCase):
         rows["rims_alone"]["up"] = rows["rims_alone"]["up"][:2]
         with self.assertRaisesRegex(ValueError, "every joint has a row"):
             bend.along(rest, rows, gaps)
+
+
+def made_up_file(folder: str) -> tuple[Path, dict[str, object]]:
+    """The made-up chain as a file of bones and joints, and the table that tells of its joints."""
+    centres, axes, gaps, holds, shapes, data = made_up_chain()
+    held = {"centres": centres, "axes": axes, "allow": np.array(10.0), "holds": np.array(json.dumps(holds)), **data}
+    for name, (points, faces) in shapes.items():
+        held[f"{name}.points"], held[f"{name}.faces"] = points, faces
+    path = Path(folder) / "chain.npz"
+    np.savez_compressed(path, **held)
+    return path, {"joints": [[*centre, gap] for centre, gap in zip(centres.tolist(), gaps, strict=True)], "model": {"allow_deg": 10.0}}
+
+
+class HandedTest(unittest.TestCase):
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path, self.table = made_up_file(folder.name)
+
+    def test_a_file_of_bones_is_read_as_the_pairs_its_chain_makes(self) -> None:
+        centres, axes, gaps, holds, shapes, data = made_up_chain()
+        wanted = bend.pairs(centres, axes, gaps, holds, shapes, bend.ends(data, holds))
+        found, read = bend.handed(self.path, self.table, 1e-3)
+        self.assertEqual(list(read), ["hip", "vertebra_1", "vertebra_2", "chevron_1"])
+        self.assertEqual(len(found), 2)
+        for one, other in zip(found, wanted, strict=True):
+            self.assertEqual((one.front, one.hind, one.gap, one.area), (other.front, other.hind, other.gap, other.area))
+            for name in ("centre", "axes", "front_marks", "hind_marks"):
+                np.testing.assert_array_equal(getattr(one, name), getattr(other, name))
+        # The gap is the table's, and not one worked out again from the bones.
+        self.table["joints"][1][3] = 0.07  # type: ignore[index]
+        self.assertEqual(bend.handed(self.path, self.table, 1e-3)[0][1].gap, 0.07)
+
+    def test_a_file_that_does_not_hold_the_tables_joints_is_refused(self) -> None:
+        self.table["joints"][0][1] = 0.002  # type: ignore[index]
+        with self.assertRaisesRegex(ValueError, "not the ones the table holds"):
+            bend.handed(self.path, self.table, 1e-3)
+        bend.handed(self.path, self.table, 3e-3)
+        self.table["model"] = {"allow_deg": 12.0}
+        with self.assertRaisesRegex(ValueError, "not the ones the table holds"):
+            bend.handed(self.path, self.table, 3e-3)
+
+
+class GapTest(unittest.TestCase):
+    def setUp(self) -> None:
+        front, hind = ends(TILT, PLACE)
+        self.pair = bend.Pair(("front",), ("hind",), PLACE, TILT, GAP, front, hind, 1.0)
+
+    def test_with_the_gap_as_it_is_the_rims_move_as_they_do_unchanged(self) -> None:
+        for way in bend.WAYS:
+            for found, wanted in zip(bend.strained(self.pair, way, 0.0, 8), bend.strains(way, self.pair.front_marks, self.pair.hind_marks, PLACE, TILT, 8), strict=True):
+                np.testing.assert_array_equal(found, wanted)
+
+    def test_a_wider_gap_slides_the_bone_behind_towards_the_tip_and_the_centre_half_as_far(self) -> None:
+        fore = TILT[:, 0]
+        for wider in (0.1, -0.1, 0.5):
+            for way in bend.WAYS:
+                with self.subTest(wider=wider, way=way.name):
+                    wanted = bend.strains(way, self.pair.front_marks, self.pair.hind_marks - wider * GAP * fore, PLACE - wider * GAP / 2 * fore, TILT, 8)
+                    for found, one in zip(bend.strained(self.pair, way, wider, 8), wanted, strict=True):
+                        np.testing.assert_allclose(found, one, atol=1e-15)
+                    # A centre left where it was is another turn, but for a roll, whose axis the centre is slid along.
+                    left = np.allclose(bend.strained(self.pair, way, wider, 8, midway=0.0)[0], wanted[0], atol=1e-9)
+                    self.assertEqual(left, way.name.startswith("roll"))
+
+    def test_rims_farther_apart_at_rest_have_closed_by_a_smaller_share_at_the_same_angle(self) -> None:
+        down = WAY["down"]
+        narrow, wide = (bend.strained(self.pair, down, wider, 8)[0] for wider in (-0.1, 0.1))
+        self.assertTrue(np.all(wide[1:] < narrow[1:]))
+        # The same chord has closed, of a gap that is 0.9 and 1.1 of the made-up one.
+        np.testing.assert_allclose(narrow[1:] * 0.9, wide[1:] * 1.1, rtol=0.02)
+
+
+class RowsTest(unittest.TestCase):
+    def turns(self) -> dict[float, tuple[bend.Swept, bend.Swept]]:
+        """Six steps with each gap. With the narrower the bones overlap and the rims close; with the wider only the rims open."""
+        closing = [0.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.6]
+        opening = [0.0, 0.0, 0.5, 0.5, 0.5, 0.5, 0.6]
+        alone = swept([0.0, 0.0, 0.0, 0.003, 0.003, 0.006, 0.006], squeeze=closing)
+        hung = swept([0.0, 0.003, 0.006, 0.006, 0.006, 0.006, 0.006], squeeze=closing)
+        apart = swept([0.0] * 7, stretch=opening)
+        return {bend.SPACINGS[0]: (alone, hung), bend.SPACINGS[1]: (apart, apart)}
+
+    def test_the_runs_of_one_way_are_summed_four_ways(self) -> None:
+        rows = bend.rows(self.turns())
+        self.assertEqual(list(rows), list(bend.KINDS))
+        # Narrow: 1.0, 1.0 by the overlap, 1.5 by the rims, 2.0 by the overlap. Wide: 0.5, 2.5, 0.5, 2.5 by the rims opening.
+        self.assertEqual(rows["reach"], [0.5, 1.4375, 2.5, 3, 1, 4, 0])
+        # The bones alone: 1.0 and 2.0 with the narrower gap, and nothing stops the two with the wider.
+        self.assertEqual(rows["bones_alone"], [1.0, 2.25, 3.0, 2])
+        # The rims alone: 1.5 and 2.5, then 0.5 and 2.5.
+        self.assertEqual(rows["rims_alone"], [0.5, 1.75, 2.5])
+        # With the chevrons the narrower gap stops at 0.0, 0.0, 0.5 and 0.5, all by the overlap.
+        self.assertEqual(rows["with_chevrons"], [0.0, 0.875, 2.5, 4, 0, 4, 0])
+
+    def test_the_first_of_a_pair_is_the_vertebrae_alone_and_the_second_with_the_chevrons(self) -> None:
+        turns = self.turns()
+        swapped = {wider: (both[1], both[0]) for wider, both in turns.items()}
+        rows = bend.rows(swapped)
+        self.assertEqual(rows["reach"], [0.0, 0.875, 2.5, 4, 0, 4, 0])
+        self.assertEqual(rows["with_chevrons"], [0.5, 1.4375, 2.5, 3, 1, 4, 0])
+
+    def test_a_way_not_measured_once_with_each_gap_is_refused(self) -> None:
+        turns = self.turns()
+        for wrong in ({bend.SPACINGS[0]: turns[bend.SPACINGS[0]]}, {**turns, 0.0: turns[bend.SPACINGS[0]]}, {}):
+            with self.assertRaisesRegex(ValueError, "once with each gap"):
+                bend.rows(wrong)
 
 
 if __name__ == "__main__":
