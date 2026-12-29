@@ -1,0 +1,193 @@
+{
+ "about": {"units": "metres, degrees, and shares of a joint's own limit between nothing and one", "method": "every joint turned together, each by the same share of how far it went when bent alone; Mallison (2011, Palaeontologia Electronica 14(2):10A) posed a stegosaur's tail with one angle at every joint, and that is here as `equal`", "axes": "a place is given forward, up and to the animal's right, as the scan has its axes; the tail runs backward from the hip", "limits": "each joint's limit to the right and to the left from the range study and down and up from the facets study, with the chevrons counted: the least, the mean and the greatest of that study's runs of the joint", "tip": "the corner of the last vertebra farthest from its joint; tip_moved_m is how far it has gone from where the scan has it", "turned_deg": "the joints' angles added up, which is how far round the last vertebra has turned", "half_by_joint": "the joint, counted from the hip, by which half of the whole turn has been made", "farthest": "of the shares tried, the one at which the tip lies farthest from where the scan has it, to the side for a swing to the right or the left and up or down for the other two; reach_m is how far that is", "whole": "every joint as far as it went alone, and at how many joints the two parts the joint joins then cross each other", "neighbours_crossing": "at how many joints the two parts the joint joins cross each other, which the search for a first crossing does not ask", "path_m": "tip_moved_m at every twentieth of the way from no share to all of it, for the mean limits", "meets": "the first share at which two parts cross that are two places or more from each other along the tail, the hip being the first part: the share before it at which nothing crossed, the share, and each two parts that cross there with how many pairs of their triangles cut each other and along how long a line. Nothing where no two cross at any share tried", "parts": "0 is the hip and 1 to 41 the vertebrae, each with the chevron that hangs under it", "ground": "the first share at which a corner of the tail lies below the ground, for each height of the hips. Nothing where none does", "heights": "how high the hip joints stand in the standing study's table: as the published legs are walked, and with those legs as their file has them at rest", "ground_under": "the hip joint centres the hip join study carried to this hip, the middle of the two, less the height", "rest_above_ground_m": "how far the tail's lowest corner lies above the ground where the scan has it", "equal": "one angle at every joint: the turn at which the tip reaches farthest, each joint's angle then, how many joints' own limits are less than that angle, and where the tip lies with the turn at which the tip by the joints' own mean limits reaches farthest, spread alike", "not_measured": "no muscle, ligament, cartilage or skin; no leg and no body in front of the hip; a part wholly inside another; a twist; two ways at once"},
+ "version": "bones-v14",
+ "source": {
+  "tail": {
+   "what": "articulated scans of the iliosacrum and caudal skeleton of RGM.792000, deposited by van Bijlert, van Soest & Schulp (2021)",
+   "doi": "10.6084/m9.figshare.14387081.v1",
+   "paper": "10.1098/rsos.201441",
+   "file": "rsos201441_si_008.zip",
+   "bytes": 7402316,
+   "sha256": "42c24966ad713bacccb65a9da64bd9ef5496c3654ecdaeada331725ba61fc645",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "CC BY 4.0", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tables": {"joints": "bones-v6", "sides": "bones-v7", "ups": "bones-v8", "join": "bones-v10", "stood": "bones-v3"},
+  "shapes": "build/bones/v6/tail.npz"
+ },
+ "plan": {
+  "shares_tried": 101,
+  "step": 0.01,
+  "found_within": 0.001,
+  "parts_apart": 2,
+  "graze_floor_m": 1e-06,
+  "limits": "with_chevrons",
+  "rows": ["least", "mean", "most"],
+  "main_row": "mean",
+  "ground_m": {"walked": -2.85985, "at_rest": -3.09785}
+ },
+ "tail": {
+  "joints": 41,
+  "parts": 42,
+  "tip_m": [-6.1256, 0.0702516, -0.012063],
+  "tip_from_last_joint_m": 0.0360737,
+  "lowest_m": -0.177296,
+  "neighbours_crossing": 24,
+  "rest_above_ground_m": {"walked": 2.68255, "at_rest": 2.92055}
+ },
+ "ways": {
+  "right": {
+   "does": "the tip swings to the animal's right",
+   "reach_along": "right",
+   "least": {
+    "turned_deg": 443.0,
+    "half_by_joint": 23,
+    "farthest": {"share": 0.4, "turned_deg": 177.2, "tip_moved_m": [4.10657, 0.00732366, 4.32978], "reach_m": 4.32978},
+    "whole": {"tip_moved_m": [6.76928, 0.137084, 0.878968], "neighbours_crossing": 38},
+    "meets": null,
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "mean": {
+    "turned_deg": 568.75,
+    "half_by_joint": 23,
+    "farthest": {"share": 0.3, "turned_deg": 170.625, "tip_moved_m": [4.02262, 0.0228558, 4.30913], "reach_m": 4.30913},
+    "whole": {"tip_moved_m": [6.07639, 0.134151, 0.687969], "neighbours_crossing": 40},
+    "meets": {"clear_to_share": 0.900625, "share": 0.90125, "turned_deg": 512.586, "tip_moved_m": [6.24522, 0.138307, 0.671239], "parts": [[0, 33, 17, 0.0321301]]},
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "path_m": [[0.0, 0.0, 0.0], [0.149347, 0.00239672, 1.15085], [0.584422, 0.00465047, 2.21208], [1.26153, 0.00710489, 3.10446], [2.11433, 0.0104347, 3.7687], [3.0626, 0.0154486, 4.17172], [4.02262, 0.0228558, 4.30913], [4.91736, 0.0330524, 4.20369], [5.68514, 0.0459768, 3.90012], [6.28542, 0.0610688, 3.4575], [6.70119, 0.0773409, 2.94027], [6.93777, 0.0935465, 2.40954], [7.01865, 0.108405, 1.91602], [6.9793, 0.120837, 1.49532], [6.86016, 0.130144, 1.16622], [6.70013, 0.136117, 0.931872], [6.53143, 0.139021, 0.783035], [6.37664, 0.139493, 0.70281], [6.24806, 0.138349, 0.671557], [6.14895, 0.136379, 0.67117], [6.07639, 0.134151, 0.687969]],
+   "most": {
+    "turned_deg": 704.0,
+    "half_by_joint": 22,
+    "farthest": {"share": 0.24, "turned_deg": 168.96, "tip_moved_m": [4.16302, 0.0343509, 4.33381], "reach_m": 4.33381},
+    "whole": {"tip_moved_m": [6.06454, 0.111213, 0.85625], "neighbours_crossing": 39},
+    "meets": {"clear_to_share": 0.6925, "share": 0.693125, "turned_deg": 487.96, "tip_moved_m": [6.21364, 0.134351, 0.623001], "parts": [[0, 33, 13, 0.0236007]]},
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "equal": {
+    "farthest": {"turned_deg": 153.562, "each_joint_deg": 3.74543, "tip_moved_m": [3.99549, 0.0100422, 4.34689], "reach_m": 4.34689},
+    "joints_with_less": {"least": 4, "mean": 1, "most": 0},
+    "same_turn": {"turned_deg": 170.625, "each_joint_deg": 4.16159, "tip_moved_m": [4.61343, 0.0139012, 4.31043], "from_the_tip_by_limits_m": 0.590885}
+   }
+  },
+  "left": {
+   "does": "the tip swings to the animal's left",
+   "reach_along": "right",
+   "least": {
+    "turned_deg": 461.0,
+    "half_by_joint": 24,
+    "farthest": {"share": 0.39, "turned_deg": 179.79, "tip_moved_m": [4.16136, -0.036768, -4.43664], "reach_m": 4.43664},
+    "whole": {"tip_moved_m": [6.88251, 0.139092, -0.713133], "neighbours_crossing": 36},
+    "meets": null,
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "mean": {
+    "turned_deg": 575.132,
+    "half_by_joint": 23,
+    "farthest": {"share": 0.31, "turned_deg": 178.291, "tip_moved_m": [4.25012, -0.025047, -4.40059], "reach_m": 4.40059},
+    "whole": {"tip_moved_m": [6.07416, 0.0947063, -0.715546], "neighbours_crossing": 39},
+    "meets": {"clear_to_share": 0.956875, "share": 0.9575, "turned_deg": 550.689, "tip_moved_m": [6.14167, 0.105889, -0.657907], "parts": [[0, 31, 10, 0.0158284]]},
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "path_m": [[0.0, 0.0, 0.0], [0.151191, -0.00520626, -1.16134], [0.587421, -0.0124329, -2.2342], [1.26642, -0.0200843, -3.14075], [2.12402, -0.0261856, -3.82208], [3.08235, -0.0287672, -4.24408], [4.0594, -0.0262527, -4.40003], [4.97859, -0.017776, -4.30938], [5.77701, -0.00336399, -4.01331], [6.41117, 0.0160449, -3.56791], [6.8597, 0.0387475, -3.036], [7.12288, 0.062553, -2.47912], [7.21942, 0.0851333, -1.95058], [7.18128, 0.104376, -1.49068], [7.04758, 0.118679, -1.12432], [6.85853, 0.127128, -0.861128], [6.65045, 0.129549, -0.697581], [6.45232, 0.126431, -0.620539], [6.28413, 0.11875, -0.61128], [6.15692, 0.107746, -0.649339], [6.07416, 0.0947063, -0.715546]],
+   "most": {
+    "turned_deg": 702.0,
+    "half_by_joint": 21,
+    "farthest": {"share": 0.24, "turned_deg": 168.48, "tip_moved_m": [4.15553, -0.012969, -4.40435], "reach_m": 4.40435},
+    "whole": {"tip_moved_m": [6.24371, 0.0154193, -1.14662], "neighbours_crossing": 39},
+    "meets": {"clear_to_share": 0.74125, "share": 0.741875, "turned_deg": 520.796, "tip_moved_m": [6.01113, 0.104916, -0.661691], "parts": [[0, 31, 4, 0.000479995]]},
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "equal": {
+    "farthest": {"turned_deg": 155.286, "each_joint_deg": 3.78745, "tip_moved_m": [4.06334, -0.00597823, -4.34173], "reach_m": 4.34173},
+    "joints_with_less": {"least": 2, "mean": 0, "most": 0},
+    "same_turn": {"turned_deg": 178.291, "each_joint_deg": 4.34856, "tip_moved_m": [4.87971, 0.00304857, -4.25518], "from_the_tip_by_limits_m": 0.646772}
+   }
+  },
+  "down": {
+   "does": "the tip drops",
+   "reach_along": "up",
+   "least": {
+    "turned_deg": 282.5,
+    "half_by_joint": 38,
+    "farthest": {"share": 1.0, "turned_deg": 282.5, "tip_moved_m": [3.33888, -4.01331, -0.0150594], "reach_m": 4.01331},
+    "whole": {"tip_moved_m": [3.33888, -4.01331, -0.0150594], "neighbours_crossing": 29},
+    "meets": null,
+    "ground": {
+     "walked": {"clear_to_share": 0.540625, "share": 0.54125, "turned_deg": 152.903, "tip_moved_m": [1.31729, -2.92806, -0.00608527]},
+     "at_rest": {"clear_to_share": 0.60625, "share": 0.606875, "turned_deg": 171.442, "tip_moved_m": [1.59069, -3.16467, -0.00736382]}
+    }
+   },
+   "mean": {
+    "turned_deg": 373.366,
+    "half_by_joint": 35,
+    "farthest": {"share": 0.71, "turned_deg": 265.09, "tip_moved_m": [3.8804, -3.91575, -0.0232089], "reach_m": 3.91575},
+    "whole": {"tip_moved_m": [5.51782, -3.53997, -0.027663], "neighbours_crossing": 34},
+    "meets": null,
+    "ground": {
+     "walked": {"clear_to_share": 0.35, "share": 0.350625, "turned_deg": 130.911, "tip_moved_m": [1.34815, -2.92999, -0.00901042]},
+     "at_rest": {"clear_to_share": 0.39375, "share": 0.394375, "turned_deg": 147.246, "tip_moved_m": [1.64315, -3.1686, -0.0108996]}
+    }
+   },
+   "path_m": [[0.0, 0.0, 0.0], [0.0413789, -0.488572, -0.000247093], [0.140124, -0.966249, -0.000905859], [0.293294, -1.42446, -0.00194925], [0.496434, -1.85549, -0.00333577], [0.743826, -2.25272, -0.00501222], [1.02879, -2.61091, -0.00691701], [1.34405, -2.92633, -0.00898385], [1.68208, -3.19674, -0.0111454], [2.03544, -3.42142, -0.0133368], [2.39714, -3.60097, -0.015498], [2.76084, -3.73714, -0.0175765], [3.12105, -3.83258, -0.0195279], [3.47325, -3.89055, -0.0213163], [3.8139, -3.91466, -0.0229141], [4.14038, -3.90861, -0.0243008], [4.45093, -3.876, -0.0254614], [4.74442, -3.8201, -0.0263851], [5.02024, -3.74386, -0.0270639], [5.2781, -3.64977, -0.0274916], [5.51782, -3.53997, -0.027663]],
+   "most": {
+    "turned_deg": 471.5,
+    "half_by_joint": 31,
+    "farthest": {"share": 0.49, "turned_deg": 231.035, "tip_moved_m": [3.79795, -3.8763, -0.0263228], "reach_m": 3.8763},
+    "whole": {"tip_moved_m": [6.52829, -2.19699, -0.0265938], "neighbours_crossing": 35},
+    "meets": null,
+    "ground": {
+     "walked": {"clear_to_share": 0.248125, "share": 0.24875, "turned_deg": 117.286, "tip_moved_m": [1.34649, -2.93076, -0.0104451]},
+     "at_rest": {"clear_to_share": 0.27875, "share": 0.279375, "turned_deg": 131.725, "tip_moved_m": [1.64114, -3.16769, -0.012619]}
+    }
+   },
+   "equal": {
+    "farthest": {"turned_deg": 153.08, "each_joint_deg": 3.73366, "tip_moved_m": [4.07461, -4.25684, -0.0685394], "reach_m": 4.25684},
+    "joints_with_less": {"least": 22, "mean": 9, "most": 4},
+    "same_turn": {"turned_deg": 265.09, "each_joint_deg": 6.46561, "tip_moved_m": [6.92719, -2.63498, -0.0805086], "from_the_tip_by_limits_m": 3.30554}
+   }
+  },
+  "up": {
+   "does": "the tip lifts",
+   "reach_along": "up",
+   "least": {
+    "turned_deg": 391.5,
+    "half_by_joint": 32,
+    "farthest": {"share": 0.59, "turned_deg": 230.985, "tip_moved_m": [2.47811, 2.82429, -0.0100681], "reach_m": 2.82429},
+    "whole": {"tip_moved_m": [3.63872, 2.43988, -0.0171789], "neighbours_crossing": 35},
+    "meets": null,
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "mean": {
+    "turned_deg": 478.985,
+    "half_by_joint": 31,
+    "farthest": {"share": 0.45, "turned_deg": 215.543, "tip_moved_m": [2.64939, 3.01248, -0.00961086], "reach_m": 3.01248},
+    "whole": {"tip_moved_m": [4.17373, 2.29243, -0.0207771], "neighbours_crossing": 35},
+    "meets": null,
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "path_m": [[0.0, 0.0, 0.0], [0.0370182, 0.56587, -0.000113267], [0.174019, 1.11077, -0.000610907], [0.402007, 1.61177, -0.00145268], [0.706168, 2.04959, -0.00257476], [1.06731, 2.41008, -0.00389777], [1.46366, 2.68524, -0.00533663], [1.87292, 2.87349, -0.00681047], [2.27413, 2.97933, -0.00825142], [2.64939, 3.01248, -0.00961086], [2.98508, 2.98644, -0.0108624], [3.27257, 2.91689, -0.0120016], [3.50832, 2.82005, -0.0130421], [3.69346, 2.71109, -0.01401], [3.83294, 2.60291, -0.0149369], [3.93437, 2.50531, -0.0158534], [4.00676, 2.42466, -0.0167832], [4.05933, 2.36395, -0.0177406], [4.10045, 2.32327, -0.0187292], [4.13695, 2.30057, -0.0197445], [4.17373, 2.29243, -0.0207771]],
+   "most": {
+    "turned_deg": 575.5,
+    "half_by_joint": 30,
+    "farthest": {"share": 0.36, "turned_deg": 207.18, "tip_moved_m": [2.85104, 3.18069, -0.0133312], "reach_m": 3.18069},
+    "whole": {"tip_moved_m": [4.63833, 2.31083, -0.032635], "neighbours_crossing": 39},
+    "meets": null,
+    "ground": {"walked": null, "at_rest": null}
+   },
+   "equal": {
+    "farthest": {"turned_deg": 158.065, "each_joint_deg": 3.85525, "tip_moved_m": [4.08231, 4.43524, -0.0692153], "reach_m": 4.43524},
+    "joints_with_less": {"least": 17, "mean": 11, "most": 5},
+    "same_turn": {"turned_deg": 215.543, "each_joint_deg": 5.25715, "tip_moved_m": [5.91291, 3.88979, -0.084988], "from_the_tip_by_limits_m": 3.38023}
+   }
+  }
+ }
+}

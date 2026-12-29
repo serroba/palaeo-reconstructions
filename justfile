@@ -441,6 +441,18 @@ bones-socket-view *FLAGS:
 bones-socket-check:
     {{ HEADLESS }} tools/bones_socket_view.py -- --self-test
 
+# Swing the scanned tail with every joint turned together, each by the same share of its own limit from the two bending studies, and say where the tip goes, at which share two parts that are not neighbours first cross, and at which a corner lies below the ground. Needs the tail's bones under build/. About a minute: just bones-tail-sweep, or just bones-tail-sweep --verify
+bones-tail-sweep *FLAGS:
+    {{ PYTHON }} -I tools/bones_tail_sweep.py {{ FLAGS }}
+
+# Draw the tail swung to each side and down and up with each tip's path, and where it first passes through itself and, with --film, film the four swings: just bones-tail-sweep-view --publish docs/bones/v14 --film
+bones-tail-sweep-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_sweep_view.py -- {{ FLAGS }}
+
+# Swing a made-up chain of bars, open the saved file again, hold every part, mark, dot and line against its table, and see twelve spoiled scenes noticed, with no deposit
+bones-tail-sweep-check:
+    {{ HEADLESS }} tools/bones_tail_sweep_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

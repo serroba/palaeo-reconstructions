@@ -76,7 +76,7 @@ Fourteen of the 41. The rest are in [the table](range.json). Each angle is the m
 | Rolled to the right | 5.0° | 492° | 367.5° to 595.5° | 480° | 518° | 1640° |
 | Rolled to the left | 7.4° | 558° | 357.5° to 697.5° | 529° | 630° | 1597° |
 
-The sums are of every joint turned as far as it goes alone. The third picture and the film show a tail so turned, and it is no way a tail was held: it passes through itself.
+The sums are of every joint turned as far as it goes alone. The third picture and the film show a tail so turned, and it is no way a tail was held: it passes through itself. [Bones V14](../v14/README.md), added on 29 December 2026, turns the joints together by one share of these limits and finds where the tip goes on the way, and at which share the tail first reaches its own hip.
 
 What stopped the 328 runs each way, eight at each of 41 joints:
 
