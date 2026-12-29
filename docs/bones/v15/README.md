@@ -136,6 +136,7 @@ Nothing was downloaded from either deposit for this study. The papers were read 
 - **Two animals.** The tail is one animal's, the legs and masses another's, and the shares come from four. The hip's width is known to about 4 cm by [Bones V13](../v13/README.md), and half of any change in it is a change in the way to one foot.
 - **A foot is a line.** The model has one toe of three on each foot and no pad, so a living foot would hold the weight farther out.
 - **Bone alone.** Flesh on the tail would meet a leg sooner than its bones do.
+- **The ground is the joint file's.** [Bones V16](../v16/README.md), added on 29 December 2026, found that the undersides of the toe bones lie 0.10 m below it, so a tail swung down would meet a ground under the bones a little later than the table above says.
 - **Steps.** The farthest places are of the shares tried, a hundredth apart.
 - **The works were read in parts**, as said above.
 - **Nobody who knows these bones has looked.**

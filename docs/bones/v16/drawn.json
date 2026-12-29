@@ -1,0 +1,26 @@
+{
+  "about": "what the picture tool found when it opened its saved scene again, before it drew anything from it: how many skins and bones it held against the table tool's matrices, at how many corners and which frames, the most any corner was off in metres, and how far off stops the tool. A skin or a bone that stands still in a picture is held at that picture's frame",
+  "version": "bones-v16",
+  "blender": "5.2.3 LTS",
+  "walk": "wide_midline.0",
+  "pictures_show_frames": {
+    "walk": 10,
+    "outside": 1,
+    "apart": 10
+  },
+  "frames": 319,
+  "reopened": {
+    "skins": 18,
+    "bones": 21,
+    "corners_asked": 299178,
+    "at_frames": [
+      1,
+      10,
+      160,
+      319
+    ],
+    "skin_m": 9.4e-06,
+    "bones_m": 9.1e-07,
+    "stops_above_m": 0.0001
+  }
+}

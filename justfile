@@ -465,6 +465,23 @@ bones-tail-weight-view *FLAGS:
 bones-tail-weight-check:
     {{ HEADLESS }} tools/bones_tail_weight_view.py -- --self-test
 
+# Write the thirteenth refit's skin, its shares and its rig's joints as arrays and hold them against the skin Blender shows. Needs the study rex-knees-held built, and changes nothing in it: just bones-skin-read
+bones-skin-read *FLAGS:
+    {{ HEADLESS }} tools/bones_skin_read.py -- {{ FLAGS }}
+
+# Hang the adult's skin on the published leg bones, take it through the walk at the scanned hip's width, and say which bones come out of it, whether one leg's skin passes through the other's and how far apart the legs would have to be. Needs what bones-skin-read, bones-hip-walk and bones-clear write. Twenty seconds: just bones-skin, or just bones-skin --verify
+bones-skin *FLAGS:
+    {{ PYTHON }} -I tools/bones_skin.py {{ FLAGS }}
+
+# Draw the adult's skin moved by the published bones, where they come out of it and how far apart its legs need to be and, with --film, film the walk: just bones-skin-view --publish docs/bones/v16 --film
+bones-skin-view *FLAGS:
+    {{ HEADLESS }} tools/bones_skin_view.py -- {{ FLAGS }}
+
+# Read a made-up animal's skin into arrays and hang a made-up skin on made-up bones, open the saved files again, hold every corner against the arrays, and see three spoiled readings and nine spoiled scenes noticed, with no deposit and no study
+bones-skin-check:
+    {{ HEADLESS }} tools/bones_skin_read.py -- --self-test
+    {{ HEADLESS }} tools/bones_skin_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

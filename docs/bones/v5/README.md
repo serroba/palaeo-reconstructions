@@ -175,7 +175,7 @@ Nothing was changed in the reader, the solver or the weighing.
 - **Nothing keeps a bone from passing through another.** The two legs pass each other 0.16 m apart, and nothing checks that their bones clear.
 - **One solver, one reader.** The poses come from SciPy, and the weight is confirmed only by this project's own reading.
 - **One specimen's hind legs.** The model is of MOR 555, with the changes its readme says were made after 2005. Its left leg is its right one mirrored by its authors.
-- **Not joined to the adult.** The adult's rig of 84 bones is untouched. No skin is bound to this armature, nothing was fitted to it and no refit was changed.
+- **Not joined to the adult.** The adult's rig of 84 bones is untouched. No skin is bound to this armature, nothing was fitted to it and no refit was changed. [Bones V16](../v16/README.md), added on 29 December 2026, hangs the refitted adult's skin on these bones and finds which of them it does not cover.
 - **The leg deposit's licence is not settled.** Its two records disagree. This page and its pictures credit it as its DOI record states.
 - **No specialist has reviewed this.**
 
