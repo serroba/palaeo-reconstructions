@@ -4,6 +4,8 @@
 
 [The table](skin.json) · [What the picture tool found](drawn.json) · [Bones V11: the walk used here](../v11/README.md) · [Bones V12: the same walk's bones against each other](../v12/README.md) · [Thirteenth refit: the skin used here](../../../species/tyrannosaurus-rex/reviews/refit-v13/README.md)
 
+The skin is drawn in plain colours here to show where it meets the bones and itself. [Bones V17](../v17/README.md), added on 30 December 2026, shows the same walk in the artist's hide and in a leathery one.
+
 **Question** — Until now only the artist's rig has moved the adult's skin, and the published bones have walked with nothing round them. When those bones move that skin, do they stay inside it, and does the skin of one leg clear the other's?
 
 **Result** — The lengths agree and the widths do not. Each bone of the rig's leg was laid on the published bone it stands for. The thigh, shank and foot had to be stretched or shortened by 5% at most to fit, which the earlier refits had seen to. Then the walk was played.

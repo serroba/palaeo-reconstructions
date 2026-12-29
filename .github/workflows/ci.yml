@@ -215,6 +215,9 @@ jobs:
         run: just BLENDER="$HOME/blender/blender" bones-tail-weight-check
       - name: Hang a made-up skin on made-up bones and hold what is saved to its arrays
         run: just BLENDER="$HOME/blender/blender" bones-skin-check
+
+      - name: Dress a made-up animal in four hides and hold what is saved to its arrays
+        run: just BLENDER="$HOME/blender/blender" bones-hide-check
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
