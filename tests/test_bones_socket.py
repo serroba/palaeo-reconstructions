@@ -1059,22 +1059,33 @@ class Main(unittest.TestCase):
 
     def test_a_saved_table_is_verified_and_a_changed_one_is_not(self) -> None:
         before = self.out.read_bytes()
-        said = self.run_it(["--out", str(self.out), "--kept", str(self.root / "none.npz"), "--verify"])
-        self.assertIn("agrees with socket.json", said)
-        self.assertEqual(self.out.read_bytes(), before)
-        self.assertFalse((self.root / "none.npz").exists())
-        table = json.loads(before)
-        table["scan"]["left"]["roof"]["radius_m"] *= 1.001
-        other = self.root / "other.json"
-        other.write_text(json.dumps(table), encoding="utf-8")
-        with self.assertRaises(SystemExit) as stopped:
-            self.run_it(["--out", str(other), "--verify"])
-        self.assertIn("the saved table is not what was found: scan.left.roof.radius_m", str(stopped.exception))
-        # A figure that differs by less than a part in a hundred thousand is the same figure.
-        table = json.loads(before)
-        table["scan"]["left"]["roof"]["radius_m"] *= 1.000001
-        other.write_text(json.dumps(table), encoding="utf-8")
-        self.assertIn("agrees with other.json", self.run_it(["--out", str(other), "--verify"]))
+        study, found = tool.study, []
+
+        def once(*given: Any) -> Any:
+            """The study run the first time it is asked for, from the files, and what that run found each time after."""
+            if not found:
+                found.append(study(*given))
+            return found[0]
+
+        # The saved table is held against the study run again. The two changed tables after it are held against what that same run found.
+        with mock.patch.object(tool, "study", once):
+            said = self.run_it(["--out", str(self.out), "--kept", str(self.root / "none.npz"), "--verify"])
+            self.assertIn("agrees with socket.json", said)
+            self.assertEqual(self.out.read_bytes(), before)
+            self.assertFalse((self.root / "none.npz").exists())
+            table = json.loads(before)
+            table["scan"]["left"]["roof"]["radius_m"] *= 1.001
+            other = self.root / "other.json"
+            other.write_text(json.dumps(table), encoding="utf-8")
+            with self.assertRaises(SystemExit) as stopped:
+                self.run_it(["--out", str(other), "--verify"])
+            self.assertIn("the saved table is not what was found: scan.left.roof.radius_m", str(stopped.exception))
+            # A figure that differs by less than a part in a hundred thousand is the same figure.
+            table = json.loads(before)
+            table["scan"]["left"]["roof"]["radius_m"] *= 1.000001
+            other.write_text(json.dumps(table), encoding="utf-8")
+            self.assertIn("agrees with other.json", self.run_it(["--out", str(other), "--verify"]))
+        self.assertEqual(len(found), 1)
         self.assertEqual(tool.AGREES, 1e-5)
 
     def test_tables_of_other_archives_are_refused(self) -> None:
