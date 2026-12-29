@@ -545,6 +545,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V18. The same skin on the same bones, its corners rounded. The leg
+# deposit's two licence records disagree, as above: see
+# docs/bones/v18/README.md.
+[[annotations]]
+path = ["docs/bones/v18/*.json", "docs/bones/v18/*.webp"]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

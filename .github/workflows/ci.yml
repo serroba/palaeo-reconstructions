@@ -218,6 +218,9 @@ jobs:
 
       - name: Dress a made-up animal in four hides and hold what is saved to its arrays
         run: just BLENDER="$HOME/blender/blender" bones-hide-check
+
+      - name: Round a made-up animal's skin and hold what is saved to its arrays
+        run: just BLENDER="$HOME/blender/blender" bones-round-check
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
