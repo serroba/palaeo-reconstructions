@@ -1,0 +1,12 @@
+{
+ "about": "what tools/bones_tail_weight_view.py found when it opened its saved scene again and set every bone, dot, path and line against the table",
+ "version": "bones-v15",
+ "blender": "5.2.3 LTS",
+ "faults": 0,
+ "tails": 4,
+ "parts": 168,
+ "leg_bones": 18,
+ "dots": 24,
+ "path_marks": 149,
+ "lines": 11
+}
