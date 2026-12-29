@@ -47,7 +47,7 @@ The scene holds one animal with four skins of one shape: plain, the artist's, dr
 - **The patches are small.** The largest is about 30 cm². That the rest of the body was the same is a guess.
 - **The mottle and the grain are made up.** They follow no fossil and were set by eye.
 - **The neck is half and half.** One of the patches is from the neck, yet the painted scales come back over it, so that the head can stay the artist's.
-- **The shape is unchanged.** The skin still has flat facets along the belly and passes through itself at the feet, as Bones V16 found. The mouth stays open because the head does not move.
+- **The shape is unchanged.** The belly's outline still has corners, where the artist's triangles are large, and the skin passes through itself at the feet, as Bones V16 found. [Bones V18](../v18/README.md), added later on 30 December 2026, rounds the corners on a copy. The mouth stays open because the head does not move.
 
 ## How it was checked
 

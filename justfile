@@ -490,6 +490,18 @@ bones-hide-view *FLAGS:
 bones-hide-check:
     {{ HEADLESS }} tools/bones_hide_view.py -- --self-test
 
+# Round the corners of the walking adult's skin on a copy, and say what that takes from its shape and whether the leg bones still fit it at every frame. Needs what bones-skin-read, bones-hip-walk and bones-clear wrote. No Blender: just bones-round --verify
+bones-round *FLAGS:
+    {{ PYTHON }} -I tools/bones_round.py {{ FLAGS }}
+
+# Draw the skin before and after its corners were rounded and, with --film, film the walk in both. Needs the study rex-knees-held built and what bones-round wrote
+bones-round-view *FLAGS:
+    {{ HEADLESS }} tools/bones_round_view.py -- {{ FLAGS }}
+
+# Round a made-up animal's skin, open the saved scene again, hold every corner of both skins against the arrays, and see nine spoiled scenes noticed, with no study
+bones-round-check:
+    {{ HEADLESS }} tools/bones_round_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

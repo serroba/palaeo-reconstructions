@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -337,14 +338,14 @@ def camera(name: str, target: Sequence[float], at: Sequence[float], lens: float)
     return thing
 
 
-def wearing(look: str) -> None:
-    for name in LOOKS:
+def wearing(look: str, among: Sequence[str] = LOOKS) -> None:
+    for name in among:
         bpy.data.objects[f"animal.skin.{name}"].hide_render = name != look
 
 
-def drawn(path: Path, look: str, seen_by: str, size: Sequence[int]) -> Path:
+def drawn(path: Path, look: str, seen_by: str, size: Sequence[int], among: Sequence[str] = LOOKS) -> Path:
     scene = bpy.context.scene
-    wearing(look)
+    wearing(look, among)
     scene.camera = bpy.data.objects[seen_by]
     scene.render.resolution_x, scene.render.resolution_y = size
     scene.render.image_settings.file_format, scene.render.image_settings.color_mode = "PNG", "RGB"
@@ -404,17 +405,17 @@ def film_paper(out: Path, title: str) -> Path:
     return sheet(out / "paper-film.png", FILM_PX, said)
 
 
-def frames_of(look: str, blend: Path, out: Path) -> None:
+def frames_of(look: str, blend: Path, out: Path, seen_by: str = "Beside", size: Sequence[int] = PANEL, among: Sequence[str] = LOOKS) -> None:
     bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     scene = bpy.context.scene
     folder = out / "frames" / look
     folder.mkdir(parents=True, exist_ok=True)
     # The skins that are not drawn need not be moved either.
-    for name in LOOKS:
+    for name in among:
         bpy.data.objects[f"animal.skin.{name}"].hide_viewport = name != look
     for frame in range(scene.frame_start, scene.frame_end + 1):
         scene.frame_set(frame)
-        drawn(folder / f"{frame:04d}.png", look, "Beside", PANEL)
+        drawn(folder / f"{frame:04d}.png", look, seen_by, size, among)
 
 
 def scales(study_skin: Any, points: np.ndarray, faces: np.ndarray, laid: np.ndarray, which: np.ndarray) -> list[dict[str, Any]]:
@@ -454,8 +455,8 @@ def six(value: Any) -> Any:
     return float(f"{value:.4g}") if isinstance(value, float) else value
 
 
-def self_test() -> None:
-    """Dress a made-up tube in four hides, save it, and see the opened scene held up and eight spoiled ones noticed."""
+def made_up() -> tuple[np.ndarray, np.ndarray, np.ndarray, Any, Worn, np.ndarray]:
+    """A tube of skin on a made-up pelvis and thigh: its points, its triangles, where they lie on a made-up picture, the material that has it, how it hangs, and four frames of its bones."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     around = [(0.2, 0.0), (0.0, 0.2), (-0.2, 0.0), (0.0, -0.2)]
     points = np.array([[x, y, z] for y in np.linspace(2.0, 0.0, 9) for x, z in around])
@@ -473,13 +474,19 @@ def self_test() -> None:
     parts = linked(tree, "ShaderNodeSeparateColor", pictures["Roughness"].outputs[0])
     for source, what in ((pictures["Base Color"].outputs[0], "Base Color"), (parts.outputs["Green"], "Roughness"), (parts.outputs["Blue"], "Metallic"), (relief.outputs[0], "Normal")):
         tree.links.new(source, shader(made).inputs[what])
-    hides = {"plain": flat("plain", PLAIN, 0.5), "artist": made, "dry": dry(made, "dry"), "leather": leather(made, "leather")}
-    known = {"rest": view.blender(points), "bare": np.linspace(0, 1, len(points)), "soft": np.full((len(points), 3), 0.4)}
     shares = np.column_stack([np.clip(points[:, 1] / 2, 0, 1), 1 - np.clip(points[:, 1] / 2, 0, 1)])
     worn = Worn(points, shares, ["body", "thigh.R"], ["pelvis", "femur"], ["", ""], ["", ""], np.tile(np.eye(4), (2, 1, 1)), np.array([[[0, 1, 0], [0.5, 1, 0]], [[0, 1, 0], [0, 0, 0]]], dtype=np.float64))
     world = np.tile(np.eye(4), (4, 2, 1, 1))
     for frame in range(4):
         world[frame, 1] = skin.shifted(np.array([0.1 * frame, 0.0, 0.02 * frame]))
+    return points, faces, laid, made, worn, world
+
+
+def self_test() -> None:
+    """Dress a made-up tube in four hides, save it, and see the opened scene held up and eight spoiled ones noticed."""
+    points, faces, laid, made, worn, world = made_up()
+    hides = {"plain": flat("plain", PLAIN, 0.5), "artist": made, "dry": dry(made, "dry"), "leather": leather(made, "leather")}
+    known = {"rest": view.blender(points), "bare": np.linspace(0, 1, len(points)), "soft": np.full((len(points), 3), 0.4)}
 
     def built() -> Any:
         meshes = {look: (covered(mesh_of(f"skin.{look}", points, faces), laid, np.zeros(len(faces)), [hides[look]], **known), np.arange(len(points))) for look in LOOKS}
@@ -536,27 +543,46 @@ def self_test() -> None:
     print(json.dumps({"self_test": "ok", "spoiled": spoiled}))
 
 
-def main() -> None:
-    args = arguments()
-    if args.self_test:
-        self_test()
-        return
-    if args.frames_of:
-        frames_of(args.frames_of, args.blend, args.out)
-        return
-    table = json.loads(args.table.read_text(encoding="utf-8"))
-    held, adult, poses = (np.load(path, allow_pickle=False) for path in (args.worn, args.adult, args.poses))
+@dataclass(frozen=True)
+class Taken:
+    """What the skin study's arrays and the refit's study hold that a coloured scene is made from."""
+
+    held: Any
+    adult: Any
+    worn: Worn
+    order: list[str]
+    world: np.ndarray
+    by: np.ndarray
+    out_by: float
+    faces: np.ndarray
+    # Where each corner of each triangle lies on its picture, and which of the artist's materials the triangle has.
+    laid: np.ndarray
+    which: np.ndarray
+    rows: list[dict[str, Any]]
+    artists: list[Any]
+    # For each point the colour round it, how far its painted scales are taken off, and how far a part that keeps its own holds it.
+    soft: np.ndarray
+    bare: np.ndarray
+    keep: np.ndarray
+    # What hangs on the head beside the skin, and its materials.
+    hung: dict[str, tuple[np.ndarray, np.ndarray]]
+    coats: dict[str, tuple[np.ndarray, np.ndarray, list[Any]]]
+
+
+def taken(table_at: Path, worn_at: Path, adult_at: Path, poses_at: Path, study: Path) -> Taken:
+    """Read all of that, and leave Blender with the materials and pictures and with nothing in its scene."""
+    table = json.loads(table_at.read_text(encoding="utf-8"))
+    held, adult, poses = (np.load(path, allow_pickle=False) for path in (worn_at, adult_at, poses_at))
     if str(held["marked"]) != table["source"]["poses"]["sha256_of_matrices"] or str(adult["study_sha256"]) != table["source"]["adult"]["sha256"]:
         fail("the arrays are not the ones the skin study's table was made from")
     worn = Worn(held["points"], held["shares"], *([str(name) for name in held[key]] for key in ("carriers", "follows", "before", "behind")), held["onto"], held["lines"])
     out_by = dict(zip([str(name) for name in held["cases"]], held["out"].tolist(), strict=True))[CASE]
     order = [str(name) for name in poses["segments"]]
     world, by = np.asarray(poses[f"{WALK}.world"], dtype=np.float64), np.asarray(poses[f"{WALK}.by"], dtype=np.float64)
-    count = len(world)
     faces = held["faces"]
 
     # From the study, which stays as it is on the disk: the pictures, where they lie, the eyes and the tongue.
-    bpy.ops.wm.open_mainfile(filepath=str(args.study), use_scripts=False)
+    bpy.ops.wm.open_mainfile(filepath=str(study), use_scripts=False)
     source = bpy.data.objects[read.SKIN]
     laid, which, corners = pieces(source)
     if len(corners) != len(faces) or (corners != adult["faces"]).any():
@@ -591,17 +617,43 @@ def main() -> None:
         bpy.data.objects.remove(thing)
     for group in list(bpy.data.collections):
         bpy.data.collections.remove(group)
+    return Taken(held, adult, worn, order, world, by, out_by, faces, laid, which, rows, artists, soft, bare, keep[first], hung, coats)
+
+
+def cleared(coats: Mapping[str, tuple[Any, Any, Sequence[Any]]]) -> None:
+    """The cornea is a clear film with a shine. Drawn white, as it came, it clouds the eye."""
+    for name, (_, _, materials) in coats.items():
+        if name.startswith("Cornea"):
+            shader(materials[0]).inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+
+
+def unburdened() -> None:
+    """Drop whatever the study had that nothing in the scene uses."""
+    for unused in (bpy.data.meshes, bpy.data.armatures, bpy.data.actions, bpy.data.materials, bpy.data.images):
+        for one in list(unused):
+            if not one.users:
+                unused.remove(one)
+
+
+def main() -> None:
+    args = arguments()
+    if args.self_test:
+        self_test()
+        return
+    if args.frames_of:
+        frames_of(args.frames_of, args.blend, args.out)
+        return
+    got = taken(args.table, args.worn, args.adult, args.poses, args.study)
+    held, adult, worn, order, world, by, out_by, faces, laid, which = got.held, got.adult, got.worn, got.order, got.world, got.by, got.out_by, got.faces, got.laid, got.which
+    artists, hung, coats, bare, count = got.artists, got.hung, got.coats, got.bare, len(world)
     scene = bpy.context.scene
     scene.name = "Walk"
     scene.frame_start, scene.frame_end, scene.render.fps = 1, count, FPS
     outside(scene)
-    for name, (_, _, materials) in coats.items():
-        if name.startswith("Cornea"):
-            # The cornea is a clear film with a shine. Drawn white, as it came, it clouds the eye.
-            shader(materials[0]).inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+    cleared(coats)
     plain = flat("plain", PLAIN, 0.5)
     hides = {"plain": [plain] * len(artists), "artist": artists, "dry": [dry(one, f"dry {one.name}") for one in artists], "leather": [leather(one, f"leather {one.name}") for one in artists]}
-    known = {"rest": view.blender(worn.points), "bare": bare, "soft": soft}
+    known = {"rest": view.blender(worn.points), "bare": bare, "soft": got.soft}
     whole = np.arange(len(worn.points))
     meshes = {look: (covered(mesh_of(f"skin.{look}", worn.points, faces), laid, which, hides[look], **known), whole) for look in LOOKS}
     beside = {name: (covered(mesh_of(name, there, tris), *coats[name]), there, PELVIS) for name, (there, tris) in hung.items()}
@@ -615,7 +667,7 @@ def main() -> None:
     still = at(STILL)
     hips = float(world[STILL, order.index("femur"), 0, 3])
     top, nose = float(still[:, 2].max()), float(still[:, 0].max())
-    foot = still[np.asarray(keep[first] > 0.5) & (still[:, 1] < 0) & (still[:, 2] < 0.6)].mean(axis=0)
+    foot = still[np.asarray(got.keep > 0.5) & (still[:, 1] < 0) & (still[:, 2] < 0.6)].mean(axis=0)
     beside_it = camera("Beside", (hips - 0.6, 0.0, top / 2 - 0.05), (hips + AHEAD, -17.0, top / 2 + 0.8), 48.0)
     for frame in range(count):
         beside_it.location.x = hips + AHEAD + float(by[frame][0] - by[STILL][0])
@@ -624,10 +676,7 @@ def main() -> None:
     camera("Head", (nose - 0.95, 0.0, top - 0.72), (nose + 0.6, -4.2, top - 0.25), 50.0)
     camera("Foot", (foot[0] + 0.05, foot[1], 0.45), (foot[0] + 1.2, foot[1] - 3.0, 1.0), 50.0)
 
-    for unused in (bpy.data.meshes, bpy.data.armatures, bpy.data.actions, bpy.data.materials, bpy.data.images):
-        for one in list(unused):
-            if not one.users:
-                unused.remove(one)
+    unburdened()
     worn_view.saved_and_opened(args.blend)
     scene = bpy.context.scene
     found = worn_view.held_up([staged], sorted({0, STILL, count // 2, count - 1}))
@@ -664,7 +713,7 @@ def main() -> None:
         "walk": {"name": WALK, "frames": count, "each_leg_out_m": out_by, "still_frame": STILL + 1},
         "source": {"adult_sha256": str(adult["study_sha256"]), "poses_sha256_of_matrices": str(held["marked"])},
         "fossil": FOSSIL,
-        "artist": rows,
+        "artist": got.rows,
         "dry": DRY,
         "leather": {**LEATHER, "head_m": HEAD, "fade_m": FADE, "keeps": list(KEEP), "bared_share": float((bare[faces].mean(axis=1) * hide.areas(worn.points[faces])).sum() / hide.areas(worn.points[faces]).sum())},
         "reopened": {**found, "skin_m": float(f"{found['skin_m']:.2g}"), "bones_m": float(f"{found['bones_m']:.2g}")},
