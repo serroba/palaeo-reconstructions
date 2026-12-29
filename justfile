@@ -482,6 +482,14 @@ bones-skin-check:
     {{ HEADLESS }} tools/bones_skin_read.py -- --self-test
     {{ HEADLESS }} tools/bones_skin_view.py -- --self-test
 
+# Draw the walking adult in one plain colour, in the artist's hide made drier and in a leathery hide after the fossils and, with --film, film the walk in all three. Needs the study rex-knees-held built and what bones-skin-read, bones-skin and bones-hip-walk write: just bones-hide-view --publish docs/bones/v17 --film
+bones-hide-view *FLAGS:
+    {{ HEADLESS }} tools/bones_hide_view.py -- {{ FLAGS }}
+
+# Dress a made-up animal in four hides, open the saved scene again, hold every corner against the arrays, and see eight spoiled scenes noticed, with no study
+bones-hide-check:
+    {{ HEADLESS }} tools/bones_hide_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

@@ -1,0 +1,106 @@
+{
+  "about": "how the adult's skin was coloured in this study, and how large its painted scales are on the animal beside those of the fossils. Of each of the skin's two materials: how much skin it covers, how wide a texel of its colours is on half of that skin or less, how far apart the painted marks lie at a tenth, half and nine tenths of the places asked, its roughness and its share of metal as the artist made them, and the share of it whose relief picture points into the skin",
+  "version": "bones-v17",
+  "blender": "5.2.3 LTS",
+  "walk": {
+    "name": "wide_midline.0",
+    "frames": 319,
+    "each_leg_out_m": 0.1212,
+    "still_frame": 10
+  },
+  "source": {
+    "adult_sha256": "7186e6005a2c22560a65f385cc16bf0c082506161f1a0f74e6a4b039293289e8",
+    "poses_sha256_of_matrices": "0621c26181ba87e52576bd936238db1d7e1c22e0047c1623035db6d565937a58"
+  },
+  "fossil": {
+    "scales_under_mm": 1.0,
+    "patches": "neck, over the hip bones and the base of the tail",
+    "source": "Bell and others (2017), doi:10.1098/rsbl.2017.0092, as retold by M. Witton (2017); the paper itself could not be opened"
+  },
+  "artist": [
+    {
+      "material": "TRex_Body_v3",
+      "skin_m2": 37.99,
+      "texel_mm": 2.534,
+      "scales_mm": [
+        25.75,
+        32.27,
+        41.56
+      ],
+      "asked_at": 347,
+      "roughness": 0.7176,
+      "metal": 0.01961,
+      "relief_inward": 0.01375
+    },
+    {
+      "material": "TRex_Head_v3",
+      "skin_m2": 9.518,
+      "texel_mm": 1.065,
+      "scales_mm": [
+        16.04,
+        19.32,
+        24.39
+      ],
+      "asked_at": 768,
+      "roughness": 0.8353,
+      "metal": 0.09412,
+      "relief_inward": 0.0
+    }
+  ],
+  "dry": {
+    "rough_from": [
+      0.45,
+      0.9
+    ],
+    "rough_to": [
+      0.72,
+      0.95
+    ],
+    "rough_mottle": 0.2,
+    "ior": 1.4,
+    "specular": 0.35,
+    "crease_m": 0.048,
+    "crease_strength": 0.7,
+    "grain_per_m": 60.0,
+    "grain_m": 0.01,
+    "grain_strength": 0.25
+  },
+  "leather": {
+    "mottle_per_m": 14.0,
+    "mottle_from": [
+      0.3,
+      0.7
+    ],
+    "mottle_to": [
+      0.62,
+      1.3
+    ],
+    "grain_per_m": 45.0,
+    "grain_m": 0.012,
+    "grain_strength": 0.55,
+    "spread": 3,
+    "head_m": 1.65,
+    "fade_m": 0.45,
+    "keeps": [
+      "hand",
+      "finger",
+      "toe",
+      "metatarsus"
+    ],
+    "bared_share": 0.7349
+  },
+  "reopened": {
+    "skins": 4,
+    "bones": 5,
+    "corners_asked": 253348,
+    "at_frames": [
+      1,
+      10,
+      160,
+      319
+    ],
+    "skin_m": 7.5e-07,
+    "bones_m": 3.2e-07,
+    "stops_above_m": 0.0001
+  }
+}
