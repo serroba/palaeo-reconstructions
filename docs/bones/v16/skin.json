@@ -1,0 +1,116 @@
+{
+ "about": {"units": "metres, cubic metres, degrees, and shares between nothing and one", "axes": "the joint file's: X forward, Y up, Z to the animal's right, with the ground the published feet walk on at nothing up", "skin": "the adult's of the thirteenth refit, its rig at rest and every shape key as the study holds it; each point's shares are the rig's own", "laid": "each bone of the rig's leg laid on the published bone that answers it, joint on joint and stretched along itself alone: how long it is in the rig, how long there, and the one over the other. The toes are one bone here, from their base to the tip of the third toe", "joints": "where the refits' rule puts each joint on the published bones hanging straight, and how far that is from the joint centre the published model turns them about; the rule was not used for the toes' base, whose joint centre is the model's", "body": "everything that is not a leg goes with the published pelvis, shifted so that the middles between the hips agree, and neither turned, bent nor sized", "hips": "how far apart the rig's hips are, how far apart the same rule puts them on the published bones, and how far out each leg would have to be set to bring the second to the first", "cases": "as_scanned has the legs where the walk has them, and set_out has each as far out as hips says, with the thigh bones out of their sockets", "outside": "of each bone's points, no two in one cube 2 cm wide, the share that lies outside the closed skin, the least and the most over the walk; how far the farthest lies from the skin, in which frame, and where that point is with the leg hanging straight", "through": "the frames in which a triangle of one leg's skin shares a line with one of the other's: of any part, and of like with like", "apart": "as the legs are set farther out, 5 cm at a time for each leg, the same count over every sixth frame; clear is the first of them with none, asked of every frame", "sole": "while a foot is down, how high the lowest point of its skin is, how high that of its bones is, and how far the one is under the other, the least and the most over the walk. Nothing up is the ground of the joint file, which is a frame under the toe and not the underside of a bone", "feet_wide": "how far each foot reaches to the left and to the right of the base of its third toe with the leg hanging straight; the published foot has the bones of the third toe alone", "volume": "what the closed skin holds, with every skin that passes through itself counted twice there", "slide": "how far each bone's skin would be from where it is here if the leg turned by the same angles about the joints where the refits' rule puts them; nothing with the leg hanging straight", "artist": "the same skin moved by its own rig in the two clips no refit turned a knee in", "not_measured": "the skin of a leg against the belly or the tail, and any one part's folds against itself; the tail, which hangs in the adult and lies straight in the scan; whether the skin is as thick over the bones as an animal's was, which nothing here can say"},
+ "version": "bones-v16",
+ "source": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "adult": {"study": "refit-v13", "sha256": "7186e6005a2c22560a65f385cc16bf0c082506161f1a0f74e6a4b039293289e8", "from": "build/bones/v16/adult.npz"},
+  "tables": {"walked": "bones-v11", "cleared": "bones-v12"},
+  "poses": {"from": "build/bones/v11/film.npz", "walk": "wide_midline.0", "sha256_of_matrices": "0621c26181ba87e52576bd936238db1d7e1c22e0047c1623035db6d565937a58"}
+ },
+ "adult": {"points": 14680, "triangles": 29356, "volume_m3": 9.41956},
+ "laid": {
+  "thigh.R": {"rig_m": 1.3218, "bones_m": 1.37536, "stretch": 1.04052},
+  "shin.R": {"rig_m": 1.18341, "bones_m": 1.22176, "stretch": 1.03241},
+  "metatarsus.R": {"rig_m": 0.710125, "bones_m": 0.674271, "stretch": 0.949511},
+  "toes.R": {"rig_m": 0.486885, "bones_m": 0.620456, "stretch": 1.27434},
+  "thigh.L": {"rig_m": 1.3542, "bones_m": 1.37536, "stretch": 1.01563},
+  "shin.L": {"rig_m": 1.18459, "bones_m": 1.22176, "stretch": 1.03137},
+  "metatarsus.L": {"rig_m": 0.702275, "bones_m": 0.674271, "stretch": 0.960124},
+  "toes.L": {"rig_m": 0.654043, "bones_m": 0.620456, "stretch": 0.948648}
+ },
+ "joints": {
+  "R": {
+   "hip": {"rule": [-0.775098, 3.32039, 0.161117], "centre": [-0.774, 3.225, 0.1089], "apart_m": 0.108751},
+   "knee": {"rule": [-0.783855, 1.94603, 0.109338], "centre": [-0.774, 2.005, 0.1089], "apart_m": 0.0597875},
+   "ankle": {"rule": [-0.718771, 0.726035, 0.101509], "centre": [-0.774, 0.735, 0.1089], "apart_m": 0.0564379},
+   "toe_base": {"rule": [-0.654, 0.055, 0.0889], "centre": [-0.654, 0.055, 0.0889], "apart_m": 0.0}
+  },
+  "L": {
+   "hip": {"rule": [-0.775098, 3.32039, -0.321117], "centre": [-0.774, 3.225, -0.2689], "apart_m": 0.108751},
+   "knee": {"rule": [-0.783855, 1.94603, -0.269338], "centre": [-0.774, 2.005, -0.2689], "apart_m": 0.0597875},
+   "ankle": {"rule": [-0.718771, 0.726035, -0.261509], "centre": [-0.774, 0.735, -0.2689], "apart_m": 0.0564379},
+   "toe_base": {"rule": [-0.654, 0.055, -0.2489], "centre": [-0.654, 0.055, -0.2489], "apart_m": 0.0}
+  }
+ },
+ "hips": {"rig_m": 0.7247, "bones_m": 0.482234, "each_leg_out_m": 0.121233, "joint_centres_m": 0.3778},
+ "feet_wide": {
+  "R": {"skin_m": [-0.506644, 0.417749], "bones_m": [-0.0938487, 0.0530484]},
+  "L": {"skin_m": [-0.402163, 0.475617], "bones_m": [-0.0530484, 0.0938487]}
+ },
+ "cases": {
+  "as_scanned": {
+   "set_out_m": 0.0,
+   "outside": {
+    "thigh.R": {"share": [0.0, 0.0], "farthest_m": 0.0, "frame": null, "at": null},
+    "shin.R": {"share": [0.0343567, 0.0409357], "farthest_m": 0.0542207, "frame": 282, "at": [-0.732422, 0.908233, 0.329916]},
+    "metatarsus.R": {"share": [0.0585626, 0.0692103], "farthest_m": 0.0441903, "frame": 253, "at": [-0.847669, 0.647006, 0.196101]},
+    "toes.R": {"share": [0.00506757, 0.0439189], "farthest_m": 0.0160144, "frame": 303, "at": [-0.488866, -0.0885328, 0.119671]},
+    "thigh.L": {"share": [0.0, 0.0], "farthest_m": 0.0, "frame": null, "at": null},
+    "shin.L": {"share": [0.0292398, 0.0321637], "farthest_m": 0.0539846, "frame": 175, "at": [-0.748474, 0.905192, -0.488468]},
+    "metatarsus.L": {"share": [0.0479148, 0.0585626], "farthest_m": 0.032933, "frame": 175, "at": [-0.853012, 0.648368, -0.345457]},
+    "toes.L": {"share": [0.0135135, 0.0641892], "farthest_m": 0.0252234, "frame": 248, "at": [-0.488866, -0.0885328, -0.279671]},
+    "hips": {"share": [0.0121979, 0.03185], "farthest_m": 0.0716091, "frame": 121, "at": [-0.515935, 1.82995, -0.0335667]}
+   },
+   "through": {"frames": 319, "any": 319, "thighs": 319, "shanks": 285, "feet": 164},
+   "sole": {
+    "R": {"skin_m": [-0.187989, -0.142316], "bones_m": [-0.100217, -0.0987077], "thick_m": [0.0436082, 0.0877721]},
+    "L": {"skin_m": [-0.168437, -0.116914], "bones_m": [-0.100225, -0.0988019], "thick_m": [0.0180833, 0.0682121]}
+   },
+   "volume_m3": [8.97608, 9.23404]
+  },
+  "set_out": {
+   "set_out_m": 0.121233,
+   "outside": {
+    "thigh.R": {"share": [0.0, 0.0], "farthest_m": 0.0, "frame": null, "at": null},
+    "shin.R": {"share": [0.0343567, 0.0409357], "farthest_m": 0.0542207, "frame": 282, "at": [-0.732422, 0.908233, 0.329916]},
+    "metatarsus.R": {"share": [0.0585626, 0.0692103], "farthest_m": 0.0441903, "frame": 253, "at": [-0.847669, 0.647006, 0.196101]},
+    "toes.R": {"share": [0.0405405, 0.0439189], "farthest_m": 0.0160144, "frame": 303, "at": [-0.488866, -0.0885328, 0.119671]},
+    "thigh.L": {"share": [0.0, 0.0], "farthest_m": 0.0, "frame": null, "at": null},
+    "shin.L": {"share": [0.0292398, 0.0321637], "farthest_m": 0.0539846, "frame": 175, "at": [-0.748474, 0.905192, -0.488468]},
+    "metatarsus.L": {"share": [0.0479148, 0.0585626], "farthest_m": 0.032933, "frame": 175, "at": [-0.853012, 0.648368, -0.345457]},
+    "toes.L": {"share": [0.0641892, 0.0641892], "farthest_m": 0.0252234, "frame": 248, "at": [-0.488866, -0.0885328, -0.279671]},
+    "hips": {"share": [0.0295911, 0.0374972], "farthest_m": 0.106942, "frame": 116, "at": [-0.718008, 1.88274, -0.0229283]}
+   },
+   "through": {"frames": 319, "any": 160, "thighs": 0, "shanks": 0, "feet": 160},
+   "sole": {
+    "R": {"skin_m": [-0.187989, -0.142316], "bones_m": [-0.100217, -0.0987077], "thick_m": [0.0436082, 0.0877721]},
+    "L": {"skin_m": [-0.168437, -0.116914], "bones_m": [-0.100225, -0.0988019], "thick_m": [0.0180833, 0.0682121]}
+   },
+   "volume_m3": [9.32912, 9.57793]
+  }
+ },
+ "apart": {
+  "columns": ["each_leg_out_m", "any", "thighs", "shanks", "feet"],
+  "of_frames": 54,
+  "rows": [[0.0, 54, 54, 48, 29], [0.05, 54, 54, 10, 26], [0.1, 36, 17, 0, 28], [0.15, 26, 0, 0, 26], [0.2, 24, 0, 0, 24], [0.25, 21, 0, 0, 21], [0.3, 15, 0, 0, 15], [0.35, 0, 0, 0, 0], [0.4, 0, 0, 0, 0], [0.45, 0, 0, 0, 0], [0.5, 0, 0, 0, 0]],
+  "clear": {"each_leg_out_m": 0.35, "frames": 319, "any": 0, "thighs": 0, "shanks": 0, "feet": 0}
+ },
+ "artist": {
+  "idle": {
+   "through": {"frames": 193, "any": 0, "thighs": 0, "shanks": 0, "feet": 0},
+   "toe_bases_apart_m": [1.28619, 1.28619]
+  },
+  "walk": {
+   "through": {"frames": 73, "any": 0, "thighs": 0, "shanks": 0, "feet": 0},
+   "toe_bases_apart_m": [1.25864, 1.28625]
+  }
+ },
+ "slide": {
+  "thigh.R": {"slides_m": [0.000760943, 0.0400772]},
+  "shin.R": {"slides_m": [0.0155223, 0.082301]},
+  "metatarsus.R": {"slides_m": [0.035607, 0.0951749]},
+  "toes.R": {"slides_m": [0.0114094, 0.0951749]},
+  "thigh.L": {"slides_m": [0.000749384, 0.0421619]},
+  "shin.L": {"slides_m": [0.0150959, 0.0877256]},
+  "metatarsus.L": {"slides_m": [0.0353718, 0.0992032]},
+  "toes.L": {"slides_m": [0.0111747, 0.0992032]}
+ }
+}
