@@ -95,7 +95,7 @@ This compares one animal with another. The trackmaker was not this animal, the p
 
 ## The scanned hip and tail on the walking pelvis
 
-On the pictures and the film the scanned hip and tail ride on the model's pelvis. They are turned back by the turn [Bones V10](../v10/README.md) turned both legs alike by, 1.5°, which takes the model's directions to the scan's, and the place midway between the two hip joint centres as that study carried them is put at the place midway between the model's hip joints. This is how they are drawn. Nothing here weighs the tail, moves it or lets it touch anything, and the mass the walk is judged by is the file's own.
+On the pictures and the film the scanned hip and tail ride on the model's pelvis. They are turned back by the turn [Bones V10](../v10/README.md) turned both legs alike by, 1.5°, which takes the model's directions to the scan's, and the place midway between the two hip joint centres as that study carried them is put at the place midway between the model's hip joints. This is how they are drawn. Nothing here weighs the tail, moves it or lets it touch anything, and the mass the walk is judged by is the file's own. [Bones V15](../v15/README.md), added on 29 December 2026, gives the tail a weight of its own in this walk's first pose and asks how much of the pelvis's carrying a swing could do.
 
 ## In Blender
 

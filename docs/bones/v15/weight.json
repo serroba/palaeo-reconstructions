@@ -1,0 +1,492 @@
+{
+ "about": {"units": "metres, kilograms, degrees, and shares between nothing and one", "axes": "places are in the walking study's frame: forward, up and to the animal's right, with the ground at nothing up, the front of the feet at nothing forward and the right foot's line at nothing to the right", "animal": "the leg model's masses and mass centres with its hips at the scanned width and its pelvis's centre midway between them, in the first frame of that walk: both feet down side by side and the weight over the middle of them", "lump": "the file gives its pelvis the mass of all that is not a leg. The tail's mass is taken out of it, so the whole animal weighs the same whichever tail it is given, and with the tail as scanned its weight falls in the same place", "tails": "light and heavy are the least and the greatest share of the body in the eight published adult models, and middle the median of the eight; each share is taken of the leg model's own total", "held": "each vertebra with its chevron carries the share of the tail that the hull round it is of the 41 hulls together; [share, and the centre of the hull forward, up and right in that vertebra's own frame]", "swings": "the tail swing study's: every joint by the same share of its own limit, with the least, the mean and the greatest of its runs", "stopped": "the share a swing goes to and what ends it there: the last share the tail swing study found clear of the tail's own bones; or the last found here with every corner of the tail above the ground, or with no vertebra crossing a bone of a leg; or the whole of the joints' limits. Nothing below is asked of a share past it", "leg": "the bones that cross where a leg ends the swing, the vertebra counted from the hip; nothing where no leg does", "quarter_turn": "the same with the joints turned 90 degrees in all; nothing where the swing is ended before it", "farthest": "of the shares tried, the one at which the tail's own mass centre is farthest from where the scan has it along the swing's axis, which is not where its tip is farthest: tail_moved_m is that centre's way and weight_moved_m the whole animal's, for each tail", "tip_farthest": "the same at the share at which the tail swing study found the tip farthest out; nothing where the swing is ended before it", "leaves_feet": "the first share at which the weight is outside the outline round what both feet touch, or nothing where it never is", "one_foot": "how far to the side the weight has to go to lie over one foot's line, and the first share of the mean limits at which the tail alone takes it there, with how far forward it has then gone; nothing where no share does. The pelvis is not moved and no foot is lifted", "carried": "how far the walking study carried the pelvis to each side to put the weight over that foot, and how far it would still have to be carried with the tail swung to the same side as far as takes the weight farthest, taking the weight to follow the pelvis as it did there", "no_tail": "where the weight would fall with the tail taken off and nothing put in its place", "steeper": "the middle tail's swings again with the weight falling away faster along it: each vertebra by a power of its hull, so that the share behind the named vertebra is the one named", "two_ways_within_m": "the weight of each pose written was found twice, from every part of the animal and from how far the tail's centre went, and nothing is written if the two are farther apart than this", "not_measured": "nothing that moves: no speed, no force, no spin. No muscle was asked whether it could hold the tail there. The head, neck and trunk are one lump that never moves"},
+ "version": "bones-v15",
+ "source": {
+  "tail": {
+   "what": "articulated scans of the iliosacrum and caudal skeleton of RGM.792000, deposited by van Bijlert, van Soest & Schulp (2021)",
+   "doi": "10.6084/m9.figshare.14387081.v1",
+   "paper": "10.1098/rsos.201441",
+   "file": "rsos201441_si_008.zip",
+   "bytes": 7402316,
+   "sha256": "42c24966ad713bacccb65a9da64bd9ef5496c3654ecdaeada331725ba61fc645",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "CC BY 4.0", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "tables": {"joints": "bones-v6", "sides": "bones-v7", "ups": "bones-v8", "swung": "bones-v14", "weighed": "bones-v4", "walked": "bones-v11"},
+  "shapes": "build/bones/v6/tail.npz",
+  "stance": "build/bones/v11/film.npz, the first frame of wide_midline.0"
+ },
+ "plan": {"shares_tried": 101, "limits": "with_chevrons", "rows": ["least", "mean", "most"], "main_row": "mean", "main_tail": "middle", "spread": "hull volume"},
+ "published": {"what": "body segment masses of four adult Tyrannosaurus, each fleshed out twice, as lightly and as heavily as its authors thought it could be", "paper": "10.1371/journal.pone.0026037", "table": "Table 4, the rows named Tail; the juvenile's two rows are left out", "licence": "CC BY", "read_on": "2026-12-29", "columns": ["specimen", "model", "tail_kg", "tail_share"], "rows": [["Carnegie", "min", 858, 0.116], ["Sue", "min", 1171, 0.123], ["Stan", "min", 587, 0.099], ["MOR", "min", 1196, 0.207], ["Carnegie", "max", 2383, 0.164], ["Sue", "max", 3477, 0.188], ["Stan", "max", 1290, 0.119], ["MOR", "max", 2375, 0.221]]},
+ "animal": {"total_kg": 8302.0, "lump_kg": 6148.0, "weight": [-0.215, 2.50546, -0.169003], "hips": [-0.581383, 2.987, -0.177134], "weight_ahead_of_hips_m": 0.366383, "outline": [[-0.43, -0.3378], [0.0, -0.3378], [0.0, 0.0], [-0.43, 0.0]], "inside_m": 0.168797},
+ "tail": {
+  "parts": 41,
+  "tails": {
+   "light": {"share": 0.099, "kg": 821.898},
+   "middle": {"share": 0.1435, "kg": 1191.34},
+   "heavy": {"share": 0.221, "kg": 1834.74}
+  },
+  "centre": [-2.77812, 3.0989, -0.200494],
+  "behind_hips_m": 2.19674,
+  "hulls_m3": 0.3502,
+  "behind_thirteenth": 0.218724,
+  "held": [[0.084961, -0.125382, 0.169933, -0.00023492], [0.104565, -0.127958, 0.106072, -0.016972], [0.0942824, -0.108594, 0.0948749, -0.0190288], [0.0801536, -0.102744, 0.0750893, -0.00108572], [0.0727759, -0.103126, 0.0655902, -0.0103901], [0.0616603, -0.0927528, 0.046929, -0.00812373], [0.0564386, -0.0889958, 0.0370919, 0.000353131], [0.0487655, -0.0925642, 0.0330236, -0.00662282], [0.0455595, -0.0871544, 0.0364987, -0.0104157], [0.037841, -0.0750621, 0.0292584, 0.00724075], [0.0339129, -0.0859302, 0.028114, 0.00300642], [0.03176, -0.0902638, 0.032489, -0.000137383], [0.0286001, -0.0942269, 0.0192109, -0.000189888], [0.0262511, -0.0904799, 0.0198644, -0.00176071], [0.0248502, -0.0888893, 0.0225364, 0.00367108], [0.0212043, -0.084818, 0.0208257, 0.00146859], [0.0185102, -0.0789659, 0.0194017, 0.00399836], [0.0173783, -0.07155, 0.0225234, 0.00057904], [0.0136238, -0.0637368, 0.00875451, -0.000417303], [0.014175, -0.063478, 0.0171207, -0.000469763], [0.0121047, -0.0548517, 0.0154779, -0.000266452], [0.0109559, -0.0543919, 0.0177856, 0.000690135], [0.00963679, -0.0502616, 0.0146837, -0.00232162], [0.00899874, -0.0478801, 0.0146273, -0.00487619], [0.00775461, -0.0439245, 0.0145286, -0.00370531], [0.00652772, -0.0435846, 0.0161849, -0.00168492], [0.00575487, -0.0448987, 0.0124163, -0.000683317], [0.00493284, -0.0396745, 0.0118109, -0.000471316], [0.00411882, -0.0346494, 0.0141963, -0.00237742], [0.00311724, -0.0371292, 0.0135523, -0.00171337], [0.002455, -0.0231177, 0.00596976, -0.00197505], [0.00209966, -0.0287428, 0.0113217, 0.00141636], [0.00136714, -0.0249782, 0.00895728, -0.0021189], [0.0011511, -0.0270805, 0.0107982, -0.00356675], [0.000676883, -0.016976, 0.00690875, -0.00161664], [0.000399501, -0.0151176, 0.00350748, -0.00171612], [0.000338077, -0.015214, 0.00384399, 0.000383652], [0.000215927, -0.0114459, 0.000998921, -0.000969681], [7.78364e-05, -0.0140013, 0.00434845, -0.000854745], [3.72587e-05, -0.0168764, 0.00274879, -0.00137721], [1.08315e-05, -0.0188158, -0.000467588, -7.61651e-05]]
+ },
+ "rest_of_body": {
+  "light": {"kg": 5326.1, "centre": [0.313986, 2.55649, -0.173529], "ahead_of_hips_m": 0.89537},
+  "middle": {"kg": 4956.66, "centre": [0.544453, 2.51606, -0.171519], "ahead_of_hips_m": 1.12584},
+  "heavy": {"kg": 4313.26, "centre": [1.04008, 2.42912, -0.167197], "ahead_of_hips_m": 1.62146}
+ },
+ "no_tail": {
+  "light": {"weight": [0.0666304, 2.44025, -0.165542], "moved_m": 0.28163, "ahead_of_feet_m": 0.0666304},
+  "middle": {"weight": [0.214431, 2.40603, -0.163727], "moved_m": 0.429431, "ahead_of_feet_m": 0.214431},
+  "heavy": {"weight": [0.51215, 2.3371, -0.160069], "moved_m": 0.72715, "ahead_of_feet_m": 0.51215}
+ },
+ "ways": {
+  "right": {
+   "reach_along": "right",
+   "least": {
+    "turned_deg": 443.0,
+    "stopped": {
+     "by": "its joints' limits",
+     "share": 1.0,
+     "turned_deg": 443.0,
+     "tail_moved_m": [1.04858, -0.0013119, 0.929608],
+     "weight_moved_m": {"light": [0.103809, -0.000129878, 0.0920312], "middle": [0.150471, -0.000188257, 0.133399], "heavy": [0.231736, -0.000289929, 0.205443]}
+    },
+    "farthest": {
+     "share": 0.84,
+     "turned_deg": 372.12,
+     "tail_moved_m": [0.871723, 0.00243069, 0.952936],
+     "weight_moved_m": {"light": [0.0863005, 0.000240638, 0.0943406], "middle": [0.125092, 0.000348804, 0.136746], "heavy": [0.192651, 0.000537183, 0.210599]}
+    },
+    "quarter_turn": {
+     "share": 0.20316,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0728884, 0.00881608, 0.388687],
+     "weight_moved_m": {"light": [0.00721595, 0.000872792, 0.03848], "middle": [0.0104595, 0.00126511, 0.0557765], "heavy": [0.0161083, 0.00194835, 0.0858997]}
+    },
+    "tip_farthest": {
+     "share": 0.4,
+     "turned_deg": 177.2,
+     "tail_moved_m": [0.272086, 0.0110314, 0.693007],
+     "weight_moved_m": {"light": [0.0269365, 0.0010921, 0.0686077], "middle": [0.0390443, 0.001583, 0.0994465], "heavy": [0.0601309, 0.00243793, 0.153155]}
+    },
+    "leaves_feet": {
+     "light": null,
+     "middle": null,
+     "heavy": {"share": 0.47, "turned_deg": 208.21}
+    },
+    "leg": null
+   },
+   "mean": {
+    "turned_deg": 568.75,
+    "stopped": {
+     "by": "its own bones",
+     "share": 0.900625,
+     "turned_deg": 512.23,
+     "tail_moved_m": [1.18245, 0.00348499, 0.855938],
+     "weight_moved_m": {"light": [0.117062, 0.000345014, 0.0847379], "middle": [0.169681, 0.000500095, 0.122827], "heavy": [0.261321, 0.000770182, 0.189162]}
+    },
+    "farthest": {
+     "share": 0.64,
+     "turned_deg": 364.0,
+     "tail_moved_m": [0.859534, 0.00846348, 0.936989],
+     "weight_moved_m": {"light": [0.0850939, 0.000837884, 0.0927619], "middle": [0.123343, 0.00121451, 0.134458], "heavy": [0.189957, 0.00187043, 0.207074]}
+    },
+    "quarter_turn": {
+     "share": 0.158242,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0753121, 0.00927272, 0.390342],
+     "weight_moved_m": {"light": [0.00745589, 0.000917999, 0.0386438], "middle": [0.0108073, 0.00133064, 0.0560141], "heavy": [0.016644, 0.00204927, 0.0862656]}
+    },
+    "tip_farthest": {
+     "share": 0.3,
+     "turned_deg": 170.625,
+     "tail_moved_m": [0.260784, 0.0126928, 0.673771],
+     "weight_moved_m": {"light": [0.0258176, 0.00125659, 0.0667033], "middle": [0.0374225, 0.00182142, 0.0966862], "heavy": [0.0576333, 0.00280512, 0.148903]}
+    },
+    "leaves_feet": {
+     "light": null,
+     "middle": null,
+     "heavy": {"share": 0.37, "turned_deg": 210.438}
+    },
+    "leg": null
+   },
+   "tail_path": [[0.0, 0.0, 0.0, 0.0], [0.05, 0.00635524, 0.00352143, 0.127382], [0.1, 0.0291563, 0.00651395, 0.252085], [0.15, 0.0675686, 0.00893115, 0.371375], [0.2, 0.120237, 0.0107555, 0.482768], [0.25, 0.185361, 0.0119974, 0.584131], [0.3, 0.260784, 0.0126928, 0.673771], [0.35, 0.344114, 0.0128987, 0.750493], [0.4, 0.432836, 0.0126876, 0.813627], [0.45, 0.524437, 0.0121418, 0.863032], [0.5, 0.616518, 0.0113466, 0.899064], [0.55, 0.706901, 0.0103847, 0.922524], [0.6, 0.793704, 0.00933061, 0.934583], [0.65, 0.875407, 0.00824687, 0.936691], [0.7, 0.950887, 0.00718106, 0.930482], [0.75, 1.01943, 0.00616462, 0.917676], [0.8, 1.0807, 0.00521295, 0.899982], [0.85, 1.13474, 0.00432687, 0.879015], [0.9, 1.1819, 0.00349512, 0.856229], [0.900625, 1.18245, 0.00348499, 0.855938]],
+   "most": {
+    "turned_deg": 704.0,
+    "stopped": {
+     "by": "its own bones",
+     "share": 0.6925,
+     "turned_deg": 487.52,
+     "tail_moved_m": [1.17233, 0.0100778, 0.837161],
+     "weight_moved_m": {"light": [0.116061, 0.000997701, 0.082879], "middle": [0.168229, 0.00144616, 0.120133], "heavy": [0.259085, 0.00222719, 0.185013]}
+    },
+    "farthest": {
+     "share": 0.49,
+     "turned_deg": 344.96,
+     "tail_moved_m": [0.843911, 0.0130895, 0.92286],
+     "weight_moved_m": {"light": [0.0835472, 0.00129586, 0.0913631], "middle": [0.121101, 0.00187834, 0.13243], "heavy": [0.186504, 0.00289277, 0.203952]}
+    },
+    "quarter_turn": {
+     "share": 0.127841,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0814618, 0.00978609, 0.401024],
+     "weight_moved_m": {"light": [0.00806472, 0.000968823, 0.0397014], "middle": [0.0116898, 0.0014043, 0.0575469], "heavy": [0.0180031, 0.00216273, 0.0886263]}
+    },
+    "tip_farthest": {
+     "share": 0.24,
+     "turned_deg": 168.96,
+     "tail_moved_m": [0.274814, 0.0140326, 0.68167],
+     "weight_moved_m": {"light": [0.0272066, 0.00138923, 0.0674853], "middle": [0.0394358, 0.00201368, 0.0978197], "heavy": [0.0607339, 0.00310121, 0.150649]}
+    },
+    "leaves_feet": {
+     "light": null,
+     "middle": null,
+     "heavy": {"share": 0.29, "turned_deg": 204.16}
+    },
+    "leg": null
+   }
+  },
+  "left": {
+   "reach_along": "right",
+   "least": {
+    "turned_deg": 461.0,
+    "stopped": {
+     "by": "its joints' limits",
+     "share": 1.0,
+     "turned_deg": 461.0,
+     "tail_moved_m": [1.19458, -0.0744872, -0.945182],
+     "weight_moved_m": {"light": [0.118264, -0.00737423, -0.093573], "middle": [0.171422, -0.0106889, -0.135634], "heavy": [0.264002, -0.0164617, -0.208885]}
+    },
+    "farthest": {
+     "share": 0.79,
+     "turned_deg": 364.19,
+     "tail_moved_m": [0.933425, -0.0687907, -0.987473],
+     "weight_moved_m": {"light": [0.0924091, -0.00681028, -0.0977599], "middle": [0.133946, -0.00987147, -0.141702], "heavy": [0.206287, -0.0152028, -0.218232]}
+    },
+    "quarter_turn": {
+     "share": 0.195228,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0887182, -0.0169723, -0.405884],
+     "weight_moved_m": {"light": [0.0087831, -0.00168026, -0.0401825], "middle": [0.0127311, -0.00243553, -0.0582443], "heavy": [0.0196067, -0.00375088, -0.0897003]}
+    },
+    "tip_farthest": {
+     "share": 0.39,
+     "turned_deg": 179.79,
+     "tail_moved_m": [0.315361, -0.037389, -0.729639],
+     "weight_moved_m": {"light": [0.0312208, -0.00370151, -0.0722343], "middle": [0.0452544, -0.00536532, -0.104703], "heavy": [0.0696949, -0.00826296, -0.16125]}
+    },
+    "leaves_feet": {
+     "light": null,
+     "middle": null,
+     "heavy": {"share": 0.42, "turned_deg": 193.62}
+    },
+    "leg": null
+   },
+   "mean": {
+    "turned_deg": 575.132,
+    "stopped": {
+     "by": "its own bones",
+     "share": 0.956875,
+     "turned_deg": 550.329,
+     "tail_moved_m": [1.34556, -0.0698102, -0.847637],
+     "weight_moved_m": {"light": [0.133211, -0.00691121, -0.0839161], "middle": [0.193088, -0.0100178, -0.121636], "heavy": [0.29737, -0.015428, -0.187328]}
+    },
+    "farthest": {
+     "share": 0.63,
+     "turned_deg": 362.333,
+     "tail_moved_m": [0.929177, -0.0642094, -0.970688],
+     "weight_moved_m": {"light": [0.0919885, -0.00635673, -0.0960981], "middle": [0.133337, -0.00921405, -0.139294], "heavy": [0.205348, -0.0141903, -0.214522]}
+    },
+    "quarter_turn": {
+     "share": 0.156486,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0904677, -0.0165714, -0.406224],
+     "weight_moved_m": {"light": [0.0089563, -0.00164056, -0.0402162], "middle": [0.0129821, -0.00237799, -0.0582932], "heavy": [0.0199934, -0.00366227, -0.0897756]}
+    },
+    "tip_farthest": {
+     "share": 0.31,
+     "turned_deg": 178.291,
+     "tail_moved_m": [0.315797, -0.0356706, -0.72256],
+     "weight_moved_m": {"light": [0.0312639, -0.00353139, -0.0715335], "middle": [0.0453169, -0.00511873, -0.103687], "heavy": [0.0697912, -0.0078832, -0.159686]}
+    },
+    "leaves_feet": {
+     "light": null,
+     "middle": null,
+     "heavy": {"share": 0.34, "turned_deg": 195.545}
+    },
+    "leg": null
+   },
+   "tail_path": [[0.0, 0.0, 0.0, 0.0], [0.05, 0.0109118, -0.0046657, -0.134349], [0.1, 0.0390758, -0.00997852, -0.265495], [0.15, 0.0835701, -0.0157898, -0.390581], [0.2, 0.142929, -0.0219279, -0.507019], [0.25, 0.215222, -0.0282084, -0.612602], [0.3, 0.298155, -0.0344446, -0.70559], [0.35, 0.389187, -0.0404582, -0.784774], [0.4, 0.485663, -0.0460893, -0.849499], [0.45, 0.584933, -0.0512052, -0.899667], [0.5, 0.68448, -0.055707, -0.935703], [0.55, 0.782023, -0.0595332, -0.958493], [0.6, 0.875603, -0.062662, -0.969308], [0.65, 0.963647, -0.0651088, -0.969706], [0.7, 1.045, -0.0669237, -0.96143], [0.75, 1.11895, -0.0681846, -0.946301], [0.8, 1.18519, -0.0689903, -0.926118], [0.85, 1.24378, -0.069452, -0.902573], [0.9, 1.29513, -0.0696845, -0.877174], [0.95, 1.33988, -0.0697982, -0.851195], [0.956875, 1.34556, -0.0698102, -0.847637]],
+   "most": {
+    "turned_deg": 702.0,
+    "stopped": {
+     "by": "its own bones",
+     "share": 0.74125,
+     "turned_deg": 520.357,
+     "tail_moved_m": [1.30535, -0.0631508, -0.843882],
+     "weight_moved_m": {"light": [0.129229, -0.00625193, -0.0835443], "middle": [0.187317, -0.00906214, -0.121097], "heavy": [0.288482, -0.0139563, -0.186498]}
+    },
+    "farthest": {
+     "share": 0.49,
+     "turned_deg": 343.98,
+     "tail_moved_m": [0.902086, -0.0585353, -0.953755],
+     "weight_moved_m": {"light": [0.0893065, -0.005795, -0.0944217], "middle": [0.129449, -0.00839982, -0.136864], "heavy": [0.199361, -0.0129363, -0.21078]}
+    },
+    "quarter_turn": {
+     "share": 0.128205,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0966351, -0.0165877, -0.416179],
+     "weight_moved_m": {"light": [0.00956687, -0.00164218, -0.0412017], "middle": [0.0138671, -0.00238034, -0.0597217], "heavy": [0.0213564, -0.00366589, -0.0919756]}
+    },
+    "tip_farthest": {
+     "share": 0.24,
+     "turned_deg": 168.48,
+     "tail_moved_m": [0.303784, -0.0330168, -0.704082],
+     "weight_moved_m": {"light": [0.0300746, -0.00326866, -0.0697041], "middle": [0.043593, -0.00473791, -0.101036], "heavy": [0.0671362, -0.00729672, -0.155602]}
+    },
+    "leaves_feet": {
+     "light": null,
+     "middle": null,
+     "heavy": {"share": 0.28, "turned_deg": 196.56}
+    },
+    "leg": null
+   }
+  },
+  "down": {
+   "reach_along": "up",
+   "least": {
+    "turned_deg": 282.5,
+    "stopped": {
+     "by": "the ground",
+     "share": 0.541875,
+     "turned_deg": 153.08,
+     "tail_moved_m": [0.0695911, -0.366924, 0.00849222],
+     "weight_moved_m": {"light": [0.00688952, -0.0363255, 0.00084073], "middle": [0.00998633, -0.0526536, 0.00121863], "heavy": [0.0153796, -0.0810902, 0.00187678]}
+    },
+    "farthest": {
+     "share": 0.541875,
+     "turned_deg": 153.08,
+     "tail_moved_m": [0.0695911, -0.366924, 0.00849222],
+     "weight_moved_m": {"light": [0.00688952, -0.0363255, 0.00084073], "middle": [0.00998633, -0.0526536, 0.00121863], "heavy": [0.0153796, -0.0810902, 0.00187678]}
+    },
+    "quarter_turn": {
+     "share": 0.318584,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0244571, -0.220114, 0.00522814],
+     "weight_moved_m": {"light": [0.00242125, -0.0217913, 0.000517585], "middle": [0.00350959, -0.0315864, 0.000750237], "heavy": [0.00540502, -0.0486452, 0.00115542]}
+    },
+    "tip_farthest": null,
+    "leaves_feet": {"light": null, "middle": null, "heavy": null},
+    "leg": null
+   },
+   "mean": {
+    "turned_deg": 373.366,
+    "stopped": {
+     "by": "the ground",
+     "share": 0.35125,
+     "turned_deg": 131.145,
+     "tail_moved_m": [0.0634633, -0.345651, 0.00787323],
+     "weight_moved_m": {"light": [0.00628287, -0.0342194, 0.00077945], "middle": [0.00910699, -0.0496009, 0.00112981], "heavy": [0.0140254, -0.0763888, 0.00173998]}
+    },
+    "farthest": {
+     "share": 0.35125,
+     "turned_deg": 131.145,
+     "tail_moved_m": [0.0634633, -0.345651, 0.00787323],
+     "weight_moved_m": {"light": [0.00628287, -0.0342194, 0.00077945], "middle": [0.00910699, -0.0496009, 0.00112981], "heavy": [0.0140254, -0.0763888, 0.00173998]}
+    },
+    "quarter_turn": {
+     "share": 0.24105,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0302534, -0.240983, 0.00562545],
+     "weight_moved_m": {"light": [0.00299509, -0.0238573, 0.00055692], "middle": [0.00434137, -0.0345811, 0.000807252], "heavy": [0.00668601, -0.0532573, 0.00124323]}
+    },
+    "tip_farthest": null,
+    "leaves_feet": {"light": null, "middle": null, "heavy": null},
+    "leg": null
+   },
+   "tail_path": [[0.0, 0.0, 0.0, 0.0], [0.05, 0.00131088, -0.0506739, 0.00123385], [0.1, 0.00524762, -0.101157, 0.0024362], [0.15, 0.0117879, -0.151267, 0.00360312], [0.2, 0.0208945, -0.200828, 0.00473099], [0.25, 0.0325155, -0.249664, 0.00581651], [0.3, 0.0465848, -0.297606, 0.00685672], [0.35, 0.0630228, -0.344493, 0.00784905], [0.35125, 0.0634633, -0.345651, 0.00787323]],
+   "most": {
+    "turned_deg": 471.5,
+    "stopped": {
+     "by": "the ground",
+     "share": 0.24875,
+     "turned_deg": 117.286,
+     "tail_moved_m": [0.0612162, -0.337533, 0.00762266],
+     "weight_moved_m": {"light": [0.00606041, -0.0334157, 0.000754643], "middle": [0.00878453, -0.048436, 0.00109385], "heavy": [0.0135288, -0.0745947, 0.00168461]}
+    },
+    "farthest": {
+     "share": 0.24875,
+     "turned_deg": 117.286,
+     "tail_moved_m": [0.0612162, -0.337533, 0.00762266],
+     "weight_moved_m": {"light": [0.00606041, -0.0334157, 0.000754643], "middle": [0.00878453, -0.048436, 0.00109385], "heavy": [0.0135288, -0.0745947, 0.00168461]}
+    },
+    "quarter_turn": {
+     "share": 0.19088,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0363792, -0.262173, 0.00604176],
+     "weight_moved_m": {"light": [0.00360154, -0.0259552, 0.000598134], "middle": [0.00522041, -0.0376219, 0.000866993], "heavy": [0.00803979, -0.0579403, 0.00133523]}
+    },
+    "tip_farthest": null,
+    "leaves_feet": {"light": null, "middle": null, "heavy": null},
+    "leg": null
+   }
+  },
+  "up": {
+   "reach_along": "up",
+   "least": {
+    "turned_deg": 391.5,
+    "stopped": {
+     "by": "its joints' limits",
+     "share": 1.0,
+     "turned_deg": 391.5,
+     "tail_moved_m": [0.167813, 0.471086, -0.0128103],
+     "weight_moved_m": {"light": [0.0166135, 0.0466375, -0.00126822], "middle": [0.0240811, 0.0676009, -0.00183827], "heavy": [0.0370866, 0.10411, -0.00283107]}
+    },
+    "farthest": {
+     "share": 1.0,
+     "turned_deg": 391.5,
+     "tail_moved_m": [0.167813, 0.471086, -0.0128103],
+     "weight_moved_m": {"light": [0.0166135, 0.0466375, -0.00126822], "middle": [0.0240811, 0.0676009, -0.00183827], "heavy": [0.0370866, 0.10411, -0.00283107]}
+    },
+    "quarter_turn": {
+     "share": 0.229885,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0110835, 0.124238, -0.0031303],
+     "weight_moved_m": {"light": [0.00109726, 0.0122996, -0.000309899], "middle": [0.00159048, 0.0178282, -0.000449198], "heavy": [0.00244945, 0.0274566, -0.000691796]}
+    },
+    "tip_farthest": {
+     "share": 0.59,
+     "turned_deg": 230.985,
+     "tail_moved_m": [0.0668054, 0.303876, -0.00791208],
+     "weight_moved_m": {"light": [0.00661373, 0.0300837, -0.000783296], "middle": [0.00958657, 0.0436062, -0.00113538], "heavy": [0.014764, 0.0671566, -0.00174857]}
+    },
+    "leaves_feet": {"light": null, "middle": null, "heavy": null},
+    "leg": null
+   },
+   "mean": {
+    "turned_deg": 478.985,
+    "stopped": {
+     "by": "its joints' limits",
+     "share": 1.0,
+     "turned_deg": 478.985,
+     "tail_moved_m": [0.303491, 0.613819, -0.0168373],
+     "weight_moved_m": {"light": [0.0300456, 0.0607681, -0.00166689], "middle": [0.043551, 0.088083, -0.00241615], "heavy": [0.0670715, 0.135654, -0.00372104]}
+    },
+    "farthest": {
+     "share": 1.0,
+     "turned_deg": 478.985,
+     "tail_moved_m": [0.303491, 0.613819, -0.0168373],
+     "weight_moved_m": {"light": [0.0300456, 0.0607681, -0.00166689], "middle": [0.043551, 0.088083, -0.00241615], "heavy": [0.0670715, 0.135654, -0.00372104]}
+    },
+    "quarter_turn": {
+     "share": 0.187897,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0150617, 0.14731, -0.00367951],
+     "weight_moved_m": {"light": [0.00149111, 0.0145837, -0.000364271], "middle": [0.00216136, 0.021139, -0.000528009], "heavy": [0.00332864, 0.0325555, -0.000813171]}
+    },
+    "tip_farthest": {
+     "share": 0.45,
+     "turned_deg": 215.543,
+     "tail_moved_m": [0.0798741, 0.334724, -0.00857645],
+     "weight_moved_m": {"light": [0.00790754, 0.0331377, -0.000849068], "middle": [0.0114619, 0.0480329, -0.00123072], "heavy": [0.0176522, 0.073974, -0.0018954]}
+    },
+    "leaves_feet": {"light": null, "middle": null, "heavy": null},
+    "leg": null
+   },
+   "tail_path": [[0.0, 0.0, 0.0, 0.0], [0.05, 0.00113426, 0.0396445, -0.000978196], [0.1, 0.00438033, 0.0790772, -0.00195971], [0.15, 0.00969529, 0.118107, -0.00294], [0.2, 0.0170119, 0.156553, -0.0039147], [0.25, 0.0262407, 0.194245, -0.00487975], [0.3, 0.0372727, 0.231032, -0.00583146], [0.35, 0.0499824, 0.266779, -0.00676656], [0.4, 0.0642319, 0.301373, -0.0076823], [0.45, 0.0798741, 0.334724, -0.00857645], [0.5, 0.0967571, 0.366762, -0.00944731], [0.55, 0.114728, 0.397442, -0.0102937], [0.6, 0.133635, 0.426739, -0.0111151], [0.65, 0.153334, 0.454647, -0.0119112], [0.7, 0.173689, 0.481181, -0.0126824], [0.75, 0.194575, 0.506368, -0.0134292], [0.8, 0.215877, 0.530249, -0.0141527], [0.85, 0.237498, 0.552876, -0.0148539], [0.9, 0.259352, 0.574305, -0.0155342], [0.95, 0.281369, 0.594598, -0.0161949], [1.0, 0.303491, 0.613819, -0.0168373]],
+   "most": {
+    "turned_deg": 575.5,
+    "stopped": {
+     "by": "its joints' limits",
+     "share": 1.0,
+     "turned_deg": 575.5,
+     "tail_moved_m": [0.48481, 0.739279, -0.0228399],
+     "weight_moved_m": {"light": [0.0479962, 0.0731886, -0.00226115], "middle": [0.0695702, 0.106086, -0.00327752], "heavy": [0.107143, 0.163381, -0.00504761]}
+    },
+    "farthest": {
+     "share": 1.0,
+     "turned_deg": 575.5,
+     "tail_moved_m": [0.48481, 0.739279, -0.0228399],
+     "weight_moved_m": {"light": [0.0479962, 0.0731886, -0.00226115], "middle": [0.0695702, 0.106086, -0.00327752], "heavy": [0.107143, 0.163381, -0.00504761]}
+    },
+    "quarter_turn": {
+     "share": 0.156386,
+     "turned_deg": 90.0,
+     "tail_moved_m": [0.0196032, 0.170613, -0.00432541],
+     "weight_moved_m": {"light": [0.00194071, 0.0168907, -0.000428216], "middle": [0.00281306, 0.024483, -0.000620696], "heavy": [0.0043323, 0.0377055, -0.000955916]}
+    },
+    "tip_farthest": {
+     "share": 0.36,
+     "turned_deg": 207.18,
+     "tail_moved_m": [0.0960318, 0.370474, -0.00981464],
+     "weight_moved_m": {"light": [0.00950715, 0.0366769, -0.000971649], "middle": [0.0137806, 0.053163, -0.0014084], "heavy": [0.021223, 0.0818747, -0.00216903]}
+    },
+    "leaves_feet": {"light": null, "middle": null, "heavy": null},
+    "leg": null
+   }
+  }
+ },
+ "one_foot": [{"lines_apart_m": 0.3378, "needs_m": 0.1689, "right": {"light": null, "middle": null, "heavy": {"share": 0.37, "turned_deg": 210.438, "forward_m": 0.0837807}}, "left": {"light": null, "middle": null, "heavy": {"share": 0.34, "turned_deg": 195.545, "forward_m": 0.0818716}}}, {"lines_apart_m": 0.25, "needs_m": 0.125, "right": {"light": null, "middle": {"share": 0.46, "turned_deg": 261.625, "forward_m": 0.0779044}, "heavy": {"share": 0.25, "turned_deg": 142.188, "forward_m": 0.0409647}}, "left": {"light": null, "middle": {"share": 0.42, "turned_deg": 241.555, "forward_m": 0.0753634}, "heavy": {"share": 0.23, "turned_deg": 132.28, "forward_m": 0.0408613}}}, {"lines_apart_m": 0.16, "needs_m": 0.08, "right": {"light": {"share": 0.4, "turned_deg": 227.5, "forward_m": 0.0428508}, "middle": {"share": 0.24, "turned_deg": 136.5, "forward_m": 0.0246015}, "heavy": {"share": 0.15, "turned_deg": 85.3125, "forward_m": 0.0149327}}, "left": {"light": {"share": 0.37, "turned_deg": 212.799, "forward_m": 0.0423002}, "middle": {"share": 0.23, "turned_deg": 132.28, "forward_m": 0.0265321}, "heavy": {"share": 0.14, "turned_deg": 80.5185, "forward_m": 0.0162276}}}, {"lines_apart_m": 0.08, "needs_m": 0.04, "right": {"light": {"share": 0.17, "turned_deg": 96.6875, "forward_m": 0.0086147}, "middle": {"share": 0.12, "turned_deg": 68.25, "forward_m": 0.00612928}, "heavy": {"share": 0.08, "turned_deg": 45.5, "forward_m": 0.00400087}}, "left": {"light": {"share": 0.16, "turned_deg": 92.0211, "forward_m": 0.00933653}, "middle": {"share": 0.11, "turned_deg": 63.2645, "forward_m": 0.00670256}, "heavy": {"share": 0.07, "turned_deg": 40.2592, "forward_m": 0.00445223}}}],
+ "carried": {
+  "pelvis_m": 0.36262,
+  "weight_follows": 0.931554,
+  "with_tail_m": {"light": 0.159883, "middle": 0.0687544, "heavy": 0.0}
+ },
+ "steeper": {
+  "paper": "10.1098/rsos.201441",
+  "share": 0.145,
+  "behind": 13,
+  "power": 1.32238,
+  "behind_hips_m": 1.90433,
+  "ways": {
+   "right": {
+    "farthest": {
+     "share": 0.75,
+     "turned_deg": 426.562,
+     "tail_moved_m": [0.69463, 0.00244969, 0.753541],
+     "weight_moved_m": {"middle": [0.0996794, 0.000351531, 0.108133]}
+    },
+    "leaves_feet": {"middle": null}
+   },
+   "left": {
+    "farthest": {
+     "share": 0.73,
+     "turned_deg": 419.846,
+     "tail_moved_m": [0.757267, -0.0602152, -0.788877],
+     "weight_moved_m": {"middle": [0.108668, -0.00864088, -0.113204]}
+    },
+    "leaves_feet": {"middle": null}
+   },
+   "down": {
+    "farthest": {
+     "share": 0.35125,
+     "turned_deg": 131.145,
+     "tail_moved_m": [0.0370808, -0.2455, 0.00563896],
+     "weight_moved_m": {"middle": [0.00532109, -0.0352292, 0.00080919]}
+    },
+    "leaves_feet": {"middle": null}
+   },
+   "up": {
+    "farthest": {
+     "share": 1.0,
+     "turned_deg": 478.985,
+     "tail_moved_m": [0.188844, 0.446862, -0.0128765],
+     "weight_moved_m": {"middle": [0.0270991, 0.0641247, -0.00184778]}
+    },
+    "leaves_feet": {"middle": null}
+   }
+  }
+ },
+ "two_ways_within_m": 1e-09
+}

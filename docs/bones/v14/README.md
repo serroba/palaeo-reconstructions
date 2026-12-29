@@ -121,7 +121,7 @@ Nothing was downloaded for this study.
 
 - **A rule, and no pose.** Nothing says a tail's joints turn by equal shares of their limits. The rule answers what the bones would allow if they did.
 - **Bone alone.** No muscle, ligament, cartilage or skin. By the one report read of it, soft tissue takes away from what a row of joints can do together.
-- **No leg and no body.** A swing to the side that ends beside the hip would have met a leg.
+- **No leg and no body.** A swing to the side that ends beside the hip would have met a leg. [Bones V15](../v15/README.md), added on 29 December 2026, asks that of the published legs, whose bones no swing meets before something else ends it, and gives the tail a weight.
 - **The limits are the earlier studies' own.** Each joint was bent alone about one centre, eight runs differ, the two sides of a joint differ, and behind about the 13th vertebra the scan's own authors found no pronounced zygapophyseal joints. Every caveat on those pages stands here.
 - **The ground is a place on another animal.** It hangs under hip joint centres carried from the leg model, which [Bones V13](../v13/README.md) found known to about 4 cm, less a hip height from that model. A real hip height for this animal is not known here.
 - **A part wholly inside another would not be noticed**, and neighbours are not asked.

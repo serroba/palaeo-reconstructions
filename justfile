@@ -453,6 +453,18 @@ bones-tail-sweep-view *FLAGS:
 bones-tail-sweep-check:
     {{ HEADLESS }} tools/bones_tail_sweep_view.py -- --self-test
 
+# Take a tail's published share out of the leg model's pelvis, swing it on the standing legs, and say how far it carries the whole animal's weight, whether the feet still hold it and where the weight would fall with no tail. Needs the tail's and the legs' bones and the walks' poses under build/. Half a minute: just bones-tail-weight, or just bones-tail-weight --verify
+bones-tail-weight *FLAGS:
+    {{ PYTHON }} -I tools/bones_tail_weight.py {{ FLAGS }}
+
+# Draw where the standing animal's weight falls, the tail swung to each side and the way the weight goes over the feet and, with --film, film the two swings: just bones-tail-weight-view --publish docs/bones/v15 --film
+bones-tail-weight-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_weight_view.py -- {{ FLAGS }}
+
+# Stand a made-up animal on two posts, swing its tail, open the saved file again, hold every bone, dot, path and line against its table, and see nineteen spoiled scenes noticed, with no deposit
+bones-tail-weight-check:
+    {{ HEADLESS }} tools/bones_tail_weight_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
