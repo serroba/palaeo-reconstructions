@@ -1,0 +1,12 @@
+{
+ "about": "what tools/bones_tail_sweep_view.py found when it opened its saved scene again and set every part, mark, dot and line against the table",
+ "version": "bones-v14",
+ "blender": "5.2.3 LTS",
+ "faults": 0,
+ "tails": 8,
+ "parts": 336,
+ "path_marks": 84,
+ "dots": 6,
+ "lines": 2,
+ "red_parts": 4
+}

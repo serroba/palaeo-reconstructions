@@ -93,7 +93,7 @@ Sixteen of the 41. The rest are in [the table](facets.json). Each angle is the m
 | Down | 23.1° | 13.3° | 1009° | 678° | 542.0° to 824.5° | 484° | 373° | 576° |
 | Up | 11.4° | 10.4° | 530° | 467° | 382.0° to 564.0° | 548° | 479° | 568° |
 
-The sums are of every joint bent as far as it goes alone. The third picture and the film show a tail so bent, and it is no way a tail was held.
+The sums are of every joint bent as far as it goes alone. The third picture and the film show a tail so bent, and it is no way a tail was held. [Bones V14](../v14/README.md), added on 29 December 2026, bends the joints together by one share of these limits: down and up no two parts that are not neighbours cross, and swung down the tail reaches the ground first.
 
 What stopped the 576 runs of each bend:
 

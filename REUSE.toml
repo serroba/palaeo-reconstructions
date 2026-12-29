@@ -489,6 +489,20 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V14. The tail deposit's hip and tail swung with every joint turned
+# together, over ground that hangs under hip joint centres carried from the
+# leg deposit at heights its legs stand, and pictures drawn of it. The leg
+# deposit's two licence records disagree, as above: see
+# docs/bones/v14/README.md.
+[[annotations]]
+path = ["docs/bones/v14/*.json", "docs/bones/v14/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
