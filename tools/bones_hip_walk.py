@@ -38,7 +38,7 @@ import json
 import sys
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -193,7 +193,7 @@ def set_in(asked: Sequence[tuple[int, Moment]], across: Mapping[str, float], by:
         raise ValueError("the feet rest on one line, so neither can be set towards the other")
     way = 1.0 if at_two > at_one else -1.0
     shift = {one: way * by, two: -way * by}
-    return [(which, Moment({foot: (at[0], at[1], at[2] + shift[foot]) for foot, at in moment.feet.items()}, moment.down, moment.over)) for which, moment in asked]
+    return [(which, replace(moment, feet={foot: (at[0], at[1], at[2] + shift[foot]) for foot, at in moment.feet.items()})) for which, moment in asked]
 
 
 def held_apart(w: Scales, frames: Sequence[Mapping[str, Any]]) -> list[float]:
@@ -223,11 +223,15 @@ def trodden_to(w: Scales, drop: float, length: float, track: float | None) -> tu
     first, moves = bones_step.walk(w, length)
     counts = [round(move.seconds * bones_step.FPS) for move in moves]
     asked = set_in(bones_step.moments(first, moves, counts), across, by)
+    return taken(w, asked, moves, drop, {"track_m": rests if track is None else float(track), "set_in_m": by})
+
+
+def taken(w: Scales, asked: Sequence[tuple[int, Moment]], moves: Sequence[bones_step.Move], drop: float, first: Mapping[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """A walk through every frame asked for: what it is told by, after what is told of it first, and its frames."""
     solved, lost = bones_step.walked(w, asked, drop)
     frames = [bones_step.frame(w, one, moves[one["move"]].says if one["move"] >= 0 else "standing") for one in solved]
     told: dict[str, Any] = {
-        "track_m": rests if track is None else float(track),
-        "set_in_m": by,
+        **first,
         "asked": len(asked),
         "found": len(frames),
         "gave_out": None if lost is None else (moves[lost].says if lost >= 0 else "standing"),

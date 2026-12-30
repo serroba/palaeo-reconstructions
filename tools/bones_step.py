@@ -169,6 +169,8 @@ class Moment:
     feet: dict[str, tuple[float, float, float]]
     down: tuple[str, ...]
     over: dict[str, float]
+    # The spot the weight is to fall on instead, forward and to the right, wherever the feet swivel to. None in a walk that would stay up if it stopped.
+    at: tuple[float, float] | None = None
 
 
 def shifted(at: Array, by: Sequence[float]) -> Array:
@@ -227,7 +229,7 @@ def judged(w: Scales, values: Mapping[str, float], moment: Moment) -> dict[str, 
     corners = balance.outline(down[:, [0, 2]])
     out: dict[str, Any] = {
         "weight": [float(part) for part in centre],
-        "over": list(told(w, world, moment.over)),
+        "over": list(told(w, world, moment.over) if moment.at is None else moment.at),
         "lines": {foot: [[float(point[0]), float(point[2])] for point in points] for foot, points in each.items()},
         "outline": [[float(forward), float(aside)] for forward, aside in corners],
         "inside_m": balance.within(here, corners),
@@ -263,7 +265,7 @@ def settled(
         if not found.held:
             return None
         world = placed(w, found.values, moment.feet)
-        falls, want = balance.weighed(model, world)[1], told(w, world, moment.over)
+        falls, want = balance.weighed(model, world)[1], told(w, world, moment.over) if moment.at is None else moment.at
         off = (want[0] - float(falls[0]), want[1] - float(falls[2]))
         if max(abs(off[0]), abs(off[1])) <= tight:
             return here, found
@@ -296,10 +298,14 @@ def walked(w: Scales, asked: Sequence[tuple[int, Moment]], drop: float, tight: f
     """A pose for each frame asked, each begun from the last, and the move at which a foot was lost if one was."""
     frames: list[dict[str, Any]] = []
     guess: Sequence[float] = (0.0, -drop, 0.0)
+    if asked and asked[0][1].at is not None:
+        # Where the first weight is carried off to from over the feet, the pelvis goes too.
+        off = np.subtract(asked[0][1].at, about(w, asked[0][1]))
+        guess = (float(off[0]), -drop, float(off[1]))
     before: Mapping[str, float] | None = None
     last: tuple[float, float] | None = None
     for which, moment in asked:
-        here = about(w, moment)
+        here = about(w, moment) if moment.at is None else moment.at
         if last is not None:
             guess = (guess[0] + here[0] - last[0], guess[1], guess[2] + here[1] - last[1])
         found = settled(w, moment, drop, guess, before, tight)

@@ -558,6 +558,18 @@ bones-sway-view *FLAGS:
 bones-sway-check:
     {{ HEADLESS }} tools/bones_sway_view.py -- --self-test
 
+# Try a rule that keeps the body going over each foot on a walking tinamou, then walk the Tyrannosaurus leg by it at four paces and with longer steps, beside the walk in use. Needs what bones-inventory and bones-let-out wrote. No Blender, about three minutes on eight cores: just bones-fall "Hutchinson Trex SIMM 2005-2013.zip" pcbi.1008843.s006.zip --verify
+bones-fall LEG BIRD *FLAGS:
+    {{ PYTHON }} -I tools/bones_fall.py --leg "{{ LEG }}" --bird "{{ BIRD }}" {{ FLAGS }}
+
+# Draw the walk in use above the new one and, with --film, film them, first in step and then each at its own pace. Needs what bones-fall wrote: just bones-fall-view --walk strides --publish docs/bones/v24 --film
+bones-fall-view *FLAGS:
+    {{ HEADLESS }} tools/bones_fall_view.py -- {{ FLAGS }}
+
+# Walk two made-up walks on that page, open the saved scenes again, hold them and the bird's picture against the arrays, and see ten spoiled scenes noticed, with nothing built
+bones-fall-check:
+    {{ HEADLESS }} tools/bones_fall_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

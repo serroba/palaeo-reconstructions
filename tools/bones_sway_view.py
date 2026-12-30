@@ -71,6 +71,9 @@ class Place:
 PLACES = {
     "bird": Place(10.55, 9.35, paint("#257de0"), ("Head_neck", "Trunk_wings"), ("L_thigh", "L_crus", "L_pes", "L_digits")),
     "rex": Place(4.05, 2.85, paint("#e8662a"), (), ("femur_L", "tibiotarsus_L", "meta_L", "pes_L")),
+    # Two walks of the Tyrannosaurus, for the study after this one.
+    "stands": Place(10.55, 9.35, paint("#e8662a"), (), ("femur_L", "tibiotarsus_L", "meta_L", "pes_L")),
+    "falls": Place(4.05, 2.85, paint("#0f8f86"), (), ("femur_L", "tibiotarsus_L", "meta_L", "pes_L")),
 }
 FAR = paint("#aba796")
 
@@ -91,13 +94,20 @@ def fail(message: str) -> None:
     raise SystemExit(f"bones sway view: {message}")
 
 
+def animals(held: Mapping[str, Any]) -> dict[str, Place]:
+    """The animals the arrays hold, and where each is on the page."""
+    return {who: place for who, place in PLACES.items() if f"{who}.parts" in held}
+
+
 def frames(held: Mapping[str, Any]) -> int:
-    """The film is as long as the Tyrannosaurus's walk."""
-    return len(held["rex.times"])
+    """The film is as long as the Tyrannosaurus's walk, unless the arrays say which moment each frame shows."""
+    return len(next((held[f"{who}.order"] for who in animals(held) if f"{who}.order" in held), held.get("rex.times", ())))
 
 
 def moment(held: Mapping[str, Any], who: str, k: int) -> int:
     """Which moment of an animal's own record frame `k` shows, counted from nought. The bird goes round."""
+    if f"{who}.order" in held:
+        return int(held[f"{who}.order"][k])
     if who == "rex":
         return k
     each = frames(held) // ROUNDS
@@ -113,7 +123,9 @@ def sheets(held: Mapping[str, Any], who: str) -> dict[str, np.ndarray]:
     """The matrices from an animal's own axes to the page, as it is seen from the right and from above."""
     place, weight, lines = PLACES[who], held[f"{who}.weight"], held[f"{who}.lines"]
     middle = float(weight[0, sway.AHEAD] + weight[-1, sway.AHEAD]) / 2.0
-    tall, far = HIGH / float(weight[:, sway.UP].mean()), APART / float(lines[0] - lines[1])
+    tall = HIGH / float(weight[:, sway.UP].mean())
+    # From above the feet's lines are equally far apart, unless the arrays say how large a metre is there.
+    far = float(held["above"]) if "above" in held else APART / float(lines[0] - lines[1])
     side, above = np.eye(4), np.eye(4)
     # Across the page is ahead, and nearer is to the right.
     side[:3, :3] = tall * np.array([[1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0]])
@@ -186,7 +198,7 @@ def stage(held: Mapping[str, Any]) -> None:
     count = frames(held)
     scene.frame_start, scene.frame_end, scene.render.fps = 1, count, RATE
     walk = view.group("Walk")
-    for who, place in PLACES.items():
+    for who, place in animals(held).items():
         seen = sheets(held, who)
         for b, part in enumerate(str(name) for name in held[f"{who}.parts"]):
             thing = bpy.data.objects.new(f"{who}.{part}", mesh_of(f"{who}.{part}", held[f"{who}.shape.{part}.points"], held[f"{who}.shape.{part}.faces"]))
@@ -241,11 +253,11 @@ def held_up(held: Mapping[str, Any], every: Sequence[int]) -> Iterator[str]:
     """What in the open scene is not as the arrays have it, at the frames given."""
     if bpy.context.scene.frame_end != frames(held):
         yield "the scene has not the walk's frames"
-    parts = {who: [str(name) for name in held[f"{who}.parts"]] for who in PLACES}
-    wanted = sum(len(parts[who]) + len(held[f"{who}.falls"]) + 7 for who in PLACES)
+    parts = {who: [str(name) for name in held[f"{who}.parts"]] for who in animals(held)}
+    wanted = sum(len(parts[who]) + len(held[f"{who}.falls"]) + 7 for who in parts)
     if len([one for one in bpy.data.objects if one.type == "MESH"]) != wanted:
         yield "the scene does not hold as many things as were staged"
-    for who, place in PLACES.items():
+    for who, place in animals(held).items():
         for part in parts[who]:
             thing = found(f"{who}.{part}")
             if len(thing.data.vertices) != len(held[f"{who}.shape.{part}.points"]) or len(thing.data.polygons) != len(held[f"{who}.shape.{part}.faces"]):
@@ -265,9 +277,9 @@ def held_up(held: Mapping[str, Any], every: Sequence[int]) -> Iterator[str]:
             yield f"{who}: its weight is not in its colour"
     for k in every:
         bpy.context.scene.frame_set(k + 1)
-        for who in PLACES:
+        for who, names in parts.items():
             side, at = sheets(held, who)["side"], moment(held, who, k)
-            for b, part in enumerate(parts[who]):
+            for b, part in enumerate(names):
                 thing, points = found(f"{who}.{part}"), held[f"{who}.shape.{part}.points"]
                 if len(thing.data.vertices) != len(points):
                     continue
@@ -383,12 +395,12 @@ def drawn(out: Path, part: int) -> None:
         bpy.ops.render.render(write_still=True)
 
 
-def filmed(out: Path, count: int) -> Path:
-    """The film, its frames shared out among several Blenders."""
-    folder, path = out / "frames", out / "sway.mp4"
+def filmed(out: Path, count: int, script: str = __file__, name: str = "sway.mp4") -> Path:
+    """The film, its frames shared out among several Blenders that run a tool with `--part`."""
+    folder, path = out / "frames", out / name
     for old in folder.glob("*.png"):
         old.unlink()
-    asked = [bpy.app.binary_path, "-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", "1", "--python", str(Path(__file__).resolve()), "--", "--out", str(out), "--part"]
+    asked = [bpy.app.binary_path, "-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", "1", "--python", str(Path(script).resolve()), "--", "--out", str(out), "--part"]
     running = [subprocess.Popen([*asked, str(part)], stdout=subprocess.DEVNULL) for part in range(AT_ONCE)]
     codes = [one.wait() for one in running]
     if any(codes) or len(list(folder.glob("*.png"))) != count:
@@ -404,8 +416,8 @@ def shown_at(held: Mapping[str, Any]) -> int:
     """The frame that is printed: both animals on one foot, and the bird's weight as far ahead of its foot as it gets."""
     best, most = 0, -math.inf
     for k in range(frames(held)):
-        at = {who: moment(held, who, k) for who in PLACES}
-        if all(held[f"{who}.down"][at[who]].sum() == 1 for who in PLACES):
+        at = {who: moment(held, who, k) for who in animals(held)}
+        if all(held[f"{who}.down"][one].sum() == 1 for who, one in at.items()):
             fall = next(n for n in range(len(held["bird.falls"])) if down_at(held, "bird", n, k))
             ahead = float(held["bird.weight"][at["bird"], sway.AHEAD] - held[f"bird.print.{fall}"][:, 0].mean())
             if ahead > most + 1e-12:
@@ -520,9 +532,9 @@ def self_test() -> None:
         "the bird does not go round": [moment(held, "bird", k) for k in range(9)] != [0, 3, 6] * 3 or [moment(held, "rex", k) for k in range(9)] != list(range(9)),
         "the bird is not as slow as it is told": abs(slower(held) - (2 / RATE) / 1.5) > 1e-9,
         "all the way is not told as that": [reached(1.017), reached(0.37)] != ["all the way", "37% of the way"],
-        "the frame printed is not one with each on one foot": any(held[f"{who}.down"][moment(held, who, shown_at(held))].sum() != 1 for who in PLACES),
+        "the frame printed is not one with each on one foot": any(held[f"{who}.down"][moment(held, who, shown_at(held))].sum() != 1 for who in animals(held)),
     }
-    for who, place in PLACES.items():
+    for who, place in animals(held).items():
         seen, lines, weight = sheets(held, who), held[f"{who}.lines"], held[f"{who}.weight"]
         right, left = (on(seen["above"], np.array([0.0, 0.0, line])) for line in lines)
         whys[f"the {who}'s right foot is not below its left from above, {APART} away"] = abs(left[2] - right[2] - APART) > 1e-9 or abs(left[2] + right[2] - 2 * place.above) > 1e-9
@@ -531,7 +543,7 @@ def self_test() -> None:
         ends = [on(sheet, weight[k])[0] for sheet in seen.values() for k in (0, -1)]
         whys[f"the {who} does not go from left to right about the page's middle"] = abs(ends[0] + ends[1] - WIDE) > 1e-9 or abs(ends[2] + ends[3] - WIDE) > 1e-9 or not ends[0] < ends[1]
         whys[f"the {who}'s right side is not the nearer"] = on(seen["side"], np.array([0.0, 0.0, 1.0]))[1] >= on(seen["side"], np.zeros(3))[1]
-        table = {"walks": {"walk" if who == "bird" else who: {"sway_m": 0.0, "between_m": 0.0} for who in PLACES}}
+        table = {"walks": {"walk" if who == "bird" else who: {"sway_m": 0.0, "between_m": 0.0} for who in animals(held)}}
     whys["another walk's table is taken"] = as_told(held, table) is None
     for name in (one for one, wrong in whys.items() if wrong):
         fail(f"self-test: {name}")
