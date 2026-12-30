@@ -56,7 +56,7 @@ The two strides are of different steps and do not quite agree on one animal: 265
 
 ## What this does not show
 
-- **When the front feet land.** It is supposed that a front foot lands half a stride after the back one of its side, a trot. No timing of the front feet against the back ones was found in the tables here. How far the shoulder slides does not depend on it. How the walk looks does.
+- **When the front feet land.** It is supposed that a front foot lands half a stride after the back one of its side, a trot. The deposit of recorded steps does time it, which was noticed only after the walk was made. Its `limb_phase`, for the middle step of each of the seven animals, is 0.45 to 0.50 of a stride. The file does not say what the word means. By its usual meaning, how long after the back foot the front one lands, half a stride is close. How far the shoulder slides does not depend on it. How the walk looks does.
 - **What inside the animal slides.** All of it is given to the shoulder blade, which moves straight along the trunk. In the films the backbone, the breastbone and the coracoid share it. The scan's back is straight and stays so, and so does its tail.
 - **An uneven pace.** The body is taken to go evenly. A real one slows in the middle of a step and hurries at its ends, and some of the slide drawn here may be that. The 73% does not suffer much from it, since it is told by the ends of the step only.
 - **A second opinion on the wrist.** It is read from published angles, by the reading Bones V35 found. No front leg in these deposits was recorded joint by joint.
