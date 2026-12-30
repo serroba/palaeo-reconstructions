@@ -1,0 +1,64 @@
+{
+ "about": {"what": "where a two-legged animal sets its feet by where its weight is: asked of a walking and a running tinamou, and what it leaves open for this project's Tyrannosaurus", "bird": "lengths in hip heights. The walk and the run are of two birds on one model of the bones. Their forces are a simulation's, made to follow plates in the walk, in which each foot touches the ground at one round pad its authors put under the toes: where a foot pressed along them was not measured, and that it is under the weight is how the simulation was made. filmed: over one stride, how far ahead of the hip the weight was and, counted by how hard each foot pressed, the base of the toes, how far ahead of the base of the toes the feet pressed, how far ahead of the weight they pressed, and as a share of the toes' length. set: how far ahead of the hip the base of the toes is halfway through the foot's time down, the middle of the two legs and each, as recorded; and as found from what each part weighs, with the legs posed by the rule and the foot pressing at half its longest toe; and as this project's Tyrannosaurus sets its own. knee: how far the knee then is from the recorded one, in thighs, the middle moment's of each leg and the mean of the two", "tyrannosaurus": "metres. rests: how far ahead of the hip the weight is as the leg's file rests it. thigh: how long it is from the hip to the knee. off_saved: how far the knee and the ankle of that stride are, from the hip, from the walk in use as it was saved, which begins and ends at rest: the middle and the most. likeliest: between where and where ahead of the hip the others find an adult's weight likeliest, on these bones. presses: how far ahead of the base of its toes a foot presses on this project's walk, how long the toes are and the one as a share of the other. walks: one stride of the walk in use, going on for ever, with the weight so far ahead of the hip at rest and the feet pressing so far behind where they do: how much lower than in use the hips are held, the least in steps of 5 cm at which the leg reaches in every frame; through the stride, how far the weight is ahead of the hip; how far the base of the toes is while the foot is down; how far the thigh leans ahead of straight down, in degrees, and how far the knee is bent, the middle frame's; how far the knee is from where the walk in use has it, the middle frame's and the most"},
+ "version": "bones-v30",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "weights": {"what": "whole body masses and centre of mass positions of adult Tyrannosaurus", "doi": "10.1371/journal.pone.0026037", "table": "Table 7, without the juvenile and the two models that move the weight up or down", "licence": "CC BY", "read_on": "2026-12-31"},
+  "walk": {"table": "bones-v24", "walk": "strides", "poses_sha256": "f055e80f54b9d8af3740c6a2f13b3c35b82c5c26a6c86a98facfceb5b7fba3f8"}
+ },
+ "published": {
+  "MOR 555": {"most ahead": [0.881, 28.8], "lightest": [0.572, 18.7], "heaviest": [0.386, 12.6], "most behind": [0.056, 1.8]},
+  "Carnegie": {"most ahead": [0.827, 27.2], "lightest": [0.549, 18.1], "heaviest": [0.376, 12.4], "most behind": [-0.024, -0.8]},
+  "Sue": {"most ahead": [1.16, 36.3], "lightest": [0.801, 26.6], "heaviest": [0.572, 18.3], "most behind": [0.116, 5.4]},
+  "Stan": {"most ahead": [0.869, 28.3], "lightest": [0.524, 17.1], "heaviest": [0.504, 16.4], "most behind": [0.154, 5.0]}
+ },
+ "bird": {
+  "walk": {
+   "filmed": {"weight": 0.2896, "feet": 0.193, "press": 0.1069, "press_of_toes": 0.4145, "press_ahead_of_weight": 0.01075},
+   "set": {"recorded": 0.1922, "legs": [0.266, 0.1175], "weighed": 0.1533, "weight": 0.2823, "press": 0.1289, "rounds": 4, "lent": -0.02996},
+   "knee": {"own": 0.1801, "pair": 0.2827, "weighed": 0.3035, "lent": 0.519}
+  },
+  "run": {
+   "filmed": {"weight": 0.3913, "feet": 0.2644, "press": 0.142, "press_of_toes": 0.4128, "press_ahead_of_weight": 0.01602},
+   "set": {"recorded": 0.1649, "legs": [0.1051, 0.2233], "weighed": 0.2146, "weight": 0.3865, "press": 0.172, "rounds": 4, "lent": -0.02996},
+   "knee": {"own": 0.372, "pair": 0.402, "weighed": 0.3859, "lent": 0.6244}
+  }
+ },
+ "tyrannosaurus": {
+  "rests": 0.3613,
+  "thigh": 1.22,
+  "leg_length": 3.059,
+  "likeliest": [0.3842, 0.5762],
+  "presses": {"press": 0.4389, "toes": 0.6078, "press_of_toes": 0.7222},
+  "off_saved_m": [0.007206, 0.04229],
+  "walks": {
+   "own": {"at": 0.3613, "back": 0.0, "lower": 0.0, "weight": 0.3632, "set": -0.07551, "thigh_ahead_deg": 9.54, "bent_deg": 35.05},
+   "pressed farther back": {"at": 0.3613, "back": 0.1897, "lower": 0.05, "weight": 0.3793, "set": 0.1296, "thigh_ahead_deg": 14.73, "bent_deg": 38.83, "knee_m": 0.1045, "knee_most_m": 0.1539},
+   "MOR 555 most ahead": {"at": 0.881, "back": 0.0, "lower": 0.25, "weight": 0.9326, "set": 0.4928, "thigh_ahead_deg": 27.56, "bent_deg": 53.24, "knee_m": 0.2657, "knee_most_m": 0.4175},
+   "MOR 555 lightest": {"at": 0.572, "back": 0.0, "lower": 0.0, "weight": 0.5897, "set": 0.151, "thigh_ahead_deg": 13.44, "bent_deg": 34.42, "knee_m": 0.1463, "knee_most_m": 0.1906},
+   "MOR 555 heaviest": {"at": 0.3854, "back": 0.0, "lower": 0.0, "weight": 0.3891, "set": -0.04968, "thigh_ahead_deg": 10.01, "bent_deg": 35.05, "knee_m": 0.0162, "knee_most_m": 0.0219},
+   "MOR 555 most behind": {"at": 0.05506, "back": 0.0, "lower": 0.1, "weight": 0.03723, "set": -0.4007, "thigh_ahead_deg": 5.588, "bent_deg": 42.67, "knee_m": 0.2673, "knee_most_m": 0.3395},
+   "Carnegie most ahead": {"at": 0.8321, "back": 0.0, "lower": 0.2, "weight": 0.8775, "set": 0.4378, "thigh_ahead_deg": 25.04, "bent_deg": 49.75, "knee_m": 0.243, "knee_most_m": 0.378},
+   "Carnegie lightest": {"at": 0.5537, "back": 0.0, "lower": 0.0, "weight": 0.57, "set": 0.1312, "thigh_ahead_deg": 13.12, "bent_deg": 34.56, "knee_m": 0.1331, "knee_most_m": 0.1742},
+   "Carnegie heaviest": {"at": 0.3793, "back": 0.0, "lower": 0.0, "weight": 0.3825, "set": -0.05624, "thigh_ahead_deg": 9.892, "bent_deg": 34.96, "knee_m": 0.01207, "knee_most_m": 0.01633},
+   "Carnegie most behind": {"at": -0.02447, "back": 0.0, "lower": 0.15, "weight": -0.04648, "set": -0.4844, "thigh_ahead_deg": 5.014, "bent_deg": 46.17, "knee_m": 0.3542, "knee_most_m": 0.4495},
+   "Sue most ahead": {"at": 1.11, "back": 0.0, "lower": 0.45, "weight": 1.187, "set": 0.7478, "thigh_ahead_deg": 34.87, "bent_deg": 60.25, "knee_m": 0.4319, "knee_most_m": 0.6188},
+   "Sue lightest": {"at": 0.8137, "back": 0.0, "lower": 0.2, "weight": 0.8579, "set": 0.4181, "thigh_ahead_deg": 24.77, "bent_deg": 49.84, "knee_m": 0.2318, "knee_most_m": 0.3618},
+   "Sue heaviest": {"at": 0.5598, "back": 0.0, "lower": 0.0, "weight": 0.5766, "set": 0.1378, "thigh_ahead_deg": 13.23, "bent_deg": 34.48, "knee_m": 0.1375, "knee_most_m": 0.1797},
+   "Sue most behind": {"at": 0.1652, "back": 0.0, "lower": 0.05, "weight": 0.1539, "set": -0.2842, "thigh_ahead_deg": 6.777, "bent_deg": 39.02, "knee_m": 0.1622, "knee_most_m": 0.2049},
+   "Stan most ahead": {"at": 0.8657, "back": 0.0, "lower": 0.25, "weight": 0.9162, "set": 0.4764, "thigh_ahead_deg": 27.37, "bent_deg": 53.29, "knee_m": 0.2554, "knee_most_m": 0.4039},
+   "Stan lightest": {"at": 0.5231, "back": 0.0, "lower": 0.0, "weight": 0.5371, "set": 0.09822, "thigh_ahead_deg": 12.58, "bent_deg": 34.65, "knee_m": 0.1114, "knee_most_m": 0.1466},
+   "Stan heaviest": {"at": 0.5017, "back": 0.0, "lower": 0.0, "weight": 0.5141, "set": 0.07517, "thigh_ahead_deg": 12.19, "bent_deg": 34.78, "knee_m": 0.09628, "knee_most_m": 0.1274},
+   "Stan most behind": {"at": 0.153, "back": 0.0, "lower": 0.05, "weight": 0.1407, "set": -0.2973, "thigh_ahead_deg": 6.506, "bent_deg": 38.86, "knee_m": 0.1695, "knee_most_m": 0.2155}
+  }
+ }
+}

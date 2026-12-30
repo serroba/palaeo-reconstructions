@@ -687,6 +687,21 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V30. The tinamous of Bones V20 with their feet set under their weight, and
+# the leg model with this project's walk and the weights of Hutchinson and
+# others (2011), CC BY. The two licence records of the leg model's deposit
+# disagree: see docs/bones/v30/README.md.
+[[annotations]]
+path = ["docs/bones/v30/*.json", "docs/bones/v30/*.webp"]
+SPDX-FileCopyrightText = [
+  "2011 John R. Hutchinson, Karl T. Bates, Julia Molnar, Vivian Allen and Peter J. Makovicky",
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2021 Peter J. Bishop, Krijn B. Michel, Antoine Falisse, Andrew R. Cuff, Vivian R. Allen, Friedl De Groote and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

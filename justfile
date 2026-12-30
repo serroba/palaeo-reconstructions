@@ -630,6 +630,18 @@ bones-few-view *FLAGS:
 bones-few-check:
     {{ HEADLESS }} tools/bones_few_view.py -- --self-test
 
+# Set a living bird's feet under its weight, by what its parts weigh, and walk the Tyrannosaurus with its weight at each place others have worked out for it. Needs both deposits and what bones-fall wrote. No Blender, about a minute on eight cores: just bones-under pcbi.1008843.s006.zip "Hutchinson Trex SIMM 2005-2013.zip" --verify
+bones-under BIRD LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_under.py --bird "{{ BIRD }}" --leg "{{ LEG }}" {{ FLAGS }}
+
+# Draw the Tyrannosaurus's legs under four of those weights, chart where the bird's feet are set and how far the knee goes and, with --film, film the four walks. Needs what bones-under wrote: just bones-under-view --publish docs/bones/v30 --film
+bones-under-view *FLAGS:
+    {{ HEADLESS }} tools/bones_under_view.py -- {{ FLAGS }}
+
+# Stage four made-up walks and two made-up charts, open the saved scene again, hold them to their numbers, and see sixteen spoiled ones noticed, with no deposit
+bones-under-check:
+    {{ HEADLESS }} tools/bones_under_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

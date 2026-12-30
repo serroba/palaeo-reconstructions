@@ -66,6 +66,7 @@ It now goes 0.34 m.
 - **That it sways too much for its size.** Against its own height the Tyrannosaurus goes from side to side as much as the bird does, 0.14 of it and 0.13. Its feet are much closer together, and that is this project's choice.
 - **Any other bird.** This is one bird and one stride, pieced together by the authors from more than one step.
 - **What the legs would make of it.** Whether the Tyrannosaurus's leg can reach the ground through a step in which the body keeps going was not asked here. [Bones V24](../v24/README.md) asks it.
+- **Where the weight is.** One place is taken for the Tyrannosaurus's here. [Bones V30](../v30/README.md) walks it with others that have been worked out.
 
 ## How it was checked
 

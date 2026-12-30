@@ -69,7 +69,7 @@ A skeleton and a track give the hip's height, the stride and how far to the side
 
 How a foot is lifted cannot matter while it is down, and how long it is down hardly does. To the birds, where it is set ahead of the hip does. Halfway through its time down it is 0.12 hip heights ahead of the hip in one of the walking bird's legs and 0.27 in the other, where our Tyrannosaurus's is 0.03 behind. In the alligators it is anywhere from 0.76 behind to 0.31 ahead, and 0.16 behind in the middle one, so the Tyrannosaurus's is as good a guess as most.
 
-So a living bird is no pattern for this Tyrannosaurus's leg, nor the other way round, until this one number is had from the animal itself. An animal on two legs has to have its feet under its weight on the average, so for the birds' line it might be had from how the body's weight is spread. That has not been tried here. An alligator also stands on its front legs, so its weight would not tell.
+So a living bird is no pattern for this Tyrannosaurus's leg, nor the other way round, until this one number is had from the animal itself. An animal on two legs has to have its feet under its weight on the average, so for the birds' line it might be had from how the body's weight is spread. [Bones V30](../v30/README.md) tries that. An alligator also stands on its front legs, so its weight would not tell.
 
 ## What this does not show
 
