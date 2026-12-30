@@ -246,6 +246,9 @@ jobs:
       - name: Hang a made-up skin in two shapes and hold what is saved to its arrays
         run: just BLENDER="$HOME/blender/blender" bones-room-check
 
+      - name: Hang a made-up animal on two walks and draw up a made-up chart and hold both to their numbers
+        run: just BLENDER="$HOME/blender/blender" bones-pass-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

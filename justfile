@@ -606,6 +606,18 @@ bones-room-view *FLAGS:
 bones-room-check:
     {{ HEADLESS }} tools/bones_room_view.py -- --self-test
 
+# Carry the walking Tyrannosaurus's lifted foot past the one it stands on, by the way that is least longer than the one it goes now, and say how three living animals carry theirs. Needs the leg's, the tinamou's and the alligator's deposits, and what bones-skin-read, bones-round, bones-fall and bones-room wrote. No Blender, about four minutes on eight cores: just bones-pass "Hutchinson Trex SIMM 2005-2013.zip" pcbi.1008843.s006.zip osim_analysis.zip --verify
+bones-pass LEG BIRD STEPS *FLAGS:
+    {{ PYTHON }} -I tools/bones_pass.py --leg "{{ LEG }}" --bird "{{ BIRD }}" --steps "{{ STEPS }}" {{ FLAGS }}
+
+# Chart how high and how far out each foot goes, draw one moment on both walks and, with --film, film them beside each other. Needs what bones-pass wrote and the thirteenth refit's study: just bones-pass-view --publish docs/bones/v28 --film
+bones-pass-view *FLAGS:
+    {{ HEADLESS }} tools/bones_pass_view.py -- {{ FLAGS }}
+
+# Hang a made-up tube on two walks, open the saved scene again, hold it and a made-up chart against their numbers, and see nine spoiled ones noticed, with no study
+bones-pass-check:
+    {{ HEADLESS }} tools/bones_pass_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

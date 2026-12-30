@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -84,11 +85,13 @@ WRITTEN = 6
 
 @dataclass(frozen=True)
 class Pace:
-    """How one walk is carried and how quickly: by which rule, how many steps it takes a second and how long they are, or as the walk in use."""
+    """How one walk is carried and how quickly: by which rule, how many steps it takes a second and how long they are, or as the walk in use, and how high and how far out of its straight way a lifted foot goes."""
 
     falls: bool
     rate: float | None = None
     step_m: float | None = None
+    lift_m: float = bones_step.CLEAR
+    out_m: float = 0.0
 
 
 WALKS = {STANDS: Pace(False), FALLS: Pace(True), **{name: Pace(True, rate) for name, rate in bones_sway.PACES.items()}, STRIDES: Pace(True, bones_sway.PACES[LIKELIEST], THEIRS)}
@@ -218,7 +221,9 @@ def planned(w: Scales, length: float, pace: Pace, alone: float) -> tuple[Asked, 
     first, moves = bones_step.walk(w, length)
     shift, half, whole = counted(pace, alone)
     counts = [{bones_step.SHIFT: shift, bones_step.HALF: half, bones_step.WHOLE: whole}[move.seconds] for move in moves]
-    asked = bones_step.moments(first, moves, counts)
+    across = bones_step.lines(w)
+    middle = float(np.mean(list(across.values())))
+    asked = bones_step.moments(first, moves, counts, pace.lift_m, {foot: math.copysign(pace.out_m, line - middle) for foot, line in across.items()})
     still = round(STILL / apart_s(pace)) if pace.falls else 0
     asked = [asked[0]] * still + asked + [asked[-1]] * still
     # The weight goes onto the left foot in the third move and again in the seventh.

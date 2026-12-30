@@ -274,8 +274,11 @@ def settled(
     return None
 
 
-def moments(first: Moment, moves: Sequence[Move], counts: Sequence[int], clear: float = CLEAR) -> list[tuple[int, Moment]]:
-    """Every frame's asking through a walk: the first standing, then each move in as many frames as it is given, eased at both ends."""
+def moments(first: Moment, moves: Sequence[Move], counts: Sequence[int], clear: float = CLEAR, aside: Mapping[str, float] | None = None) -> list[tuple[int, Moment]]:
+    """Every frame's asking through a walk: the first standing, then each move in as many frames as it is given, eased at both ends.
+
+    A lifted foot goes `clear` up in the middle of its way and as far to its right as `aside` says for it, both by one round-topped path.
+    """
     out = [(-1, first)]
     feet = {foot: at[0] for foot, at in first.feet.items()}
     over = dict(first.over)
@@ -287,7 +290,8 @@ def moments(first: Moment, moves: Sequence[Move], counts: Sequence[int], clear: 
             now = {foot: (feet[foot] + share * (move.feet[foot] - feet[foot]), 0.0, 0.0) for foot in feet}
             down = tuple(feet)
             if move.lifts is not None and k < count:
-                now[move.lifts] = (now[move.lifts][0], clear * math.sin(math.pi * share), 0.0)
+                top = math.sin(math.pi * share)
+                now[move.lifts] = (now[move.lifts][0], clear * top, (aside or {}).get(move.lifts, 0.0) * top)
                 down = tuple(foot for foot in feet if foot != move.lifts)
             out.append((which, Moment(now, down, {foot: over[foot] + share * (move.over[foot] - over[foot]) for foot in feet})))
         feet, over = dict(move.feet), dict(move.over)
