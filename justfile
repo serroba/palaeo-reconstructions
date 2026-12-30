@@ -618,6 +618,18 @@ bones-pass-view *FLAGS:
 bones-pass-check:
     {{ HEADLESS }} tools/bones_pass_view.py -- --self-test
 
+# Tell the rule that poses the leg eight numbers about a living bird's or alligator's walk in place of the recording, and say how far its knee then lands from the recorded one. Needs both deposits and what bones-fall wrote. No Blender, about two minutes on eight cores: just bones-few pcbi.1008843.s006.zip osim_analysis.zip --verify
+bones-few BIRD STEPS *FLAGS:
+    {{ PYTHON }} -I tools/bones_few.py --bird "{{ BIRD }}" --steps "{{ STEPS }}" {{ FLAGS }}
+
+# Draw both animals' legs with the rule's over them, told everything and told eight numbers, chart what that costs and, with --film, film both strides. Needs what bones-few wrote: just bones-few-view --publish docs/bones/v29 --film
+bones-few-view *FLAGS:
+    {{ HEADLESS }} tools/bones_few_view.py -- {{ FLAGS }}
+
+# Stage made-up boxes for both animals' pages, open each saved scene again, hold it and a made-up chart against their numbers, and see twenty-three spoiled ones noticed, with no deposit
+bones-few-check:
+    {{ HEADLESS }} tools/bones_few_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

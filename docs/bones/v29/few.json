@@ -1,0 +1,173 @@
+{
+ "about": {"units": "shares of the animal's own thigh from hip to knee for how far off; hip heights for the numbers, with the hip's own height in metres and the tilt in degrees", "numbers": "each kind of walk as the eight numbers of tools/bones/few.py, the middle one over its legs, and between the least and the most of them. hip: how high the hip is over the point the foot stands on, on the average while it is down. stride: how far the body goes in one. down: the share of it the foot is down. aside: how far outside the hip the foot is set. ahead: how far ahead of the hip the foot is halfway through its time down. tilt: how far the body's front is raised, from the rest of each file's own axes, so that it compares within a file and not between two. lift and out: the highest a foot is lifted and the farthest out of its straight way, as in docs/bones/v28/pass.json. An alligator's come from the one step that has its swing. tyrannosaurus: this project's own walk, no recorded one", "strays": "how far the recorded hip and foot are from where the leg's own eight numbers put them, in hip heights, for each tenth of a stride from when the foot comes down: the middle of the moments recorded in it. out is away from the body. An alligator's steps were recorded until the foot left the ground, and one with its swing before it, which is told apart", "legs": "how far off the leg is with the foot down and in the air. knee, ankle, hip: from where each was recorded. knee_from_hip: the knee's once the hip's own is taken away. Each recorded leg counts once, by its middle moment, and the number is the middle one of the legs'. A moment at which the leg does not reach is not_found and counts as farther off than any", "ways": "full: told where the body and the foot were, as in docs/bones/v19 and v20. told: told the eight numbers of that very leg. turned, carried, stepped: told those, but the body's turning, the hip's whole path or the foot's path as recorded. ahead, up, side: only that part of the hip's path as recorded. ours: told those, but how long the foot is down, how far ahead it is set and how it is lifted as this project's Tyrannosaurus does, in hip heights. supposed_down, supposed_ahead: only how long it is down, or how far ahead it is set, as the Tyrannosaurus does. The leg leans as Bones V19 and V20 found best, let out at the hip", "none": "a pose picked by no rule, told the eight numbers: the knee of the middle one, at how many moments the rule's is nearer, and in how many legs", "strides": "the two strides that are drawn, at the moments drawn: the middle one's knee with the foot down and in the air, of those at which the leg reached", "not_measured": "a step that has no stride time in the authors' table, which is left out; the toes; whether anyone could have known the eight numbers beforehand"},
+ "version": "bones-v29",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"},
+  "tyrannosaurus": {"table": "bones-v24", "walk": "strides", "poses_sha256": "f055e80f54b9d8af3740c6a2f13b3c35b82c5c26a6c86a98facfceb5b7fba3f8"}
+ },
+ "numbers": {
+  "tinamou.walk": {
+   "hip": 0.1396,
+   "stride": 1.632,
+   "down": 0.6443,
+   "aside": 0.0009591,
+   "ahead": 0.1917,
+   "tilt": 15.73,
+   "lift": 0.2741,
+   "out": -0.1428,
+   "between": {"hip": [0.1387, 0.1406], "stride": [1.616, 1.648], "down": [0.5821, 0.7065], "aside": [-0.01033, 0.01224], "ahead": [0.1175, 0.266], "tilt": [15.73, 15.73], "lift": [0.2292, 0.319], "out": [-0.146, -0.1397]}
+  },
+  "tinamou.run": {
+   "hip": 0.1047,
+   "stride": 3.3,
+   "down": 0.4918,
+   "aside": -0.1243,
+   "ahead": 0.1642,
+   "tilt": 24.3,
+   "lift": 0.4212,
+   "out": 0.2525,
+   "between": {"hip": [0.1034, 0.106], "stride": [3.275, 3.325], "down": [0.4538, 0.5299], "aside": [-0.1336, -0.1151], "ahead": [0.1051, 0.2233], "tilt": [24.3, 24.3], "lift": [0.4163, 0.4261], "out": [0.2293, 0.2757]}
+  },
+  "alligator": {
+   "hip": 0.06944,
+   "stride": 3.818,
+   "down": 0.7833,
+   "aside": 0.5409,
+   "ahead": -0.1567,
+   "tilt": 12.75,
+   "lift": 0.268,
+   "out": -0.1235,
+   "between": {"hip": [0.02427, 0.3284], "stride": [2.002, 8.168], "down": [0.6293, 0.921], "aside": [0.2356, 1.039], "ahead": [-0.7607, 0.3118], "tilt": [5.591, 21.22], "lift": [0.268, 0.268], "out": [-0.1235, -0.1235]}
+  },
+  "tyrannosaurus": {
+   "hip": 2.987,
+   "stride": 1.234,
+   "down": 0.5987,
+   "aside": -0.02236,
+   "ahead": 0.1893,
+   "tilt": -7.2e-08,
+   "lift": 0.05022,
+   "out": 0.0,
+   "between": {"hip": [2.987, 2.987], "stride": [1.234, 1.234], "down": [0.5987, 0.5987], "aside": [-0.02236, -0.02236], "ahead": [0.1893, 0.1893], "tilt": [-7.2e-08, -7.2e-08], "lift": [0.05022, 0.05022], "out": [0.0, 0.0]}
+  }
+ },
+ "strays": {
+  "tinamou.walk": {"hip_ahead": [0.058, 0.055, 0.0, -0.016, -0.016, 0.013, 0.072, 0.05, 0.032, 0.027], "hip_up": [-0.006, 0.005, 0.019, 0.022, 0.003, -0.005, -0.02, 0.009, 0.016, -0.003], "hip_out": [-0.021, 0.012, 0.033, 0.039, 0.017, -0.041, -0.077, -0.1, -0.104, -0.086], "foot_ahead": [-0.009, -0.008, 0.008, 0.003, -0.008, 0.008, 0.091, 0.117, 0.009, 0.009], "foot_up": [-0.008, -0.016, -0.01, -0.014, -0.016, 0.037, 0.047, 0.026, -0.054, 0.015], "foot_out": [-0.02, -0.022, -0.01, -0.005, 0.022, 0.034, 0.068, 0.093, 0.012, -0.023], "moments": [42, 40, 40, 40, 40, 40, 40, 40, 40, 40]},
+  "tinamou.run": {"hip_ahead": [-0.007, -0.006, -0.027, -0.04, -0.042, -0.104, -0.112, -0.043, -0.052, -0.037], "hip_up": [0.014, -0.024, -0.025, 0.004, 0.05, 0.052, 0.02, -0.017, -0.015, 0.022], "hip_out": [0.004, 0.003, 0.002, 0.007, 0.008, 0.072, 0.073, -0.005, -0.018, -0.008], "foot_ahead": [-0.017, 0.002, -0.014, -0.005, 0.017, 0.053, 0.197, 0.212, 0.019, -0.036], "foot_up": [0.026, -0.024, -0.037, -0.014, 0.06, 0.027, -0.095, -0.084, 0.008, 0.06], "foot_out": [0.002, -0.002, -0.002, -0.008, 0.003, 0.022, 0.01, -0.019, 0.049, 0.071], "moments": [41, 47, 42, 39, 39, 40, 37, 39, 39, 39]},
+  "alligator": {"hip_ahead": [0.036, 0.075, 0.042, -0.055, -0.122, -0.013, 0.051, 0.012, -0.069, -0.17], "hip_up": [-0.039, 0.003, 0.024, 0.02, 0.002, -0.012, 0.007, 0.02, 0.02, 0.075], "hip_out": [-0.034, 0.005, 0.044, 0.071, 0.017, -0.018, -0.016, -0.048, -0.076, -0.086], "foot_ahead": [-0.082, -0.085, -0.086, -0.078, -0.059, -0.013, 0.065, 0.201, 0.364, 0.399], "foot_up": [-0.026, -0.054, -0.063, -0.062, -0.05, -0.007, 0.065, 0.139, 0.197, 0.177], "foot_out": [-0.049, -0.018, 0.003, 0.021, 0.015, 0.006, 0.008, 0.021, 0.037, 0.173], "moments": [227, 200, 197, 208, 198, 204, 203, 161, 49, 3]},
+  "alligator.air": {"hip_ahead": [0.004, 0.1, 0.095, -0.006, -0.123, -0.027, 0.033, -0.029, -0.133, -0.103], "hip_up": [-0.062, 0.007, 0.032, 0.028, -0.004, -0.011, 0.004, 0.005, -0.038, -0.061], "hip_out": [-0.028, 0.055, 0.105, 0.146, 0.072, -0.078, -0.122, -0.118, -0.102, -0.122], "foot_ahead": [-0.053, -0.055, -0.055, -0.064, -0.064, -0.005, 0.042, 0.085, 0.658, 0.211], "foot_up": [-0.02, -0.032, -0.042, -0.043, -0.042, -0.02, 0.033, 0.079, -0.032, 0.015], "foot_out": [-0.022, -0.021, -0.008, 0.001, 0.008, 0.011, 0.004, 0.02, 0.228, -0.015], "moments": [7, 7, 7, 7, 7, 7, 7, 7, 6, 6]}
+ },
+ "legs": {
+  "tinamou.walk.down": {
+   "legs": 2,
+   "moments": 24,
+   "full": {"knee": 0.1111, "ankle": 0.1771, "hip": 0.0, "knee_from_hip": 0.1111, "not_found": 0},
+   "told": {"knee": 0.1801, "ankle": 0.2182, "hip": 0.1565, "knee_from_hip": 0.1237, "not_found": 1},
+   "turned": {"knee": 0.1858, "ankle": 0.2171, "hip": 0.1565, "knee_from_hip": 0.1095, "not_found": 1},
+   "carried": {"knee": 0.1114, "ankle": 0.1959, "hip": 0.0, "knee_from_hip": 0.1114, "not_found": 0},
+   "ahead": {"knee": 0.1383, "ankle": 0.2062, "hip": 0.1119, "knee_from_hip": 0.1162, "not_found": 0},
+   "up": {"knee": 0.181, "ankle": 0.1988, "hip": 0.1458, "knee_from_hip": 0.1248, "not_found": 1},
+   "side": {"knee": 0.1737, "ankle": 0.215, "hip": 0.1126, "knee_from_hip": 0.1275, "not_found": 1},
+   "stepped": {"knee": 0.1881, "ankle": 0.1823, "hip": 0.1565, "knee_from_hip": 0.122, "not_found": 0},
+   "ours": {"knee": 0.259, "ankle": 0.211, "hip": 0.2886, "knee_from_hip": 0.1103, "not_found": 0},
+   "supposed_down": {"knee": 0.157, "ankle": 0.211, "hip": 0.145, "knee_from_hip": 0.1119, "not_found": 1},
+   "supposed_ahead": {"knee": 0.2811, "ankle": 0.2174, "hip": 0.3207, "knee_from_hip": 0.1105, "not_found": 0},
+   "none": {"knee": 0.2589, "nearer": 22, "legs_nearer": 2}
+  },
+  "tinamou.walk.air": {
+   "legs": 2,
+   "moments": 16,
+   "full": {"knee": 0.06765, "ankle": 0.1035, "hip": 0.0, "knee_from_hip": 0.06765, "not_found": 0},
+   "told": {"knee": 0.3138, "ankle": 0.3581, "hip": 0.3538, "knee_from_hip": 0.1916, "not_found": 1},
+   "turned": {"knee": 0.3242, "ankle": 0.3625, "hip": 0.3538, "knee_from_hip": 0.1928, "not_found": 1},
+   "carried": {"knee": 0.1534, "ankle": 0.3094, "hip": 0.0, "knee_from_hip": 0.1534, "not_found": 0},
+   "ahead": {"knee": 0.2407, "ankle": 0.292, "hip": 0.2836, "knee_from_hip": 0.2026, "not_found": 0},
+   "up": {"knee": 0.3028, "ankle": 0.3539, "hip": 0.351, "knee_from_hip": 0.198, "not_found": 1},
+   "side": {"knee": 0.252, "ankle": 0.3732, "hip": 0.1873, "knee_from_hip": 0.1362, "not_found": 1},
+   "stepped": {"knee": 0.2811, "ankle": 0.1182, "hip": 0.3477, "knee_from_hip": 0.1384, "not_found": 0},
+   "ours": {"knee": 0.4104, "ankle": 0.4587, "hip": 0.3485, "knee_from_hip": 0.2849, "not_found": 0},
+   "supposed_down": {"knee": 0.2902, "ankle": 0.3631, "hip": 0.3592, "knee_from_hip": 0.161, "not_found": 1},
+   "supposed_ahead": {"knee": 0.3079, "ankle": 0.3718, "hip": 0.3483, "knee_from_hip": 0.1748, "not_found": 1},
+   "none": {"knee": 0.5253, "nearer": 14, "legs_nearer": 2}
+  },
+  "tinamou.run.down": {
+   "legs": 2,
+   "moments": 24,
+   "full": {"knee": 0.2468, "ankle": 0.2034, "hip": 0.0, "knee_from_hip": 0.2468, "not_found": 0},
+   "told": {"knee": 0.372, "ankle": 0.2187, "hip": 0.2526, "knee_from_hip": 0.2547, "not_found": 0},
+   "turned": {"knee": 0.3736, "ankle": 0.2249, "hip": 0.2526, "knee_from_hip": 0.2466, "not_found": 0},
+   "carried": {"knee": 0.2783, "ankle": 0.2277, "hip": 0.0, "knee_from_hip": 0.2783, "not_found": 0},
+   "ahead": {"knee": 0.3209, "ankle": 0.2183, "hip": 0.1588, "knee_from_hip": 0.2502, "not_found": 0},
+   "up": {"knee": 0.3746, "ankle": 0.2189, "hip": 0.2193, "knee_from_hip": 0.2545, "not_found": 0},
+   "side": {"knee": 0.3329, "ankle": 0.21, "hip": 0.2224, "knee_from_hip": 0.2815, "not_found": 0},
+   "stepped": {"knee": 0.366, "ankle": 0.2181, "hip": 0.2526, "knee_from_hip": 0.2318, "not_found": 0},
+   "ours": {"knee": 0.3988, "ankle": 0.226, "hip": 0.3207, "knee_from_hip": 0.2752, "not_found": 0},
+   "supposed_down": {"knee": 0.3989, "ankle": 0.2149, "hip": 0.2975, "knee_from_hip": 0.278, "not_found": 0},
+   "supposed_ahead": {"knee": 0.4005, "ankle": 0.2236, "hip": 0.2024, "knee_from_hip": 0.2527, "not_found": 0},
+   "none": {"knee": 0.4187, "nearer": 16, "legs_nearer": 2}
+  },
+  "tinamou.run.air": {
+   "legs": 2,
+   "moments": 16,
+   "full": {"knee": 0.1655, "ankle": 0.2245, "hip": 0.0, "knee_from_hip": 0.1655, "not_found": 0},
+   "told": {"knee": 0.3447, "ankle": 0.3729, "hip": 0.2573, "knee_from_hip": 0.1886, "not_found": 0},
+   "turned": {"knee": 0.344, "ankle": 0.3789, "hip": 0.2573, "knee_from_hip": 0.2123, "not_found": 0},
+   "carried": {"knee": 0.2077, "ankle": 0.342, "hip": 0.0, "knee_from_hip": 0.2077, "not_found": 0},
+   "ahead": {"knee": 0.2686, "ankle": 0.352, "hip": 0.1457, "knee_from_hip": 0.2041, "not_found": 0},
+   "up": {"knee": 0.3291, "ankle": 0.3764, "hip": 0.228, "knee_from_hip": 0.2057, "not_found": 0},
+   "side": {"knee": 0.3376, "ankle": 0.372, "hip": 0.2237, "knee_from_hip": 0.2033, "not_found": 0},
+   "stepped": {"knee": 0.3368, "ankle": 0.2944, "hip": 0.2573, "knee_from_hip": 0.2176, "not_found": 0},
+   "ours": {"knee": 0.3896, "ankle": 0.4462, "hip": 0.2654, "knee_from_hip": 0.305, "not_found": 0},
+   "supposed_down": {"knee": 0.3834, "ankle": 0.3963, "hip": 0.3473, "knee_from_hip": 0.2566, "not_found": 0},
+   "supposed_ahead": {"knee": 0.2812, "ankle": 0.3478, "hip": 0.1795, "knee_from_hip": 0.1983, "not_found": 0},
+   "none": {"knee": 0.4702, "nearer": 12, "legs_nearer": 2}
+  },
+  "alligator.down": {
+   "legs": 50,
+   "moments": 400,
+   "full": {"knee": 0.1827, "ankle": 0.2342, "hip": 0.0, "knee_from_hip": 0.1827, "not_found": 1},
+   "told": {"knee": 0.3088, "ankle": 0.3465, "hip": 0.2275, "knee_from_hip": 0.2608, "not_found": 37},
+   "turned": {"knee": 0.3009, "ankle": 0.3403, "hip": 0.2275, "knee_from_hip": 0.2584, "not_found": 37},
+   "carried": {"knee": 0.2477, "ankle": 0.3379, "hip": 0.0, "knee_from_hip": 0.2477, "not_found": 33},
+   "ahead": {"knee": 0.258, "ankle": 0.3261, "hip": 0.1151, "knee_from_hip": 0.259, "not_found": 32},
+   "up": {"knee": 0.3, "ankle": 0.3478, "hip": 0.2074, "knee_from_hip": 0.2502, "not_found": 37},
+   "side": {"knee": 0.2998, "ankle": 0.3466, "hip": 0.183, "knee_from_hip": 0.2778, "not_found": 42},
+   "stepped": {"knee": 0.2545, "ankle": 0.2561, "hip": 0.2177, "knee_from_hip": 0.2146, "not_found": 4},
+   "ours": {"knee": 0.3161, "ankle": 0.3303, "hip": 0.4372, "knee_from_hip": 0.4287, "not_found": 5},
+   "supposed_down": {"knee": 0.3308, "ankle": 0.3372, "hip": 0.2653, "knee_from_hip": 0.2153, "not_found": 8},
+   "supposed_ahead": {"knee": 0.4145, "ankle": 0.3303, "hip": 0.5381, "knee_from_hip": 0.4614, "not_found": 40},
+   "none": {"knee": 0.4316, "nearer": 303, "legs_nearer": 47}
+  },
+  "alligator.air": {
+   "legs": 1,
+   "moments": 8,
+   "full": {"knee": 0.1653, "ankle": 0.182, "hip": 0.0, "knee_from_hip": 0.1653, "not_found": 0},
+   "told": {"knee": 0.4282, "ankle": 0.7329, "hip": 0.2856, "knee_from_hip": 0.5513, "not_found": 0},
+   "turned": {"knee": 0.4221, "ankle": 0.7377, "hip": 0.2856, "knee_from_hip": 0.5567, "not_found": 0},
+   "carried": {"knee": 0.3706, "ankle": 0.7847, "hip": 0.0, "knee_from_hip": 0.3706, "not_found": 0},
+   "ahead": {"knee": 0.3714, "ankle": 0.7871, "hip": 0.2136, "knee_from_hip": 0.4347, "not_found": 0},
+   "up": {"knee": 0.4849, "ankle": 0.7344, "hip": 0.2739, "knee_from_hip": 0.5353, "not_found": 0},
+   "side": {"knee": 0.361, "ankle": 0.7341, "hip": 0.2087, "knee_from_hip": 0.5197, "not_found": 0},
+   "stepped": {"knee": 0.2355, "ankle": 0.2012, "hip": 0.2856, "knee_from_hip": 0.1923, "not_found": 0},
+   "ours": {"knee": 0.5095, "ankle": 0.9858, "hip": 0.2924, "knee_from_hip": 0.4058, "not_found": 0},
+   "supposed_down": {"knee": 0.5618, "ankle": 0.8082, "hip": 0.3186, "knee_from_hip": 0.5709, "not_found": 0},
+   "supposed_ahead": {"knee": 0.6393, "ankle": 1.034, "hip": 0.3162, "knee_from_hip": 0.5573, "not_found": 1},
+   "none": {"knee": 0.4814, "nearer": 7, "legs_nearer": 1}
+  }
+ },
+ "strides": {
+  "tinamou": {
+   "leg": "tinamou.walk.right",
+   "moments": 67,
+   "full": {"down": 0.1123, "air": 0.06209, "not_found": 0},
+   "told": {"down": 0.1454, "air": 0.2945, "not_found": 4}
+  },
+  "alligator": {
+   "leg": "alligator.air.al05f90",
+   "moments": 68,
+   "full": {"down": 0.1659, "air": 0.1754, "not_found": 0},
+   "told": {"down": 0.2442, "air": 0.4282, "not_found": 0}
+  }
+ }
+}
