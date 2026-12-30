@@ -613,9 +613,10 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# Bones V22, V25 and V26. The adult's skin on the walks of Bones V21 and V24. The
+# Bones V22, V25, V26 and V27. The adult's skin on the walks of Bones V21 and V24. The
 # leg deposit's two licence records disagree, as above: see
-# docs/bones/v22/README.md, docs/bones/v25/README.md and docs/bones/v26/README.md.
+# docs/bones/v22/README.md, docs/bones/v25/README.md, docs/bones/v26/README.md
+# and docs/bones/v27/README.md.
 [[annotations]]
 path = ["docs/bones/v22/*.json", "docs/bones/v22/*.webp"]
 SPDX-FileCopyrightText = [
@@ -638,6 +639,16 @@ SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
 path = ["docs/bones/v26/*.json", "docs/bones/v26/*.webp"]
+SPDX-FileCopyrightText = [
+  "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["docs/bones/v27/*.json", "docs/bones/v27/*.webp"]
 SPDX-FileCopyrightText = [
   "AnimalAnimator.com", "2025 Matthew Dempsey", "2023 Macaulay et al.",
   "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",

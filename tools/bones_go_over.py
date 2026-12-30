@@ -209,10 +209,10 @@ def stand(one: worn.Hung, parts: Parts, straight: Array) -> dict[str, Any]:
     return out
 
 
-def slice_of(parts: Parts, now: Array, middle: Array, level: float) -> dict[str, Any]:
+def slice_of(parts: Parts, now: Array, middle: Array, level: float, fine: float | None = None) -> dict[str, Any]:
     """The animal cut level so far above the lowest of its belly: how often its skin goes round each point of a grid about the middle of its hips, and which points are in its body."""
     closed = np.vstack([now, *(now[rim].mean(axis=0) for rim in parts.rims)])
-    along, across = (np.arange(low, high, FINE) + middle[axis] for (low, high), axis in zip(SPAN, (AHEAD, RIGHT), strict=True))
+    along, across = (np.arange(low, high, fine or FINE) + middle[axis] for (low, high), axis in zip(SPAN, (AHEAD, RIGHT), strict=True))
     height = float(now[np.unique(parts.body), UP].min()) + level
     grid = np.column_stack([np.repeat(along, len(across)), np.full(len(along) * len(across), height), np.tile(across, len(along))])
     shape = (len(along), len(across))
@@ -265,6 +265,13 @@ def study(one: worn.Hung, own: tuple[Array, Array], clips: Mapping[str, Array], 
     return table, shown
 
 
+def own_shares(adult: Mapping[str, Any], raw: worn.Hung, done: Mapping[str, Any]) -> Array:
+    """The share each bone of the artist's own rig holds of every point of the rounded skin."""
+    first, _ = skin.welded(adult["points"], adult["faces"])
+    out: Array = rounding.after(rounding.whole(raw.points, raw.faces, np.asarray(adult["shares"], dtype=np.float64)[first], done["free"], float(done["tip"])), int(done["rounds"])).values
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     args = arguments(argv)
     fell, skinned, moved = (json.loads(path.read_text(encoding="utf-8")) for path in (args.fell, args.told, args.moved))
@@ -279,14 +286,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         fail(f"the two walks do not start from one pose: a bone is {starts:.3f} m away")
     raw = worn.hung(adult, film, film, NAMES[WAS])
     one = before.rounded(raw, done)
-    first, _ = skin.welded(adult["points"], adult["faces"])
-    net = rounding.after(rounding.whole(raw.points, raw.faces, np.asarray(adult["shares"], dtype=np.float64)[first], done["free"], float(done["tip"])), int(done["rounds"]))
     clips = {name[len("clip.") :]: np.asarray(adult[name], dtype=np.float64) for name in sorted(adult) if name.startswith("clip.")}
     carried = {f"{name}.{case}": kept[f"{NAMES[name]}.{case}.carried"] for name in WALKS for case in CASES}
     with ProcessPoolExecutor(max_workers=1) as beside:
         tail = beside.submit(before.tail_on, TO, {"carried_m": float(np.ptp(film[f"{NAMES[NOW]}.by"][:, RIGHT]))})
         begins = float(adult["heads"][[str(name) for name in adult["bones"]].index(TAIL), AHEAD])
-        found, shown = study(one, (net.points, net.values), clips, carried, worn.straight(film, NAMES[WAS]), begins, args.jobs)
+        found, shown = study(one, (one.points, own_shares(adult, raw, done)), clips, carried, worn.straight(film, NAMES[WAS]), begins, args.jobs)
         found["tail"] = {"starts_m": starts, WAS: moved["tail"]["now"], NOW: tail.result()}
     table = {
         "about": ABOUT,

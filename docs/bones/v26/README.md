@@ -47,7 +47,7 @@ The skin of both knees, shanks and feet was asked, over one stride of each walk,
 
 The thighs' skin is joined to the body's, so it folds rather than cuts. At the worst frame 4.4% of it is inside the animal on the new walk, where it was 3.4%, and 0.5% in the artist's own walk.
 
-This was not mended here. It asks for a narrower belly, knees farther apart or both, and which of them is right is a question about the animal and not about the walk.
+This was not mended here. It asks for a narrower belly, knees farther apart or both, and which of them is right is a question about the animal and not about the walk. [Bones V27](../v27/README.md) tries the narrower belly on a copy of the skin, and no knee is then in it.
 
 ## The tail
 

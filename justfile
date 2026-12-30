@@ -594,6 +594,18 @@ bones-go-over-view *FLAGS:
 bones-go-over-check:
     {{ HEADLESS }} tools/bones_go_over_view.py -- --self-test
 
+# Make room for the knees beside the belly on a copy of the adult's skin, and ask it what bones-go-over asked. Needs what bones-skin-read, bones-round, bones-fall, bones-fall-skin and bones-go-over wrote. No Blender, about a minute and a half on eight cores: just bones-room --verify
+bones-room *FLAGS:
+    {{ PYTHON }} tools/bones_room.py {{ FLAGS }}
+
+# Draw three level cuts and one moment before and after and, with --film, film the walk with both skins. Needs what bones-room wrote and the thirteenth refit's study: just bones-room-view --publish docs/bones/v27 --film
+bones-room-view *FLAGS:
+    {{ HEADLESS }} tools/bones_room_view.py -- {{ FLAGS }}
+
+# Hang a made-up tube in two shapes, open the saved scene again, hold it and the film's order against the arrays, and see six spoiled scenes noticed, with no study
+bones-room-check:
+    {{ HEADLESS }} tools/bones_room_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
