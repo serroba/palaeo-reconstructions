@@ -139,16 +139,20 @@ def from_rex(walk: walks.Walk) -> sway.Walked:
     why = walks.unlike(film, shapes)
     if why:
         raise SystemExit(f"bones sway: {why}")
-    order = [str(name) for name in film["segments"]]
-    worlds, down = np.asarray(film[f"{walk.name}.world"], dtype=np.float64), np.asarray(film[f"{walk.name}.down"], dtype=bool)
+    # A whole step and the shift of the weight that follows it, as Bones V5 timed them.
+    return trod(film, shapes, walk.name, 1.0 / bones_step.FPS, bones_step.WHOLE + bones_step.SHIFT)
+
+
+def trod(film: Mapping[str, Any], shapes: Mapping[str, Any], name: str, apart_s: float, step_s: float, kept: slice = slice(None), feet: Sequence[tuple[str, str]] = FEET) -> sway.Walked:
+    """A walk of the Tyrannosaurus's legs as `sway` reads it, from its poses and its bones' shapes: its frames so long apart and its steps so long, or a stretch of it."""
+    order = [str(part) for part in film["segments"]]
+    worlds, down = np.asarray(film[f"{name}.world"], dtype=np.float64)[kept], np.asarray(film[f"{name}.down"], dtype=bool)[kept]
     under, lines = [], []
-    for foot, ground in FEET:
+    for foot, ground in feet:
         bones = np.asarray(shapes[f"shape.{foot}.corners"], dtype=np.float64)
         under.append(np.array([simm.moved(bones, world[order.index(foot)])[:, [sway.AHEAD, sway.RIGHT]] for world in worlds]))
         lines.append(float(np.median(worlds[:, order.index(ground), sway.RIGHT, 3])))
-    # A whole step and the shift of the weight that follows it, as Bones V5 timed them.
-    step = bones_step.WHOLE + bones_step.SHIFT
-    return sway.Walked(np.arange(len(worlds)) / bones_step.FPS, np.asarray(film[f"{walk.name}.weight"], dtype=np.float64), down, (lines[0], lines[1]), (under[0], under[1]), (step,))
+    return sway.Walked(np.arange(len(worlds), dtype=np.float64) * apart_s, np.asarray(film[f"{name}.weight"], dtype=np.float64)[kept], down, (lines[0], lines[1]), (under[0], under[1]), (step_s,))
 
 
 def paced(rex: Mapping[str, Any]) -> dict[str, Any]:
@@ -195,10 +199,15 @@ def birds(deposit: bird.Deposit, extra: Mapping[str, Any]) -> dict[str, Part]:
 
 def rexes(walk: walks.Walk) -> dict[str, Part]:
     """The Tyrannosaurus's, in the same form."""
-    film, shapes = walks.held(walk.poses), walks.held(walk.shapes)
-    order, worlds = [str(name) for name in film["segments"]], film[f"{walk.name}.world"]
-    names = {str(name): str(name) for name in shapes["parts"]} | {str(name): "pelvis" for name in shapes["hips"]}
-    return {name: (shapes[f"shape.{name}.corners"], shapes[f"shape.{name}.faces"], worlds[:, order.index(segment)]) for name, segment in names.items()}
+    return legged(walks.held(walk.poses), walks.held(walk.shapes), walk.name)
+
+
+def legged(film: Mapping[str, Any], shapes: Mapping[str, Any], name: str) -> dict[str, Part]:
+    """The parts of a walk of the Tyrannosaurus's legs, from its poses and its bones' shapes."""
+    order, worlds = [str(part) for part in film["segments"]], film[f"{name}.world"]
+    pelvis = str(film["pelvis"][0]) if "pelvis" in film else "pelvis"
+    names = {str(name): str(name) for name in shapes["parts"]} | {str(name): pelvis for name in shapes["hips"]}
+    return {part: (shapes[f"shape.{part}.corners"], shapes[f"shape.{part}.faces"], worlds[:, order.index(segment)]) for part, segment in names.items()}
 
 
 def seen(animals: Mapping[str, tuple[sway.Walked, Mapping[str, Part]]]) -> dict[str, Any]:

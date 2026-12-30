@@ -603,6 +603,16 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V24. The same two works as Bones V23: see docs/bones/v24/README.md.
+[[annotations]]
+path = ["docs/bones/v24/*.json", "docs/bones/v24/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Peter J. Bishop, Krijn B. Michel, Antoine Falisse, Andrew R. Cuff, Vivian R. Allen, Friedl De Groote and John R. Hutchinson",
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Bones V22. The adult's skin on the walk of Bones V21. The leg deposit's two
 # licence records disagree, as above: see docs/bones/v22/README.md.
 [[annotations]]

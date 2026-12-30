@@ -63,7 +63,7 @@ Set out little by little, the shanks come clear with each leg 2 cm farther out w
 
 ## What this does not show
 
-- **That a Tyrannosaurus walked so.** Nobody has recorded one. The walk is a rule's, and the amount the hip is let out is a choice. [Bones V23](../v23/README.md) finds that a living bird does not keep its weight over its feet as this walk does.
+- **That a Tyrannosaurus walked so.** Nobody has recorded one. The walk is a rule's, and the amount the hip is let out is a choice. [Bones V23](../v23/README.md) finds that a living bird does not keep its weight over its feet as this walk does, and [Bones V24](../v24/README.md) walks the same leg with a body that keeps going.
 - **That the skin is right between the thighs.** It is an artist's, made for hips 0.72 m apart, and by the same rule the published thigh bones hang 0.48 m apart. The thighs' skins meet in every frame on both walks.
 - **What the knee makes of it.** The new walk holds the knee at least 3° sideways in every frame, as Bones V21 found. The skin does not show it and nobody who knows these joints has looked.
 - **The skin of a leg against the belly or the tail.** That was not asked.

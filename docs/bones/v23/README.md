@@ -63,7 +63,7 @@ It now goes 0.34 m.
 - **How a Tyrannosaurus walked.** The bird weighs half a kilogram and the Tyrannosaurus eight tonnes. A fall would cost a large animal more, so it may have walked with more care. No animal so heavy walks on two legs today.
 - **That it sways too much for its size.** Against its own height the Tyrannosaurus goes from side to side as much as the bird does, 0.14 of it and 0.13. Its feet are much closer together, and that is this project's choice.
 - **Any other bird.** This is one bird and one stride, pieced together by the authors from more than one step.
-- **What the legs would make of it.** Whether the Tyrannosaurus's leg can reach the ground through a step in which the body keeps going has not been asked.
+- **What the legs would make of it.** Whether the Tyrannosaurus's leg can reach the ground through a step in which the body keeps going was not asked here. [Bones V24](../v24/README.md) asks it.
 
 ## How it was checked
 
