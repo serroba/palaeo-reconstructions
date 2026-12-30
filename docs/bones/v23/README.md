@@ -4,6 +4,8 @@
 
 [The table](sway.json) · [Bones V20: the leg rule on the same bird](../v20/README.md) · [Bones V22: the walk in use](../v22/README.md) · [Bones V5: where the balance rule comes from](../v5/README.md)
 
+The Tyrannosaurus's walk on this page is the one of [Bones V21](../v21/README.md), which it had until 30 December 2026. [Bones V26](../v26/README.md) moved it over to a body that keeps going.
+
 **Question** — This project's Tyrannosaurus walks by two rules. One folds its legs, and Bones V19 and V20 held it to living animals. The other keeps its weight over the feet that are down in every frame, so that it would stay up if it stopped at any moment. That one is what makes the body go from side to side, and it had not been held to anything. Does a living bird walk so?
 
 **Result** — No. While the bird stands on one foot its weight is never over the bones of that foot's toes. It goes 37% of the way from one foot's line to the other's, where the Tyrannosaurus goes all the way. And it does not stop: the bird makes 77% of its way ahead while on one foot, and the Tyrannosaurus none. A body that simply falls away from each foot would go 41% of the way at the bird's pace. The Tyrannosaurus is not changed here.

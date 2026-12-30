@@ -23,9 +23,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
+import bones_fall as fall
 import bones_new_walk as tool
 import bones_round as shaped
 import bones_skin as worn
+import bones_sway as sway
 import test_bones_skin as made
 from bones import clear, rounding, skin, walks
 from bones.table import dump, tidy
@@ -56,17 +58,27 @@ def rounded_by(adult: dict[str, Any], one: worn.Hung) -> dict[str, Any]:
 class Named(unittest.TestCase):
     """The one place that says which walk is in use."""
 
-    def test_the_walk_in_use_is_the_one_let_out_and_the_old_one_is_kept(self) -> None:
-        self.assertEqual((walks.NOW, walks.BEFORE), (walks.LET_OUT, walks.UPRIGHT))
-        self.assertEqual((walks.UPRIGHT.study, walks.LET_OUT.study), ("bones-v11", "bones-v21"))
-        self.assertEqual(tool.WALKS, {"before": walks.UPRIGHT, "now": walks.LET_OUT})
-        for walk, name in ((walks.UPRIGHT, "wide_midline.0"), (walks.LET_OUT, "own.under")):
+    def test_the_walk_in_use_is_the_one_that_keeps_going_and_the_old_ones_are_kept(self) -> None:
+        self.assertEqual((walks.NOW, walks.BEFORE), (walks.KEEPS_GOING, walks.LET_OUT))
+        self.assertEqual((walks.UPRIGHT.study, walks.LET_OUT.study, walks.KEEPS_GOING.study), ("bones-v11", "bones-v21", "bones-v24"))
+        for walk, name in ((walks.UPRIGHT, "wide_midline.0"), (walks.LET_OUT, "own.under"), (walks.KEEPS_GOING, "strides")):
             self.assertEqual(walk.name, name)
             self.assertTrue(walk.table.is_file())
             self.assertEqual(json.loads(walk.table.read_text(encoding="utf-8"))["version"], walk.study)
             self.assertEqual(walk.table.parent.name, walk.study.removeprefix("bones-"))
 
-    def test_the_studies_made_on_the_old_walk_still_name_it(self) -> None:
+    def test_the_time_of_each_frame_is_the_files_own_if_it_says_one(self) -> None:
+        world = np.zeros((4, 1, 4, 4))
+        np.testing.assert_allclose(walks.times({"slow.world": world}, "slow"), [0.0, 1 / 24, 2 / 24, 3 / 24])
+        np.testing.assert_allclose(walks.times({"quick.world": world, "quick.times": np.arange(4) / 50, "slow.times": np.arange(9)}, "quick"), [0.0, 0.02, 0.04, 0.06])
+
+    def test_the_studies_made_on_the_old_walks_still_name_them(self) -> None:
+        self.assertEqual(tool.WALKS, {"before": walks.UPRIGHT, "now": walks.LET_OUT})
+        self.assertEqual((sway.REX, fall.IN_USE), (walks.LET_OUT, walks.LET_OUT))
+        # No study names the walk in use as that alone, or it would be another study once the walk is moved.
+        for path in sorted((Path(__file__).resolve().parents[1] / "tools").rglob("*.py")):
+            if path.name != "walks.py":
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"\bwalks\.(NOW|BEFORE)\b", path.name)
         self.assertEqual((worn.WALK, worn.FILM, worn.SHAPES, worn.WALKED), (walks.UPRIGHT.name, walks.UPRIGHT.poses, walks.UPRIGHT.shapes, walks.UPRIGHT.table))
         self.assertEqual((tool.tailed.STANCE, tool.tailed.FILM, tool.tailed.LEGS), (walks.UPRIGHT.name, walks.UPRIGHT.poses, walks.UPRIGHT.shapes))
 
@@ -274,7 +286,7 @@ class Tail(unittest.TestCase):
             np.savez(folder / "legs.npz", bone=np.ones(4))
             new = replace(walks.LET_OUT, name="new", poses=folder / "new.npz", shapes=folder / "legs.npz")
             with (
-                mock.patch.object(tool.walks, "BEFORE", replace(walks.UPRIGHT, poses=folder / "old.npz")),
+                mock.patch.dict(tool.WALKS, {"before": replace(walks.UPRIGHT, poses=folder / "old.npz")}),
                 mock.patch.object(tool.tailed, "handed", return_value=(tables, "tail", "own")),
                 mock.patch.object(tool.tailed, "standing", side_effect=standing),
                 mock.patch.object(tool.tailed, "study", return_value=TAIL) as studied,
@@ -338,7 +350,6 @@ class Ran(unittest.TestCase):
         said = io.StringIO()
         with (
             mock.patch.object(tool, "WALKS", {"before": before, "now": now}),
-            mock.patch.multiple(tool.walks, BEFORE=before, NOW=now),
             mock.patch.object(tool, "ProcessPoolExecutor", AtOnce),
             mock.patch.object(tool, "study", return_value=self.studied) as studied,
             contextlib.redirect_stdout(said),

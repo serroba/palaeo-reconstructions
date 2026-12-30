@@ -4,6 +4,8 @@
 
 [The table](new_walk.json) · [Bones V21: the leg let out at the hip](../v21/README.md) · [Bones V18: the skin used here](../v18/README.md) · [Bones V11: the walk until now](../v11/README.md)
 
+The walk here is the one this project's Tyrannosaurus had for part of 30 December 2026. [Bones V26](../v26/README.md) moved it over again, to a body that keeps going, and keeps this one as the control.
+
 **Question** — [Bones V21](../v21/README.md) let the leg out at the hip and its bones passed through the hip bones less often. That was bone alone. If the project's Tyrannosaurus goes over to that walk, does its skin still fit, and does anything found on the old walk turn over?
 
 **Result** — It fits as it did, so the walk was moved over. Both thigh bones stay inside the skin at all 319 frames, and the bones that came through it at the ankles come through by the same few centimetres. With the hips as the scan has them, the skins of the two shanks pass through each other in 131 frames where it was 236. The thighs and the feet are no better than they were. What swinging the tail can do is unchanged.

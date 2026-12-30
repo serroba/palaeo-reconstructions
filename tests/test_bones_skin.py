@@ -167,6 +167,28 @@ class Surfaces(unittest.TestCase):
         points = np.array([[1.0, 1.0, 0.5], [0.5, 0.5, 0.25], [1.5, 0.5, 0.25], [1.0, 1.0, -0.5], [0.5, 0.5, -0.5], [1.0, 1.0, 1.5], [0.0, 0.0, -1.0], [2.0, 2.0, -1.0], [1.0, 0.0, -1.0]])
         self.assertEqual(skin.around(points, corners, faces).tolist(), [1, 1, 1, 0, 0, 0, 0, 0, 0])
 
+    def test_the_holes_of_an_open_piece_are_closed_each_by_a_lid(self) -> None:
+        # The box without its two ends along the third axis, the first with its rim at 0 and the other at 3.
+        ends = self.corners[self.faces][:, :, 2].std(axis=1) == 0
+        open_box = self.faces[~ends]
+        fans, rims = skin.lids(open_box, len(self.corners))
+        self.assertEqual((len(fans), sorted({float(z) for z in self.corners[rim][:, 2]} for rim in rims)), (8, [{0.0}, {3.0}]))
+        self.assertEqual([len(rim) for rim in rims], [4, 4])
+        closed = np.vstack([open_box, fans])
+        self.assertEqual(skin.unmatched(closed), 0)
+        points = np.vstack([self.corners, *(self.corners[rim].mean(axis=0) for rim in rims)])
+        asked = np.array([[0.5, 1.0, 0.1], [0.5, 1.0, 2.9], [0.2, 0.3, 1.0], [0.5, 1.0, 3.1], [0.5, 1.0, -0.1]])
+        self.assertEqual(skin.around(asked, points, closed).tolist(), [1, 1, 1, 0, 0])
+        # Two triangles gone that share a corner make one hole, and two that do not make two.
+        for gone, holes in (((0, 7), None), ((0, 1), None)):
+            left = np.delete(self.faces, gone, axis=0)
+            fans, rims = skin.lids(left, len(self.corners))
+            shared = len(set(self.faces[gone[0]]) & set(self.faces[gone[1]]))
+            self.assertEqual((len(rims), skin.unmatched(np.vstack([left, fans]))), (1 if shared else 2, 0), holes)
+        # A skin with no hole needs none.
+        fans, rims = skin.lids(self.faces, len(self.corners))
+        self.assertEqual((fans.shape, rims), ((0, 3), []))
+
     def test_it_agrees_with_the_solid_angles(self) -> None:
         drawn = np.random.default_rng(5)
         turn = (about(0, 33.0) @ about(1, 21.0))[:3, :3]
