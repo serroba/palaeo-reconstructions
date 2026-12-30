@@ -672,6 +672,21 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V29. The recorded steps of the tinamous of Bones V20 and the alligators
+# of Bones V19 with the rule's legs over them, and eight numbers of the walk of
+# Bones V24. The two licence records of the alligators' deposit and of the leg
+# model's disagree: see docs/bones/v29/README.md.
+[[annotations]]
+path = ["docs/bones/v29/*.json", "docs/bones/v29/*.webp"]
+SPDX-FileCopyrightText = [
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2021 Peter J. Bishop, Krijn B. Michel, Antoine Falisse, Andrew R. Cuff, Vivian R. Allen, Friedl De Groote and John R. Hutchinson",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

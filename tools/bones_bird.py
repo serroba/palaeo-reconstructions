@@ -379,8 +379,8 @@ def opened(path: Path) -> Deposit:
     return Deposit(read, motions, shapes)
 
 
-def seen(deposit: Deposit, one: Case, found: Sequence[Mapping[str, Array]]) -> dict[str, Array]:
-    """What the picture tool needs: the bones, each in a frame that begins at its joint, and where each is at each moment kept, filmed and by the rule each way."""
+def seen(deposit: Deposit, one: Case, found: Sequence[Mapping[str, Array]], ways: Sequence[str] = LEANS, told: Mapping[str, Array] | None = None) -> dict[str, Array]:
+    """What the picture tool needs: the bones, each in a frame that begins at its joint, and where each is at each moment kept, filmed and by the rule each way. `told` is where the rule was told the bird's body was at those moments, where that is not where it was."""
     word, own = one.side.capitalize(), one.side[0].upper()
     # What each is called on the page, the body whose mesh it is, the frame it is told in, and the files.
     bones = {
@@ -403,11 +403,11 @@ def seen(deposit: Deposit, one: Case, found: Sequence[Mapping[str, Array]]) -> d
     worlds = [simm.placed(legs.wide(deposit.read.model), {name: float(motion.column(name)[k]) for name in motion.names}, "ground") for k in kept]
     out["recorded.world"] = np.array([[world[frame] for _, frame, _ in bones.values()] for world in worlds])
     out["recorded.joints"] = one.joints[FILMED]
-    for lean in LEANS:
-        rows = np.array([got[lean] for got in found])
+    for lean in ways:
+        rows, bodies = np.array([got[lean] for got in found]), (told or {}).get(lean, one.body[FILMED])
         posed = [simm.placed(legs.wide(one.model), dict(zip(one.leg.joints, (float(v) for v in row[12:]), strict=True)), one.leg.body) for row in rows]
         # The rule says nothing of the toes, so its leg ends at their base.
-        out[f"{lean}.world"] = np.array([[one.body[k] @ world[frame] for _, frame, _ in list(bones.values())[:-1]] for k, world in zip(kept, posed, strict=True)])
+        out[f"{lean}.world"] = np.array([[body @ world[frame] for _, frame, _ in list(bones.values())[:-1]] for body, world in zip(bodies, posed, strict=True)])
         out[f"{lean}.joints"] = rows[:, :12].reshape(-1, 4, 3)
     return out
 

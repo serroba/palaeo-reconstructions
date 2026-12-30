@@ -409,17 +409,17 @@ def opened(path: Path) -> tuple[list[Step], Step, dict[str, Array]]:
     return steps, whole, shapes
 
 
-def shown(whole: Step, found: Sequence[dict[str, Array]], shapes: Mapping[str, Array]) -> dict[str, Array]:
-    """What the picture tool needs: the bones, and where each body is at each moment, recorded and by the rule each way."""
+def shown(whole: Step, found: Sequence[Mapping[str, Array]], shapes: Mapping[str, Array], ways: Sequence[str] = LEANS, told: Mapping[str, Array] | None = None) -> dict[str, Array]:
+    """What the picture tool needs: the bones, and where each body is at each moment, recorded and by the rule each way. `told` is where the rule was told the animal's body was, where that is not where it was."""
     out: dict[str, Array] = {**shapes, "times": whole.times, "ground": whole.ground, "air": np.array(0)}
     bodies = list(BONES)
     out["bodies"] = np.array(bodies)
-    for name in ("recorded", *LEANS):
+    for name in ("recorded", *ways):
         rows = whole.angles if name == "recorded" else np.array([got[name][12:] for got in found])
-        placed = []
+        placed, body = [], (told or {}).get(name, whole.body)
         for k, row in enumerate(rows):
             world = simm.placed(osim.ranged(whole.model, {joint: (-math.inf, math.inf) for joint in JOINTS}), dict(zip(JOINTS, (float(v) for v in row), strict=True)), ALLIGATOR.body)
-            placed.append([whole.body[k] @ world[body] for body in bodies])
+            placed.append([body[k] @ world[one] for one in bodies])
         out[f"{name}.world"] = np.array(placed)
         out[f"{name}.joints"] = whole.joints if name == "recorded" else np.array([got[name][:12].reshape(4, 3) for got in found])
     return out

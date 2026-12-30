@@ -1,13 +1,13 @@
 """Stage a recorded step of a living animal's leg with the pose rule's leg over it, for the tools that draw one.
 
 A page shows the same step four times: from the side and from behind, for
-each of two ways of leaning, with the whole animal small above them. The
+each of two ways of posing it, with the whole animal small above them. The
 bones and where each lies at each moment come from a study's arrays and
 nothing is worked out here. Each moment is keyed as a frame, and every bone
 of the saved scene can be held against the arrays again.
 
 `tools/bones_gator_view.py` and `tools/bones_bird_view.py` say what is on
-their pages. `self_test` stages made-up boxes for either and spoils the saved
+their pages, and `tools/bones_few_view.py` what is on its two. `self_test` stages made-up boxes for either and spoils the saved
 scene. It runs inside Blender. The film needs ffmpeg.
 """
 
@@ -18,7 +18,7 @@ import math
 import subprocess
 import tempfile
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +54,10 @@ class Page:
     bodies: tuple[str, ...]
     # How many of them the rule places. The rule may say nothing of the toes.
     ruled: int
+    # The two ways that are drawn, with the colour and the words of each.
+    ways: Mapping[str, tuple[Any, str]] = field(default_factory=lambda: dict(LEANS))
+    # Those of them that were told the animal's body was where it was not, so that it is drawn as well.
+    moved: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         at = [self.bodies.index(name) for name in self.begins]
@@ -90,17 +94,17 @@ def staged(page: Page, held: Mapping[str, Any]) -> list[tuple[str, str, int, str
     for (lean, seen), at in page.at.items():
         for b, body in enumerate(bodies):
             out.append((f"{lean}.{seen}.recorded.{body}", "recorded", b, "bone", seen, at, 1.0))
-            # The body is where the rule was told, so there is one of it.
-            if 0 < b < page.ruled:
+            # The body is where the rule was told, so there is one of it unless the rule was told wrong.
+            if (b > 0 or lean in page.moved) and b < page.ruled:
                 out.append((f"{lean}.{seen}.rule.{body}", lean, b, "bone", seen, at, 1.0))
     out += [(f"whole.recorded.{body}", "recorded", b, "bone", "side", page.whole_at, page.whole) for b, body in enumerate(bodies) if b]
     out.append(("whole.skin", "recorded", 0, "skin", "side", page.whole_at, page.whole))
     return out
 
 
-def colour_of(name: str) -> Any:
-    lean, *rest = name.split(".")
-    return PALE if name == "whole.skin" else LEANS[lean][0] if "rule" in rest else BONE
+def colour_of(page: Page, name: str) -> Any:
+    way, *rest = name.split(".")
+    return PALE if name == "whole.skin" else page.ways[way][0] if "rule" in rest else BONE
 
 
 def stage(page: Page, held: Mapping[str, Any]) -> None:
@@ -120,7 +124,7 @@ def stage(page: Page, held: Mapping[str, Any]) -> None:
     scene.frame_start, scene.frame_end = 1, moments
     for name, whose, b, kind, seen, at, size in staged(page, held):
         thing = bpy.data.objects.new(name, meshes[kind, bodies[b]])
-        thing.color, thing.rotation_mode = colour_of(name), "QUATERNION"
+        thing.color, thing.rotation_mode = colour_of(page, name), "QUATERNION"
         groups["Whole" if name.startswith("whole") else "Legs"].objects.link(thing)
         for k in range(moments):
             place = Matrix((onto(held, seen, at, size, k) @ held[f"{whose}.world"][k, b]).tolist())
@@ -153,7 +157,7 @@ def held_up(page: Page, held: Mapping[str, Any]) -> tuple[list[str], int]:
         points, faces = corners[kind, bodies[b]]
         if len(thing.data.vertices) != len(points) or len(thing.data.polygons) != len(faces):
             faults.append(f"{name}: not the bone it is named for, corner for corner")
-        if max(abs(float(one) - float(two)) for one, two in zip(thing.color, colour_of(name), strict=True)) > 1e-4:
+        if max(abs(float(one) - float(two)) for one, two in zip(thing.color, colour_of(page, name), strict=True)) > 1e-4:
             faults.append(f"{name}: not in the colour of what it stands for")
     for k in range(len(held["times"])):
         bpy.context.scene.frame_set(k + 1)
@@ -242,7 +246,7 @@ def filmed(page: Page, held: Mapping[str, Any], path: Path, shown: Sequence[Any]
             bpy.data.objects.remove(thing, do_unlink=True)
         # Marks a thigh apart, still on the ground, so that the hip is seen to pass over them.
         gone = float((held["recorded.joints"][k, 0] - first) @ held["ground"][k, :3, 0]) / thigh
-        for lean in LEANS:
+        for lean in page.ways:
             x, z = page.at[lean, "side"]
             for n in range(-10, 16):
                 if abs(n - gone) < 2.3:
@@ -276,7 +280,7 @@ def made(page: Page) -> dict[str, Any]:
     ground = np.tile(np.eye(4), (4, 1, 1))
     ground[:, :3, :3] = way
     out["ground"] = ground
-    for w, whose in enumerate(("recorded", "upright", "hips", "middle")):
+    for w, whose in enumerate(("recorded", *page.ways)):
         world, joints = np.tile(np.eye(4), (4, 5, 1, 1)), np.zeros((4, 4, 3))
         for k in range(4):
             here = np.eye(4)
@@ -296,6 +300,7 @@ def self_test(page: Page, places: int) -> None:
     """Stage the made-up leg, see the saved scene held up, and see each spoiled scene noticed. `places` is how many places of it are to be looked at."""
     held = made(page)
     thigh, shank, foot = page.begins
+    one, other = page.ways
 
     def at_a_key(name: str, path: str, part: int, by: float) -> Callable[[], None]:
         def spoil() -> None:
@@ -340,15 +345,15 @@ def self_test(page: Page, places: int) -> None:
 
     spoiled: dict[str, tuple[Callable[[], None] | None, str | None]] = {
         "as staged": (None, None),
-        "a rule's shank moved at one moment": (at_a_key(f"hips.side.rule.{shank}", "location", 0, 0.01), f"hips.side.rule.{shank}: not where the pose puts it at moment 3"),
-        "a recorded thigh turned at one moment": (at_a_key(f"upright.behind.recorded.{thigh}", "rotation_quaternion", 1, 0.05), f"upright.behind.recorded.{thigh}: not where"),
-        "a foot off its ankle": (at_a_key(f"upright.side.rule.{foot}", "location", 2, 0.01), f"upright.side.rule.{foot}: does not begin at its joint"),
+        "a rule's shank moved at one moment": (at_a_key(f"{other}.side.rule.{shank}", "location", 0, 0.01), f"{other}.side.rule.{shank}: not where the pose puts it at moment 3"),
+        "a recorded thigh turned at one moment": (at_a_key(f"{one}.behind.recorded.{thigh}", "rotation_quaternion", 1, 0.05), f"{one}.behind.recorded.{thigh}: not where"),
+        "a foot off its ankle": (at_a_key(f"{one}.side.rule.{foot}", "location", 2, 0.01), f"{one}.side.rule.{foot}: does not begin at its joint"),
         "the skin stretched": (at_a_key("whole.skin", "scale", 0, 0.05), "whole.skin: not where"),
-        "a rule's leg in the other's colour": (painted(f"hips.behind.rule.{shank}", LEANS["upright"][0]), f"hips.behind.rule.{shank}: not in the colour"),
-        "a foot in place of a shank": (swapped(f"hips.side.recorded.{shank}", f"hips.side.recorded.{foot}"), f"hips.side.recorded.{shank}: not the bone"),
+        "a rule's leg in the other's colour": (painted(f"{other}.behind.rule.{shank}", page.ways[one][0]), f"{other}.behind.rule.{shank}: not in the colour"),
+        "a foot in place of a shank": (swapped(f"{other}.side.recorded.{shank}", f"{other}.side.recorded.{foot}"), f"{other}.side.recorded.{shank}: not the bone"),
         "a face gone from a bone": (holed(f"whole.recorded.{shank}"), f"whole.recorded.{shank}: not the bone"),
         "one bone too many": (another, "as many bones"),
-        "a bone gone": (gone(f"upright.side.rule.{shank}"), f"has no upright.side.rule.{shank}"),
+        "a bone gone": (gone(f"{one}.side.rule.{shank}"), f"has no {one}.side.rule.{shank}"),
     }
     with tempfile.TemporaryDirectory() as folder:
         path = str(Path(folder) / "made.blend")
@@ -372,9 +377,9 @@ def self_test(page: Page, places: int) -> None:
     points, faces = merged(held, "bone", foot)
     if len(points) != 16 or sorted(set(faces[12:].ravel().tolist())) != list(range(8, 16)) or faces[:12].max() != 7:
         raise SystemExit(f"{page.tool} self-test: two meshes of one body are not made one")
-    painted_as = {f"upright.side.rule.{shank}": LEANS["upright"][0], f"hips.behind.rule.{shank}": LEANS["hips"][0], f"hips.side.recorded.{shank}": BONE, f"whole.recorded.{shank}": BONE, "whole.skin": PALE}
-    if any(colour_of(name) != colour for name, colour in painted_as.items()):
-        raise SystemExit(f"{page.tool} self-test: a bone is not in the colour of its way of leaning")
+    painted_as = {f"{one}.side.rule.{shank}": page.ways[one][0], f"{other}.behind.rule.{shank}": page.ways[other][0], f"{other}.side.recorded.{shank}": BONE, f"whole.recorded.{shank}": BONE, "whole.skin": PALE}
+    if any(colour_of(page, name) != colour for name, colour in painted_as.items()):
+        raise SystemExit(f"{page.tool} self-test: a bone is not in the colour of its way")
     # The made-up thigh is not one bone, so its length changes, and the page keeps to the first moment's.
     bones = held["recorded.joints"][:, 1] - held["recorded.joints"][:, 0]
     first = float(np.linalg.norm(bones[0]))

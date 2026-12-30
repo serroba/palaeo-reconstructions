@@ -66,6 +66,7 @@ The leg let out at the hip was added after that first run and not before it. The
 - **An exact leg.** The recorded leg is fitted to markers on skin and not seen by X-ray. It is one alligator's skeleton made larger or smaller for each animal.
 - **The toes.** They are one piece with the foot in this model, so they point into the ground when the heel lifts.
 - **A smooth walk.** From one moment to the next the rule's knee jumps up to 0.5 of a thigh, and the recorded one 0.3.
+- **How near it comes when less is known.** Here the rule was told where the body and the foot were at every moment. [Bones V29](../v29/README.md) tells it eight numbers.
 - **Every pose.** In 3 of 1,224 no answer was settled on. At 4.7% of the moments the animal turned some joint farther than any other animal did, so the recorded pose was not there to be found.
 
 A web search found no earlier study that tests this rule in this way, which is not to say there is none. The article was read in passages.
