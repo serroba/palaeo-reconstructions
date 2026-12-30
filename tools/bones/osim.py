@@ -6,11 +6,17 @@ by the turns before it, and a slide told in the first frame. A frame fixed
 in a body is a slide and three such turns about X, Y and Z. So a joint here
 becomes two of `simm`'s: one that never moves, from the body to the frame
 fixed in it, and one that does, and every solver written for the published
-Tyrannosaurus leg can be asked of this one unchanged.
+Tyrannosaurus leg can be asked of this one unchanged. Where the joint's
+centre is set off from the body it moves, as it is to leave room for
+cartilage, a third joint holds that frame in the moved body.
 
-Only what the published alligator legs hold is read. A joint of another
-kind, a function that is not a straight line, and a frame that is set off
-from the body a joint moves are refused and not guessed at. Muscles and the
+Files are laid out in two ways. The newer lists its joints together and
+names the frames they join. The older keeps each joint inside the body it
+moves. Both are read, and a file in which no joint is found is refused.
+
+Only what the published alligator and tinamou legs hold is read. A joint of
+another kind, a function that is not a straight line and a slide that is not
+along the frame's own axes are refused and not guessed at. Muscles and the
 surfaces they wrap round are passed over. A coordinate the file locks is
 kept where the file rests it, and is no coordinate of the model read.
 
@@ -21,6 +27,7 @@ authors' own: it fits the filmed markers afresh and comes to their angles.
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -36,10 +43,12 @@ ORDER = ("t", "r1", "r2", "r3")
 SQUARE = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
 SLIDES = ("tx", "ty", "tz")
 STILL = {word: Move() for word in (*SLIDES, "r1", "r2", "r3")}
-# What a frame fixed in a body is called: the joint it belongs to, and this.
-AT = " at"
+# What the frames a joint joins are called: the joint, and this for the one in the body before it, and this for the one in the body it moves where that is set off from the body.
+AT, IN = " at", " in"
 # And the two frames a hip is told between once it is told as the Tyrannosaurus file tells its own: one fixed in the body and one in the thigh.
 SOCKET, HANGING = " socket", " hanging"
+# And the frame of a foot as it lies flat, at the point it stands on.
+FLAT = " flat"
 
 
 @dataclass(frozen=True)
@@ -112,16 +121,45 @@ def line(axis: ET.Element) -> tuple[float, float]:
             raise ValueError(f"{axis.get('name')} is a {one.tag}, and only straight lines are read")
 
 
-def joint(element: ET.Element) -> tuple[list[Joint], list[Coordinate], dict[str, tuple[tuple[float, float], ...]]]:
-    """An OpenSim joint as two of `simm`'s, the coordinates that are free in it and the lines they are read from."""
+@dataclass(frozen=True)
+class Frame:
+    """A frame fixed in a body: the body, how far along its axes and how far turned about them, in radians."""
+
+    body: str
+    slide: tuple[float, float, float]
+    turn: tuple[float, float, float]
+
+    @property
+    def moves(self) -> dict[str, Move]:
+        return {word: Move(constant=amount) for word, amount in zip((*SLIDES, "r1", "r2", "r3"), (*self.slide, *(degrees(turn) for turn in self.turn)), strict=True)}
+
+
+def joined(element: ET.Element, inside: str | None) -> tuple[Frame, Frame]:
+    """The two frames a joint joins, the one in the body before it first. `inside` is the body an older file keeps the joint in."""
+    if inside is not None:
+        if told(element, "reverse") != "false":
+            raise ValueError(f"the joint {element.get('name')} is told in reverse, which is not read")
+        return Frame(told(element, "parent_body"), three(element, "location_in_parent"), three(element, "orientation_in_parent")), Frame(inside, three(element, "location"), three(element, "orientation"))
+    frames = {str(one.get("name")): one for one in element.iter("PhysicalOffsetFrame")}
+    before, behind = (frames[told(element, f"socket_{side}_frame")] for side in ("parent", "child"))
+    return Frame(last(told(before, "socket_parent")), three(before, "translation"), three(before, "orientation")), Frame(last(told(behind, "socket_parent")), three(behind, "translation"), three(behind, "orientation"))
+
+
+def along(name: str, axis: tuple[float, float, float]) -> tuple[str, float]:
+    """The slide an axis is, and which way along it."""
+    for word, square in zip(SLIDES, SQUARE, strict=True):
+        for way in (1.0, -1.0):
+            if axis == tuple(way * part for part in square):
+                return word, way
+    raise ValueError(f"the joint {name} slides along an axis that is not X, Y or Z, which is not read")
+
+
+def joint(element: ET.Element, inside: str | None = None) -> tuple[list[Joint], list[Coordinate], dict[str, tuple[tuple[float, float], ...]]]:
+    """An OpenSim joint as two or three of `simm`'s, the coordinates that are free in it and the lines they are read from."""
     name = str(element.get("name"))
     if element.tag != "CustomJoint":
         raise ValueError(f"the joint {name} is a {element.tag}, and only a CustomJoint is read")
-    frames = {str(one.get("name")): one for one in element.iter("PhysicalOffsetFrame")}
-    before, behind = (frames[told(element, f"socket_{side}_frame")] for side in ("parent", "child"))
-    if any(three(behind, "translation")) or any(three(behind, "orientation")):
-        raise ValueError(f"the joint {name} meets {last(told(behind, 'socket_parent'))} at a frame set off from it, which is not read")
-    fixed = dict(zip((*SLIDES, "r1", "r2", "r3"), (*three(before, "translation"), *(degrees(turn) for turn in three(before, "orientation"))), strict=True))
+    before, behind = joined(element, inside)
     coordinates: list[Coordinate] = []
     rests: dict[str, float] = {}
     for one in element.iter("Coordinate"):
@@ -137,9 +175,11 @@ def joint(element: ET.Element) -> tuple[list[Joint], list[Coordinate], dict[str,
     turning: set[str] = set()
     for one in element.iter("TransformAxis"):
         kind, number = str(one.get("name"))[:-1], int(str(one.get("name"))[-1])
-        word = f"r{number}" if kind == "rotation" else SLIDES[number - 1]
+        word, way = (f"r{number}", 1.0) if kind == "rotation" else along(name, three(one, "axis"))
+        if word in axes:
+            raise ValueError(f"the joint {name} slides twice along one axis, which is not read")
         axes[word] = three(one, "axis")
-        slope, start = line(one)
+        slope, start = (way * part for part in line(one))
         reads = (one.findtext("coordinates") or "").strip()
         of = 1.0 if kind == "translation" else degrees(1.0)
         if reads and slope and reads in free:
@@ -150,21 +190,40 @@ def joint(element: ET.Element) -> tuple[list[Joint], list[Coordinate], dict[str,
                 turning.add(reads)
         else:
             moves[word] = Move(constant=of * (start + slope * rests.get(reads, 0.0)))
-    if tuple(axes.get(word) for word in SLIDES) != SQUARE:
-        raise ValueError(f"the joint {name} slides along axes that are not X, Y and Z, which is not read")
+    if len(axes) != len(STILL):
+        raise ValueError(f"the joint {name} has {len(axes)} axes, and six are read")
+    off = any(behind.slide) or any(behind.turn)
     joints = [
-        Joint(name + AT, last(told(before, "socket_parent")), name + AT, ORDER, SQUARE, {word: Move(constant=amount) for word, amount in fixed.items()}),
-        Joint(name, name + AT, last(told(behind, "socket_parent")), ORDER, (axes["r1"], axes["r2"], axes["r3"]), moves),
+        Joint(name + AT, before.body, name + AT, ORDER, SQUARE, before.moves),
+        Joint(name, name + AT, name + IN if off else behind.body, ORDER, (axes["r1"], axes["r2"], axes["r3"]), moves),
     ]
+    if off:
+        joints.append(Joint(name + IN, behind.body, name + IN, ORDER, SQUARE, behind.moves))
     return joints, [replace(one, low=degrees(one.low), high=degrees(one.high), default=degrees(one.default)) if one.name in turning else one for one in coordinates], lines
 
 
+def meshes(body: ET.Element) -> tuple[Drawn, ...]:
+    """The mesh files drawn with a body, in either layout."""
+    out = [Drawn(told(mesh, "mesh_file"), three(mesh, "scale_factors")) for mesh in body.iter("Mesh")]
+    seen = body.find("VisibleObject")
+    held = None if seen is None else seen.find("GeometrySet/objects")
+    if seen is not None and held is not None:
+        whole = three(seen, "scale_factors")
+        for one in held:
+            if any(float(part) for part in (*told(seen, "transform").split(), *told(one, "transform").split())):
+                raise ValueError(f"{told(one, 'geometry_file')} is drawn set off from {body.get('name')}, which is not read")
+            a, b, c = (part * size for part, size in zip(three(one, "scale_factors"), whole, strict=True))
+            out.append(Drawn(told(one, "geometry_file"), (a, b, c)))
+    return tuple(out)
+
+
 def read(text: str | bytes) -> Read:
-    """An OpenSim model file."""
+    """An OpenSim model file, of either layout."""
     data = text.encode() if isinstance(text, str) else text
     if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
         raise ValueError("an OpenSim model declares no document type and no entities, and this file does")
-    top = ET.fromstring(data)
+    # OpenSim writes one tag, of a contact force, with two colons in its name, which no XML may have.
+    top = ET.fromstring(re.sub(rb"(</?\w+)::", rb"\1.", data))
     whole = top.find("Model")
     if top.tag != "OpenSimDocument" or whole is None:
         raise ValueError("not an OpenSim model file")
@@ -172,16 +231,24 @@ def read(text: str | bytes) -> Read:
     drawn: dict[str, tuple[Drawn, ...]] = {}
     for body in whole.iter("Body"):
         name = str(body.get("name"))
-        drawn[name] = tuple(Drawn(told(mesh, "mesh_file"), three(mesh, "scale_factors")) for mesh in body.iter("Mesh"))
+        if name == "ground":
+            continue
+        drawn[name] = meshes(body)
         segments[name] = Segment(name, tuple(one.file for one in drawn[name]), float(told(body, "mass")), three(body, "mass_center"))
     joints: list[Joint] = []
     coordinates: dict[str, Coordinate] = {}
     functions: dict[str, tuple[tuple[float, float], ...]] = {}
     held = whole.find("JointSet/objects")
-    for element in [] if held is None else held:
-        pair, free, lines = joint(element)
-        joints += pair
-        segments[pair[0].child] = Segment(pair[0].child, (), 0.0)
+    found: list[tuple[ET.Element, str | None]] = [(one, None) for one in ([] if held is None else held)]
+    found += [(one, str(body.get("name"))) for body in whole.iter("Body") for one in body.findall("Joint/*")]
+    if not found:
+        raise ValueError("no joint is found in this model file, in either of the layouts that are read")
+    for element, inside in found:
+        pieces, free, lines = joint(element, inside)
+        joints += pieces
+        for one in pieces:
+            if one.name != element.get("name"):
+                segments[one.child] = Segment(one.child, (), 0.0)
         coordinates.update({one.name: one for one in free})
         functions.update(lines)
     for one in joints:
@@ -198,12 +265,16 @@ def motion(text: str) -> Motion:
     end = next((k for k, row in enumerate(rows) if row.strip() == "endheader"), None)
     if end is None:
         raise ValueError("a motion file has a header that ends, and this has none")
-    if not any(row.replace(" ", "").strip() == "inDegrees=yes" for row in rows[:end]):
+    # SIMM's own header counts its columns and rows and says nothing of degrees, which are all SIMM has. OpenSim's says so.
+    counts = {words[0]: int(words[1]) for words in (row.split() for row in rows[:end]) if len(words) == 2 and words[0] in ("datacolumns", "datarows")}
+    if len(counts) != 2 and not any(row.replace(" ", "").strip() == "inDegrees=yes" for row in rows[:end]):
         raise ValueError("the motion file does not say its angles are degrees")
     names = rows[end + 1].split()
     numbers = np.array([[float(word) for word in row.split()] for row in rows[end + 2 :] if row.strip()], dtype=np.float64)
     if names[:1] != ["time"] or numbers.ndim != 2 or numbers.shape[1] != len(names):
         raise ValueError("the motion file's rows are not as wide as its names")
+    if counts and (counts["datarows"], counts["datacolumns"]) != numbers.shape:
+        raise ValueError(f"the motion file says {counts['datarows']} rows of {counts['datacolumns']} and holds {numbers.shape[0]} of {numbers.shape[1]}")
     return Motion(tuple(names[1:]), numbers[:, 0], numbers[:, 1:])
 
 
@@ -250,7 +321,12 @@ def fixed_turn(turn: Array) -> dict[str, Move]:
     return {"r1": Move(first), "r2": Move(second), "r3": Move(third)}
 
 
-def hung(model: Model, hip: str, socket: Array, thigh: Array, turns: tuple[str, str, str]) -> Model:
+def sided(side: int) -> tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]:
+    """The axes a leg's turns are told about: a left leg's are a right leg's in a mirror, so that outward is outward on both."""
+    return (float(side), 0.0, 0.0), (0.0, float(side), 0.0), (0.0, 0.0, 1.0)
+
+
+def hung(model: Model, hip: str, socket: Array, thigh: Array, turns: tuple[str, str, str], side: int = 1) -> Model:
     """The model with its hip told as the published Tyrannosaurus file tells its own, whatever its file did.
 
     `socket` holds the ways ahead, up and to the right of the body as the
@@ -259,7 +335,8 @@ def hung(model: Model, hip: str, socket: Array, thigh: Array, turns: tuple[str, 
     abduction and the rotation. With all three at nought the two agree. The
     joint is the Tyrannosaurus file's: from the thigh to the body, an
     extension about the way to the right, an abduction about the way ahead
-    and a rotation about up, each of them that many degrees.
+    and a rotation about up, each of them that many degrees. `side` is 1 for
+    a right leg and -1 for a left one.
     """
     own = next(one for one in model.joints if one.name == hip)
     seat = next(one for one in model.joints if one.child == own.parent)
@@ -269,7 +346,7 @@ def hung(model: Model, hip: str, socket: Array, thigh: Array, turns: tuple[str, 
     joints = (
         Joint(hip + SOCKET, body, hip + SOCKET, ORDER, SQUARE, {**STILL, **{word: Move(float(part)) for word, part in zip(SLIDES, at, strict=True)}, **fixed_turn(socket)}),
         Joint(hip + HANGING, bone, hip + HANGING, ORDER, SQUARE, {**STILL, **fixed_turn(thigh)}),
-        Joint(hip, hip + HANGING, hip + SOCKET, ("r3", "r1", "r2", "t"), SQUARE, {**STILL, **{word: Move(function="same", coordinate=name) for word, name in zip(("r3", "r1", "r2"), turns, strict=True)}}),
+        Joint(hip, hip + HANGING, hip + SOCKET, ("r3", "r1", "r2", "t"), sided(side), {**STILL, **{word: Move(function="same", coordinate=name) for word, name in zip(("r3", "r1", "r2"), turns, strict=True)}}),
     )
     segments = {name: one for name, one in model.segments.items() if name != own.parent}
     return replace(
@@ -281,25 +358,51 @@ def hung(model: Model, hip: str, socket: Array, thigh: Array, turns: tuple[str, 
     )
 
 
-def hip_turns(turn: Array) -> tuple[float, float, float]:
+def hip_turns(turn: Array, side: int = 1) -> tuple[float, float, float]:
     """The extension, the abduction and the rotation that turn a thigh so in its socket, the abduction short of a right angle."""
     abduction = degrees(asin(min(1.0, max(-1.0, float(turn[1, 2])))))
-    return degrees(atan2(-turn[1, 0], turn[1, 1])), abduction, degrees(atan2(-turn[0, 2], turn[2, 2]))
+    return degrees(atan2(-turn[1, 0], turn[1, 1])), side * abduction, side * degrees(atan2(-turn[0, 2], turn[2, 2]))
 
 
-def standing(model: Model, foot: str, point: Array, name: str, turns: tuple[str, str, str]) -> Model:
+def foot_turns(turn: Array, side: int = 1) -> tuple[float, float, float]:
+    """The swivel, the lift and the roll that turn a steep foot so on its piece of ground, as `standing` has them given `flat`."""
+    lift, roll, swivel = (-one for one in hip_turns(turn, side))
+    return swivel, lift, roll
+
+
+def standing(model: Model, foot: str, point: Array, name: str, turns: tuple[str, str, str], flat: Array | None = None, side: int = 1) -> Model:
     """The model with a piece of ground under a point of its foot, on which the foot may swivel, lift and roll.
 
     The ground's own axes are the way walked, up and to the right. `turns`
     names the swivel about up, the lift of the heel about the axis to the
-    right and the roll about the way walked, applied in that order.
+    right and the roll about the way walked, applied in that order. With all
+    three at nought the foot's own axes lie along the ground's. A heel that
+    is raised is lifted by less than nought.
+
+    A foot that stands steeply cannot be told so: where it is upright, its
+    swivel and its roll are one turn. Given `flat`, the ways ahead, up and to
+    the right of the foot as it lies flat, as the columns of a turn in its
+    own frame, those are what lie along the ground's axes at nought, and the
+    lift is applied last, as a hip's extension is. `side` is as `hung` has it.
     """
+    if flat is not None:
+        frame = foot + FLAT
+        still = {**STILL, **{word: Move(float(part)) for word, part in zip(SLIDES, point, strict=True)}, **fixed_turn(flat)}
+        lain = replace(model, segments={**model.segments, frame: Segment(frame, (), 0.0)}, joints=(*model.joints, Joint(frame, foot, frame, ORDER, SQUARE, still)))
+        swivel, lift, roll = turns
+        about = {**STILL, **{word: Move(function="same", coordinate=turn) for word, turn in (("r2", swivel), ("r1", roll), ("r3", lift))}}
+        return grounded(lain, Joint(name, name, frame, ("r2", "r1", "r3", "t"), sided(side), about), turns)
     x, y, z = (-float(part) for part in point)
     moves = {**STILL, "tx": Move(x), "ty": Move(y), "tz": Move(z), **{f"r{k + 1}": Move(function="same", coordinate=turn) for k, turn in enumerate(turns)}}
-    on = Joint(name, name, foot, ("r1", "r2", "r3", "t"), ((0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0)), moves)
+    about_x, about_y, about_z = sided(side)
+    return grounded(model, Joint(name, name, foot, ("r1", "r2", "r3", "t"), (about_y, about_z, about_x), moves), turns)
+
+
+def grounded(model: Model, on: Joint, turns: tuple[str, str, str]) -> Model:
+    """The model with a joint from its foot to a new piece of ground, turned by three new coordinates."""
     return replace(
         model,
-        segments={**model.segments, name: Segment(name, (), 0.0)},
+        segments={**model.segments, on.parent: Segment(on.parent, (), 0.0)},
         joints=(*model.joints, on),
         coordinates={**model.coordinates, **{turn: Coordinate(turn, -180.0, 180.0, 0.0) for turn in turns}},
         functions={**model.functions, "same": ((0.0, 0.0), (1.0, 1.0))},

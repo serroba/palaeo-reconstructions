@@ -48,10 +48,15 @@ class Leg:
     fold: tuple[str, ...]
     hip: tuple[str, ...]
     rest: tuple[str, ...]
-    # The frame the hip is told in, whose axes are ahead, up and to the right; the thigh, the shank and the foot; and the joint of the knee.
+    # The frame the hip is told in, whose axes are ahead, up and to the right; the thigh, the shank and the foot, or frames fixed in them, whose origins are the
+    # centres of the hip, the knee and the ankle; and the coordinate that bends the knee.
     socket: str
     bones: tuple[str, str, str]
     knee: str
+    # 1 for a right leg and -1 for a left one, whose turns are a right one's in a mirror.
+    side: int = 1
+    # A turn of the knee's coordinate, in degrees, that folds the leg. Some files count a fold up from nought and some down.
+    bend: float = 40.0
 
     @property
     def joints(self) -> tuple[str, ...]:
@@ -85,6 +90,32 @@ ALLIGATOR = Leg(
 )
 
 
+def tinamou(side: int) -> Leg:
+    """The right leg, or for -1 the left one, of the elegant crested tinamou, a small ground bird.
+
+    Its knee and its ankle turn three ways each, and what is not their bend
+    is left to rest as the Tyrannosaurus's sideways turns are. The foot is
+    the one long bone down to the base of the toes, so what lifts its heel is
+    the foot on the ground, as it is for the alligator.
+    """
+    word = {1: "Right", -1: "Left"}[side]
+    own = word[0]
+    return Leg(
+        "Eudromia elegans",
+        BIRDS,
+        "Body",
+        "print",
+        ("hip_extension", f"{own}_knee_extension", f"{own}_ankle_extension", "foot_lift"),
+        ("hip_abduction", "hip_rotation"),
+        (f"{own}_knee_abduction", f"{own}_knee_rotation", f"{own}_ankle_abduction", f"{own}_ankle_rotation", "foot_swivel", "foot_roll"),
+        f"{word}_hip socket",
+        (f"{word}_thigh", f"{word}_knee in", f"{word}_ankle in"),
+        f"{own}_knee_extension",
+        side,
+        -40.0,
+    )
+
+
 def fits(leg: Leg, model: simm.Model) -> None:
     """Refuse a description that leaves out a coordinate between the body and the ground, or names one that is not there."""
     has = set(stand.turned_by(model, stand.chain(model, leg.body, leg.ground)))
@@ -93,13 +124,18 @@ def fits(leg: Leg, model: simm.Model) -> None:
         raise ValueError(f"the leg of {leg.animal} is not described as its file has it: {sorted(has ^ says)}")
 
 
-def hanging(model: simm.Model, thigh: str, shank: str, foot: str, knee: str, bend: float = 40.0) -> Array:
+def hanging(leg: Leg, model: simm.Model) -> Array:
     """The ways ahead, up and to the right of a thigh as it hangs, as the columns of a turn in its own frame.
 
     Up is along the bone, from the knee to the hip. To the right is the line
     the knee turns about, as near as it can be with the bone upright, taken
-    the way round that has the knee fold the shank back and not ahead.
+    the way round that has the knee fold the shank back and not ahead. So a
+    knee told to fold the way it cannot would turn the whole leg to face
+    behind it, and one whose file does not let it bend that way is refused.
     """
+    (thigh, shank, foot), knee, bend = leg.bones, leg.knee, leg.bend
+    if not model.coordinates[knee].low <= bend <= model.coordinates[knee].high:
+        raise ValueError(f"{knee} of {leg.animal} is told to fold the leg at {bend} degrees, where its file does not let it go")
     at = {turn: simm.placed(wide(model), {knee: turn}, thigh) for turn in (0.0, bend)}
     up = -at[0.0][shank][:3, 3] / np.linalg.norm(at[0.0][shank][:3, 3])
     turned = at[bend][shank][:3, :3] @ at[0.0][shank][:3, :3].T
@@ -119,13 +155,21 @@ def wide(model: simm.Model) -> simm.Model:
 
 
 def hangs(leg: Leg, model: simm.Model, within: float = 1e-6) -> None:
-    """Refuse a leg whose hip is not told as every hip here is: hanging straight down and folding straight ahead at nought, and turned the same ways."""
+    """Refuse a leg whose hip is not told as every hip here is: hanging straight down and folding straight ahead at nought, and turned the same ways.
+
+    And one whose shank or foot is told in a frame that does not begin at the
+    knee's or the ankle's centre, for the knee and the ankle are measured there.
+    """
     free, thigh = wide(model), leg.bones[0]
-    own = hanging(model, *leg.bones, leg.knee)
+    for before, behind, bends in zip(leg.bones, leg.bones[1:], leg.fold[1:], strict=False):
+        still, bent = (simm.placed(free, {bends: turn}, before)[behind][:3, 3] for turn in (0.0, leg.bend))
+        if np.abs(still - bent).max() > within:
+            raise ValueError(f"the frame {behind} of {leg.animal} does not begin at the centre {bends} turns about")
+    own = hanging(leg, model)
     for extension, abduction, rotation in ((0.0, 0.0, 0.0), (20.0, 0.0, 0.0), (0.0, 20.0, 0.0), (0.0, 0.0, 20.0), (25.0, 15.0, -35.0)):
         turns = dict(zip((leg.fold[0], *leg.hip), (extension, abduction, rotation), strict=True))
         lies = simm.placed(free, turns, leg.socket)[thigh][:3, :3] @ own
-        wanted = simm.turn((0.0, 1.0, 0.0), -rotation) @ simm.turn((1.0, 0.0, 0.0), -abduction) @ simm.turn((0.0, 0.0, 1.0), -extension)
+        wanted = simm.turn((0.0, 1.0, 0.0), -leg.side * rotation) @ simm.turn((1.0, 0.0, 0.0), -leg.side * abduction) @ simm.turn((0.0, 0.0, 1.0), -extension)
         if np.abs(lies - wanted[:3, :3]).max() > within:
             raise ValueError(f"the hip of {leg.animal} is not told as every hip here is: at {turns} the thigh does not lie where it should")
 

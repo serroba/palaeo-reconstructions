@@ -514,6 +514,18 @@ bones-gator-view *FLAGS:
 bones-gator-check:
     {{ HEADLESS }} tools/bones_gator_view.py -- --self-test
 
+# Give the same rule the hips and feet of a walking and a running tinamou, and say how far its leg lands from the filmed one. No Blender, about a minute on eight cores: just bones-bird pcbi.1008843.s006.zip --verify
+bones-bird FILE *FLAGS:
+    {{ PYTHON }} -I tools/bones_bird.py --bird "{{ FILE }}" {{ FLAGS }}
+
+# Draw the bird's filmed leg with the rule's leg over it and, with --film, film the walk. Needs what bones-bird wrote
+bones-bird-view *FLAGS:
+    {{ HEADLESS }} tools/bones_bird_view.py -- {{ FLAGS }}
+
+# Stage a made-up leg on the bird's page, open the saved scene again, hold every bone against the arrays at every moment, and see nine spoiled scenes noticed, with no deposit
+bones-bird-check:
+    {{ HEADLESS }} tools/bones_bird_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

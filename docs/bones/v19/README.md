@@ -60,7 +60,7 @@ The leg let out at the hip was added after that first run and not before it. The
 
 ## What this does not show
 
-- **That the rule is right for a Tyrannosaurus.** It has not been held to any animal on the bird line. A walking bird would be the test.
+- **That the rule is right for a Tyrannosaurus.** It has not been held to any animal on the bird line. A walking bird would be the test. [Bones V20](../v20/README.md), added later on 30 December 2026, is that test.
 - **How an extinct animal's hip leaned.** The ranges here come from recordings of the same species. A fossil has none, and its ranges have to come from somewhere else.
 - **Anything of balance.** The model has one leg and the alligators stood on four. The rule that keeps the Tyrannosaurus's weight over its feet was not tested.
 - **An exact leg.** The recorded leg is fitted to markers on skin and not seen by X-ray. It is one alligator's skeleton made larger or smaller for each animal.

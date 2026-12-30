@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import bones_gator as gator
-from bones import legs, osim, simm, stand
+from bones import legs, osim, recorded, simm, stand
 from bones.legs import ALLIGATOR, TYRANNOSAURUS
 from bones.simm import Array
 from scipy.spatial.transform import Rotation
@@ -212,10 +212,9 @@ class Read(unittest.TestCase):
         text = written()
         for was, now, says in (
             ("<CustomJoint name='Knee'>", "<PinJoint name='Knee'>", "PinJoint"),
-            ("<translation>0 0 0</translation>", "<translation>0 0 1</translation>", "set off"),
-            ("<orientation>0 0 0</orientation>", "<orientation>0 0 1</orientation>", "set off"),
             ("<Constant name='function'><value>0</value></Constant>", "<SimmSpline/>", "SimmSpline"),
-            ("<TransformAxis name='translation1'><coordinates></coordinates><axis>1.0 0.0 0.0<", "<TransformAxis name='translation1'><coordinates></coordinates><axis>0.0 1.0 0.0<", "slides along"),
+            ("<TransformAxis name='translation1'><coordinates></coordinates><axis>1.0 0.0 0.0<", "<TransformAxis name='translation1'><coordinates></coordinates><axis>0.0 1.0 0.0<", "slides twice along one"),
+            ("<TransformAxis name='translation1'><coordinates></coordinates><axis>1.0 0.0 0.0<", "<TransformAxis name='translation1'><coordinates></coordinates><axis>0.6 0.8 0.0<", "not X, Y or Z"),
             ("<socket_parent>/bodyset/Crus</socket_parent>", "<socket_parent>/bodyset/Shin</socket_parent>", "Shin"),
             ("<?xml version='1.0'?>", "<?xml version='1.0'?><!DOCTYPE x>", "document type"),
             ("OpenSimDocument", "SomeDocument", "not an OpenSim"),
@@ -257,7 +256,7 @@ class Read(unittest.TestCase):
 
 def leg(size: float = 1.0) -> simm.Model:
     read = osim.read(written(size))
-    thigh = legs.hanging(read.model, *ALLIGATOR.bones, ALLIGATOR.knee)
+    thigh = legs.hanging(ALLIGATOR, read.model)
     return osim.standing(osim.hung(read.model, gator.HIP, gator.BODY_AXES, thigh, gator.HIP_TURNS), "Pes_digit", read.markers["mt"][1], ALLIGATOR.ground, gator.TURNS)
 
 
@@ -318,7 +317,7 @@ class Described(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not told as every hip here is"):
             legs.hangs(own, splayed)
         legs.hangs(ALLIGATOR, leg())
-        thigh = legs.hanging(read.model, *ALLIGATOR.bones, ALLIGATOR.knee)
+        thigh = legs.hanging(ALLIGATOR, read.model)
         # A thigh told the wrong way round, and a hip whose two sideways turns are swapped.
         for bone, names in ((thigh @ np.diag([-1.0, 1.0, -1.0]), gator.HIP_TURNS), (thigh, (gator.HIP_TURNS[0], gator.HIP_TURNS[2], gator.HIP_TURNS[1]))):
             with self.subTest(names), self.assertRaisesRegex(ValueError, "not told as every hip here is"):
@@ -373,7 +372,7 @@ class Asked(unittest.TestCase):
             np.testing.assert_allclose(one.joints[k, 3], one.ground[k, :3, 3])
             self.assertEqual(set(one.asked), set(FREE))
             # The angles told, foot and all, put the leg back where it was recorded.
-            again = gator.lies(gator.Asked(one.model, one.body[k], one.ground[k]), dict(zip(gator.JOINTS, one.angles[k], strict=True)))
+            again = recorded.lies(gator.Asked(ALLIGATOR, one.model, one.body[k], one.ground[k]), dict(zip(gator.JOINTS, one.angles[k], strict=True)))
             np.testing.assert_allclose(again[:12].reshape(4, 3), one.joints[k], atol=1e-9)
             world = simm.placed(one.model, dict(zip(gator.JOINTS, one.angles[k], strict=True)), ALLIGATOR.body)
             np.testing.assert_allclose(one.body[k] @ world["print"], one.ground[k], atol=1e-9)
@@ -404,7 +403,7 @@ class Asked(unittest.TestCase):
     def job(self, trial: str = "al05f07", k: int = 4, **more: Any) -> tuple[gator.Step, gator.Asked]:
         one = next(step for step in self.steps if step.trial == trial)
         wide = {name: (float(one.angles[:, j].min()) - 25.0, float(one.angles[:, j].max()) + 25.0) for j, name in enumerate(gator.JOINTS)}
-        return one, gator.Asked(osim.ranged(one.model, wide), one.body[k], one.ground[k], **more)
+        return one, gator.Asked(ALLIGATOR, osim.ranged(one.model, wide), one.body[k], one.ground[k], **more)
 
     def test_every_answer_keeps_the_foot_and_the_hip_and_stays_in_the_ranges(self) -> None:
         one, job = self.job(seed=3, picks=5)
@@ -434,7 +433,7 @@ class Asked(unittest.TestCase):
         one, job = self.job(leans=("hips",))
         toward = legs.leaning(ALLIGATOR, job.model)["hips"]
         moved = tuple((name, float(one.angles[4, j]) - toward[name]) for j, name in enumerate(gator.JOINTS))
-        found = gator.answered(gator.Asked(job.model, job.body, job.ground, leans=("hips",), moved=moved))
+        found = gator.answered(gator.Asked(ALLIGATOR, job.model, job.body, job.ground, leans=("hips",), moved=moved))
         self.assertEqual(set(found), {"hips", "none"})
         np.testing.assert_allclose(gator.measures(found["hips"], one, 4)[0, [0, 1, 3, 4, 5]], 0.0, atol=1e-3)
 
@@ -442,7 +441,7 @@ class Asked(unittest.TestCase):
         _, job = self.job(picks=1)
         far = np.array(job.ground)
         far[0, 3] += 5.0
-        found = gator.answered(gator.Asked(job.model, job.body, far, picks=1))
+        found = gator.answered(gator.Asked(ALLIGATOR, job.model, job.body, far, picks=1))
         self.assertTrue(all(np.isnan(found[name]).all() for name in gator.LEANS))
         self.assertEqual(len(found["none"]), 0)
 

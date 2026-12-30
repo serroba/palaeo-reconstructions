@@ -57,13 +57,12 @@ import hashlib
 import io
 import json
 import math
-import multiprocessing
 import sys
 import zipfile
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -71,6 +70,18 @@ import bones_stand
 import numpy as np
 from bones import legs, osim, simm, stand
 from bones.legs import ALLIGATOR, TYRANNOSAURUS
+from bones.recorded import (
+    LEANS,
+    Asked,
+    ahead,
+    answered,
+    chosen,
+    each,
+    measures,
+    median,
+    recorded,
+    swivel_lift_roll,
+)
 from bones.simm import Array
 from bones.table import differing, dump, named, tidy
 
@@ -131,18 +142,14 @@ ABOUT = {
 MOMENTS, PICKS, FITTED = 8, 8, 4
 # How far the middle of one joint's range is moved to see what hangs on it, in degrees, and at how many moments of one step of each animal.
 MOVED, MOVED_AT = 20.0, 4
-# The poses a rule may lean toward, and the one the middles are moved in.
-LEANS, MOVES_IN = ("upright", "hips", "middle"), "hips"
+# The pose leant toward that the middles are moved in.
+MOVES_IN = "hips"
 # How nearly the shared description has to come to the standing study's own pose, in degrees.
 SAME = 0.01
 # The authors fitted the step with its swing and the step without it apart. How nearly the second has to be the end of the first, in degrees.
 APART = 1.0
 JOBS = 8
 AGREES, WRITTEN = 2e-3, 4
-
-T = TypeVar("T")
-S = TypeVar("S")
-
 
 @dataclass(frozen=True)
 class Step:
@@ -166,40 +173,9 @@ class Step:
     theirs: simm.Model
 
 
-def each(do: Callable[[S], T], jobs: Sequence[S], at_once: int) -> list[T]:
-    if at_once <= 1:
-        return [do(job) for job in jobs]
-    with multiprocessing.get_context("spawn").Pool(at_once) as pool:
-        return pool.map(do, jobs, chunksize=max(1, len(jobs) // (4 * at_once)))
-
-
-def swivel_lift_roll(turn: Array) -> tuple[float, float, float]:
-    """The three turns, about up, right and the way walked, that make up a foot's turn on its piece of ground.
-
-    Two sets of three make up any turn: one with the heel short of upright
-    and one with it past upright. The one that swivels and rolls the foot
-    less is taken, so a heel that goes over the toes is told as that.
-    """
-    lift = float(np.degrees(np.arcsin(np.clip(turn[1, 0], -1.0, 1.0))))
-    swivel, roll = (float(np.degrees(one)) for one in (np.arctan2(-turn[2, 0], turn[0, 0]), np.arctan2(-turn[1, 2], turn[1, 1])))
-    other = [(one + 180.0) % 360.0 - 180.0 for one in (swivel + 180.0, 180.0 - lift, roll + 180.0)]
-    if abs(other[0]) + abs(other[2]) < abs(swivel) + abs(roll):
-        return other[0], other[1], other[2]
-    return swivel, lift, roll
-
-
 def places(world: Mapping[str, Array], toe: Array) -> Array:
     """Where the hip, the knee, the ankle and the toe's marker are."""
     return np.array([world[THIGH][:3, 3], world[SHANK][:3, 3], world[FOOT][:3, 3], simm.moved(toe[None], world[FOOT])[0]])
-
-
-def ahead(path: Array) -> Array:
-    """The ground's axes under a step: the way the body went, up and to the right."""
-    way = path[-1] - path[0]
-    way[1] = 0.0
-    way = way / np.linalg.norm(way)
-    up = np.array([0.0, 1.0, 0.0])
-    return np.stack([way, up, np.cross(way, up)], axis=1)
 
 
 def step(archive: zipfile.ZipFile, folder: str, animal: str, trial: str, weight: float) -> Step:
@@ -217,7 +193,7 @@ def step(archive: zipfile.ZipFile, folder: str, animal: str, trial: str, weight:
     foot, toe = read.markers[TOE]
     if foot != FOOT:
         raise SystemExit(f"bones gator: {trial}'s toe marker is on {foot}")
-    thigh = legs.hanging(read.model, *ALLIGATOR.bones, ALLIGATOR.knee)
+    thigh = legs.hanging(ALLIGATOR, read.model)
     model = osim.standing(osim.hung(read.model, HIP, BODY_AXES, thigh, HIP_TURNS), FOOT, toe, ALLIGATOR.ground, TURNS)
     legs.fits(ALLIGATOR, model)
     legs.hangs(ALLIGATOR, model)
@@ -239,45 +215,6 @@ def ranges(steps: Sequence[Step], but: str) -> dict[str, tuple[float, float]]:
     """The least and the most each joint was turned through in the steps of every animal but one."""
     others = np.vstack([one.angles for one in steps if one.animal != but])
     return {name: (float(low), float(high)) for name, low, high in zip(JOINTS, others.min(axis=0), others.max(axis=0), strict=True)}
-
-
-def chosen(count: int, moments: int) -> list[int]:
-    """So many moments of a step, evenly from its first to its last."""
-    return sorted({round(float(k)) for k in np.linspace(0, count - 1, min(moments, count))})
-
-
-@dataclass(frozen=True)
-class Asked:
-    """One moment of one step, and what the rule is told of it."""
-
-    model: simm.Model
-    body: Array
-    ground: Array
-    seed: int = 0
-    picks: int = 0
-    leans: tuple[str, ...] = LEANS
-    # How far the pose leant toward is moved in some joints, in degrees.
-    moved: tuple[tuple[str, float], ...] = ()
-
-
-def lies(job: Asked, values: Mapping[str, float]) -> Array:
-    """Where a pose puts the hip, the knee, the ankle and the toe's marker, and then how it turns each joint."""
-    world = simm.placed(job.model, values, ALLIGATOR.body)
-    centres = [simm.moved(world[name][None, :3, 3], job.body)[0] for name in (THIGH, SHANK, FOOT, ALLIGATOR.ground)]
-    return np.concatenate([np.array(centres).ravel(), [values[name] for name in JOINTS]])
-
-
-def answered(job: Asked) -> dict[str, Array]:
-    """The leg by the rule with each of the poses it may lean toward, and by no rule. A pose not found is not a number."""
-    out: dict[str, Array] = {}
-    for name in job.leans:
-        toward = legs.leaning(ALLIGATOR, job.model)[name]
-        found = legs.posed(ALLIGATOR, job.model, job.body, job.ground, {joint: at + dict(job.moved).get(joint, 0.0) for joint, at in toward.items()})
-        out[name] = lies(job, found.values) if found.least else np.full(12 + len(JOINTS), np.nan)
-    random = np.random.default_rng(job.seed)
-    drawn = [legs.any_pose(ALLIGATOR, job.model, job.body, job.ground, random) for _ in range(job.picks)]
-    out["none"] = np.array([lies(job, one) for one in drawn if one is not None]).reshape(-1, 12 + len(JOINTS))
-    return out
 
 
 def fitted(one: Step, k: int) -> tuple[float, float, float]:
@@ -303,21 +240,6 @@ def fitted_at(job: tuple[Step, int]) -> tuple[float, float, float]:
     return fitted(*job)
 
 
-def measures(rows: Array, one: Step, k: int) -> Array:
-    """For each pose: how far the knee and the ankle lie from the recorded ones, in thighs, how far the thigh is from straight down, and how far each joint is turned from the recording."""
-    rows = np.atleast_2d(rows)
-    hip, knee, ankle = one.joints[k, :3]
-    thigh = float(np.linalg.norm(knee - hip))
-    off = [np.linalg.norm(rows[:, 3 * n : 3 * n + 3] - at, axis=1) / thigh for n, at in ((1, knee), (2, ankle))]
-    down = np.degrees(np.arccos(np.clip((rows[:, 1] - rows[:, 4]) / thigh, -1.0, 1.0)))
-    return np.column_stack([*off, down, rows[:, 12:] - one.angles[k]])
-
-
-def median(rows: Array) -> list[float]:
-    out: list[float] = np.nanmedian(np.atleast_2d(rows), axis=0).tolist()
-    return out
-
-
 def looseness(one: Step) -> list[float]:
     """How far the fitted knee and ankle markers lie from the filmed ones, in thighs: the middle moment's."""
     out = []
@@ -330,10 +252,6 @@ def looseness(one: Step) -> list[float]:
             gaps.append(float(np.linalg.norm(simm.moved(at[None], world[body])[0] - one.markers[k, one.names.index(name)])) / thigh)
         out.append(float(np.median(gaps)))
     return out
-
-
-def recorded(one: Step, k: int) -> Array:
-    return np.concatenate([one.joints[k].ravel(), one.angles[k]])
 
 
 def summed(steps: Sequence[Step], at: Sequence[Sequence[int]], found: Sequence[dict[str, Array]]) -> dict[str, Any]:
@@ -403,7 +321,7 @@ def moves(steps: Sequence[Step], among: Mapping[str, Mapping[str, tuple[float, f
     for one in first:
         model = osim.ranged(one.model, among[one.animal])
         for k in chosen(len(one.times), MOVED_AT):
-            jobs += [Asked(model, one.body[k], one.ground[k], leans=(MOVES_IN,), moved=way) for way in ways]
+            jobs += [Asked(ALLIGATOR, model, one.body[k], one.ground[k], leans=(MOVES_IN,), moved=way) for way in ways]
             asked += [(one, k)] * len(ways)
     knees = np.array([measures(got[MOVES_IN], one, k)[0, 0] for got, (one, k) in zip(each(answered, jobs, at_once), asked, strict=True)]).reshape(-1, len(ways))
     middle = median(knees)
@@ -439,9 +357,9 @@ def study(steps: Sequence[Step], whole: Step, leg: Path, at_once: int = 1) -> tu
     air = in_the_air(whole, steps)
     among = {animal: ranges(steps, animal) for animal in sorted({one.animal for one in steps})}
     at = [chosen(len(one.times), MOMENTS) for one in steps]
-    jobs = [Asked(osim.ranged(one.model, among[one.animal]), one.body[k], one.ground[k], 1000 * n + k, PICKS) for n, (one, moments) in enumerate(zip(steps, at, strict=True)) for k in moments]
+    jobs = [Asked(ALLIGATOR, osim.ranged(one.model, among[one.animal]), one.body[k], one.ground[k], 1000 * n + k, PICKS) for n, (one, moments) in enumerate(zip(steps, at, strict=True)) for k in moments]
     over = osim.ranged(whole.model, among[whole.animal])
-    jobs += [Asked(over, whole.body[k], whole.ground[k], 1000 * len(steps) + k, PICKS) for k in range(len(whole.times))]
+    jobs += [Asked(ALLIGATOR, over, whole.body[k], whole.ground[k], 1000 * len(steps) + k, PICKS) for k in range(len(whole.times))]
     found = each(answered, jobs, at_once)
     count = sum(len(moments) for moments in at)
     outside = [
