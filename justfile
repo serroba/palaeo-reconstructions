@@ -714,6 +714,18 @@ bones-fore-view *FLAGS:
 bones-fore-check:
     {{ HEADLESS }} tools/bones_fore_view.py -- --self-test
 
+# Ask how much of an alligator's front step its shoulder and elbow make, and walk a scanned one on four legs with its shoulders sliding and still. Needs what bones-fore needs. No Blender, ten seconds: just bones-four "Tables A3-12_limb joint angles.xlsx" "Tables A1-2_body size speed and stride parameters.xlsx" osim_analysis.zip Alligator.zip --verify
+bones-four ANGLES SIZES GATOR SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_four.py --angles "{{ ANGLES }}" --sizes "{{ SIZES }}" --steps "{{ GATOR }}" --scan "{{ SCAN }}" {{ FLAGS }}
+
+# Draw the scanned alligator walking on four legs both ways, chart how much of the step the arm makes and, with --film, film the walk. Needs what bones-four wrote: just bones-four-view --publish docs/bones/v37 --film
+bones-four-view *FLAGS:
+    {{ HEADLESS }} tools/bones_four_view.py -- {{ FLAGS }}
+
+# Stage a made-up animal on four legs and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty spoiled ones noticed, with no deposit
+bones-four-check:
+    {{ HEADLESS }} tools/bones_four_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

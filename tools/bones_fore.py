@@ -62,6 +62,7 @@ HEAD, HEADS = 4.0, (3.0, 5.0, 7.0)
 ELBOW, ELBOWS = 8.0, (6.0, 10.0, 12.0)
 WRIST = 3.0
 DIGITS = {"I": ("a", "b"), "II": ("a", "b"), "III": ("a", "b", "c"), "IV": ("a", "b", "c"), "V": ("",)}
+HAND = ("RCarpals", "RMC", "RFD")
 MIDDLE = "3"
 # The shoulder blade and the coracoid of each side are the four largest pieces of the trunk within these places along it, the backbone left out.
 GIRDLE, PIECES = (-5.0, 50.0), (3000, 20000)
@@ -347,17 +348,19 @@ def turn_to(way: Array, to: Array) -> Array:
     return out
 
 
-def flat_hand(meshes: Mapping[str, Mesh], wrist: Array) -> tuple[Array, NDArray[np.int64], float]:
+def flat_hand(meshes: Mapping[str, Mesh], wrist: Array, named: tuple[str, str, str] = HAND, digits: Mapping[str, tuple[str, ...]] = DIGITS) -> tuple[Array, NDArray[np.int64], float]:
     """The hand laid flat and pointing ahead, from the wrist, ahead, up and to the right, with its fingers straightened as they lie on it, and how long it is to the base of its fingers.
 
     The scan's fingers are curled. Each is turned as one piece about the end of its own hand bone until it runs on from it.
+    A foot is laid the same way by the names of its own bones: `named` is what the wrist's, the hand's and the fingers' are called.
     """
-    palm = {n: meshes[f"RMC{n}"].points for n in range(1, 6)}
+    block, long, short = named
+    palm = {n: meshes[f"{long}{n}"].points for n in range(1, len(digits) + 1)}
     ends = {n: end_of(points, long_way(points, points.mean(axis=0) + points.mean(axis=0) - wrist), 1.0).mean(axis=0) for n, points in palm.items()}
     ahead = ends[int(MIDDLE)] - wrist
     ahead /= np.linalg.norm(ahead)
     # Across the hand from its first finger to its last, which on a right hand laid down is from its left to its right.
-    across = ends[5] - ends[1]
+    across = ends[len(digits)] - ends[1]
     across -= ahead * (across @ ahead)
     across /= np.linalg.norm(across)
     turn = np.stack([ahead, np.cross(across, ahead), across])
@@ -369,15 +372,15 @@ def flat_hand(meshes: Mapping[str, Mesh], wrist: Array) -> tuple[Array, NDArray[
         faces.append(cornered(mesh) + count)
         count += len(at)
 
-    put(meshes["RCarpals"], (meshes["RCarpals"].points - wrist) @ turn.T)
-    for n, (digit, ones) in enumerate(DIGITS.items(), 1):
-        put(meshes[f"RMC{n}"], (palm[n] - wrist) @ turn.T)
-        finger = [(meshes[f"RFD{digit}{one}"].points - ends[n]) @ turn.T for one in ones]
+    put(meshes[block], (meshes[block].points - wrist) @ turn.T)
+    for n, (digit, ones) in enumerate(digits.items(), 1):
+        put(meshes[f"{long}{n}"], (palm[n] - wrist) @ turn.T)
+        finger = [(meshes[f"{short}{digit}{one}"].points - ends[n]) @ turn.T for one in ones]
         tip = finger[-1].mean(axis=0)
         level = turn @ (ends[n] - wrist) * [1.0, 0.0, 1.0]
         by = turn_to(tip / np.linalg.norm(tip), level / np.linalg.norm(level))
         for one, at in zip(ones, finger, strict=True):
-            put(meshes[f"RFD{digit}{one}"], at @ by.T + turn @ (ends[n] - wrist))
+            put(meshes[f"{short}{digit}{one}"], at @ by.T + turn @ (ends[n] - wrist))
     return np.concatenate(points), np.concatenate(faces), float(np.linalg.norm(ends[int(MIDDLE)] - wrist))
 
 
