@@ -48,7 +48,7 @@ SLIDING, STILL = "sliding", "still"
 AGREES, WRITTEN = 6e-3, 4
 # What X-ray films of other alligators gave: the shares of the stride made by the shoulder and the elbow, and by what carries the shoulder: the backbone's turning, the breastbone's, and the coracoid's sliding on it.
 XRAY: dict[str, Any] = {"doi": "10.1242/jeb.186791", "shoulder": 0.401, "elbow": 0.311, "backbone": 0.062, "breastbone": 0.111, "coracoid": 0.101}
-# Supposed, since nothing read here gives them: a front foot comes down half a stride after the back one of its side, and how high a foot is lifted, in lengths of its limb.
+# Supposed: a front foot comes down half a stride after the back one of its side, and how high a foot is lifted, in lengths of its limb. The deposit's `limb_phase`, seen only after the walk was made, is 0.45 to 0.50 for the middle step of each of seven animals.
 AFTER, LIFT = 0.5, 0.12
 MOMENTS = 48
 # The base of the scanned back leg's joints, and how much of each bone's end they are fitted to, in millimetres, as Alligator V7 has them.
