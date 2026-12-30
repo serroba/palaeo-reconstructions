@@ -73,7 +73,7 @@ It now goes 0.34 m.
 - **What was expected** was written down before the weight was worked out, when only how far the file moves the pelvis and when each foot is down had been seen: that the bird would not keep its weight over its feet, and that its share would be between 0.2 and 0.5.
 - **The scene** is saved, opened again and held against the arrays in every frame: the bones, the footprints and when each is down, and the weight.
 - **The sums** have 23 tests on walks whose numbers are known and on a made-up bird. Eight more hold this page, the README and the roadmap to the saved table.
-- **122 planned breaks** were made in copies, 95 in the sums and the saved table and 27 in the picture tool. An unbroken copy was tried first and passed. Five went unnoticed at first, and all are noticed now.
+- **123 planned breaks** were made in copies, 95 in the sums and the saved table and 28 in the picture tool. An unbroken copy was tried first and passed. Six went unnoticed at first, and all are noticed now.
 
 ## Files and commands
 

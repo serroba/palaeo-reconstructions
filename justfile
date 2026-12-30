@@ -554,7 +554,7 @@ bones-sway FILE *FLAGS:
 bones-sway-view *FLAGS:
     {{ HEADLESS }} tools/bones_sway_view.py -- {{ FLAGS }}
 
-# Walk two made-up animals on that page, open the saved scene again, hold every bone, footprint and weight against the arrays, and see sixteen spoiled scenes noticed, with no deposit
+# Walk two made-up animals on that page, open the saved scene again, hold every bone, footprint and weight against the arrays, and see seventeen spoiled scenes noticed, with no deposit
 bones-sway-check:
     {{ HEADLESS }} tools/bones_sway_view.py -- --self-test
 
