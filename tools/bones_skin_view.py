@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bones_view as view
 import bpy
 import numpy as np
-from bones import skin
+from bones import skin, walks
 from bones.simm import moved
 from bones_hip_walk_view import FACING, TO_BLENDER, mesh_of, shift
 from bones_view import BONE, FPS, INK, LEG_CREDIT, PALE, RED, SOFT
@@ -46,11 +46,10 @@ from mathutils import Matrix
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "docs" / "bones" / "v16" / "skin.json"
 WORN = ROOT / "build" / "bones" / "v16" / "worn.npz"
-POSES = ROOT / "build" / "bones" / "v11" / "film.npz"
-SHAPES = ROOT / "build" / "bones" / "v12" / "clear.npz"
+POSES, SHAPES = walks.UPRIGHT.poses, walks.UPRIGHT.shapes
 BLEND = ROOT / "build" / "bones" / "v16" / "skin.blend"
 OUT = ROOT / "build" / "bones" / "v16" / "views"
-WALK = "wide_midline.0"
+WALK = walks.UPRIGHT.name
 LEGS = {"R": ("femur", "tibiotarsus", "meta", "pes"), "L": ("femur_L", "tibiotarsus_L", "meta_L", "pes_L")}
 HIPS = ("ilium_R3", "ilium_L3", "pubis3", "ischium_R3", "ischium_L3")
 PELVIS = "pelvis"

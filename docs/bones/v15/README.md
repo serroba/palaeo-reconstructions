@@ -4,6 +4,8 @@
 
 [The table](weight.json) · [What the picture tool found](drawn.json) · [Bones V14: the tail swing](../v14/README.md) · [Bones V11: the walk at the scanned hip's width](../v11/README.md) · [Bones V4: the balance of the legs](../v4/README.md)
 
+The walk here is the one this project's Tyrannosaurus had until 30 December 2026. [Bones V22](../v22/README.md) moved it over to a leg let out at the hip, finds the same answer for the tail and keeps this one as the control.
+
 **Question** — The leg model gives its pelvis the mass of everything that is not a leg, so in every study before this one the tail could be drawn and could not weigh anything of its own. Once the tail has its own weight, how far does swinging it carry the animal's, do the two feet still hold it, and could the tail take over the side-to-side carrying a step asks of the pelvis?
 
 **Result** — A tail of the middle published weight does most of that carrying and not all of it. Eight published models of four adults give the tail between 9.9% and 22.1% of the body, with a median of 14.35%, which is 1,191 kg here. Swung to where its own weight is farthest to the side, it carries the animal's weight 0.13 m to the right or 0.14 m to the left. The feet's lines are 0.34 m apart, so to stand on one foot the weight has to go 0.17 m. The lightest tail carries it 0.09 m or 0.10 m, and the heaviest 0.21 m either way, past the foot.

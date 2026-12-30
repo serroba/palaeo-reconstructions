@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bones_tail_sweep as swept
 import numpy as np
-from bones import balance, bend, clear, simm, sweep, tail_weight
+from bones import balance, bend, clear, simm, sweep, tail_weight, walks
 from bones.simm import Array
 from bones.table import differing, dump, named, tidy
 
@@ -50,14 +50,12 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "bones-v15"
 SWUNG = ROOT / "docs" / "bones" / "v14" / "sweep.json"
 WEIGHED = ROOT / "docs" / "bones" / "v4" / "balance.json"
-WALKED = ROOT / "docs" / "bones" / "v11" / "walk.json"
-FILM = ROOT / "build" / "bones" / "v11" / "film.npz"
-LEGS = ROOT / "build" / "bones" / "v12" / "clear.npz"
+WALKED, FILM, LEGS = walks.UPRIGHT.table, walks.UPRIGHT.poses, walks.UPRIGHT.shapes
 OUT = ROOT / "docs" / "bones" / "v15" / "weight.json"
 
 FORWARD, UP, RIGHT = swept.FORWARD, swept.UP, swept.RIGHT
 # The walk whose first frame is the stance: hips at the scanned width, the pelvis's mass centre midway between them.
-STANCE = "wide_midline.0"
+STANCE = walks.UPRIGHT.name
 CASE = "wide_midline"
 THIGHS = ("femur", "femur_L")
 # What can stop a swing, as the page names them.
@@ -177,13 +175,13 @@ def tails(rows: Sequence[Sequence[Any]]) -> dict[str, float]:
     return {"light": float(held.min()), "middle": float(np.median(held)), "heavy": float(held.max())}
 
 
-def standing(film: Mapping[str, Any], legs: Mapping[str, Any], weighed: Mapping[str, Any], walked: Mapping[str, Any]) -> Animal:
+def standing(film: Mapping[str, Any], legs: Mapping[str, Any], weighed: Mapping[str, Any], walked: Mapping[str, Any], stance: str = STANCE) -> Animal:
     """The animal in the first frame of the walk at the scanned hip's width, weighed as that study weighed it."""
     if clear.marked(film, [str(name) for name in film["walks"]]) != str(legs["marked"]):
         raise SystemExit("bones tail weight: the legs' bones were not handed over with these poses")
     order = [str(name) for name in film["segments"]]
     pelvis = str(film["pelvis"][0])
-    world = np.asarray(film[f"{STANCE}.world"][0], dtype=np.float64)
+    world = np.asarray(film[f"{stance}.world"][0], dtype=np.float64)
     names, masses, at = [], [], []
     for name, one in weighed["weight"]["segments"].items():
         own = np.array(one["centre"], dtype=np.float64)
@@ -193,7 +191,7 @@ def standing(film: Mapping[str, Any], legs: Mapping[str, Any], weighed: Mapping[
         masses.append(float(one["mass_kg"]))
         at.append(simm.moved(own[None, :], world[order.index(name)])[0])
     found = tail_weight.together(masses, np.array(at))[1]
-    if float(np.abs(found - film[f"{STANCE}.weight"][0]).max()) > STANDS:
+    if float(np.abs(found - film[f"{stance}.weight"][0]).max()) > STANDS:
         raise SystemExit("bones tail weight: the standing pose does not weigh what the walking study found it to")
     told = walked["cases"][CASE]["feet"]
     feet = {foot: np.array([[end, line] for end in told["pes_m"]], dtype=np.float64) for foot, line in told["lines_z"].items()}
@@ -421,8 +419,8 @@ def study(animal: Animal, tail: sweep.Chain, own: Mapping[str, Mapping[str, Arra
     }
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    args = arguments(argv)
+def handed(args: argparse.Namespace) -> tuple[dict[str, Any], sweep.Chain, dict[str, dict[str, Array]]]:
+    """The tables this study reads, the tail and the limits of its joints, if they are all of one animal and one leg model."""
     tables = {
         name: json.loads(path.read_text(encoding="utf-8"))
         for name, path in (("joints", args.joints), ("sides", args.sides), ("ups", args.ups), ("swung", args.swung), ("weighed", args.weighed), ("walked", args.walked))
@@ -439,6 +437,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     for name, row in ((name, row) for name in swept.WAYS for row in swept.ROWS):
         if abs(float(own[name][row].sum()) - float(tables["swung"]["ways"][name][row]["turned_deg"])) > TURNED:
             raise SystemExit(f"bones tail weight: the swung table's {name} swing by the {row} limits was not made with the limits handed over")
+    return tables, tail, own
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    args = arguments(argv)
+    tables, tail, own = handed(args)
+    tail_source, leg_source = tables["joints"]["source"]["tail"], tables["weighed"]["source"]
     with np.load(args.film, allow_pickle=False) as film, np.load(args.legs, allow_pickle=False) as legs:
         animal = standing(film, legs, tables["weighed"], tables["walked"])
     found = study(animal, tail, own, tables["swung"], tables["walked"])

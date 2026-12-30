@@ -4,6 +4,8 @@
 
 [The table](hide.json) · [Bones V16: the skin and the walk used here](../v16/README.md) · [Thirteenth refit](../../../species/tyrannosaurus-rex/reviews/refit-v13/README.md)
 
+The walk here is the one this project's Tyrannosaurus had until 30 December 2026. [Bones V22](../v22/README.md) moved it over to a leg let out at the hip and keeps this one as the control.
+
 **Question** — The film of Bones V16 drew the skin in one plain colour, and it looked like plastic. What makes it look so, and what would a hide look like that keeps to what the fossils show?
 
 **Result** — The plain colour made it so. The adult came with pictures for its colour, its shine and its relief, and that film used none of them. Two hides are made from them here, on the same skin, bones and walk.
