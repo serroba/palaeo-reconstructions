@@ -678,6 +678,18 @@ bones-far-view *FLAGS:
 bones-far-check:
     {{ HEADLESS }} tools/bones_far_view.py -- --self-test
 
+# Find about which point living feet turn while they stand, and hold alligators' and a bird's knees to the rule with its foot turning there. Needs both deposits. No Blender, about four minutes on eight cores: just bones-roll pcbi.1008843.s006.zip osim_analysis.zip --verify
+bones-roll BIRD GATOR *FLAGS:
+    {{ PYTHON }} -I tools/bones_roll.py --bird "{{ BIRD }}" --steps "{{ GATOR }}" {{ FLAGS }}
+
+# Draw a living alligator's leg with the rule's over it with either foot, chart the knee over the point the foot turns about and, with --film, film the step. Needs what bones-roll wrote: just bones-roll-view --publish docs/bones/v34 --film
+bones-roll-view *FLAGS:
+    {{ HEADLESS }} tools/bones_roll_view.py -- {{ FLAGS }}
+
+# Stage a made-up leg with two feet and a made-up chart, open the saved scene again, hold them to their numbers, and see nineteen spoiled ones noticed, with no deposit
+bones-roll-check:
+    {{ HEADLESS }} tools/bones_roll_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

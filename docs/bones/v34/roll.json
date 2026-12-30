@@ -1,0 +1,130 @@
+{
+ "about": {"units": "lengths of the animal's leg, from the hip by way of the knee and the ankle to the base of the toes, for points, strides and heights; the animal's own thighs for knees; metres and degrees where named", "point": "for each animal, its middle step's. ahead: how far ahead of the base of the toes, along the foot as it lies flat, the point is that moves least while the foot is down. strays: how far that point is from its own middle place, on the average. base_strays: the same for the base of the toes. middle: the middle one of the eight alligators' ahead. A bird's are the middle ones of its two legs", "feet": "toes: the rule's foot turns about the base of its toes, as in every study before. rolls: about the point as far ahead as the middle one of the other alligators'. Every number of a walk is read, and told, by the same point", "knee": "how far off the knee is with the foot on the ground, each of the eight alligators counted once. sized: told the others' numbers and its size, as in docs/bones/v32. cut: the same but the stride no longer than the leg reaches, as in docs/bones/v33. own: told its own numbers, and still the others' point. none: the same for a pose picked by no rule. not_found: moments at which the leg does not reach. nearer: for how many of the eight the knee is nearer when the foot rolls", "where": "how far off the knee is with the foot turning about a point so far ahead of the base of the toes. alligator: the middle one of eight, told the others' numbers and its size. The bird is told its own numbers, and the middle one of its two legs is given. No number: at half the moments or more the leg does not reach", "stride": "the stride each alligator took, and the longest its leg reaches with each foot. kin: told the others' numbers. own: told its own", "deinosuchus": "the enlarged leg of docs/bones/v33, told all eight alligators' numbers, with each foot. hip: low, as the middle alligator's; high, as the largest one's; line, by its size alone. longest: the longest stride it reaches. stride: that or the alligators' middle one, whichever is shorter. lost_down, lost_air: moments of 68 at which the leg does not reach, with the foot down and in the air. thigh, knee: halfway through the foot's time down, how far from plumb and how far bent. under: how far the lowest point of the foot goes below the ground while it is down", "step": "the one alligator recorded with its swing, told the others' numbers and its own lift, as drawn. under: how far the lowest point of the foot goes below where it is with the foot flat, in legs. quickest: the most the knee moves about the hip from one moment to the next, in thighs", "not_measured": "toes that bend, which these alligators' models do not have; whether a Deinosuchus's foot rolled so"},
+ "version": "bones-v34",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"}
+ },
+ "point": {
+  "al11": {"ahead": 0.14, "strays": 0.03528, "base_strays": 0.06435},
+  "al12": {"ahead": 0.062, "strays": 0.04526, "base_strays": 0.05493},
+  "al10": {"ahead": 0.116, "strays": 0.04721, "base_strays": 0.08636},
+  "al07": {"ahead": 0.114, "strays": 0.04358, "base_strays": 0.0678},
+  "al08": {"ahead": 0.094, "strays": 0.03959, "base_strays": 0.05297},
+  "al09": {"ahead": 0.072, "strays": 0.04108, "base_strays": 0.04772},
+  "al05": {"ahead": 0.088, "strays": 0.03795, "base_strays": 0.05914},
+  "Flounder": {"ahead": 0.068, "strays": 0.05984, "base_strays": 0.06632},
+  "tinamou.walk": {"ahead": 0.056, "strays": 0.02254, "base_strays": 0.02274},
+  "tinamou.run": {"ahead": 0.016, "strays": 0.0228, "base_strays": 0.02456},
+  "middle": 0.091
+ },
+ "knee": {
+  "toes": {
+   "sized": {
+    "knee": 0.3411,
+    "animals": {"al11": 0.2902, "al12": 0.3514, "al10": 0.2709, "al07": 0.3055, "al08": 0.5533, "al09": 0.3702, "al05": 0.3309, "Flounder": 0.493},
+    "not_found": 18,
+    "none": 0.5011
+   },
+   "cut": {
+    "knee": 0.3285,
+    "animals": {"al11": 0.2902, "al12": 0.3514, "al10": 0.2709, "al07": 0.3055, "al08": 0.4454, "al09": 0.3702, "al05": 0.3044, "Flounder": 0.5909},
+    "not_found": 0
+   },
+   "own": {
+    "knee": 0.3432,
+    "animals": {"al11": 0.2973, "al12": 0.3924, "al10": 0.3044, "al07": 0.3114, "al08": 0.555, "al09": 0.375, "al05": 0.2547, "Flounder": 0.4597},
+    "not_found": 37,
+    "none": 0.4911
+   }
+  },
+  "rolls": {
+   "sized": {
+    "knee": 0.3053,
+    "animals": {"al11": 0.2709, "al12": 0.3252, "al10": 0.2281, "al07": 0.2655, "al08": 0.4323, "al09": 0.3455, "al05": 0.2855, "Flounder": 0.441},
+    "not_found": 2,
+    "none": 0.4779
+   },
+   "cut": {
+    "knee": 0.3053,
+    "animals": {"al11": 0.2709, "al12": 0.3252, "al10": 0.2281, "al07": 0.2655, "al08": 0.4323, "al09": 0.3455, "al05": 0.2855, "Flounder": 0.477},
+    "not_found": 0
+   },
+   "own": {
+    "knee": 0.2658,
+    "animals": {"al11": 0.2518, "al12": 0.3603, "al10": 0.2376, "al07": 0.2226, "al08": 0.4097, "al09": 0.2797, "al05": 0.1925, "Flounder": 0.4263},
+    "not_found": 17,
+    "none": 0.4687
+   }
+  },
+  "nearer": {"sized": 8, "cut": 8, "own": 8}
+ },
+ "where": {
+  "alligator": {"-0.05": 0.394, "0.00": 0.3411, "0.05": 0.3248, "0.10": 0.3051, "0.15": 0.3089, "0.20": 0.3233, "0.25": 0.312},
+  "tinamou.walk": {"-0.05": 0.1479, "0.00": 0.1603, "0.05": 0.173, "0.10": 0.1798, "0.15": 0.1903, "0.20": 0.2, "0.25": 0.2053},
+  "tinamou.run": {"-0.05": 0.3354, "0.00": 0.3612, "0.05": 0.383, "0.10": 0.4123, "0.15": 0.4338, "0.20": 0.4491, "0.25": 0.4645}
+ },
+ "stride": {
+  "al11": {
+   "took": 1.975,
+   "toes": {"kin": 2.066, "own": 2.294},
+   "rolls": {"kin": 2.412, "own": 2.331}
+  },
+  "al12": {
+   "took": 2.008,
+   "toes": {"kin": 2.066, "own": 2.275},
+   "rolls": {"kin": 2.428, "own": 2.312}
+  },
+  "al10": {
+   "took": 2.232,
+   "toes": {"kin": 2.188, "own": 2.003},
+   "rolls": {"kin": 2.463, "own": 2.328}
+  },
+  "al07": {
+   "took": 1.793,
+   "toes": {"kin": 2.078, "own": 1.803},
+   "rolls": {"kin": 2.341, "own": 2.122}
+  },
+  "al08": {
+   "took": 1.733,
+   "toes": {"kin": 1.903, "own": 2.066},
+   "rolls": {"kin": 2.247, "own": 2.206}
+  },
+  "al09": {
+   "took": 2.012,
+   "toes": {"kin": 2.028, "own": 1.747},
+   "rolls": {"kin": 2.325, "own": 2.106}
+  },
+  "al05": {
+   "took": 1.767,
+   "toes": {"kin": 1.872, "own": 1.637},
+   "rolls": {"kin": 2.169, "own": 1.956}
+  },
+  "Flounder": {
+   "took": 2.206,
+   "toes": {"kin": 1.106, "own": 1.613},
+   "rolls": {"kin": 1.509, "own": 1.866}
+  }
+ },
+ "deinosuchus": {
+  "leg_m": 1.121,
+  "moments": 68,
+  "toes": {
+   "low": {"hip": 0.5193, "hip_m": 0.5822, "longest": 1.928, "stride": 1.928, "stride_m": 2.162, "lost_down": 0, "lost_air": 0, "thigh": 39.92, "knee": 98.88, "under_m": 0.1988},
+   "high": {"hip": 0.7197, "hip_m": 0.8069, "longest": 1.469, "stride": 1.469, "stride_m": 1.647, "lost_down": 0, "lost_air": 0, "thigh": 31.38, "knee": 71.49, "under_m": 0.2226},
+   "line": {"hip": 0.9185, "hip_m": 1.03, "longest": 0.4781, "stride": 0.4781, "stride_m": 0.5361}
+  },
+  "rolls": {
+   "low": {"hip": 0.539, "hip_m": 0.6043, "longest": 2.25, "stride": 1.992, "stride_m": 2.233, "lost_down": 0, "lost_air": 2, "thigh": 38.52, "knee": 93.14, "under_m": 0.1126},
+   "high": {"hip": 0.7718, "hip_m": 0.8654, "longest": 1.741, "stride": 1.741, "stride_m": 1.952, "lost_down": 0, "lost_air": 0, "thigh": 31.83, "knee": 72.92, "under_m": 0.1652},
+   "line": {"hip": 0.9831, "hip_m": 1.102, "longest": 0.7656, "stride": 0.7656, "stride_m": 0.8584}
+  }
+ },
+ "step": {
+  "leg": "alligator.air.al05f90",
+  "moments": 68,
+  "recorded": {"under": 0.05796, "quickest": 0.2275},
+  "toes": {"down": 0.3119, "air": 0.6154, "not_found": 2, "under": 0.05737, "quickest": 0.4629},
+  "rolls": {"down": 0.2559, "air": 0.4941, "not_found": 1, "under": 0.02006, "quickest": 0.9237}
+ }
+}
