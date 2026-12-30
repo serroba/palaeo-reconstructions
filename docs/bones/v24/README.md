@@ -30,6 +30,8 @@ The rule was given when and where the walking tinamou's feet pressed, how high i
 | The new rule | 2.4 mm | 4.8 mm |
 | A straight line down the middle, at an even pace | 8.7 mm | 10.7 mm |
 
+The motion and the forces in that file come out of one simulation, in which they have to agree. So that the weight falls over the press is how the file was made. What this shows is that a whole bird, with its legs swinging and its body rising and falling, goes as a single weight at one height would.
+
 The straight line is there because it knows nothing of balance, and it already beats the rule in use. The new rule puts 76% of the bird's way ahead on one foot, and it was 77%.
 
 ## Then the Tyrannosaurus
@@ -74,7 +76,7 @@ The footprints, the height of the pelvis, the way the hips are let out, how a li
 ## How it was checked
 
 - **What was expected** was written down before anything was measured. The bird, the sway, the reach and the press came out as expected. The rule alone was expected to give 10% to 25% of the way on one foot, and gives 32%.
-- **The sum over the body's parts** was held to the plates the bird walked on. It puts the press 3 mm from where they felt it at the median ahead and 0.6 mm to the side, and 21 mm at the most.
+- **The sum over the body's parts** was held to the forces in the bird's file. It puts the press 3 mm from where they have it at the median ahead and 0.6 mm to the side, and 21 mm at the most.
 - **Two faults were found and mended on the way.** The longest step first came out as 1.35 m for every rule, because the search began with the pelvis in the wrong place. And the weight first followed the small swivel of the foot under it, 2 mm, which asked for the ground to press outside the feet in 10 frames at the likeliest pace. A test found the second.
 - **The scene** is saved, opened again and held against the arrays in every frame.
 - **The sums** have 41 tests, on paths known another way, on a made-up bird and on a made-up pair of legs. Ten more hold this page, the README and the roadmap to the saved table.
