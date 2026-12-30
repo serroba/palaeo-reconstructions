@@ -626,7 +626,7 @@ bones-few BIRD STEPS *FLAGS:
 bones-few-view *FLAGS:
     {{ HEADLESS }} tools/bones_few_view.py -- {{ FLAGS }}
 
-# Stage made-up boxes for both animals' pages, open each saved scene again, hold it and a made-up chart against their numbers, and see twenty-three spoiled ones noticed, with no deposit
+# Stage made-up boxes for both animals' pages, open each saved scene again, hold it and a made-up chart against their numbers, and see twenty-four spoiled ones noticed, with no deposit
 bones-few-check:
     {{ HEADLESS }} tools/bones_few_view.py -- --self-test
 
@@ -641,6 +641,18 @@ bones-under-view *FLAGS:
 # Stage four made-up walks and two made-up charts, open the saved scene again, hold them to their numbers, and see sixteen spoiled ones noticed, with no deposit
 bones-under-check:
     {{ HEADLESS }} tools/bones_under_view.py -- --self-test
+
+# Move a living bird's hips over its feet as a falling body goes, as a standing one does and at an even pace, and say which puts its knee nearest to where it was. Needs the deposit and what bones-fall wrote. No Blender, under a minute on eight cores: just bones-over pcbi.1008843.s006.zip --verify
+bones-over BIRD *FLAGS:
+    {{ PYTHON }} -I tools/bones_over.py --bird "{{ BIRD }}" {{ FLAGS }}
+
+# Draw the walking bird's leg with the rule's over it, falling and standing, chart how far off the knee is and, with --film, film the stride. Needs what bones-over wrote: just bones-over-view --publish docs/bones/v31 --film
+bones-over-view *FLAGS:
+    {{ HEADLESS }} tools/bones_over_view.py -- {{ FLAGS }}
+
+# Stage a made-up leg both ways and a made-up chart, open the saved scene again, hold them to their numbers, and see fifteen spoiled ones noticed, with no deposit
+bones-over-check:
+    {{ HEADLESS }} tools/bones_over_view.py -- --self-test
 
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:

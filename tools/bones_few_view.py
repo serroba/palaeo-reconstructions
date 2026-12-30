@@ -24,7 +24,7 @@ import argparse
 import json
 import subprocess
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -244,12 +244,12 @@ def tested_chart() -> None:
     print(json.dumps({"chart": "passed", "spoiled_and_noticed": len(spoils) + 1}))
 
 
-def as_told(stride: Mapping[str, Any], held: Mapping[str, Any]) -> None:
+def as_told(stride: Mapping[str, Any], held: Mapping[str, Any], ways: Sequence[str] = tuple(WAYS)) -> None:
     """Refuse poses that are not as far off as the table they are drawn beside says."""
     if len(held["times"]) != stride["moments"]:
         raise SystemExit("bones few view: the poses are not the ones the table was written with")
     down = held["down"].astype(bool)
-    for way, lost in zip(WAYS, held["lost"], strict=True):
+    for way, lost in zip(ways, held["lost"], strict=True):
         if int(lost.sum()) != stride[way]["not_found"]:
             raise SystemExit(f"bones few view: the {way} poses are not the ones the table was written with")
         thighs = np.linalg.norm(held["recorded.joints"][:, 1] - held["recorded.joints"][:, 0], axis=1)
