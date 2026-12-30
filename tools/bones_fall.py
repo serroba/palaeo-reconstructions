@@ -108,7 +108,7 @@ ABOUT = {
     "rules": "stands: the weight is where the feet press, which every walk here has been made by. falls: the weight is where a body at that height has to have it for its feet to press there, c - (h / g) c'' = p, after Kajita and others"
     " (2003). In both the feet press at the middle of the foot that is down alone, and the press goes evenly eased from one to the other while both are down. falls with a height of nothing is stands",
     "bird": "the walking tinamou's one stride. Each rule is given when each foot is down, the one spot it presses at on the average, the height of the weight and the length of the stride, and says where the weight is. off_m is how far from there it"
-    " was, the median and the most, whole, ahead and to the side. straight: a weight that goes ahead evenly down the middle, which is no rule and has to be beaten. felt: how far from where the plates felt the bird press the sum over its"
+    " was, the median and the most, whole, ahead and to the side. straight: a weight that goes ahead evenly down the middle, which is no rule and has to be beaten. felt: how far from where the file's simulated forces press the sum over its"
     " parts' own motion puts it, which is a check of that sum",
     "control": "the walk named stands, held against the walk in use's saved poses: off_m is the most any of its bones is away from there. In the stride told of, as many triangles of each pair of bones also have to cross in each frame as were saved with it. The tool writes nothing otherwise",
     "walks": "falls: whether by the new rule. frame_s: how long after a frame the next is. A step is as many frames in every walk, so that frame for frame the feet are alike. found: the frames for which a pose was found, of asked."

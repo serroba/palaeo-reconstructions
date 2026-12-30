@@ -16,7 +16,7 @@ The Tyrannosaurus's walk on this page is the one of [Bones V21](../v21/README.md
 
 ## What was done
 
-Bishop and others (2021) give, for one elegant crested tinamou walking over plates that measure force, how every bone moved, what each part of the bird weighs, and the force under each foot. The first two say where the middle of its weight was at each moment. The third says when each foot was down and where it pressed.
+Bishop and others (2021) give, for one elegant crested tinamou walking over plates that measure force, how every bone moved, what each part of the bird weighs, and the force under each foot. The first two say where the middle of its weight was at each moment. The third says when each foot was down and where it pressed. The motion and the forces in the file are those of the authors' simulation, which follows what was filmed and what the plates measured. In it each foot stands on one round pad under its toes, so where along them the bird pressed is not known from it, and is not used here.
 
 One whole stride was taken, from one change of feet to the third: the moments at which the force passes from more on one foot to more on the other. The same code then read the Tyrannosaurus's walk.
 
@@ -57,7 +57,8 @@ It now goes 0.34 m.
 
 - **It hangs a little on which way is ahead.** The bird did not end the stride quite as it began. By the way the weight went it is 0.37, and by the way the feet went 0.41. With the feet's lines taken at the base of the toes it is 0.39. How little force counts as a foot being down makes no difference.
 - **Its two steps differ.** They took 0.23 and 0.29 s, and a pendulum gives 0.34 and 0.47 for those.
-- **The forces and the bones agree, but they were made to.** From the sideways forces alone the weight goes 18.2 mm, and from the bones 17.5 mm, along the same path. The authors moved the motion a little so that it would agree. This checks the reading and not the bird.
+- **The forces and the bones agree, but they were made to.** From the sideways forces alone the weight goes 18.2 mm, and from the bones 17.5 mm, along the same path. The authors' simulation moved the motion so that it would agree. This checks the reading and not the bird.
+- **The bird was moved sideways by half as much as it sways.** By the article's Table 3 the simulation has the walking pelvis a typical 8 mm to the side of where it was filmed, and 5 mm ahead or behind. A steady shift would leave the 18 mm of sway as it is, and one that came and went would not. The article does not say which it was.
 
 ## What this does not show
 

@@ -138,7 +138,7 @@ ABOUT = {
     "moved": "what hangs on the middles: how far the knee lies off with the upright lean as it is, and with one middle at a time moved by moved_deg down and up",
     "adjusted": "how far the authors' own simulation moved the knee about the hip, in thighs, by the hip's extension and abduction in the article's Table 3",
     "outside": "the share of the ground's moments at which the bird turned some joint farther than the ranges go, so that no pose in them is the filmed one",
-    "pressed": "how far, along the ground, the centre of the force the file gives for a foot lies from the nearest corner of its toes' bones. Measured on plates in the walk and adjusted, worked out in the run",
+    "pressed": "how far, along the ground, the centre of the force the file gives for a foot lies from the nearest corner of its toes' bones. It is their simulation's, which let each foot touch the ground at one round pad put under the toes, so it says how the file was read and not where a bird presses",
     "not_measured": "the pelvis where the X-rays did not show it; the toes, which are left out; the birds' balance; more than one stride of either bird; a bird that is not small",
 }
 

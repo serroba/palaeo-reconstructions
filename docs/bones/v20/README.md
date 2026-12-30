@@ -25,7 +25,7 @@ At 24 moments of each leg with the foot on the ground, and 12 with it in the air
 | Every joint at its middle | 0.16 | 0.21 | 42 of 48 | 43 of 48 |
 | A pose picked by no rule | 0.22 | 0.33 | | |
 
-Distances are in lengths of the bird's own thigh, which is 47 mm. By luck alone about 24 of the 48 would be nearer. A foot counts as on the ground while it carries more than a twentieth of the bird's weight in the authors' file. Those forces were measured in the walk and adjusted. In the run, on a treadmill, they were worked out and not measured.
+Distances are in lengths of the bird's own thigh, which is 47 mm. By luck alone about 24 of the 48 would be nearer. A foot counts as on the ground while it carries more than a twentieth of the bird's weight in the authors' file. Those forces are a simulation's. In the walk the authors made it follow what plates had measured. In the run, on a treadmill, nothing was measured and it follows the motion alone.
 
 With the foot in the air, letting the leg out helps as well: 0.12 against 0.20, where no rule is 0.33 off.
 

@@ -82,7 +82,7 @@ class Saved(unittest.TestCase):
         way = read("v23/sway.json")["walks"]["walk"]["one_foot"]["way"]
         self.assertIn(f"The new rule puts {percent(bird['falls']['one_foot']['way'])} of the bird's way ahead on one foot, and it was {percent(way)}", self.page)
         ahead, aside = bird["felt"]["off_ahead_m"], bird["felt"]["off_aside_m"]
-        self.assertIn(f"It puts the press {1000 * ahead[0]:.0f} mm from where they felt it at the median ahead and {1000 * aside[0]:.1f} mm to the side, and {1000 * ahead[1]:.0f} mm at the most", self.page)
+        self.assertIn(f"It puts the press {1000 * ahead[0]:.0f} mm from where they have it at the median ahead and {1000 * aside[0]:.1f} mm to the side, and {1000 * ahead[1]:.0f} mm at the most", self.page)
 
     def test_the_page_says_of_each_walk_what_the_table_holds(self) -> None:
         def cells(tell: Any) -> list[str]:
