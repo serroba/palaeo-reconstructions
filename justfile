@@ -526,6 +526,14 @@ bones-bird-view *FLAGS:
 bones-bird-check:
     {{ HEADLESS }} tools/bones_bird_view.py -- --self-test
 
+# Walk the published Tyrannosaurus leg let out at the hip by four amounts, and count the frames in which its bones pass through each other. Needs the bones under build/. No Blender, about three minutes: just bones-let-out "Hutchinson Trex SIMM 2005-2013.zip" --jobs 8 --verify
+bones-let-out LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_let_out.py --leg "{{ LEG }}" {{ FLAGS }}
+
+# Draw those walks from in front with every bone that passes through another marked and, with --film, film them. bones-clear-check covers the staging. Needs what bones-let-out wrote: just bones-let-out-view --publish docs/bones/v21 --film
+bones-let-out-view *FLAGS:
+    {{ HEADLESS }} tools/bones_let_out_view.py -- {{ FLAGS }}
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

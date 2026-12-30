@@ -115,7 +115,7 @@ In the published model the right thigh's cuts begin 0.59 m below the hip joint's
 
 The pubis does not sit midway between the hips. It reaches 0.097 m to the right of that place and 0.058 m to the left, which is why the right leg meets it and the left one, at the scanned width, just misses. The nearest the left thigh comes is a distance from corner to corner, and the surfaces may be nearer by about a triangle's side.
 
-What this does not say is that the scanned animal's knees would not clear its pubis. [Bones V11](../v11/README.md) moved the two hip joints apart and no bone, and wrote that the model's own hip bones then no longer reach its hips. The pubis measured here is the published model's, where the published model has it.
+What this does not say is that the scanned animal's knees would not clear its pubis. [Bones V11](../v11/README.md) moved the two hip joints apart and no bone, and wrote that the model's own hip bones then no longer reach its hips. The pubis measured here is the published model's, where the published model has it. [Bones V21](../v21/README.md), added on 30 December 2026, walks the same leg let out at the hip, and fewer frames or none are left in which it passes through the pubis.
 
 ## What the floor leaves out
 

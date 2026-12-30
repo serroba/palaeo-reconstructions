@@ -44,7 +44,7 @@ Both ways of leaning stand the thigh too straight, 56° and 57° from straight d
 
 One description of a leg now holds for both lines, and a left leg can be told as well as a right. The two hips do differ, and in the way expected: the alligator's leg is tilted out to the side and the bird's is almost only turned out.
 
-For the Tyrannosaurus this favours the second rule, the leg let out at the hip, over the one its poses and its walk use now. Its closest living relatives on both sides point the same way. In its standing pose the difference is 6 cm at the knee, as Bones V19 found. Nothing of the Tyrannosaurus is changed here.
+For the Tyrannosaurus this favours the second rule, the leg let out at the hip, over the one its poses and its walk use now. Its closest living relatives on both sides point the same way. In its standing pose the difference is 6 cm at the knee, as Bones V19 found. Nothing of the Tyrannosaurus is changed here. [Bones V21](../v21/README.md) then tries it on the Tyrannosaurus.
 
 ## Where this is weaker than the alligator study
 
