@@ -139,6 +139,26 @@ class Read(unittest.TestCase):
         foot[:5, 1] += 1.0
         self.assertAlmostEqual(few.read(hip, foot, [np.eye(3)], down, STRIDE, 0.6, 1.0).lift, 0.3, places=6)
 
+    def test_a_body_that_hurries_and_lingers_goes_as_far_as_its_hip_does_in_a_stride(self) -> None:
+        # It runs ahead and falls behind once in every stride of fifty moments.
+        sway = 0.3 * np.sin(2.0 * np.pi * (np.arange(120) + 7) / STRIDE)
+        ahead = 0.06 * np.arange(120) + sway
+        self.assertAlmostEqual(few.paced(ahead, STRIDE), 0.06)
+        self.assertAlmostEqual(few.paced(ahead[:51], STRIDE), 0.06)
+        # A stride need not be a whole number of moments, and every stride that was seen counts alike.
+        self.assertAlmostEqual(few.paced(ahead, STRIDE - 0.4), 0.06)
+        slip = ahead.copy()
+        slip[0] -= 0.7
+        self.assertAlmostEqual(few.paced(slip, STRIDE), 0.06 + 0.7 / 70 / 50)
+        # Seen for just less than one, there is only the straight line nearest to its way, which the sway bends.
+        self.assertGreater(abs(few.paced(ahead[:50], STRIDE) - 0.06), 0.002)
+        self.assertAlmostEqual(few.paced(ahead[:50] - sway[:50], STRIDE), 0.06)
+        self.assertEqual(few.paced(ahead[:1], STRIDE), 0.0)
+        # So a stride is read from the whole of it, whatever the body did within.
+        hip, foot, down = walked(WALK, 90)
+        hip[:, 0] += sway[:90]
+        self.assertAlmostEqual(few.read(hip, foot, [np.eye(3)], down, STRIDE, 0.6, 1.0).stride, 3.0)
+
     def test_a_foot_never_seen_in_the_air_has_no_lift(self) -> None:
         got = self.read(WALK, 30)
         self.assertTrue(math.isnan(got.lift) and math.isnan(got.out))
@@ -226,14 +246,22 @@ class Told(unittest.TestCase):
         def spells(*lengths: int, first: bool = True) -> np.ndarray:
             return np.concatenate([np.full(length, first == (n % 2 == 0)) for n, length in enumerate(lengths)])
 
-        # Only the time in the air was seen whole, in a record of one stride.
-        self.assertEqual(tool.timed(spells(93, 84, 24)), (201.0, 1.0 - 84 / 201))
-        # Both were, and the pieces at the ends say nothing.
-        self.assertEqual(tool.timed(spells(41, 71, 59, 30)), (130.0, 59 / 130))
-        self.assertEqual(tool.timed(spells(38, 71, 63, 29, first=False)), (134.0, 71 / 134))
+        # Only the time in the air tells, and only where it was seen whole. The record may be longer than the stride.
+        self.assertEqual(tool.timed(spells(93, 84, 24), 177.0), 1.0 - 84 / 177)
+        self.assertEqual(tool.timed(spells(41, 71, 59, 30), 132.0), 1.0 - 71 / 132)
+        self.assertEqual(tool.timed(spells(38, 71, 63, 29, first=False), 132.0), 1.0 - 63 / 132)
+        self.assertEqual(tool.timed(spells(5, 10, 5, 20, 5), 40.0), 1.0 - 15 / 40)
         for down in (spells(5, 5), spells(5, 5, 5, first=False)):
             with self.assertRaisesRegex(SystemExit, "no time in the air"):
-                tool.timed(down)
+                tool.timed(down, 20.0)
+
+    def test_a_birds_stride_lasts_until_its_weight_changes_feet_the_same_way_again(self) -> None:
+        # The right foot presses harder, then the left from the fifth moment, the right from the ninth and the left again from the fourteenth.
+        right = np.concatenate([np.full(5, 3.0), np.full(4, 1.0), np.full(5, 3.0), np.full(4, 1.0)])
+        pushes = {"right": right, "left": 4.0 - right}
+        held = mock.Mock(motions={"walk": (None, "forces")})
+        with mock.patch.object(tool.bones_sway, "forces", lambda told, side: (np.column_stack([0.0 * right, pushes[side], 0.0 * right]), None)):
+            self.assertEqual(tool.paces(held, "walk"), 9.0)
 
     def test_what_has_to_be_supposed_is_anothers_in_hip_heights(self) -> None:
         ours = Few(4.0, 9.0, 0.7, 0.8, -0.4, 3.0, 1.0, 0.2)
@@ -466,13 +494,15 @@ class Deposits(unittest.TestCase):
         self.assertEqual([one.animal for one in two], ["al05", "al10"])
         self.assertNotEqual(*wide)
         self.assertEqual([(one.model.coordinates["Knee_Flexion"].low, one.model.coordinates["Knee_Flexion"].high) for one in two], wide)
-        with mock.patch.object(tool, "timed", lambda down: (20.0, 0.5)):
+        with mock.patch.multiple(tool, paces=lambda deposit, gait: {"walk": 20.0, "run": 24.0}[gait], timed=lambda down, stride: 10.0 / stride):
             birds = tool.birds(deposit)
             # Of a long record twelve moments are asked with the foot down and eight with it in the air.
             with mock.patch.object(bird, "moments", lambda one: {"ground": list(range(100, 140)), "air": list(range(200, 240))}):
                 self.assertEqual([[sum(k < 200 for k in one.asked), sum(k >= 200 for k in one.asked)] for one in tool.birds(deposit)], [[12, 8]] * 4)
         self.assertEqual([one.name for one in birds], ["tinamou.walk.right", "tinamou.walk.left", "tinamou.run.right", "tinamou.run.left"])
         self.assertEqual([one.outward for one in birds], [1.0, -1.0, 1.0, -1.0])
+        # Both legs of a bird go through a stride in the same time.
+        self.assertEqual([(one.stride, one.share) for one in birds], [(20.0, 0.5)] * 2 + [(24.0, 10.0 / 24.0)] * 2)
         self.assertEqual({one.kind for one in birds}, {"tinamou.walk", "tinamou.run"})
         self.assertEqual(birds[1].asked, (*range(4, 12), *range(4), 12, 13))
         cases = [bird.case(deposit.read, *deposit.motions[gait], gait, side) for gait in bird.GAITS for side in bird.SIDES]
@@ -488,14 +518,14 @@ class Deposits(unittest.TestCase):
             self.assertAlmostEqual(getattr(got, name), getattr(replace(WALK, tilt=0.0), name), places=6, msg=name)
 
     def film(self) -> dict[str, Any]:
-        """A made-up walk of the Tyrannosaurus's right leg: its stride, with frames before and after that are another walk's."""
-        hip, foot, down = walked(WALK, 50, begins=10)
+        """A made-up walk of the Tyrannosaurus's right leg: its stride and the frame it begins again at, with frames before and after that are another walk's."""
+        hip, foot, down = walked(WALK, 51, begins=10)
         # The ground the foot stands in begins at the tips of its toes, which is not where the living animals' feet are told.
         order = ["pelvis", "femur", "phalanx1", "ground"]
-        world = np.tile(np.eye(4), (54, len(order), 1, 1))
-        world[2:52, 1, :3, 3], world[2:52, 2, :3, 3], world[2:52, 3, :3, 3] = hip, foot, foot + np.array([0.6, 0.0, 0.0])
+        world = np.tile(np.eye(4), (55, len(order), 1, 1))
+        world[2:53, 1, :3, 3], world[2:53, 2, :3, 3], world[2:53, 3, :3, 3] = hip, foot, foot + np.array([0.6, 0.0, 0.0])
         name = tool.IN_USE.name
-        return {"segments": np.array(order), f"{name}.world": world, f"{name}.stride": np.array([2, 52]), f"{name}.down": np.stack([np.concatenate([[False] * 2, down, [False] * 2]), np.ones(54, dtype=bool)], axis=1), "walks": np.array([name])}
+        return {"segments": np.array(order), f"{name}.world": world, f"{name}.stride": np.array([2, 53]), f"{name}.down": np.stack([np.concatenate([[False] * 2, down, [False] * 2]), np.ones(55, dtype=bool)], axis=1), "walks": np.array([name])}
 
     def test_the_whole_tool_and_its_verify(self) -> None:
         film, where = self.film(), self.where
@@ -519,7 +549,7 @@ class Deposits(unittest.TestCase):
         said = io.StringIO()
         with (
             mock.patch.object(bird, "SOURCE", self.sources[bird]), mock.patch.object(gator, "SOURCE", self.sources[gator]), mock.patch.object(tool, "FELL", where / "fall.json"),
-            mock.patch.multiple(tool, each=reaches, study=study, timed=lambda down: (20.0, 0.5)),
+            mock.patch.multiple(tool, each=reaches, study=study, paces=lambda deposit, gait: 20.0, timed=lambda down, stride: 0.5),
             contextlib.redirect_stdout(said),
         ):  # fmt: skip
             tool.main(args)

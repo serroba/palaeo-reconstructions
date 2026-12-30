@@ -32,7 +32,7 @@ import json
 import math
 import sys
 import zipfile
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import astuple, dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -41,8 +41,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bones_bird as bird
 import bones_gator as gator
+import bones_sway
 import numpy as np
-from bones import clear, few, osim, simm, swing, walks
+from bones import clear, few, osim, simm, sway, swing, walks
 from bones.few import Few
 from bones.legs import ALLIGATOR, TYRANNOSAURUS, Leg
 from bones.recorded import Asked, answered, chosen, each, measures, median
@@ -82,7 +83,7 @@ AGREES, WRITTEN, NOUGHT = 2e-3, 4, 9
 
 ABOUT = {
     "units": "shares of the animal's own thigh from hip to knee for how far off; hip heights for the numbers, with the hip's own height in metres and the tilt in degrees",
-    "numbers": "each kind of walk as the eight numbers of tools/bones/few.py, the middle one over its legs, and between the least and the most of them. hip: how high the hip is over the point the foot stands on, on the average while it is down. stride: how far the body goes in one."
+    "numbers": "each kind of walk as the eight numbers of tools/bones/few.py, the middle one over its legs, and between the least and the most of them. hip: how high the hip is over the point the foot stands on, on the average while it is down. stride: how far the body goes in one, by the hip a whole stride later, or by the straight line nearest to its way where less than a stride was recorded."
     " down: the share of it the foot is down. aside: how far outside the hip the foot is set. ahead: how far ahead of the hip the foot is halfway through its time down. tilt: how far the body's front is raised, from the rest of each file's own axes, so that it"
     " compares within a file and not between two. lift and out: the highest a foot is lifted and the farthest out of its straight way, as in docs/bones/v28/pass.json. An alligator's come from the one step that has its swing. tyrannosaurus: this project's own walk, no recorded one",
     "strays": "how far the recorded hip and foot are from where the leg's own eight numbers put them, in hip heights, for each tenth of a stride from when the foot comes down: the middle of the moments recorded in it. out is away from the body."
@@ -138,6 +139,10 @@ class Walk:
         return few.read(*self.along, self.turns, self.down, self.stride, self.share, self.outward)
 
 
+# What tells the rule where a walk's body and its foot's ground are at a moment: as `told` does.
+Telling = Callable[[Walk, Few, str, int, few.Moment, Array], tuple[Array, Array]]
+
+
 def prints(walk: Walk) -> Array:
     """Where the foot stands at each moment, or comes down next, along the ground's axes. A print the record does not have is a stride on from the last."""
     foot, spans = walk.along[1], few.spans(walk.down)
@@ -183,26 +188,31 @@ def birds(deposit: bird.Deposit) -> list[Walk]:
     """Both legs of the walking tinamou and of the running one."""
     out = []
     for gait in bird.GAITS:
+        stride = paces(deposit, gait)
         cases = [bird.case(deposit.read, *deposit.motions[gait], gait, side) for side in bird.SIDES]
         every = [bird.case(deposit.read, *deposit.motions[other], other, side) for other in bird.GAITS for side in bird.SIDES]
         ranges = bird.filed(deposit.read, every, gait)
         for one in cases:
-            stride, share = timed(one.down)
+            share = timed(one.down, stride)
             at = bird.moments(one)
             asked = [at["ground"][n] for n in chosen(len(at["ground"]), DOWN)] + [at["air"][n] for n in chosen(len(at["air"]), UP)]
             out.append(Walk(f"tinamou.{gait}", f"tinamou.{gait}.{one.side}", f"tinamou.{gait}", one.leg, bird.ranged(one, ranges), one.body, one.ground, one.joints, one.angles, one.down, stride, share, float(bird.SIDES[one.side]), tuple(asked)))
     return out
 
 
-def timed(down: NDArray[np.bool_]) -> tuple[float, float]:
-    """How many moments a stride takes and what share of it the foot is down, from the times down and in the air the record has whole. Where only one is whole, the record is one stride that ends as it began."""
-    on, off = ([last - first for was, first, last in few.spans(down)[1:-1] if was is which] for which in (True, False))
-    if on and off:
-        stride = float(np.mean(on) + np.mean(off))
-        return stride, float(np.mean(on)) / stride
+def paces(deposit: bird.Deposit, gait: str) -> float:
+    """How many moments a bird's stride takes: from when its weight passes from one foot to the other until it does so again the same way, as Bones V23 has it."""
+    changes = sway.changes(*(bones_sway.forces(deposit.motions[gait][1], side)[0][:, swing.UP] for side in bird.SIDES))
+    whole = bones_sway.whole(changes)
+    return float(whole.stop - 1 - whole.start)
+
+
+def timed(down: NDArray[np.bool_], stride: float) -> float:
+    """What share of a stride the foot is down, by the time in the air the record has whole."""
+    off = [last - first for was, first, last in few.spans(down)[1:-1] if not was]
     if not off:
         raise SystemExit("bones few: no time in the air was recorded whole")
-    return float(len(down)), 1.0 - float(np.mean(off)) / len(down)
+    return 1.0 - float(np.mean(off)) / stride
 
 
 def alligators(steps: Sequence[gator.Step], whole: gator.Step, gaits: Mapping[str, tuple[float, float]]) -> list[Walk]:
@@ -227,7 +237,8 @@ def tyrannosaurus(film: Mapping[str, Any], toes: str = TOES) -> Few:
     world = film[f"{name}.world"][span]
     down = film[f"{name}.down"][span][:, 0].astype(bool)
     hip, foot, body = (world[:, order.index(one)] for one in (TYRANNOSAURUS.bones[0], toes, TYRANNOSAURUS.body))
-    return few.read(hip[:, :3, 3], foot[:, :3, 3], body[:, :3, :3], down, float(len(down)), float(down.mean()), 1.0)
+    # The stride's last frame is the first of the next.
+    return few.read(hip[:, :3, 3], foot[:, :3, 3], body[:, :3, :3], down, float(len(down) - 1), float(down[:-1].mean()), 1.0)
 
 
 def off(walk: Walk, rows: Array, k: int) -> list[float]:
@@ -328,30 +339,30 @@ def study(walkers: Sequence[Walk], ours: Few, jobs: int = 1) -> dict[str, Any]:
     return {"numbers": numbered(walkers, ours), "strays": strays(walkers), "legs": summed(walkers, of, each(answered, wanted, jobs))}
 
 
-def played(walk: Walk, moments: Sequence[int], jobs: int = 1) -> tuple[list[dict[str, Array]], dict[str, Array], NDArray[np.bool_]]:
-    """The leg at many moments of one stride, told everything and told the numbers: the poses, where the rule was told the body was, and at which moments the leg did not reach. There the nearest pose that was found is drawn."""
+def played(walk: Walk, moments: Sequence[int], jobs: int = 1, ways: Sequence[str] = DRAWN, tell: Telling = told) -> tuple[list[dict[str, Array]], dict[str, Array], NDArray[np.bool_]]:
+    """The leg at many moments of one stride, told each of two ways, everything and the numbers unless others are given: the poses, where the rule was told the body was, and at which moments the leg did not reach. There the nearest pose that was found is drawn."""
     at, stands, numbers = few.phases(walk.down, walk.stride, walk.share), prints(walk), walk.numbers
-    where = {way: [told(walk, numbers, way, k, at[k], stands[k]) for k in moments] for way in DRAWN}
-    got = each(answered, [Asked(walk.leg, walk.model, body, ground, leans=(LEAN,)) for way in DRAWN for body, ground in where[way]], jobs)
-    rows = {way: np.array([one[LEAN] for one in got[n * len(moments) : (n + 1) * len(moments)]]) for n, way in enumerate(DRAWN)}
-    bodies: dict[str, Array] = {way: np.array([body for body, _ in where[way]]) for way in DRAWN}
-    lost = np.array([~np.isfinite(rows[way]).all(axis=1) for way in DRAWN])
-    for way, gone in zip(DRAWN, lost, strict=True):
+    where = {way: [tell(walk, numbers, way, k, at[k], stands[k]) for k in moments] for way in ways}
+    got = each(answered, [Asked(walk.leg, walk.model, body, ground, leans=(LEAN,)) for way in ways for body, ground in where[way]], jobs)
+    rows = {way: np.array([one[LEAN] for one in got[n * len(moments) : (n + 1) * len(moments)]]) for n, way in enumerate(ways)}
+    bodies: dict[str, Array] = {way: np.array([body for body, _ in where[way]]) for way in ways}
+    lost = np.array([~np.isfinite(rows[way]).all(axis=1) for way in ways])
+    for way, gone in zip(ways, lost, strict=True):
         there = np.flatnonzero(~gone)
         if not len(there):
             fail(f"{walk.name}: the leg told {way} reaches at no moment")
         for k in np.flatnonzero(gone):
             kept = there[np.argmin(np.abs(there - k))]
             rows[way][k], bodies[way][k] = rows[way][kept], bodies[way][kept]
-    return [{way: rows[way][n] for way in DRAWN} for n in range(len(moments))], bodies, lost
+    return [{way: rows[way][n] for way in ways} for n in range(len(moments))], bodies, lost
 
 
-def strode(walk: Walk, moments: Sequence[int], rows: Sequence[Mapping[str, Array]], lost: NDArray[np.bool_]) -> dict[str, Any]:
+def strode(walk: Walk, moments: Sequence[int], rows: Sequence[Mapping[str, Array]], lost: NDArray[np.bool_], ways: Sequence[str] = DRAWN) -> dict[str, Any]:
     """How far off the knee is in the stride that is drawn, by the moments drawn at which the leg reached."""
     out: dict[str, Any] = {"leg": walk.name, "moments": len(moments)}
-    knees = np.array([[off(walk, row[way], k)[0] for k, row in zip(moments, rows, strict=True)] for way in DRAWN])
+    knees = np.array([[off(walk, row[way], k)[0] for k, row in zip(moments, rows, strict=True)] for way in ways])
     down = walk.down[list(moments)]
-    for way, knee, gone in zip(DRAWN, knees, lost, strict=True):
+    for way, knee, gone in zip(ways, knees, lost, strict=True):
         out[way] = {"down": float(np.median(knee[down & ~gone])), "air": float(np.median(knee[~down & ~gone])), "not_found": int(gone.sum())}
     return out
 

@@ -113,7 +113,7 @@ def midway(one: Any) -> list[float]:
 
 
 def walkers(held: bird.Deposit) -> list[told.Walk]:
-    with mock.patch.object(told, "timed", lambda down: (20.0, 0.5)):
+    with mock.patch.multiple(told, paces=lambda deposit, gait: 20.0, timed=lambda down, stride: 0.5):
         return told.birds(held)
 
 
@@ -264,7 +264,7 @@ class Birds(unittest.TestCase):
             filmed.append(job[1:])
             return {"weight": 0.4}
 
-        with mock.patch.object(told, "timed", lambda down: (20.0, 0.5)), mock.patch.multiple(tool, ahead=ahead, knees=knees, filmed=seen):
+        with mock.patch.multiple(told, paces=lambda deposit, gait: 20.0, timed=lambda down, stride: 0.5), mock.patch.multiple(tool, ahead=ahead, knees=knees, filmed=seen):
             got = tool.birds(held, OURS, 3)
         legs = {one.name: one.numbers for one in walkers(held)}
         toe = math.hypot(0.03, 0.02)
