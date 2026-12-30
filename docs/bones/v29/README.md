@@ -73,7 +73,7 @@ So a living bird is no pattern for this Tyrannosaurus's leg, nor the other way r
 
 ## What this does not show
 
-- **That these are the eight best numbers.** They were chosen before the first leg was posed, and only what leaving something out costs was asked.
+- **That these are the eight best numbers.** They were chosen before the first leg was posed, and only what leaving something out costs was asked. [Bones V32](../v32/README.md) asks whether an animal's relatives can give them.
 - **How an extinct animal walked.** It says how far off this rule may be, by two living lines. Neither is a Tyrannosaurus's size, and a large animal may sway less or more.
 - **That chance is the right thing to beat.** A pose by no rule is any the joints allow that reaches from the hip to the foot. It is told the same eight numbers.
 - **Much about the air.** One step of one alligator was recorded with its swing, and one stride of each bird.

@@ -713,6 +713,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V32. The alligators of Bones V19 with this project's rules' hips and legs over
+# theirs, told each other's walks and the tinamou's of Bones V20.
+[[annotations]]
+path = ["docs/bones/v32/*.json", "docs/bones/v32/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Peter J. Bishop, Krijn B. Michel, Antoine Falisse, Andrew R. Cuff, Vivian R. Allen, Friedl De Groote and John R. Hutchinson",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
