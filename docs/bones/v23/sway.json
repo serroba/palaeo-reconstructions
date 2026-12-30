@@ -1,0 +1,67 @@
+{
+ "about": {"units": "metres, seconds, metres a second, and shares between nothing and one", "walks": "the tinamou's walk and its run, one whole stride of each, and the Tyrannosaurus's walk with its hip let out, all 319 frames", "between_m": "how far apart the two feet's lines are. The bird's line is where the force under a foot is, to the side, on the average over the time it is down and by how much force there is. The Tyrannosaurus's is the line of its piece of ground", "sway_m": "how far the mass centre goes from side to side, sway_heights is that in heights of the mass centre, and share is that as a share of between_m: one is all the way from over one foot to over the other. There is no share where the lines are nearer together than a twentieth of the height, as they are in the run", "steps_s": "how long the shortest and the longest step take, from one change of feet to the next: the moments when the force passes from more on one foot to more on the other", "beat": "how long a step takes on the average, times the square root of gravity over the height of the mass centre. pendulum: the share a weight on a pendulum covers at that beat, 1 - 1 / cosh(beat / 2), with nothing fitted. pendulum_of_each: the same for the shortest and the longest step", "one_foot": "of the moments with one foot alone down, the share of the time and the share of the way ahead the mass centre goes", "inside": "at what share of those moments the mass centre is over the outline of that foot's toe bones, and how far inside that outline it is at its farthest out, in the middle and at its farthest in. Less than nought is outside", "least_margin_m": "the least of Hof's margin to the side on one foot: how far inside the foot's line the mass centre is once moved on by its speed over the square root of gravity over its height", "hangs_on": "the walking bird's share again with the feet's lines taken at the joint at the base of the toes, with the way ahead told by where the two feet went and not by where the weight did, and with a foot counted as down from less and from more force", "agree": "how far the walking bird sways, and how alike its path is, from the bones and masses and from the sideways forces alone. The authors moved the motion a little to agree with the forces, so this is a check of the reading and not of the bird", "paces": "what the pendulum says of the Tyrannosaurus at its own height and with its feet's lines where they are, at the pace the walk is filmed at and at three from the literature", "not_measured": "a second walking bird, a bird that is not small, the flesh under the toes, and anything of how a Tyrannosaurus swayed"},
+ "version": "bones-v23",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "rex": {"study": "bones-v21", "name": "own.under", "sha256_of_matrices": "eb1f130f6bb8d8173f5b03b7f36f95679dc506410ebae178caa785013d0d31d5"},
+  "paces": "https://doi.org/10.1098/rsos.201441"
+ },
+ "walks": {
+  "walk": {
+   "speed_m_s": 0.395048,
+   "step_s": 0.26078,
+   "steps_s": [0.22984, 0.29172],
+   "height_m": 0.134429,
+   "between_m": 0.0477398,
+   "sway_m": 0.0176582,
+   "sway_heights": 0.131357,
+   "share": 0.369883,
+   "beat": 2.22773,
+   "pendulum": 0.407301,
+   "pendulum_of_each": [0.342902, 0.468667],
+   "one_foot": {"time": 0.80791, "way": 0.773121},
+   "inside": {"one_foot": 0.0, "in_m": [-0.0376015, -0.011575, -0.00341788]},
+   "least_margin_m": 0.00660817
+  },
+  "run": {
+   "speed_m_s": 1.39738,
+   "step_s": 0.1232,
+   "steps_s": [0.113867, 0.132533],
+   "height_m": 0.107645,
+   "between_m": 0.000965756,
+   "sway_m": 0.00271994,
+   "sway_heights": 0.0252676,
+   "share": null,
+   "beat": 1.17611,
+   "pendulum": 0.151064,
+   "pendulum_of_each": [0.13147, 0.171401],
+   "one_foot": {"time": 0.962121, "way": 0.960871},
+   "inside": {"one_foot": 0.15748, "in_m": [-0.0895417, -0.0265876, 0.00857288]},
+   "least_margin_m": -0.00714037
+  },
+  "rex": {
+   "speed_m_s": 0.228679,
+   "step_s": 3.25,
+   "steps_s": [3.25, 3.25],
+   "height_m": 2.50776,
+   "between_m": 0.3378,
+   "sway_m": 0.343545,
+   "sway_heights": 0.136993,
+   "share": 1.01701,
+   "beat": 6.42798,
+   "pendulum": 0.919738,
+   "pendulum_of_each": [0.919738, 0.919738],
+   "one_foot": {"time": 0.515723, "way": 0.0},
+   "inside": {"one_foot": 1.0, "in_m": [0.0148563, 0.0153498, 0.0158413]},
+   "least_margin_m": -0.00300742
+  }
+ },
+ "hangs_on": {"lines_at_the_joint": 0.386054, "ahead_by_the_feet": 0.411107, "down_from_0.02": 0.369862, "down_from_0.15": 0.369989},
+ "agree": {"from_forces_m": 0.0182015, "from_bones_m": 0.0175072, "alike": 0.997249},
+ "paces": {
+  "filmed": {"steps_a_second": 0.307692, "beat": 6.42798, "share": 0.919738, "sway_m": 0.310687},
+  "slowest": {"steps_a_second": 0.41, "beat": 4.824, "share": 0.822157, "sway_m": 0.277725},
+  "likeliest": {"steps_a_second": 0.66, "beat": 2.99673, "share": 0.574274, "sway_m": 0.19399},
+  "quickest": {"steps_a_second": 0.84, "beat": 2.35457, "share": 0.437201, "sway_m": 0.147687}
+ }
+}

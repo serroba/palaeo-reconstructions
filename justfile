@@ -546,6 +546,18 @@ bones-new-walk-view *FLAGS:
 bones-new-walk-check:
     {{ HEADLESS }} tools/bones_new_walk_view.py -- --self-test
 
+# Ask one stride of a walking tinamou how far its weight goes toward each foot, ask the Tyrannosaurus's walk the same, and hold both to a pendulum. Needs what bones-let-out wrote. No Blender, a few seconds: just bones-sway pcbi.1008843.s006.zip --verify
+bones-sway FILE *FLAGS:
+    {{ PYTHON }} -I tools/bones_sway.py --bird "{{ FILE }}" {{ FLAGS }}
+
+# Draw both walks over the paths of their weight and, with --film, film them. Needs what bones-sway wrote: just bones-sway-view --publish docs/bones/v23 --film
+bones-sway-view *FLAGS:
+    {{ HEADLESS }} tools/bones_sway_view.py -- {{ FLAGS }}
+
+# Walk two made-up animals on that page, open the saved scene again, hold every bone, footprint and weight against the arrays, and see sixteen spoiled scenes noticed, with no deposit
+bones-sway-check:
+    {{ HEADLESS }} tools/bones_sway_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

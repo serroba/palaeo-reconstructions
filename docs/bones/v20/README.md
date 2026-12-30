@@ -69,7 +69,7 @@ It was written down beforehand that a bird is thought to hold its legs under its
 - **That the rule is right for a Tyrannosaurus.** A bird of half a kilogram walks with its thigh held well forward and its knee bent. An animal of several tonnes need not.
 - **An exact leg.** The hip was often outside the X-ray's view and was placed by the heads of the thigh bones. A simulation then moved the motion a little to agree with the forces. By the authors' figures that shifts the knee by about 0.02 to 0.03 of a thigh.
 - **How an extinct animal's hip leaned.** The ranges come from people who had the living bird.
-- **Anything of balance**, or of the toes.
+- **Anything of balance**, or of the toes. [Bones V23](../v23/README.md) then asks the same walk about balance.
 - **Every pose.** In 8% of the moments the bird turned some joint farther than its file allows, so the filmed pose was not there to be found.
 
 No earlier study that tests this rule in this way was looked for afresh. The search for Bones V19 found none. The article was read in passages.
