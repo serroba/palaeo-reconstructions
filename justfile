@@ -726,6 +726,23 @@ bones-four-view *FLAGS:
 bones-four-check:
     {{ HEADLESS }} tools/bones_four_view.py -- --self-test
 
+# Join the scanned alligator's pieces of skin, with its right limbs again as its left ones, into one closed skin. Ten seconds: just bones-coat-join Alligator.zip
+bones-coat-join SCAN *FLAGS:
+    {{ HEADLESS }} tools/bones_coat_join.py -- --scan "{{ SCAN }}" {{ FLAGS }}
+
+# Hang that skin on the scanned alligator's bones, walk it, and say how well it keeps its shape. Needs what bones-coat-join and bones-four wrote. No Blender, twenty seconds on eight cores: just bones-coat Alligator.zip --verify
+bones-coat SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_coat.py --scan "{{ SCAN }}" {{ FLAGS }}
+
+# Draw the scanned alligator walking in its skin, with its bones inside, chart how thick its joints stay and, with --film, film the walk. Needs what bones-coat wrote: just bones-coat-view --publish docs/bones/v39 --film
+bones-coat-view *FLAGS:
+    {{ HEADLESS }} tools/bones_coat_view.py -- {{ FLAGS }}
+
+# Join made-up boxes into a skin, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
+bones-coat-check:
+    {{ HEADLESS }} tools/bones_coat_join.py -- --self-test
+    {{ HEADLESS }} tools/bones_coat_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}
