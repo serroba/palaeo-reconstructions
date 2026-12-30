@@ -21,9 +21,9 @@ explore *ENTRY:
 check:
     {{ PYTHON }} tools/catalogue.py
 
-# Run the catalogue checks and unit tests
+# Run the catalogue checks and every unit test, the test files side by side
 test: check
-    {{ PYTHON }} -m unittest discover -s tests -v
+    {{ PYTHON }} tools/run_tests.py
 
 # Assemble a review copy of each web reference under build/
 package:
