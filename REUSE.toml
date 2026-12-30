@@ -781,6 +781,18 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V38. The Macaulay et al. thigh and hip played by a stride of Figshare 28485011, beside
+# Alligator V7's poses, which come from Figshare 16669747.
+[[annotations]]
+path = ["docs/bones/v38/*.json", "docs/bones/v38/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Masaya Iijima, V. David Munteanu, Ruth M. Elsey and Richard W. Blob",
+  "2023 Macaulay et al.",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

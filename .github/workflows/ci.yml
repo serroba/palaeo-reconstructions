@@ -276,6 +276,9 @@ jobs:
       - name: Stage a made-up animal on four legs and a made-up chart and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" bones-four-check
 
+      - name: Stage a made-up hip through a stride and a made-up chart and hold them to their numbers
+        run: just BLENDER="$HOME/blender/blender" bones-thigh-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

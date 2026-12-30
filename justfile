@@ -726,6 +726,18 @@ bones-four-view *FLAGS:
 bones-four-check:
     {{ HEADLESS }} tools/bones_four_view.py -- --self-test
 
+# Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
+bones-thigh GATOR *FLAGS:
+    {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}
+
+# Draw the recorded thigh under Alligator V7's, chart how it is turned and how long the short muscle is and, with --film, film the stride. Needs what bones-thigh wrote: just bones-thigh-view --publish docs/bones/v38 --film
+bones-thigh-view *FLAGS:
+    {{ HEADLESS }} tools/bones_thigh_view.py -- {{ FLAGS }}
+
+# Stage a made-up hip through a stride and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-two spoiled ones noticed, with no scan
+bones-thigh-check:
+    {{ HEADLESS }} tools/bones_thigh_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
