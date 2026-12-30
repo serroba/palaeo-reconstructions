@@ -45,7 +45,7 @@ Both living lines favoured a leg let out at the hip, and here the walk goes on a
 
 The amount is not settled. The Tyrannosaurus is on the birds' side of the family, and the bird's amount barely helps. What clears the pubis is the amount of the crocodiles' side. A bird's pubis points back, away from its knees, where this one points down and forward between them. That may be why a bird needs no more, but it was not tested.
 
-**The walk of this project's Tyrannosaurus is unchanged.** Whether to move it over is a separate decision.
+**This study left the walk of the project's Tyrannosaurus unchanged.** [Bones V22](../v22/README.md), made after it on the same day, moved it over to the leg let out by its own file.
 
 ## What this does not show
 

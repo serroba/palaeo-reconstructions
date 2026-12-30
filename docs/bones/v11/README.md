@@ -4,6 +4,8 @@
 
 [The table](walk.json) · [What the picture tool found](drawn.json) · [Bones V5: the walk](../v5/README.md) · [Bones V10: the hip bones laid on the scanned hip](../v10/README.md)
 
+The walk here is the one this project's Tyrannosaurus had until 30 December 2026. [Bones V22](../v22/README.md) moved it over to a leg let out at the hip and keeps this one as the control.
+
 **Question** — [Bones V5](../v5/README.md) walked the published leg as its joint file has it, with the hips 0.200 m apart. [Bones V10](../v10/README.md) laid the model's hip bones on the scanned hip and found its two hip joint centres 0.378 m apart there. Can the leg still be walked, its weight over the feet that are down at every frame, with its hips that far apart? How far does the pelvis then go from side to side? And what happens when the feet are set towards one line, which is how the one fossil trackway read here has them?
 
 **Result** — It can, and it takes the same steps. Each hip joint was moved 8.9 cm out from the place midway between the two, and nothing else of the joint file was changed. The walking study, run whole on that model, finds a walk of the same 319 frames in steps of 1.01 m, and the same longest step at each of its four heights: 1.07 m, 1.35 m, 1.75 m and 2.09 m. What changes is across the animal. The feet's lines are 0.338 m apart where they were 0.160 m apart, and the pelvis is carried 0.363 m from side to side where it was carried 0.173 m.

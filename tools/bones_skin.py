@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np
 from bodyvolume.skeleton import centre_of_volume
-from bones import clear, skin
+from bones import clear, skin, walks
 from bones.simm import Array, moved
 from bones.table import differing, dump, named, tidy
 from numpy.typing import NDArray
@@ -56,15 +56,13 @@ from numpy.typing import NDArray
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "bones-v16"
 ADULT = ROOT / "build" / "bones" / "v16" / "adult.npz"
-FILM = ROOT / "build" / "bones" / "v11" / "film.npz"
-SHAPES = ROOT / "build" / "bones" / "v12" / "clear.npz"
-WALKED = ROOT / "docs" / "bones" / "v11" / "walk.json"
+FILM, SHAPES, WALKED = walks.UPRIGHT.poses, walks.UPRIGHT.shapes, walks.UPRIGHT.table
 CLEARED = ROOT / "docs" / "bones" / "v12" / "clear.json"
 OUT = ROOT / "docs" / "bones" / "v16" / "skin.json"
 WORN = ROOT / "build" / "bones" / "v16" / "worn.npz"
 
 # The walk with the hips at the scanned width and the mass centre midway between them, and the case of the hip walk study it is of.
-WALK, CASE = "wide_midline.0", "wide_midline"
+WALK, CASE = walks.UPRIGHT.name, "wide_midline"
 UP, RIGHT = 1, 2
 SIDES = ("R", "L")
 # For each side the published model's thigh, shank, metatarsus and toes, and the segment whose own nought is the joint the toes turn about.
@@ -210,12 +208,12 @@ class Hung:
         return np.array([found[name] for name in CARRIERS])
 
 
-def straight(film: Mapping[str, Any]) -> Array:
+def straight(film: Mapping[str, Any], walk: str = WALK) -> Array:
     """Where the published segments are with the legs hanging straight and as far apart as the walk has them, which is farther than the file has them."""
     order = [str(name) for name in film["segments"]]
     out = np.array(film["rest"], dtype=np.float64)
     right, left = order.index(LEGS["R"]["thigh"]), order.index(LEGS["L"]["thigh"])
-    world = np.asarray(film[f"{WALK}.world"], dtype=np.float64)[0]
+    world = np.asarray(film[f"{walk}.world"], dtype=np.float64)[0]
     more = float(np.linalg.norm(world[right, :3, 3] - world[left, :3, 3])) - float(out[right, RIGHT, 3] - out[left, RIGHT, 3])
     for side, sign in zip(SIDES, (0.5, -0.5), strict=True):
         for name in LEGS[side].values():
@@ -223,10 +221,10 @@ def straight(film: Mapping[str, Any]) -> Array:
     return out
 
 
-def hung(adult: Mapping[str, Any], film: Mapping[str, Any], shapes: Mapping[str, Any]) -> Hung:
+def hung(adult: Mapping[str, Any], film: Mapping[str, Any], shapes: Mapping[str, Any], walk: str = WALK) -> Hung:
     """Lay the adult's rig on the published bones as they hang straight."""
     order = tuple(str(name) for name in film["segments"])
-    rest = dict(zip(order, straight(film), strict=True))
+    rest = dict(zip(order, straight(film, walk), strict=True))
     bones = [str(name) for name in adult["bones"]]
     at = {name: k for k, name in enumerate(bones)}
     first, faces = skin.welded(adult["points"], adult["faces"])

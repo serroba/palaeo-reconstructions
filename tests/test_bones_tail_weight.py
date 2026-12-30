@@ -537,6 +537,13 @@ class Standing(unittest.TestCase):
             np.testing.assert_allclose(got.legs[part].corners, wanted.legs[part].corners, atol=1e-12)
             np.testing.assert_array_equal(got.legs[part].faces, wanted.legs[part].faces)
 
+    def test_another_walks_first_frame_is_read_when_it_is_asked_for(self) -> None:
+        film = filmed()
+        film["file.weight"] = film[f"{tool.STANCE}.weight"] + 1.0
+        first, other = tool.standing(film, handed(film), WEIGHED, STANDS), tool.standing(film, handed(film), WEIGHED, STANDS, "file")
+        np.testing.assert_allclose(other.at - first.at, 1.0, atol=1e-12)
+        np.testing.assert_allclose(other.hips - first.hips, 1.0, atol=1e-12)
+
     def test_a_pose_that_weighs_otherwise_is_refused(self) -> None:
         film = filmed()
         for by, refused in ((0.5e-6, False), (2e-6, True)):

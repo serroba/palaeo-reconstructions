@@ -99,11 +99,11 @@ def skins(worn: Worn, faces: np.ndarray, laid: np.ndarray, which: np.ndarray, so
     return out
 
 
-def misfit(wanted: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]]) -> str | None:
-    """What is wrong with two skins that should be one in the same hide, before and after."""
+def misfit(wanted: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]], whose: str = "animal") -> str | None:
+    """What is wrong with an animal's skins that should be one in the same hide, before and after."""
     coats = []
     for look, (faces, laid, which) in wanted.items():
-        mesh = bpy.data.objects[f"animal.skin.{look}"].data
+        mesh = bpy.data.objects[f"{whose}.skin.{look}"].data
         if len(mesh.polygons) != len(faces):
             return f"the skin {look} has {len(mesh.polygons)} triangles and not {len(faces)}"
         points, of, smooth = np.empty(3 * len(faces), dtype=np.int32), np.empty(len(faces), dtype=np.int32), np.empty(len(faces), dtype=bool)
@@ -126,7 +126,7 @@ def misfit(wanted: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]]) -> s
             if what not in mesh.attributes:
                 return f"the points of the skin {look} have no {what}"
         coats.append([material.name for material in mesh.materials])
-    if not coats[0] or coats[0] != coats[1]:
+    if not coats[0] or any(coat != coats[0] for coat in coats):
         return "the two skins are not in one hide"
     for name in coats[0]:
         why = dress.unwired(bpy.data.materials[name], True)

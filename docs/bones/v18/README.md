@@ -4,6 +4,8 @@
 
 [The table](round.json) · [Bones V17: the hide used here](../v17/README.md) · [Bones V16: the skin and the walk](../v16/README.md)
 
+The walk here is the one this project's Tyrannosaurus had until 30 December 2026. [Bones V22](../v22/README.md) moved it over to a leg let out at the hip, hangs this skin on both walks and keeps this one as the control.
+
 **Question** — Close up, the walking adult's belly is a row of straight lines with corners between them. Can the corners be rounded without changing the animal, and do the leg bones still fit the skin?
 
 **Result** — Yes to the first. On a copy of the skin, sharp bends fell from 8.3% to 0.4% of the belly's sides at the worst of the walk. The belly's lowest line went up by 8 mm in the middle and by 26 mm at most, and the skin holds 0.53% less. The second is a little worse than it was. Both thigh bones stay inside the skin at every frame, and the shanks and feet, which came through it before, come up to 8 mm farther through.

@@ -534,6 +534,18 @@ bones-let-out LEG *FLAGS:
 bones-let-out-view *FLAGS:
     {{ HEADLESS }} tools/bones_let_out_view.py -- {{ FLAGS }}
 
+# Hang the adult's rounded skin on the walk it had and on the one let out at the hip, and say how the bones fit it, where the legs' skins meet and what the tail's weight does on each. Needs what bones-skin-read, bones-round, bones-tail and bones-let-out wrote. No Blender, six to eight minutes on eight cores: just bones-new-walk --verify
+bones-new-walk *FLAGS:
+    {{ PYTHON }} tools/bones_new_walk.py {{ FLAGS }}
+
+# Draw the adult on both walks in its hide and, with --film, film it. Needs what bones-new-walk wrote and the thirteenth refit's study: just bones-new-walk-view --publish docs/bones/v22 --film
+bones-new-walk-view *FLAGS:
+    {{ HEADLESS }} tools/bones_new_walk_view.py -- {{ FLAGS }}
+
+# Hang a made-up animal on two walks, open the saved scene again, hold both against the arrays, and see seven spoiled scenes noticed, with no study
+bones-new-walk-check:
+    {{ HEADLESS }} tools/bones_new_walk_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
