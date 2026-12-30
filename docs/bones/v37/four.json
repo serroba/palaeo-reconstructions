@@ -1,0 +1,48 @@
+{
+ "about": {"units": "lengths of the limb from the shoulder to the wrist, or from the hip to the ankle, unless a key says otherwise; shares; degrees; millimetres of the scan where named", "share": "what share of the body's way over a planted hand the shoulder and the elbow make over the first nineteen twentieths of the time down: the middle of each animal's steps, and the middle one of the seven animals. going: how far the body goes in that time. slide: what is left, which the shoulder itself must go. windows: the middle animal's share over that and five other parts of the time down, by their first and last twentieth. spans: the least and the most each animal's share is over the six", "xray": "the same share by X-ray films of other alligators, as the abstract of the paper named gives it for the shoulder and the elbow, and what it gives for the backbone, the breastbone and the coracoid together, which carry the shoulder. Its stride is measured to a point near the wrist", "stride": "how far an animal goes in a whole stride, by its front leg's length and by its back leg's, and the share of the stride each foot is down: the middle of each animal's steps, and the middle one of the animals. The front and the back were not measured in the same steps", "foot": "the back foot, from the recorded steps: the hip's height over the base of the toes, how far ahead of the hip that base is halfway through the time down, were the hip to go at an even pace, and how far out; at twenty-one even moments of the time down, how far the foot is tipped up, nought being as it is in the middle third, and how far its toes point out; and how far the hip strays from an even pace", "ranges": "the hip's extension, abduction and rotation in the recorded steps, as tools/bones/fore.py tells them", "walk": "the scanned alligator's walk. stride: in millimetres, by its front leg, by its back leg, and the one it takes, halfway between. slide: how far the shoulder goes in the trunk, in the stride it takes and in each of the other two. slips: how far a planted hand goes over the ground with the shoulder still. share: what share of the body's way over a planted hand the limb's joints make in it. turns: the most any bone turns from one moment to the next, forty-eight to the stride. under: how far any part of a hand or a foot is under the ground at the worst. belly: how high the lowest of the trunk is. longest: the most of each limb's length that is used from its near joint to its far one. raised: how far the front of the trunk is raised from how the scan lies", "supposed": "that a front foot comes down half a stride after the back one of its side; how a foot goes through the air and how high; that the hands point ahead; that the body goes at an even pace; that the back and the tail stay straight; that all of the shoulder's own way is made by the shoulder blade"},
+ "version": "bones-v37",
+ "source": {
+  "angles": {"doi": "10.6084/m9.figshare.16669747", "file": "Tables A3-12_limb joint angles.xlsx", "bytes": 195032, "md5": "892d12fe3a817a72dbe74d699c6f01a7"},
+  "sizes": {"doi": "10.6084/m9.figshare.16669747", "file": "Tables A1-2_body size speed and stride parameters.xlsx", "bytes": 27109, "md5": "ca1ff6cbb93ab34bdf97d6505d92ce76"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"},
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"},
+  "xray": {"doi": "10.1242/jeb.186791", "shoulder": 0.401, "elbow": 0.311, "backbone": 0.062, "breastbone": 0.111, "coracoid": 0.101}
+ },
+ "weights": {"al12": 0.2205, "al11": 0.24, "al10": 0.2443, "al07": 1.449, "al08": 1.579, "al09": 2.057, "al05": 5.642},
+ "share": {
+  "middle": 0.7319,
+  "going": 1.685,
+  "slide": 0.4518,
+  "animals": {"al12": 0.6695, "al11": 0.6925, "al10": 0.6793, "al07": 0.7561, "al08": 0.7928, "al09": 0.7319, "al05": 0.7806},
+  "windows": {"0-19": 0.7319, "0-20": 0.6598, "0-18": 0.7559, "1-19": 0.729, "2-18": 0.7053, "2-16": 0.7104},
+  "spans": {"al12": [0.6235, 0.7022], "al11": [0.6235, 0.7272], "al10": [0.6054, 0.7304], "al07": [0.6257, 0.7561], "al08": [0.7928, 0.9348], "al09": [0.6598, 0.7561], "al05": [0.681, 0.7833]}
+ },
+ "xray": {"share": 0.712, "carried": 0.274},
+ "stride": {
+  "front": {
+   "stride": 2.267,
+   "down": 0.7264,
+   "animals": {"al10": [2.69, 0.7264], "al11": [2.554, 0.726], "al12": [3.27, 0.7264], "al07": [1.868, 0.7198], "al08": [1.96, 0.6987], "al09": [1.975, 0.744], "al05": [2.267, 0.7385]}
+  },
+  "hind": {
+   "stride": 2.176,
+   "down": 0.7797,
+   "animals": {"al10": [2.84, 0.7797], "al11": [3.406, 0.7193], "al12": [2.738, 0.7273], "al07": [2.172, 0.7744], "al08": [1.998, 0.8019], "al09": [2.11, 0.8039], "al05": [2.176, 0.836]}
+  }
+ },
+ "foot": {"high": 0.7269, "ahead": -0.1031, "out": 0.3179, "strays": 0.2036, "tip": [-17.62, -14.62, -13.16, -12.46, -11.61, -11.07, -8.034, -7.134, -6.374, -5.022, -2.232, 2.18, 5.818, 13.13, 23.52, 31.91, 38.45, 42.65, 40.72, 38.31, 36.43], "swivel": [13.71, 16.99, 17.49, 17.16, 20.48, 20.18, 21.83, 23.66, 22.88, 24.6, 25.58, 29.38, 30.11, 34.32, 43.49, 44.59, 54.33, 69.05, 96.4, 120.8, 128.5]},
+ "ranges": {"low": [-78.78, 1.191, -4.991], "high": [40.17, 54.91, 43.0]},
+ "scan": {"front": 116.9, "back": 131.5, "sole": 44.95},
+ "walk": {
+  "stride": {"by_front": 265.1, "by_back": 286.1, "taken": 275.6},
+  "raised": -0.07142,
+  "slide": 41.03,
+  "slide_by": {"front": 36.2, "hind": 46.74},
+  "share": 0.8226,
+  "turns": 21.11,
+  "longest": {"front": 0.9407, "back": 0.9173},
+  "under": 0.0,
+  "belly": 61.86,
+  "slips": {"sliding": 1.137e-13, "still": 40.89}
+ }
+}
