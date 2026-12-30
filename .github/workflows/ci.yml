@@ -231,6 +231,9 @@ jobs:
       - name: Hang a made-up animal on two walks and hold what is saved to its arrays
         run: just BLENDER="$HOME/blender/blender" bones-new-walk-check
 
+      - name: Walk two made-up animals over the paths of their weight and hold what is saved to its arrays
+        run: just BLENDER="$HOME/blender/blender" bones-sway-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
