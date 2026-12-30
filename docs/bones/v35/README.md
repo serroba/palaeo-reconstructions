@@ -60,7 +60,7 @@ V7 played the mean angles of the large alligator. Against the mean recorded thig
 
 - **What stands.** How far the thigh hangs below level, which was V7's main point. Its muscles and its hip kept their shape through a low, moving thigh, and that does not rest on this.
 - **What does not.** How the thigh is turned about its own length, and so where the bone's muscle marks face. V7's figures for muscle lengths, for the pull on the insertions and for the gap between the femur and the pelvis were taken in those poses.
-- **Tilts do not mend V7 by themselves.** For the large alligator the mean angles come out about as wrong either way. A mean of tilts passes level at no clear moment, so which way the shin folds is picked badly. A new version should play a recorded thigh and not these means.
+- **Tilts do not mend V7 by themselves.** For the large alligator the mean angles come out about as wrong either way. A mean of tilts passes level at no clear moment, so which way the shin folds is picked badly. A new version should play a recorded thigh and not these means. [Bones V38](../v38/README.md) does.
 
 ## The front leg
 
