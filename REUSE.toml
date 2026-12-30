@@ -571,6 +571,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V20. The tinamou's legs and their filmed motion from Bishop et al.,
+# and numbers of the alligator study above.
+[[annotations]]
+path = ["docs/bones/v20/*.json", "docs/bones/v20/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Peter J. Bishop, Krijn B. Michel, Antoine Falisse, Andrew R. Cuff, Vivian R. Allen, Friedl De Groote and John R. Hutchinson",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
