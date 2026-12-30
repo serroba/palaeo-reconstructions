@@ -1,8 +1,9 @@
 """Which walk of the adult Tyrannosaurus a study builds on: the one in use, and the one it took over from.
 
 A study that hangs a skin or a tail on the walking legs names its walk here, so
-that when the walk is moved again there is one line to change. A study that was made on an earlier walk
-goes on naming that one, and its saved table stays what it was.
+that when the walk is moved again there is one line to change. A study that was
+made on an earlier walk goes on naming that one, and its saved table stays what
+it was. So a study names a walk by its own name, and not as the one in use.
 """
 
 from __future__ import annotations
@@ -37,13 +38,25 @@ UPRIGHT = Walk("upright", "bones-v11", "wide_midline.0", ROOT / "build" / "bones
 # Bones V21: the one nearest a leg let out at the hip to the middle of what the leg model's own file allows it. The feet are where they were.
 LET_OUT = Walk("let_out", "bones-v21", "own.under", ROOT / "build" / "bones" / "v21" / "let_out.npz", ROOT / "build" / "bones" / "v21" / "let_out.npz", ROOT / "docs" / "bones" / "v21" / "let_out.json")
 
-BEFORE, NOW = UPRIGHT, LET_OUT
+# Bones V24: the same hips, with a body that keeps going over each foot and the longer step others read from a trackway. Its frames are not a film's: `times` says when each is.
+KEEPS_GOING = Walk("keeps_going", "bones-v24", "strides", ROOT / "build" / "bones" / "v24" / "fall.npz", ROOT / "build" / "bones" / "v24" / "fall.npz", ROOT / "docs" / "bones" / "v24" / "fall.json")
+
+BEFORE, NOW = LET_OUT, KEEPS_GOING
+# How many frames a second a walk has whose file does not say when each frame is.
+FPS = 24
 
 
 def held(path: Path) -> dict[str, Any]:
     """Every array of a file."""
     with np.load(path, allow_pickle=False) as opened:
         return {name: opened[name] for name in opened.files}
+
+
+def times(film: Mapping[str, Any], name: str) -> np.ndarray:
+    """When each frame of a walk is, in seconds from its first."""
+    if f"{name}.times" in film:
+        return np.asarray(film[f"{name}.times"], dtype=np.float64)
+    return np.arange(len(film[f"{name}.world"])) / FPS
 
 
 def unlike(film: Mapping[str, Any], shapes: Mapping[str, Any]) -> str | None:

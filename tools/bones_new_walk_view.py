@@ -4,8 +4,7 @@
 
 It takes the skin that `tools/bones_round.py` rounded and hangs it twice, as
 `tools/bones_hide_view.py` hung the hides: once on the published leg bones as
-they walked until now, and once as `tools/bones/walks.py` has them walk from
-here on. Both animals stand in the same place and only one is ever drawn.
+they walked in Bones V11, and once as they walked in Bones V21. Both animals stand in the same place and only one is ever drawn.
 
 Beside them stand the two legs' skins alone, green and sand, at one frame of
 each walk, for the picture of where they meet.
@@ -46,7 +45,7 @@ TABLE = ROOT / "docs" / "bones" / "v22" / "new_walk.json"
 CARRIED = ROOT / "build" / "bones" / "v22" / "carried.npz"
 BLEND = ROOT / "build" / "bones" / "v22" / "walk.blend"
 OUT = ROOT / "build" / "bones" / "v22" / "views"
-WALKS = {"before": walks.BEFORE, "now": walks.NOW}
+WALKS = {"before": walks.UPRIGHT, "now": walks.LET_OUT}
 SAYS = {"before": "as it walked until now", "now": "let out at the hip"}
 CASES = {"as_scanned": "hips as scanned", "set_out": "each leg {:.0f} cm farther out"}
 # The rounded skin, by the name the rounding study's picture tool gives it.
@@ -297,7 +296,7 @@ def main() -> None:
     ]
     # The frame at which a lifted foot passes the one that is down, which is where the legs come nearest.
     ahead = np.abs(worlds["now"][:, got.order.index("meta"), 0, 3] - worlds["now"][:, got.order.index("meta_L"), 0, 3])
-    passing = int(np.where(np.asarray(films["now"][f"{walks.NOW.name}.down"]).all(axis=1), np.inf, ahead).argmin())
+    passing = int(np.where(np.asarray(films["now"][f"{WALKS['now'].name}.down"]).all(axis=1), np.inf, ahead).argmin())
     legs = {}
     for side, colour in PAIR.items():
         part, used = worn_view.dressed(f"leg.{side}", worn, carried[f"faces.leg.{side}"])

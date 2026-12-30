@@ -159,6 +159,36 @@ def unmatched(faces: Faces) -> int:
     return int(left[left > 0].sum())
 
 
+def lids(faces: Faces, count: int) -> tuple[Faces, list[NDArray[np.int64]]]:
+    """What closes an open piece of a surface: over each hole a fan of triangles from its rim to a point of its own.
+
+    `count` is how many points the surface has, and the holes' own points are
+    numbered from there on. Each hole's rim is given back, for its own point to
+    be put in the middle of. Two holes that share a corner are taken as one.
+    """
+    faces = np.asarray(faces).astype(np.int64)
+    there = np.concatenate([faces[:, [k, (k + 1) % 3]] for k in range(3)])
+    keys, which = np.unique(np.concatenate([there @ [count, 1], there @ [1, count]]), return_inverse=True)
+    left = np.bincount(which.reshape(-1), weights=np.repeat([1.0, -1.0], len(there))).astype(np.int64)
+    rim = np.repeat(keys[left > 0], left[left > 0])
+    first, second = rim // count, rim % count
+    if not len(rim):
+        return np.empty((0, 3), dtype=np.int64), []
+    used, by = np.unique(np.concatenate([first, second]), return_inverse=True)
+    one, other = by.reshape(2, -1)
+    # Every corner takes the least number of those before it on the rim, until none changes: one number for each hole, as a rim runs all the way round.
+    least = np.arange(len(used))
+    while True:
+        lower = least.copy()
+        np.minimum.at(lower, other, least[one])
+        if np.array_equal(lower, least):
+            break
+        least = lower
+    holes, hole = np.unique(least, return_inverse=True)
+    fans = np.column_stack([second, first, count + hole[one]]).astype(np.int64)
+    return fans, [used[hole == k].astype(np.int64) for k in range(len(holes))]
+
+
 def around(points: Array, corners: Array, faces: Faces, cell: float = CELL) -> NDArray[np.int64]:
     """How many times a closed surface that faces outwards goes round each point: once for a point inside it and not at all for one outside.
 

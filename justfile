@@ -582,6 +582,18 @@ bones-fall-skin-view *FLAGS:
 bones-fall-skin-check:
     {{ HEADLESS }} tools/bones_fall_skin_view.py -- --self-test
 
+# Say how much of the legs' skin is inside the belly and the tail on the walk the Tyrannosaurus had and on the one it goes over to, and ask the tail's study again from there. Needs what bones-skin-read, bones-round, bones-fall and bones-fall-skin wrote. No Blender, about a minute on eight cores: just bones-go-over --verify
+bones-go-over *FLAGS:
+    {{ PYTHON }} tools/bones_go_over.py {{ FLAGS }}
+
+# Draw three level slices through the animal and four moments of its new step and, with --film, film the old walk above the new. Needs what bones-go-over wrote and the frames of bones-fall-skin-view --film: just bones-go-over-view --publish docs/bones/v26 --film
+bones-go-over-view *FLAGS:
+    {{ HEADLESS }} tools/bones_go_over_view.py -- {{ FLAGS }}
+
+# Paint a made-up slice and put two made-up walks in order at their own paces, with no study
+bones-go-over-check:
+    {{ HEADLESS }} tools/bones_go_over_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

@@ -1,8 +1,10 @@
 # Bones V25 · The Tyrannosaurus's skin on the walk that keeps going: it fits the legs as it did, and with longer steps the skins of its shanks meet in 17 frames of a stride where it was 53
 
-30 December 2026 · The adult's skin on another animal's published leg bones · A rule's walk, not a recorded one · The walk in use is not changed · Specialist review pending
+30 December 2026 · The adult's skin on another animal's published leg bones · A rule's walk, not a recorded one · This study did not change the walk in use · Specialist review pending
 
 [The table](fall_skin.json) · [Bones V24: the walk that keeps going](../v24/README.md) · [Bones V22: the skin on the walk in use](../v22/README.md) · [Bones V18: the skin used here](../v18/README.md)
+
+The walk in use on this page is the one of [Bones V21](../v21/README.md), which this project's Tyrannosaurus had until 30 December 2026. [Bones V26](../v26/README.md) moved it over to the one with longer steps.
 
 **Question** — [Bones V24](../v24/README.md) walked the Tyrannosaurus's leg bones with a body that keeps going over each foot, with the project's own step of 1.01 m and with a published one of 1.94 m. That was bone alone. Does the skin fit on those walks as it does on the walk in use?
 
@@ -73,9 +75,9 @@ So the longer step asks about as much of the skin as the artist's own walk does.
 
 - **That a Tyrannosaurus walked so.** Nobody has recorded one. The walk is a rule's, and the step of 1.94 m comes from one published reading of a tyrannosaurid's trackway.
 - **That the skin is right.** It is an artist's, on another animal's bones.
-- **The skin of a leg against the belly or the tail.** That was not asked, and the longer step swings the thigh farther to both.
+- **The skin of a leg against the belly or the tail.** That was not asked here, and the longer step swings the thigh farther to both. [Bones V26](../v26/README.md) asks it.
 - **The trunk and the tail.** They go stiffly with the pelvis.
-- **Which walk to use.** The walk in use is still Bones V21's, and nothing that builds on it has changed.
+- **Which walk to use.** That was decided after this study, which changed nothing.
 
 ## What was expected
 

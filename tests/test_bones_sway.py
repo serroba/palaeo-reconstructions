@@ -402,7 +402,7 @@ class Study(unittest.TestCase):
                 self.assertEqual(len(held(path).motions), 2)
                 return deposit()
 
-            with mock.patch.object(bird, "SOURCE", source), mock.patch.object(walks, "NOW", walk), mock.patch.object(bird, "opened", opened):
+            with mock.patch.object(bird, "SOURCE", source), mock.patch.object(study, "REX", walk), mock.patch.object(bird, "opened", opened):
                 with contextlib.redirect_stdout(io.StringIO()) as said:
                     study.main(asked)
                 table = json.loads(out.read_text(encoding="utf-8"))

@@ -42,6 +42,8 @@ VERSION = "bones-v23"
 OUT = ROOT / "docs" / "bones" / "v23" / "sway.json"
 SHOWN = ROOT / "build" / "bones" / "v23" / "sway.npz"
 SIDES = sway.SIDES
+# The Tyrannosaurus's walk this study was made on.
+REX = walks.LET_OUT
 # What the bird is weighed in, and the parts its feet are drawn from.
 LEG_PARTS = {"thigh": ("Femur",), "crus": ("TBT_fibula",), "pes": ("TMT",), "digits": tuple(f"Digit_{digit}" for digit in bird.DIGITS)}
 TRUNK = ("Pelvis", "Head_neck", "Trunk_wings")
@@ -231,9 +233,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--shown", type=Path, default=SHOWN, help="where the arrays for the picture tool are written")
     parser.add_argument("--verify", action="store_true", help="write nothing, and fail unless the saved table is what is found")
     args = parser.parse_args(argv)
-    found, shown = study(bird.opened(args.bird), walks.NOW)
-    film = walks.held(walks.NOW.poses)
-    source = {"bird": bird.SOURCE, "rex": {"study": walks.NOW.study, "name": walks.NOW.name, "sha256_of_matrices": clear.marked(film, [str(name) for name in film["walks"]])}, "paces": PACED}
+    found, shown = study(bird.opened(args.bird), REX)
+    film = walks.held(REX.poses)
+    source = {"bird": bird.SOURCE, "rex": {"study": REX.study, "name": REX.name, "sha256_of_matrices": clear.marked(film, [str(name) for name in film["walks"]])}, "paces": PACED}
     table = {"about": ABOUT, "version": VERSION, "source": source, **tidy(found, WRITTEN)}
     walk, rex = found["walks"]["walk"], found["walks"]["rex"]
     said = (

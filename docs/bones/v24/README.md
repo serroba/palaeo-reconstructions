@@ -1,8 +1,10 @@
 # Bones V24 · A Tyrannosaurus that keeps going over each foot: its leg can do it at every pace tried, and the rule behind it finds a living bird's weight to within 5 mm
 
-30 December 2026 · A rule's walk, not a recorded one · The walk in use is not changed · Specialist review pending
+30 December 2026 · A rule's walk, not a recorded one · This study did not change the walk in use · Specialist review pending
 
 [The table](fall.json) · [Bones V23: the bird does not walk as our Tyrannosaurus does](../v23/README.md) · [Bones V22: the walk in use](../v22/README.md) · [Bones V5: where the old balance rule comes from](../v5/README.md)
+
+The walk in use on this page is the one of [Bones V21](../v21/README.md), which this project's Tyrannosaurus had until 30 December 2026. [Bones V26](../v26/README.md) moved it over to the walk with longer steps found here.
 
 **Question** — Bones V23 found that a living bird falls from foot to foot, where this project's Tyrannosaurus stops over each one. Can the Tyrannosaurus's leg walk with a body that keeps going, on the footprints it treads now, and what does that change?
 

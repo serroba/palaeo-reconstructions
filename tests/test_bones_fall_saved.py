@@ -129,13 +129,15 @@ class Saved(unittest.TestCase):
         self.assertIn(f"up to {reach['likeliest']:.2f} m, where {reach['stands']:.2f} m was the most", self.page)
         for name in ("README.md", "ROADMAP.md"):
             line = next(one for one in (ROOT / name).read_text(encoding="utf-8").splitlines() if "docs/bones/v24/README.md" in one)
-            for said in (f"{way} of its way ahead on one foot", f"{sway[0]} cm", f"{off[0]} mm", f"{off[1]} mm", "The walk in use is not changed"):
+            for said in (f"{way} of its way ahead on one foot", f"{sway[0]} cm", f"{off[0]} mm", f"{off[1]} mm", "This study did not change the walk in use"):
                 self.assertIn(said, line)
         self.assertIn(f"its longest step is {reach['likeliest']:.2f} m where it was {reach['stands']:.2f}", line)
         self.assertIn(f"in {stands['felt']['outside']} of a stride's 157 frames, and the new one in {likely['felt']['outside']}", line)
 
-    def test_the_walk_in_use_is_still_the_one_before(self) -> None:
-        self.assertIn("BEFORE, NOW = UPRIGHT, LET_OUT", (ROOT / "tools" / "bones" / "walks.py").read_text(encoding="utf-8"))
+    def test_the_page_says_which_walk_was_in_use_and_which_is_now(self) -> None:
+        self.assertIn("BEFORE, NOW = LET_OUT, KEEPS_GOING", (ROOT / "tools" / "bones" / "walks.py").read_text(encoding="utf-8"))
+        self.assertIn("The walk in use on this page is the one of [Bones V21](../v21/README.md)", self.page)
+        self.assertIn("[Bones V26](../v26/README.md)", self.page)
 
     def test_the_study_is_named_where_it_has_to_be(self) -> None:
         for page in ("v5", "v22", "v23"):

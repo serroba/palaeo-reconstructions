@@ -19,7 +19,7 @@ on the new one, by the same code and beside the old one:
 The old walk's answers for the rounded skin and for the tail are saved
 already. The first are found again here and have to come out the same.
 
-It reads the walks that `tools/bones/walks.py` names, the adult that
+It reads the walks of Bones V11 and V21, the adult that
 `tools/bones_skin_read.py` read, the skin `tools/bones_round.py` rounded and
 the tail's bones, all under `build/`, and changes none of them.
 """
@@ -53,7 +53,8 @@ WEIGHED = ROOT / "docs" / "bones" / "v15" / "weight.json"
 OUT = ROOT / "docs" / "bones" / "v22" / "new_walk.json"
 CARRIED = ROOT / "build" / "bones" / "v22" / "carried.npz"
 
-WALKS = {"before": walks.BEFORE, "now": walks.NOW}
+# The walks this study was made on. The one it moved the animal over to has been left since: `tools/bones/walks.py` says for which.
+WALKS = {"before": walks.UPRIGHT, "now": walks.LET_OUT}
 RIGHT = worn.RIGHT
 # How far each leg is set out when it is asked from where on the two skins no longer meet, in metres.
 SET_OUT = (*(round(0.02 * k, 2) for k in range(11)), 0.25, 0.3, 0.35, 0.4)
@@ -198,7 +199,7 @@ def tail_on(now: walks.Walk, told: Mapping[str, Any]) -> dict[str, Any]:
     """The tail weight study asked again of an animal that stands as the first frame of a walk has it."""
     tables, tail, own = tailed.handed(tailed.arguments([]))
     # Where the scan of the hips and tail lies in the pelvis is the old walk's file's to say. It is one pelvis, whichever way the legs under it go.
-    film = walks.held(now.poses) | {"scan_to_pelvis": walks.held(walks.BEFORE.poses)["scan_to_pelvis"]}
+    film = walks.held(now.poses) | {"scan_to_pelvis": walks.held(WALKS["before"].poses)["scan_to_pelvis"]}
     animal = tailed.standing(film, walks.held(now.shapes), tables["weighed"], tables["walked"], now.name)
     # Of the old walk's table only how far the pelvis is carried is another's here: the feet are where they were.
     case = tables["walked"]["cases"][tailed.CASE] | {"carried_m": told["carried_m"]}
@@ -212,10 +213,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     walked, let_out = (json.loads(walk.table.read_text(encoding="utf-8")) for walk in WALKS.values())
     adult, done = walks.held(args.adult), walks.held(args.round)
     films = {key: walks.held(walk.poses) for key, walk in WALKS.items()}
-    shapes = walks.held(walks.NOW.shapes)
+    shapes = walks.held(WALKS["now"].shapes)
     names = {key: walk.name for key, walk in WALKS.items()}
     marks = {key: clear.marked(film, [str(name) for name in film["walks"]]) for key, film in films.items()}
-    why = walks.unlike(films["now"], shapes) or walks.unlike(films["before"], walks.held(walks.BEFORE.shapes))
+    why = walks.unlike(films["now"], shapes) or walks.unlike(films["before"], walks.held(WALKS["before"].shapes))
     if why:
         raise SystemExit(f"bones new walk: {why}")
     differs = walks.apart(films["before"], films["now"], list(names.values()))
@@ -225,9 +226,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         raise SystemExit("bones new walk: the poses are not the ones the saved tables were made from")
     if str(adult["study_sha256"]) != before["source"]["adult"]["sha256"] or str(done["study_sha256"]) != str(adult["study_sha256"]):
         raise SystemExit("bones new walk: the skin is not the one the rounding study rounded")
-    carried = {"before": walked["cases"][worn.CASE]["carried_m"], "now": let_out["walks"][walks.NOW.name]["carried_m"]}
+    carried = {"before": walked["cases"][worn.CASE]["carried_m"], "now": let_out["walks"][WALKS["now"].name]["carried_m"]}
     with ProcessPoolExecutor(max_workers=1) as beside:
-        tail = beside.submit(tail_on, walks.NOW, let_out["walks"][walks.NOW.name])
+        tail = beside.submit(tail_on, WALKS["now"], let_out["walks"][WALKS["now"].name])
         one = rounded(one_skin(adult, films, shapes, names), done)
         found, series = study(one, films, shapes, names, args.jobs)
         found["tail"] = {"before": swung(weighed), "now": tail.result()}

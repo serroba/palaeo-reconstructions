@@ -1,0 +1,86 @@
+{
+ "about": {"units": "metres, square metres, and shares between nothing and one", "walks": "the walk the animal had until now and the one it goes over to: the study each comes from, the name it has there, how long a step is and how many it takes a second. One stride of each is asked, as in Bones V25", "sunk": "of the skin of both knees, shanks and feet, what is inside the body's skin closed with a lid over each hip: in how many frames any is, and in how many in the belly's and in the tail's, which begins at the rig's first tail bone; how much, and how deep, the middle frame and the worst; which frame has the deepest; and from how far behind the hips to how far ahead of them, on the skin at rest. as_scanned has the legs where the walk has them. set_out has each as far out as the rig's own hips are. straight is the leg hanging straight, and artist the adult's own clips by its own rig", "folded": "the share of the thighs' skin that is inside the animal once pushed out by a millimetre, the middle frame and the worst, with the legs set out, as with the hips as scanned the thighs are in each other", "stand": "with the leg hanging straight: how far each knee joint is from the animal's middle and how high, how far its hip is, and how high the lowest of the belly is, on the published bones and on the artist's rig at rest", "slice": "how far above the lowest of the belly the picture's level slices are cut, with the legs set out: the middle height of the legs' skin that is in it on the new walk's deepest frame", "tail": "what Bones V22 told of the tail, from its saved table, and the same asked from where the new walk starts. starts_m is how far apart the two walks' first poses are at the most", "not_measured": "what of the belly would give way; whether the thighs' skin pushes the belly's; the tail against the legs while the animal walks; whether the animal walked so"},
+ "version": "bones-v26",
+ "source": {
+  "leg": {
+   "what": "SIMM musculoskeletal model of the pelvis and hind legs of MOR 555, deposited by Hutchinson, Delp, Anderson & Blemker (2017) for the paper of Hutchinson, Anderson, Blemker & Delp (2005)",
+   "doi": "10.6084/m9.figshare.4982492.v1",
+   "paper": "10.1666/04044.1",
+   "file": "Hutchinson Trex SIMM 2005-2013.zip",
+   "bytes": 1372417,
+   "sha256": "19709d3dd4ca18173a60ae39c5fd751d278da7e1088971c34cddfb92a06f69d3",
+   "licence": {"datacite": "CC-BY-4.0", "figshare": "none stated", "readme": "none stated", "read_on": "2026-12-27"}
+  },
+  "adult": {"study": "refit-v13", "sha256": "7186e6005a2c22560a65f385cc16bf0c082506161f1a0f74e6a4b039293289e8", "from": "build/bones/v16/adult.npz"},
+  "poses_sha256": "f055e80f54b9d8af3740c6a2f13b3c35b82c5c26a6c86a98facfceb5b7fba3f8",
+  "tables": {"fell": "bones-v24", "told": "bones-v25", "moved": "bones-v22"}
+ },
+ "walks": {
+  "was": {"said": "let_out", "study": "bones-v21", "name": "own.under", "step_m": 1.01, "steps_a_second": 0.307692},
+  "now": {"said": "keeps_going", "study": "bones-v24", "name": "strides", "step_m": 1.94, "steps_a_second": 0.66}
+ },
+ "sunk": {
+  "as_scanned": {
+   "was": {"frames": 157, "sunk": 157, "belly": 157, "tail": 0, "area_m2": [0.236708, 0.371122], "deep_m": [0.097906, 0.113683], "deepest_frame": 5, "from_to_m": [-0.673315, 0.987195]},
+   "now": {"frames": 157, "sunk": 157, "belly": 157, "tail": 13, "area_m2": [0.266248, 0.368128], "deep_m": [0.108381, 0.173024], "deepest_frame": 68, "from_to_m": [-0.875678, 1.08654]},
+   "straight": {"frames": 1, "sunk": 1, "belly": 1, "tail": 0, "area_m2": [0.117236, 0.117236], "deep_m": [0.0787198, 0.0787198], "deepest_frame": 1, "from_to_m": [-0.290919, 0.704218]}
+  },
+  "set_out": {
+   "was": {"frames": 157, "sunk": 153, "belly": 153, "tail": 0, "area_m2": [0.0401645, 0.0742495], "deep_m": [0.019126, 0.0436065], "deepest_frame": 16, "from_to_m": [-0.223736, 0.614413]},
+   "now": {"frames": 157, "sunk": 146, "belly": 146, "tail": 0, "area_m2": [0.050563, 0.153923], "deep_m": [0.023701, 0.0727606], "deepest_frame": 68, "from_to_m": [-0.658502, 0.842512]},
+   "straight": {"frames": 1, "sunk": 1, "belly": 1, "tail": 0, "area_m2": [0.0447598, 0.0447598], "deep_m": [0.0356964, 0.0356964], "deepest_frame": 1, "from_to_m": [-0.21153, 0.490796]}
+  },
+  "artist": {
+   "idle": {"frames": 193, "sunk": 0, "belly": 0, "tail": 0, "area_m2": [0.0, 0.0], "deep_m": [0.0, 0.0], "deepest_frame": null, "from_to_m": null},
+   "walk": {"frames": 73, "sunk": 0, "belly": 0, "tail": 0, "area_m2": [0.0, 0.0], "deep_m": [0.0, 0.0], "deepest_frame": null, "from_to_m": null}
+  }
+ },
+ "folded": {
+  "was": [0.030598, 0.0339316],
+  "now": [0.0236311, 0.043767],
+  "straight": [0.019592, 0.019592],
+  "artist": {"idle": [0.00169377, 0.0019534], "walk": [0.00349383, 0.00475213]}
+ },
+ "stand": {
+  "bones": {
+   "hip_out_m": {"R": 0.241117, "L": 0.241117},
+   "knee_out_m": {"R": 0.189338, "L": 0.189338},
+   "knee_up_m": {"R": 2.09999, "L": 2.09999},
+   "belly_up_m": 1.98441
+  },
+  "rig": {
+   "hip_out_m": {"R": 0.36235, "L": 0.36235},
+   "knee_out_m": {"R": 0.564162, "L": 0.564163},
+   "knee_up_m": {"R": 1.64563, "L": 1.88305},
+   "belly_up_m": 1.46151
+  }
+ },
+ "slice": {"above_the_belly_m": 0.231592},
+ "tail": {
+  "starts_m": 0.00341366,
+  "was": {
+   "weight": [-0.215, 2.50552, -0.168982],
+   "inside_m": 0.168818,
+   "ways": {
+    "right": {"stopped_by": "its own bones", "turned_deg": 512.23, "weight_moved_m": [0.123343, 0.00121451, 0.134458], "meets_a_leg": false},
+    "left": {"stopped_by": "its own bones", "turned_deg": 550.329, "weight_moved_m": [0.133337, -0.00921405, -0.139294], "meets_a_leg": false},
+    "up": {"stopped_by": "its joints' limits", "turned_deg": 478.985, "weight_moved_m": [0.043551, 0.088083, -0.00241615], "meets_a_leg": false},
+    "down": {"stopped_by": "the ground", "turned_deg": 131.145, "weight_moved_m": [0.00910699, -0.0496009, 0.00112981], "meets_a_leg": false}
+   },
+   "one_foot": {"needs_m": 0.1689, "right": null, "left": null},
+   "no_tail_ahead_of_feet_m": 0.214262
+  },
+  "now": {
+   "weight": [-0.212665, 2.50551, -0.166829],
+   "inside_m": 0.166829,
+   "ways": {
+    "right": {"stopped_by": "its own bones", "turned_deg": 512.23, "weight_moved_m": [0.123343, 0.00121451, 0.134458], "meets_a_leg": false},
+    "left": {"stopped_by": "its own bones", "turned_deg": 550.329, "weight_moved_m": [0.133337, -0.00921405, -0.139294], "meets_a_leg": false},
+    "up": {"stopped_by": "its joints' limits", "turned_deg": 478.985, "weight_moved_m": [0.043551, 0.088083, -0.00241615], "meets_a_leg": false},
+    "down": {"stopped_by": "the ground", "turned_deg": 131.145, "weight_moved_m": [0.00910699, -0.0496009, 0.00112981], "meets_a_leg": false}
+   },
+   "one_foot": {"needs_m": 0.1689, "right": null, "left": null},
+   "no_tail_ahead_of_feet_m": 0.216568
+  }
+ }
+}

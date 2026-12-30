@@ -14,7 +14,7 @@ First both rules are tried on the living bird. Each is given only where and
 when its feet were down and how high its weight is, and says where the weight
 was. Then the Tyrannosaurus is walked:
 
-- **stands**: the walk in use, which is the control;
+- **stands**: the walk in use when this was made, Bones V21's, which is the control;
 - **falls**: the new rule and nothing else changed, step for step in the same time;
 - **slowest**, **likeliest**, **quickest**: the new rule at the three paces
   that van Bijlert, van Soest and Schulp (2021) give, with as much of a step
@@ -63,6 +63,8 @@ FILM = ROOT / "build" / "bones" / "v24" / "fall.npz"
 SHOWN = ROOT / "build" / "bones" / "v24" / "shown.npz"
 SWAYED = DOCS / "v23" / "sway.json"
 STANDS, FALLS, STRIDES, LIKELIEST = "stands", "falls", "strides", "likeliest"
+# The walk that was in use when this study was made, and that every walk here is held against.
+IN_USE = walks.LET_OUT
 # How long a step van Bijlert, van Soest and Schulp (2021) give a Tyrannosaurus with its hips 3.1 m up, in metres, from a tyrannosaurid's trackway made as much larger as its footprints are smaller.
 THEIRS = 1.94
 # How many frames a shift of the weight, a half step and a whole step take in the walk in use, and a whole step with the shift before it.
@@ -408,12 +410,12 @@ def steady(told: Any) -> Any:
 def main(argv: Sequence[str] | None = None) -> None:
     args = arguments(argv)
     source = json.loads(let_out.FOUND.read_text(encoding="utf-8"))["sources"]["leg"]
-    paths = {"stood": let_out.STOOD, "walked": let_out.WALKED, "joined": let_out.JOINED, "let_out": walks.NOW.table, "swayed": SWAYED}
+    paths = {"stood": let_out.STOOD, "walked": let_out.WALKED, "joined": let_out.JOINED, "let_out": IN_USE.table, "swayed": SWAYED}
     tables = {name: json.loads(path.read_text(encoding="utf-8")) for name, path in paths.items()}
     filed = joints(args.leg, source)
     model = bones_hip_walk.shaped(filed, float(tables["joined"]["both"]["hip_centres_apart"]["carried"]), True)
     with np.load(args.shapes, allow_pickle=False) as shapes:
-        found, film, shown = study(bird.opened(args.bird), filed, model, tables, shapes, walks.NOW, args.jobs)
+        found, film, shown = study(bird.opened(args.bird), filed, model, tables, shapes, IN_USE, args.jobs)
     told = {key: source[key] for key in ("what", "doi", "paper", "file", "bytes", "sha256", "licence")}
     marks = {"leg": told, "bird": bird.SOURCE, "paces": bones_sway.PACED, "tables": {name: one["version"] for name, one in tables.items()}, "poses_sha256": str(film["marked"])}
     table = {"about": ABOUT, "version": VERSION, "source": marks, **tidy(found, WRITTEN)}
