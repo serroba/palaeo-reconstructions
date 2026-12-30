@@ -47,6 +47,7 @@ The most it gives is 0.32 m ahead of the hips and 1.24 m below them, on the two 
 - **The bones come out no farther** than they did, but for the pubis, by 3 mm. A little more of the right shin is bare, as the skin over it is thinner. No other bone changed.
 - **The skin** was moved by more than a millimetre over 4.0 of its 46.1 m². Of all of it, 0.4% is pulled and 1.3% squeezed by more than a tenth. The longest triangle is 1.37 times as long as it was.
 - **On the artist's own bones** the mended skin has no knee in the belly either, idle or walking, as before.
+- **The feet** still pass through each other, as this moves nothing below the knee. [Bones V28](../v28/README.md) carries the lifted one around.
 - **A small step is left** on each flank where the belly's skin goes over into the thigh's. It shows in the film's cuts and not in the pictures.
 
 ## What this does not show
