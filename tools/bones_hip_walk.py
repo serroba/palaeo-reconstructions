@@ -209,7 +209,11 @@ def held_apart(w: Scales, frames: Sequence[Mapping[str, Any]]) -> list[float]:
 def tracked(job: tuple[simm.Model, float, float, float | None]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """One walk of a model with its feet set so far apart, or where it rests them: what the walk is told by, and its frames."""
     model, drop, length, track = job
-    w = bones_balance.scales(model)
+    return trodden_to(bones_balance.scales(model), drop, length, track)
+
+
+def trodden_to(w: Scales, drop: float, length: float, track: float | None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """The same of a model made ready to weigh, whatever pose its legs lean toward."""
     right, left = tuple(w.st.plants)
     across = bones_step.lines(w)
     rests = abs(across[left] - across[right])
@@ -235,7 +239,7 @@ def tracked(job: tuple[simm.Model, float, float, float | None]) -> tuple[dict[st
                 **film,
                 "carried_m": film["pelvis_right_m"][1] - film["pelvis_right_m"][0],
                 "hips_held_m": held_apart(w, frames),
-                "joints": bones_step.used(model, frames),
+                "joints": bones_step.used(w.st.model, frames),
                 "feet_down": bones_step.trodden(w, frames),
                 "reader": bones_step.read_back(w, frames),
             }
