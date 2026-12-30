@@ -654,6 +654,18 @@ bones-over-view *FLAGS:
 bones-over-check:
     {{ HEADLESS }} tools/bones_over_view.py -- --self-test
 
+# Tell every alligator only how the others walk, and then how a bird does, and say how far off its knee is. Needs both deposits. No Blender, about two minutes on eight cores: just bones-kin pcbi.1008843.s006.zip osim_analysis.zip --verify
+bones-kin BIRD GATOR *FLAGS:
+    {{ PYTHON }} -I tools/bones_kin.py --bird "{{ BIRD }}" --steps "{{ GATOR }}" {{ FLAGS }}
+
+# Draw an alligator's leg told its relatives' walks and told a bird's, chart every animal's knee and hip and, with --film, film the step. Needs what bones-kin wrote: just bones-kin-view --publish docs/bones/v32 --film
+bones-kin-view *FLAGS:
+    {{ HEADLESS }} tools/bones_kin_view.py -- {{ FLAGS }}
+
+# Stage a made-up leg both ways and two made-up charts, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no deposit
+bones-kin-check:
+    {{ HEADLESS }} tools/bones_kin_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

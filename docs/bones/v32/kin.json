@@ -1,0 +1,134 @@
+{
+ "about": {"units": "shares of the animal's own thigh from hip to knee for the knee; shares of the leg, from the hip by way of the knee and the ankle to the base of the toes, for the numbers; metres for the leg, kilograms, and degrees", "ways": "own: the eight numbers of that very step, as in docs/bones/v29. kin: each number the middle one of the other alligators', as a share of the leg. sized: the same, but the hip's height by the length of the leg, on a straight line through the others. by_hip: the others' as shares of the hip's height, which is the middle one of the others'. known: kin, but the hip's height its own. line: a walking tinamou's numbers as shares of the leg, for an alligator, and the alligators' with its size, for the tinamou. line_hip, line_stride, line_down, line_aside, line_ahead: sized, but that one number the tinamou's", "tilt": "every file counts the body's tilt from a rest of its own, so an alligator told the tinamou's numbers keeps the other alligators' tilt, and the tinamou its own", "animals": "numbers: the middle one of the animal's steps. hip_by_kin and hip_by_size: how high the others put its hip. knee: how far off the knee is by each way, the middle step's middle moment. none: the same for a pose picked by no rule that was told as the way named", "all": "each way's knee: the middle one of the eight animals, each counted once. steps: the middle one of all the steps. not_found: moments at which the leg does not reach, which count as farther off than any. No number: at half of them or more it does not", "nearer": "for how many of the eight animals the knee is nearer when told sized than by each other way", "rises": "the hip's height as a share of the leg: how much higher for a leg ten times as long, and how high for a leg of a metre; through all eight animals, and through all but the largest", "unlike": "how many times the least the most is, among the animals' middles, by the leg's length and by the hip's height", "tinamou": "the walking bird told its own numbers and the alligators'", "stride": "the one step recorded with its swing, as drawn. How high the foot is lifted and how far out are its own when it is told sized, since no other alligator's were recorded", "not_measured": "a swing told from relatives; an animal of the line that is not an alligator; anything of an extinct one"},
+ "version": "bones-v32",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"}
+ },
+ "animals": {
+  "al11": {
+   "weight_kg": 0.2345,
+   "leg_m": 0.08002,
+   "steps": 7,
+   "numbers": {"hip": 0.3721, "stride": 1.975, "down": 0.7339, "aside": 0.3312, "ahead": 0.006579, "tilt": 13.31},
+   "hip_by_kin": 0.5275,
+   "hip_by_size": 0.3888,
+   "knee": {"own": 0.2973, "kin": 0.3636, "sized": 0.2902, "by_hip": 0.3313, "known": 0.3137, "line": 1.097, "line_hip": 1.218, "line_stride": 0.3948, "line_down": 0.3495, "line_aside": 0.6135, "line_ahead": 0.445},
+   "none": {"own": 0.4198, "sized": 0.4353, "line": 1.189}
+  },
+  "al12": {
+   "weight_kg": 0.2406,
+   "leg_m": 0.08113,
+   "steps": 4,
+   "numbers": {"hip": 0.3803, "stride": 2.008, "down": 0.7303, "aside": 0.2979, "ahead": 0.02663, "tilt": 14.39},
+   "hip_by_kin": 0.5275,
+   "hip_by_size": 0.3897,
+   "knee": {"own": 0.3924, "kin": 0.3792, "sized": 0.3514, "by_hip": 0.3832, "known": 0.354, "line": 1.061, "line_hip": 1.123, "line_stride": 0.3821, "line_down": 0.3845, "line_aside": 0.487, "line_ahead": 0.4351},
+   "none": {"own": 0.4919, "sized": 0.439, "line": 1.144}
+  },
+  "al10": {
+   "weight_kg": 0.2536,
+   "leg_m": 0.08208,
+   "steps": 8,
+   "numbers": {"hip": 0.3465, "stride": 2.232, "down": 0.7762, "aside": 0.2605, "ahead": -0.1056, "tilt": 11.72},
+   "hip_by_kin": 0.5275,
+   "hip_by_size": 0.4033,
+   "knee": {"own": 0.3044, "kin": 0.4187, "sized": 0.2709, "by_hip": 0.3974, "known": 0.2969, "line": 1.25, "line_hip": 1.243, "line_stride": 0.4028, "line_down": 0.3239, "line_aside": 0.4701, "line_ahead": 0.5221},
+   "none": {"own": 0.432, "sized": 0.4224, "line": 1.327}
+  },
+  "al07": {
+   "weight_kg": 1.395,
+   "leg_m": 0.1321,
+   "steps": 8,
+   "numbers": {"hip": 0.511, "stride": 1.793, "down": 0.7744, "aside": 0.3209, "ahead": -0.07895, "tilt": 11.24},
+   "hip_by_kin": 0.5275,
+   "hip_by_size": 0.4825,
+   "knee": {"own": 0.3114, "kin": 0.2758, "sized": 0.3055, "by_hip": 0.2653, "known": 0.2878, "line": 0.9282, "line_hip": null, "line_stride": 0.4015, "line_down": 0.3201, "line_aside": 0.5789, "line_ahead": 0.6086},
+   "none": {"own": 0.5113, "sized": 0.4459, "line": 1.062}
+  },
+  "al08": {
+   "weight_kg": 1.579,
+   "leg_m": 0.1405,
+   "steps": 2,
+   "numbers": {"hip": 0.5358, "stride": 1.733, "down": 0.7555, "aside": 0.2255, "ahead": -0.01287, "tilt": 10.8},
+   "hip_by_kin": 0.511,
+   "hip_by_size": 0.4932,
+   "knee": {"own": 0.555, "kin": 0.5412, "sized": 0.5533, "by_hip": 0.4906, "known": 0.5087, "line": 0.8113, "line_hip": null, "line_stride": 0.4999, "line_down": 0.4743, "line_aside": 0.5162, "line_ahead": 0.4274},
+   "none": {"own": 0.5417, "sized": 0.6501, "line": 0.8823}
+  },
+  "al09": {
+   "weight_kg": 2.045,
+   "leg_m": 0.147,
+   "steps": 7,
+   "numbers": {"hip": 0.5689, "stride": 2.012, "down": 0.8039, "aside": 0.2063, "ahead": -0.07336, "tilt": 10.8},
+   "hip_by_kin": 0.511,
+   "hip_by_size": 0.4988,
+   "knee": {"own": 0.375, "kin": 0.3813, "sized": 0.3702, "by_hip": 0.4211, "known": 0.388, "line": 0.7733, "line_hip": null, "line_stride": 0.441, "line_down": 0.391, "line_aside": 0.5215, "line_ahead": 0.5248},
+   "none": {"own": 0.5488, "sized": 0.5764, "line": 0.911}
+  },
+  "al05": {
+   "weight_kg": 5.642,
+   "leg_m": 0.201,
+   "steps": 13,
+   "numbers": {"hip": 0.5275, "stride": 1.767, "down": 0.8325, "aside": 0.2315, "ahead": -0.1133, "tilt": 14.47},
+   "hip_by_kin": 0.511,
+   "hip_by_size": 0.5806,
+   "knee": {"own": 0.2547, "kin": 0.2957, "sized": 0.3309, "by_hip": 0.2971, "known": 0.2995, "line": 0.8706, "line_hip": null, "line_stride": 0.3608, "line_down": 0.307, "line_aside": 0.4197, "line_ahead": 0.6445},
+   "none": {"own": 0.4414, "sized": 0.5095, "line": 0.9491}
+  },
+  "Flounder": {
+   "weight_kg": 140.0,
+   "leg_m": 0.4563,
+   "steps": 1,
+   "numbers": {"hip": 0.7197, "stride": 2.206, "down": 0.6897, "aside": 0.229, "ahead": -0.0405, "tilt": 21.22},
+   "hip_by_kin": 0.511,
+   "hip_by_size": 0.7788,
+   "knee": {"own": 0.4597, "kin": 0.6756, "sized": 0.493, "by_hip": 0.625, "known": 0.5246, "line": 0.4576, "line_hip": null, "line_stride": 0.5796, "line_down": 0.5328, "line_aside": 0.5129, "line_ahead": 0.464},
+   "none": {"own": 0.4955, "sized": 0.5324, "line": 0.5145}
+  }
+ },
+ "all": {
+  "own": {"knee": 0.3432, "steps": 0.3088, "not_found": 37},
+  "kin": {"knee": 0.3802, "steps": 0.3528, "not_found": 35},
+  "sized": {"knee": 0.3411, "steps": 0.3216, "not_found": 18},
+  "by_hip": {"knee": 0.3903, "steps": 0.3402, "not_found": 0},
+  "known": {"knee": 0.3338, "steps": 0.3124, "not_found": 27},
+  "line": {"knee": 0.8994, "steps": 0.9556, "not_found": 3},
+  "line_hip": {"knee": null, "steps": null, "not_found": 183},
+  "line_stride": {"knee": 0.4022, "steps": 0.3915, "not_found": 1},
+  "line_down": {"knee": 0.367, "steps": 0.3382, "not_found": 2},
+  "line_aside": {"knee": 0.5146, "steps": 0.5172, "not_found": 18},
+  "line_ahead": {"knee": 0.4931, "steps": 0.5603, "not_found": 52}
+ },
+ "none": {"own": 0.4937, "sized": 0.4777, "line": 1.006},
+ "nearer": {"own": 6, "kin": 5, "by_hip": 5, "known": 5, "line": 7, "line_hip": 8, "line_stride": 7, "line_down": 6, "line_aside": 7, "line_ahead": 6, "none": 8},
+ "moments": 400,
+ "steps": 50,
+ "rises": {
+  "all": {"tenfold": 0.4656, "at_a_metre": 0.8953},
+  "but_the_largest": {"tenfold": 0.5326, "at_a_metre": 0.9603}
+ },
+ "unlike": {
+  "hip": {"leg": 2.077},
+  "stride": {"leg": 1.288, "hip": 2.03},
+  "aside": {"leg": 1.605, "hip": 2.765}
+ },
+ "tinamou": {
+  "leg_m": 0.1699,
+  "numbers": {"hip": 0.8218, "stride": 1.202, "down": 0.596, "aside": 0.0007275, "ahead": 0.1652},
+  "knee": {"own": 0.1603, "line": 1.396},
+  "none": {"own": 0.2494, "line": 1.267},
+  "not_found": {"own": 0, "line": 4},
+  "moments": 24
+ },
+ "stride": {
+  "leg": "alligator.air.al05f90",
+  "moments": 68,
+  "sized": {"down": 0.3119, "air": 0.6154, "not_found": 2},
+  "line": {"down": 0.681, "air": 0.4218, "not_found": 1},
+  "told": {
+   "sized": {"hip": 0.1167, "stride": 0.4037, "down": 0.7555, "aside": 0.05236, "ahead": -0.00814, "tilt": 11.72, "lift": 0.03249, "out": -0.01498},
+   "line": {"hip": 0.1652, "stride": 0.2417, "down": 0.596, "aside": 0.0001462, "ahead": 0.0332, "tilt": 11.72, "lift": 0.04533, "out": -0.0236}
+  }
+ }
+}
