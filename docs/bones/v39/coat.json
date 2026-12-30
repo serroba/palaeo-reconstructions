@@ -1,0 +1,69 @@
+{
+ "about": {"units": "millimetres, millilitres, degrees, or shares; [least, most] over the moments measured", "skin": "pieces: how much room the authors' pieces of skin hold, with the right limbs' again as the left ones'; whole: how much the one skin made of them holds; off: how far the pieces' corners that are not on a cut are from it, the middle and the ninety-ninth of a hundred, which is where a gap was made; leaned: the parts that only leaned on each other, with a gap left between them", "tail": "behind where the published bones, which are straight, leave the skin, which lay bent: how long the bones are and the line in the skin they are laid along, to its tip; high: how high in the tail the bones lie, of its height; lean: how far the tail leans over to its left behind the legs and at its tip, by its skin and by its bones, and how far the two are apart at most; bends: the most that one stiff length is bent from the one before it; published and laid: the share of the bones' corners there that the skin does not go round, as published and as laid here", "scan": "in the scan's own pose: out, the share of the bones' corners that the skin does not go round, and which bones they are of", "ways": "blend mixes where the bones would put a place; dual mixes the bones' turns and slides as dual quaternions; strung is blend with the twists let into the skin by helpers along the limb: the hand's from the elbow to the wrist, and the upper arm's and the thigh's from their far ends to the trunk. girth: how thick each right joint is beside the scan, by how far the skin that the bones on both its sides hold is from its own middle. room: the room the body takes, as a share of the room in the scan. twice: the room the skin goes round more than once. out: the share of the bones' corners that are outside the skin; worst: the bones with the largest share of theirs outside at any moment. long and short: the share of the skin's area that is over 1.5 times as long some way as in the scan, or under two thirds; hundredth: how many times as long the most stretched hundredth of the skin is at least", "turns": "how far each right bone is turned from where it lay in the scan, as seen from the bone before it", "twists": "the part of such a turn that goes round the long bone's own line: the hand's for the forearm, and for the upper arm and the thigh their own", "ground": "sole: how far the skin goes under the ground the bones were stood on. belly: how far the lowest skin that the trunk alone holds, ahead of the tail, is over the lowest skin of all; chest: the same for the trunk's own bones over the bones' ground", "supposed": "that the left limbs are the right ones in a mirror; that the skin is held by the bone and by nothing else, with no muscle that swells or slides under it; that a limb's skin takes up a twist evenly along the bone, with nothing measured of how a living one does; that the trunk, the neck and the head are one stiff piece and the tail is held straight behind it, as in the walk, but rolled upright, which the walk left leaning; that the bones lie in the middle of the bent and leaning tail from side to side, and as high in it to its tip as they do behind the legs; and all that docs/bones/v37 supposes of the walk itself"},
+ "version": "bones-v39",
+ "source": {
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"},
+  "shares": {"doi": ["10.1145/1276377.1276466", "10.1145/2485895.2485919"]},
+  "dual": {"doi": ["10.1145/1230100.1230107", "10.1145/1409625.1409627"]}
+ },
+ "skin": {
+  "pieces": 4348.0,
+  "whole": 4336.0,
+  "corners": 176562,
+  "faces": 176560,
+  "specks": 9,
+  "off": {"middle": 0.4134, "most": 3.064},
+  "leaned": ["Tail left.RSole", "Tail left.RTibFib"]
+ },
+ "scan": {
+  "corners": 156101,
+  "twice": 0.0,
+  "out": 0.005605,
+  "worst": {"tail.12": 0.359, "right.hand.I": 0.06375, "left.hand.I": 0.06175, "right.hand.II": 0.05845}
+ },
+ "tail": {
+  "high": 0.3117,
+  "lean": {"skin": [4.153, 57.17], "bones": [1.958, 57.05], "apart": 8.863},
+  "bones": 428.4,
+  "skin": 428.0,
+  "bends": 12.28,
+  "published": 0.4436,
+  "laid": 0.01372
+ },
+ "ways": {
+  "blend": {
+   "room": [0.9842, 0.9902],
+   "twice": [7.41, 23.12],
+   "out": [0.005759, 0.007002],
+   "long": [0.04406, 0.05643],
+   "short": [0.02862, 0.04063],
+   "hundredth": [2.224, 2.667],
+   "girth": {"shoulder": [0.6869, 0.902], "elbow": [0.9297, 0.9997], "wrist": [0.5905, 0.9331], "hip": [0.7595, 0.923], "knee": [0.9393, 1.06], "ankle": [0.933, 1.025]},
+   "worst": {"tail.12": 0.3542, "left.hand.I": 0.08167, "right.hand.I": 0.07769, "right.hand.III": 0.06623}
+  },
+  "dual": {
+   "room": [1.015, 1.031],
+   "twice": [6.126, 19.97],
+   "out": [0.005817, 0.007297],
+   "long": [0.05012, 0.06381],
+   "short": [0.02821, 0.04242],
+   "hundredth": [2.349, 2.938],
+   "girth": {"shoulder": [0.9234, 1.097], "elbow": [0.9747, 0.9937], "wrist": [1.001, 1.024], "hip": [0.9757, 1.049], "knee": [1.031, 1.144], "ankle": [1.018, 1.057]},
+   "worst": {"tail.12": 0.3542, "left.hand.I": 0.07968, "right.hand.I": 0.07769, "right.hand.III": 0.06623}
+  },
+  "strung": {
+   "room": [0.9885, 0.9925],
+   "twice": [7.609, 24.0],
+   "out": [0.005714, 0.007136],
+   "long": [0.04342, 0.05583],
+   "short": [0.02767, 0.0404],
+   "hundredth": [2.229, 2.705],
+   "girth": {"shoulder": [0.8053, 0.9105], "elbow": [0.9195, 0.9877], "wrist": [0.8116, 0.9964], "hip": [0.8066, 0.9361], "knee": [0.9457, 1.05], "ankle": [0.9254, 1.018]},
+   "worst": {"tail.12": 0.3542, "left.hand.I": 0.08167, "right.hand.I": 0.07769, "right.hand.III": 0.06623}
+  }
+ },
+ "turns": {"RHumerus": [47.3, 129.0], "RForearm": [4.474, 63.16], "hand.palm": [40.53, 155.2], "RFemur": [72.23, 107.0], "RTibFib": [16.93, 71.59], "foot.palm": [19.17, 63.3]},
+ "twists": {"RForearm": [37.21, 122.0], "RHumerus": [0.0002179, 70.68], "RFemur": [1.741, 67.13]},
+ "ground": {"sole": [3.383, 4.478], "belly": [63.39, 64.49], "chest": [62.68, 62.68]},
+ "chosen": {"cube": 2.0, "keep": 4, "helpers": 4, "lengths": 12, "moments": 12, "gap": 3.0, "cell": 1.5}
+}
