@@ -702,6 +702,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V31. The tinamous of Bones V20 with this project's rules' hips and legs over
+# theirs, and this project's Tyrannosaurus at the paces of van Bijlert and others.
+[[annotations]]
+path = ["docs/bones/v31/*.json", "docs/bones/v31/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Pasha A. van Bijlert, A. J. 'Knoek' van Soest and Anne S. Schulp",
+  "2021 Peter J. Bishop, Krijn B. Michel, Antoine Falisse, Andrew R. Cuff, Vivian R. Allen, Friedl De Groote and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

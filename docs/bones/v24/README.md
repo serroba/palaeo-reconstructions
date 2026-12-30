@@ -67,7 +67,7 @@ The footprints, the height of the pelvis, the way the hips are let out, how a li
 ## What this does not show
 
 - **How a Tyrannosaurus walked.** Nobody has recorded one. This shows what its leg model can reach and what balance asks for.
-- **That the rule holds for birds.** It is one bird and one stride, and the rule was picked after the bird's sway was known. How its weight went ahead, moment by moment, had not been held to any rule before.
+- **That the rule holds for birds.** It is one bird and one stride, and the rule was picked after the bird's sway was known. How its weight went ahead, moment by moment, had not been held to any rule before. [Bones V31](../v31/README.md) asks the leg: walking, a bird's knee comes out a little nearer by this rule than at an even pace, and by the older one farther off than by chance.
 - **That muscles could do it.** No joint was asked for its force.
 - **That all of the body is reckoned with.** The ground's press was worked out from each part's own motion, as a point at its own mass centre. The trunk and the tail are carried stiffly with the pelvis. The lifted leg moves the press by up to 4 cm from where the rule has it, and by 10 cm with the longer steps.
 - **How the skin sits on it.** The adult's skin was hung on the walk in use, and not on this one. [Bones V25](../v25/README.md) hangs it on this one.

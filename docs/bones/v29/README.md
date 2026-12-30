@@ -49,7 +49,7 @@ The rule was told the eight numbers and one thing as it was recorded. How far of
 | Where the foot went | 0.25 | 0.17 | 0.35 |
 | Both, and how it turned: everything | 0.18 | 0.11 | 0.25 |
 
-- **The hip's way ahead matters most**, of the three directions, to the two that walk. To the running bird it and the side matter alike. An alligator's hip runs up to 0.075 hip heights ahead of an even pace early in its foot's time down and falls 0.12 behind it by the middle.
+- **The hip's way ahead matters most**, of the three directions, to the two that walk. To the running bird it and the side matter alike. An alligator's hip runs up to 0.075 hip heights ahead of an even pace early in its foot's time down and falls 0.12 behind it by the middle. [Bones V31](../v31/README.md) asks whether a falling body goes as the birds' hips do.
 - **Walkers sway over the foot that stands.** At the middle of a foot's time down the hip is 0.04 hip heights farther out in the walking bird and 0.07 in the alligators. While the foot is in the air it is about 0.1 farther in, over the other. The running bird does not sway so while its foot is down.
 - **An alligator's foot rolls.** From seven to nine tenths of the way through a stride it is still down, and the base of its toes is already 0.20 to 0.36 hip heights ahead of its usual place in the print and 0.14 to 0.20 above it. Told where the foot stands and no more, the leg cannot reach in 37 of 400 moments. Told how it rolled, in 4.
 - **A lifted foot hurries** in the running bird. In the first half of its time in the air it is up to 0.17 hip heights ahead of the even way. The walking bird's keeps to within 0.06 of it.
@@ -100,7 +100,7 @@ Written before any leg was posed from numbers, but for the last row, which was w
 - **The sums** have 36 tests on made-up walks and made-up deposits, and 11 more hold this page, the README and the roadmap to the saved table.
 - **The checks themselves** were tried on 121 deliberate mistakes in copies of the code, the table and this page. At first 5 went unnoticed. The checks were made stronger and all 121 are noticed now.
 - **Bones V19 and V20** share code this study changed. Both were done again and drawn again, and their four pictures are the same to the last pixel.
-- **Both scenes** were saved, opened again and held against the arrays at every moment. Nine spoiled scenes of each and five spoiled charts were noticed.
+- **Both scenes** were saved, opened again and held against the arrays at every moment. Nine spoiled scenes of each and six spoiled charts were noticed.
 - **The pictures and the film** were looked at.
 
 One step has no stride time in its authors' table and is left out, so there are 50 where Bones V19 had 51.

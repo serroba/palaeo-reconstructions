@@ -1,0 +1,74 @@
+{
+ "about": {"what": "how a two-legged body goes over its feet through a stride: at an even pace, as a weight that falls from foot to foot or as one that stands over each foot, asked of the legs of a walking and a running tinamou", "units": "hip heights for how far the hip goes ahead of and behind an even pace, and shares of the bird's own thigh from hip to knee for how far off the knee is", "goes": "from the least to the most while the foot is down, the middle of the two legs. falls and stands: by a body on two feet of an even walk by the leg's own eight numbers, ahead and to the side. weight: how far the bird's own weight strayed from an even pace, ahead. hip: the same of the hip itself, ahead and to the side, which also carries what one step had longer than the next. alike: how closely the falling body's way and the hip's own go together from moment to moment while the foot is down, one being wholly, nothing not at all and less than nothing the other way, for each leg: ahead, to the side, and ahead with the bird's weight in place of its hip. loose: how far the hip went ahead of and behind the bird's weight, and to the side of it", "strides_in": "how many times over the weight would fall in the time of one stride: the stride's time over the square root of the weight's height over gravity. It says how alike in this animals of unlike size are", "knee": "how far off the knee is with the foot down and in the air: the middle moment's of each leg, and the mean of the two. even: the eight numbers and an even pace, as Bones V29 had it. falls, stands: the hip moved from there as that body goes, ahead and to the side. falls_ahead, stands_ahead: only ahead. weight: ahead as the bird's weight went. hip: ahead as the hip itself went, as Bones V29 had it. none: a pose picked by no rule, with the hip at an even pace. nearer: at how many of the moments, of both legs, the knee is nearer than at an even pace. not_found: at how many the leg did not reach", "tyrannosaurus": "how far the same two bodies would carry this project's Tyrannosaurus ahead of and behind an even pace and to the side, by its own eight numbers, at the paces the swing of its tail allows, by Bones V23. No leg is asked there, since nothing of it was recorded", "stride": "the stride that is drawn, at the moments drawn: the middle one's knee with the foot down and in the air, of those at which the leg reached", "not_measured": "an alligator, which its front legs hold up as well; how the two bodies go when one step is longer than the next, as the bird's were; whether a bird's weight went as it is told here, since a simulation moved the bird a little"},
+ "version": "bones-v31",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "numbers": {"table": "bones-v29"},
+  "tyrannosaurus": {"table": "bones-v24", "walk": "strides", "poses_sha256": "f055e80f54b9d8af3740c6a2f13b3c35b82c5c26a6c86a98facfceb5b7fba3f8"}
+ },
+ "goes": {
+  "walk": {
+   "falls": [0.04922, 0.0741],
+   "stands": [0.5937, 0.2699],
+   "weight": 0.08189,
+   "hip": [0.1229, 0.1418],
+   "alike": {"ahead": [-0.3678, 0.6754], "side": [0.7992, 0.9026], "weight": [-0.4141, 0.4709]},
+   "loose": [0.01883, 0.0203],
+   "strides_in": 4.463
+  },
+  "run": {
+   "falls": [0.03594, 0.007886],
+   "stands": [1.54, 0.04185],
+   "weight": 0.04046,
+   "hip": [0.2042, 0.1372],
+   "alike": {"ahead": [-0.08782, 0.4866], "side": [-0.09727, 0.1246], "weight": [0.5258, -0.1613]},
+   "loose": [0.05218, 0.05339],
+   "strides_in": 2.374
+  }
+ },
+ "knee": {
+  "walk": {
+   "down": {
+    "off": {"even": 0.1603, "falls": 0.1499, "stands": 0.5072, "falls_ahead": 0.1601, "stands_ahead": 0.4825, "weight": 0.1456, "hip": 0.1383, "none": 0.2494},
+    "moments": 24,
+    "nearer": {"falls": 17, "stands": 4, "falls_ahead": 15, "stands_ahead": 3, "weight": 17, "hip": 17},
+    "not_found": {"even": 0, "falls": 0, "stands": 2, "falls_ahead": 0, "stands_ahead": 2, "weight": 0, "hip": 0}
+   },
+   "air": {
+    "off": {"even": 0.2416, "falls": 0.1585, "stands": 0.4878, "falls_ahead": 0.2401, "stands_ahead": 0.3896, "weight": 0.2312, "hip": 0.204, "none": 0.4126},
+    "moments": 16,
+    "nearer": {"falls": 14, "stands": 0, "falls_ahead": 10, "stands_ahead": 3, "weight": 9, "hip": 9},
+    "not_found": {"even": 0, "falls": 0, "stands": 2, "falls_ahead": 0, "stands_ahead": 2, "weight": 0, "hip": 0}
+   }
+  },
+  "run": {
+   "down": {
+    "off": {"even": 0.3612, "falls": 0.3605, "stands": 0.8109, "falls_ahead": 0.3608, "stands_ahead": 0.8114, "weight": 0.3704, "hip": 0.3209, "none": 0.4205},
+    "moments": 24,
+    "nearer": {"falls": 13, "stands": 3, "falls_ahead": 14, "stands_ahead": 3, "weight": 4, "hip": 24},
+    "not_found": {"even": 0, "falls": 0, "stands": 1, "falls_ahead": 0, "stands_ahead": 1, "weight": 0, "hip": 0}
+   },
+   "air": {
+    "off": {"even": 0.3288, "falls": 0.3369, "stands": 0.8103, "falls_ahead": 0.3299, "stands_ahead": 0.7411, "weight": 0.3176, "hip": 0.2653, "none": 0.4759},
+    "moments": 16,
+    "nearer": {"falls": 4, "stands": 0, "falls_ahead": 8, "stands_ahead": 0, "weight": 9, "hip": 13},
+    "not_found": {"even": 0, "falls": 0, "stands": 4, "falls_ahead": 0, "stands_ahead": 4, "weight": 0, "hip": 0}
+   }
+  }
+ },
+ "stride": {
+  "leg": "tinamou.walk.right",
+  "moments": 67,
+  "falls": {"down": 0.173, "air": 0.2069, "not_found": 0},
+  "stands": {"down": 0.6017, "air": 0.5681, "not_found": 6}
+ },
+ "tyrannosaurus": {
+  "stands": [0.5235, 0.08552],
+  "hip_m": 2.921,
+  "paces": {
+   "slowest": {"steps_a_second": 0.41, "falls": [0.1478, 0.04954], "strides_in": 9.648},
+   "likeliest": {"steps_a_second": 0.66, "falls": [0.07339, 0.03339], "strides_in": 5.993},
+   "quickest": {"steps_a_second": 0.84, "falls": [0.0487, 0.02517], "strides_in": 4.709}
+  }
+ }
+}
