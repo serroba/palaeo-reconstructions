@@ -35,7 +35,7 @@ We have also [measured the head as it stands](../species/tyrannosaurus-rex/revie
 
 For someone who works on crocodilian anatomy or locomotion.
 
-The bones are CT surfaces of one *Alligator mississippiensis* from [Macaulay et al. 2023](https://doi.org/10.1038/s41467-023-37317-y), CC BY 4.0. The hip angles are the mean stance of the Large class in [Iijima et al. 2021](https://doi.org/10.1242/jeb.242990), played on those bones. The two caudofemoral muscles are drawn as volumes that follow the femur. The motion is an illustration of measured angles and is not a simulation. [Full study](alligator-v7/README.md) · [Side-by-side video](alligator-v7/side-by-side.mp4)
+The bones are CT surfaces of one *Alligator mississippiensis* from [Macaulay et al. 2023](https://doi.org/10.1038/s41467-023-37317-y), CC BY 4.0. The hip angles are the mean stance of the Large class in [Iijima et al. 2021](https://doi.org/10.1242/jeb.242990), played on those bones. The two caudofemoral muscles are drawn as volumes that follow the femur. The motion is an illustration of measured angles and is not a simulation. The angles were read wrongly in part: the thigh hangs as low as it should but is turned wrongly about its own length ([what was found](bones/v35/README.md)). [Full study](alligator-v7/README.md) · [Side-by-side video](alligator-v7/side-by-side.mp4)
 
 ![The alligator's hip seen from below, before and after lowering it to walking height](alligator-v7/comparison.png)
 

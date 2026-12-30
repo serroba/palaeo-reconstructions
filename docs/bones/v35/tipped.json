@@ -1,0 +1,67 @@
+{
+ "about": {"units": "degrees; lengths of the leg from the hip to the ankle, or from the shoulder to the wrist, for places; shares of the time the foot is down", "readings": "turned: the three angles are turns, one after another, as docs/alligator-v7 read them. tipped: each is how far one axis of the bone tips from one plane. Both are told by tools/bones/tipped.py. Which way the lower bone folds once it has passed level is not in tipped angles, and is taken as what carries the far joint most evenly", "angle": "for each angle of the thigh, how far the recorded leg's own is from the published one, the middle of every moment of every step in both, and how alike they go, where 1 is wholly", "ankle": "how far off the ankle is from where the recorded leg has it, with the recorded leg's own lengths: the middle one, and by twentieths of the time the foot is down. knee: the same for the knee. known: the ankle, were the way the shin folds taken from the recording and not worked out. travel: how far the ankle goes back, from its foremost to its hindmost, the middle step's", "over": "of the moments at which the angles are known, the share at which the way the shin folds came out as recorded", "thigh": "the mean angles of a size of alligator, as docs/alligator-v7 played them, against the mean recorded thigh of the same animals. steps: how many were recorded. played: how many the mean angles are of. whole: how far it is turned from it, all told. bone: how far the way it runs is off. Middle and most over the time down", "speed": "how fast the ankle or the wrist goes back under the animal while the foot is flat, as a share of how fast it walked: a quarter of the steps lie below the first number, half below the second and three quarters below the third. likely: the middle one, were the upper bone the least and the greatest share of the leg it is likely to be. recorded: by the recorded legs", "path": "where the elbow and the wrist, or the knee and the ankle, are from the shoulder or the hip by the tipped reading: out, back and down, the middle of every step, by twentieths of the time the foot is down", "not_measured": "what the authors meant by their angles, which only they can say; any front leg joint by joint"},
+ "version": "bones-v35",
+ "source": {
+  "angles": {"doi": "10.6084/m9.figshare.16669747", "file": "Tables A3-12_limb joint angles.xlsx", "bytes": 195032, "md5": "892d12fe3a817a72dbe74d699c6f01a7"},
+  "sizes": {"doi": "10.6084/m9.figshare.16669747", "file": "Tables A1-2_body size speed and stride parameters.xlsx", "bytes": 27109, "md5": "ca1ff6cbb93ab34bdf97d6505d92ce76"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"}
+ },
+ "steps": {"both": 50, "hind": 63, "front": 72},
+ "angle": {
+  "retraction": {
+   "turned": {"off": 11.23, "alike": 0.9838},
+   "tipped": {"off": 4.561, "alike": 0.9766}
+  },
+  "abduction": {
+   "turned": {"off": 3.709, "alike": 0.9841},
+   "tipped": {"off": 3.709, "alike": 0.9841}
+  },
+  "rotation": {
+   "turned": {"off": 17.37, "alike": 0.6864},
+   "tipped": {"off": 2.951, "alike": 0.9804}
+  }
+ },
+ "leg": {
+  "turned": {"knee": 0.07078, "ankle": 0.2144, "through": [0.1622, 0.1488, 0.1433, 0.1283, 0.1166, 0.1131, 0.1024, 0.1075, 0.1276, 0.151, 0.1928, 0.2509, 0.3005, 0.3816, 0.4636, 0.5099, 0.5525, 0.591, 0.5844, 0.5445, 0.4126], "travel": 0.7949, "over": 0.7057},
+  "tipped": {"knee": 0.06024, "ankle": 0.1086, "through": [0.1299, 0.1157, 0.1003, 0.08411, 0.07903, 0.08185, 0.09811, 0.09714, 0.1098, 0.1084, 0.09685, 0.1034, 0.1154, 0.09731, 0.1159, 0.1418, 0.1719, 0.1703, 0.1846, 0.14, 0.1321], "travel": 1.117, "over": 0.8771, "known": 0.1014},
+  "recorded": {"travel": 1.274}
+ },
+ "thigh": {
+  "Small": {
+   "steps": 20,
+   "played": 22,
+   "turned": {"whole": 21.93, "whole_most": 69.15, "bone": 7.768, "bone_most": 16.32},
+   "tipped": {"whole": 10.94, "whole_most": 59.72, "bone": 4.307, "bone_most": 10.79}
+  },
+  "Medium": {
+   "steps": 17,
+   "played": 21,
+   "turned": {"whole": 35.36, "whole_most": 65.13, "bone": 6.418, "bone_most": 15.21},
+   "tipped": {"whole": 12.35, "whole_most": 52.32, "bone": 6.411, "bone_most": 8.308}
+  },
+  "Large": {
+   "steps": 13,
+   "played": 20,
+   "turned": {"whole": 28.43, "whole_most": 77.94, "bone": 8.535, "bone_most": 12.95},
+   "tipped": {"whole": 27.21, "whole_most": 67.76, "bone": 7.899, "bone_most": 19.33}
+  }
+ },
+ "speed": {
+  "hind": {
+   "steps": 62,
+   "turned": {"share": [0.2888, 0.3558, 0.4313], "likely": [0.3495, 0.376]},
+   "tipped": {"share": [0.5528, 0.6654, 0.7849], "likely": [0.6602, 0.6795]},
+   "recorded": [0.6261, 0.7213, 0.829]
+  },
+  "front": {
+   "steps": 70,
+   "turned": {"share": [0.4293, 0.5084, 0.5751], "likely": [0.4849, 0.533]},
+   "tipped": {"share": [0.5661, 0.6511, 0.7346], "likely": [0.6357, 0.6662]}
+  }
+ },
+ "path": {
+  "hind": {"middle": [[0.1337, -0.3942, 0.1902], [0.175, -0.3648, 0.2241], [0.1846, -0.3447, 0.2527], [0.1692, -0.3287, 0.2753], [0.1659, -0.3112, 0.2965], [0.1651, -0.2897, 0.3182], [0.1787, -0.2577, 0.3367], [0.1949, -0.2296, 0.3513], [0.2047, -0.2061, 0.3627], [0.2223, -0.1638, 0.3692], [0.2323, -0.1073, 0.3789], [0.2506, -0.06386, 0.3743], [0.255, 0.001424, 0.3717], [0.2556, 0.05711, 0.3606], [0.2487, 0.1151, 0.3532], [0.2315, 0.1692, 0.3398], [0.216, 0.2044, 0.3284], [0.2139, 0.222, 0.3179], [0.2385, 0.2228, 0.3104], [0.2658, 0.1832, 0.308], [0.307, 0.07333, 0.2995]], "far": [[0.2502, -0.4428, 0.7144], [0.2912, -0.3463, 0.7324], [0.2914, -0.2313, 0.7461], [0.2788, -0.1291, 0.7528], [0.2715, -0.07086, 0.7415], [0.2832, -0.005628, 0.7328], [0.2825, 0.07345, 0.7289], [0.2849, 0.1339, 0.7193], [0.3101, 0.2009, 0.7076], [0.3114, 0.2812, 0.6874], [0.3187, 0.3352, 0.6605], [0.2983, 0.3943, 0.6302], [0.2879, 0.4628, 0.5922], [0.2349, 0.528, 0.5456], [0.1778, 0.5849, 0.4904], [0.1314, 0.6195, 0.4586], [0.1409, 0.6588, 0.4286], [0.1206, 0.6861, 0.4102], [0.142, 0.6857, 0.3941], [0.1705, 0.6271, 0.3694], [0.2794, 0.5574, 0.3609]]},
+  "front": {"middle": [[0.3319, -0.2077, 0.386], [0.3265, -0.123, 0.4124], [0.3511, -0.02101, 0.4118], [0.3509, 0.09346, 0.4074], [0.3369, 0.1934, 0.4032], [0.2963, 0.2667, 0.396], [0.2286, 0.324, 0.3883], [0.1736, 0.3631, 0.3697], [0.08178, 0.3997, 0.3596], [0.09264, 0.4151, 0.3399], [0.0, 0.4318, 0.3203], [0.007372, 0.4419, 0.3073], [0.08459, 0.4515, 0.2876], [0.1145, 0.463, 0.2595], [0.1388, 0.4734, 0.2334], [0.1597, 0.4801, 0.2045], [0.1682, 0.4868, 0.1875], [0.1511, 0.4948, 0.1751], [0.1325, 0.4968, 0.1835], [0.1258, 0.4898, 0.1912], [0.1281, 0.4813, 0.2122]], "far": [[0.2195, -0.5999, 0.5352], [0.2521, -0.5218, 0.5797], [0.2932, -0.3998, 0.6005], [0.2907, -0.2895, 0.617], [0.2885, -0.1764, 0.636], [0.2649, -0.07996, 0.6561], [0.2322, 0.001135, 0.6703], [0.2062, 0.06759, 0.6789], [0.1698, 0.1238, 0.69], [0.1485, 0.1637, 0.688], [0.133, 0.2006, 0.6912], [0.1123, 0.2367, 0.687], [0.1162, 0.282, 0.675], [0.1138, 0.3159, 0.6683], [0.1404, 0.3745, 0.6553], [0.158, 0.4449, 0.6344], [0.1997, 0.5297, 0.6121], [0.185, 0.625, 0.5924], [0.1752, 0.707, 0.5743], [0.1708, 0.7255, 0.5732], [0.1983, 0.6726, 0.6044]]}
+ },
+ "drawn": {"step": "al05f82", "turned": 0.1947, "tipped": 0.05623}
+}

@@ -690,6 +690,18 @@ bones-roll-view *FLAGS:
 bones-roll-check:
     {{ HEADLESS }} tools/bones_roll_view.py -- --self-test
 
+# Hold the published angles of living alligators' limbs, read two ways, against the same steps recorded in full. Needs both tables and the alligator deposit. No Blender, a few seconds: just bones-tipped "Tables A3-12_limb joint angles.xlsx" "Tables A1-2_body size speed and stride parameters.xlsx" osim_analysis.zip --verify
+bones-tipped ANGLES SIZES GATOR *FLAGS:
+    {{ PYTHON }} -I tools/bones_tipped.py --angles "{{ ANGLES }}" --sizes "{{ SIZES }}" --steps "{{ GATOR }}" {{ FLAGS }}
+
+# Draw a recorded step with the same leg set by its published angles read two ways, chart how far off each is and, with --film, film the step. Needs what bones-tipped wrote: just bones-tipped-view --publish docs/bones/v35 --film
+bones-tipped-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tipped_view.py -- {{ FLAGS }}
+
+# Stage a made-up leg read two ways and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty spoiled ones noticed, with no deposit
+bones-tipped-check:
+    {{ HEADLESS }} tools/bones_tipped_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

@@ -746,6 +746,17 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V35. A recorded step of Bones V19's alligators with the same leg set by the angles
+# published for it, Figshare 16669747, read two ways.
+[[annotations]]
+path = ["docs/bones/v35/*.json", "docs/bones/v35/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Masaya Iijima, V. David Munteanu, Ruth M. Elsey and Richard W. Blob",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
