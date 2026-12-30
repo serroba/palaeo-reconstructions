@@ -64,7 +64,7 @@ The hip's height as a share of the leg goes up by 0.47 for a leg ten times as lo
 
 ## What this means for the two base models
 
-- **A walk for a new animal** can be asked of `tools/bones/kin.py`: the animal's leg and its relatives' walks go in, and eight numbers come out. It knows of no animal.
+- **A walk for a new animal** can be asked of `tools/bones/kin.py`: the animal's leg and its relatives' walks go in, and eight numbers come out. It knows of no animal. [Bones V33](../v33/README.md) holds such a guess to what the leg can reach.
 - **The two lines need two bases.** That was supposed from their hips. Here each line's walk put on the other's leg is worse than no rule.
 - **The bird line has one kind of bird in it**, so the same test cannot be made there yet. A second one, larger or smaller, would show whether its hip's height goes by size as well.
 
