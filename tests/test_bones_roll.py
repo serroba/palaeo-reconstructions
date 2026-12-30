@@ -342,7 +342,7 @@ class Deposits(unittest.TestCase):
                 np.testing.assert_allclose(walk.joints, tool.rolled(swung, far).joints)
                 _, family = told_by([], {name: longs[name] for name in order}, far)
                 guess = kin.guessed([one for one in family if one.name != "al05"], longs["al05"])
-                self.assertEqual(tells[foot], replace(guess, lift=walk.numbers.lift, out=walk.numbers.out))
+                alike(tells[foot], replace(guess, lift=walk.numbers.lift, out=walk.numbers.out))
             self.assertEqual((table["step"]["leg"], table["step"]["moments"], table["deinosuchus"]["moments"]), (swung.name, 9, farther.MOMENTS))
             self.assertAlmostEqual(table["deinosuchus"]["leg_m"], big[0][0].reach, places=3)
             with np.load(where / "film" / "one.npz") as film:
