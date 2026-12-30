@@ -221,6 +221,9 @@ jobs:
 
       - name: Round a made-up animal's skin and hold what is saved to its arrays
         run: just BLENDER="$HOME/blender/blender" bones-round-check
+
+      - name: Pose a made-up leg and hold every bone of what is saved to its arrays
+        run: just BLENDER="$HOME/blender/blender" bones-gator-check
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

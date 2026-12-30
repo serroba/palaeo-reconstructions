@@ -1,0 +1,75 @@
+{
+ "about": {"units": "shares of the animal's own thigh from hip to knee, degrees, kilograms, and metres for the Tyrannosaurus", "told": "what the rule is given at each moment: where the body was and which way it was turned, and where the marker at the base of the toes was. And the ranges of the joints, which are the least and the most in the steps of the other animals", "leans": "the pose the rule stays nearest. upright: the joints that fold the leg at the middle of their ranges and the others at nought, a leg that folds in an upright plane facing straight ahead, as the rule was written for the Tyrannosaurus. hips: the same with the hip's two sideways turns at the middle of their ranges too. middle: every joint at the middle of its range. none: poses drawn anywhere in the ranges and moved until the foot is in its place", "steps": "the part of each step with the foot on the ground, asked at so many moments spread evenly over it. knee and ankle: how far each lies from the recorded one, in thighs. Each step counts once, by its middle moment, and the number is the middle step's. worst_step_knee: the farthest step's. thigh_from_down_deg: the angle between the thigh and straight down. steps_nearer_than_none: the steps whose knee is nearer than a pose picked by no rule puts it. not_found: poses the solver did not settle on, over all three leans", "loose": "how far the leg as its authors fitted it lies from the filmed markers of the knee and the ankle, in thighs. No rule can be judged finer than this", "joints": "for each joint and each lean, how far it is turned from the recording whichever way, and which way: more than nought is turned too far toward the greater angle", "animals": "the same knees by animal, lightest first", "ranges": "the least and the most each joint was turned through in every recorded step of all eight animals. The ranges the rule is given leave out the animal it is asked about", "outside": "the share of the asked moments at which the animal turned some joint farther than any of the others did, so that no pose in the ranges is the recorded one", "swing": "the one step recorded with its swing: the moments with the foot in the air, and those with it on the ground, told as steps are but over moments. jumps: the farthest the knee goes from one moment to the next, in thighs", "moved": "what hangs on the middles: at some moments of one step of each animal, how far the knee lies from the recorded one with the hips lean as it is and with one middle at a time moved by moved_deg down and up", "read": "the markers fitted afresh from a little off the authors' angles. off_deg: the farthest any joint then turns from theirs, the middle fit and the worst. left_over: how much of the markers' miss the authors' fit leaves above the fresh one's, as a share, the middle fit and the worst. Never less than nought but for rounding: the fresh fit is the better", "tyrannosaurus": "the right leg of the published model as the standing study stands it, posed through the same description of a leg. knee_from_upright_m: how far the other two leans put its knee from where the first does", "not_measured": "a leg on the bird line against a recording; the animal's balance, for the model has one leg and the alligator stood on four; the toes, which are one piece with the foot here"},
+ "version": "bones-v19",
+ "source": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"},
+ "asked": {"animals": 8, "steps": 51, "moments_of_each": 8, "picked_by_no_rule_at_each": 8, "outside": 0.04657},
+ "steps": {
+  "moments": 408,
+  "not_found": 3,
+  "recorded": {"thigh_from_down_deg": 47.42},
+  "upright": {"knee": 0.3322, "ankle": 0.4101, "worst_step_knee": 0.4122, "thigh_from_down_deg": 34.62, "steps_nearer_than_none": 43},
+  "hips": {"knee": 0.1813, "ankle": 0.2321, "worst_step_knee": 0.3207, "thigh_from_down_deg": 43.12, "steps_nearer_than_none": 50},
+  "middle": {"knee": 0.1783, "ankle": 0.2336, "worst_step_knee": 0.3178, "thigh_from_down_deg": 43.31, "steps_nearer_than_none": 50},
+  "none": {"knee": 0.3805, "ankle": 0.4316, "worst_step_knee": 0.5522, "thigh_from_down_deg": 54.8},
+  "loose": {"knee": 0.09839, "ankle": 0.08346},
+  "joints": {
+   "hip_extension": {"upright": [9.296, 0.4787], "hips": [6.277, -0.4894], "middle": [6.362, -0.8934]},
+   "Knee_Flexion": {"upright": [16.09, 15.26], "hips": [11.48, 10.71], "middle": [11.5, 11.34]},
+   "Ankle_Dflexion": {"upright": [12.2, -11.5], "hips": [8.097, -7.644], "middle": [8.278, -7.682]},
+   "foot_lift": {"upright": [28.53, -27.4], "hips": [15.14, -14.83], "middle": [15.25, -14.62]},
+   "hip_abduction": {"upright": [12.97, -11.95], "hips": [5.323, -0.2169], "middle": [4.975, -0.1874]},
+   "hip_rotation": {"upright": [26.31, -26.31], "hips": [13.04, -11.14], "middle": [11.82, -10.72]},
+   "foot_swivel": {"upright": [23.47, 18.06], "hips": [11.03, 6.084], "middle": [10.85, 5.836]},
+   "foot_roll": {"upright": [12.09, -6.593], "hips": [8.789, -6.374], "middle": [9.158, -6.231]}
+  },
+  "animals": {
+   "al11": {"weight_kg": 0.2345, "steps": 8, "upright": 0.3378, "hips": 0.159, "middle": 0.1553, "none": 0.3365, "loose": 0.07214},
+   "al12": {"weight_kg": 0.2406, "steps": 4, "upright": 0.3476, "hips": 0.1675, "middle": 0.172, "none": 0.3484, "loose": 0.1229},
+   "al10": {"weight_kg": 0.2536, "steps": 8, "upright": 0.3179, "hips": 0.1813, "middle": 0.178, "none": 0.3398, "loose": 0.106},
+   "al07": {"weight_kg": 1.395, "steps": 8, "upright": 0.3594, "hips": 0.2165, "middle": 0.2135, "none": 0.4127, "loose": 0.1138},
+   "al08": {"weight_kg": 1.579, "steps": 2, "upright": 0.4056, "hips": 0.2951, "middle": 0.2922, "none": 0.3793, "loose": 0.1168},
+   "al09": {"weight_kg": 2.045, "steps": 7, "upright": 0.3771, "hips": 0.287, "middle": 0.2846, "none": 0.4746, "loose": 0.07185},
+   "al05": {"weight_kg": 5.642, "steps": 13, "upright": 0.281, "hips": 0.1515, "middle": 0.1494, "none": 0.3656, "loose": 0.08244},
+   "Flounder": {"weight_kg": 140.0, "steps": 1, "upright": 0.3987, "hips": 0.3207, "middle": 0.3178, "none": 0.3842, "loose": 0.127}
+  }
+ },
+ "swing": {
+  "trial": "al05f90",
+  "moments": {"air": 10, "ground": 58},
+  "seconds": 3.35,
+  "thigh_m": 0.07293,
+  "air": {"upright": 0.1733, "hips": 0.1754, "middle": 0.1737, "none": 0.3535},
+  "ground": {"upright": 0.2811, "hips": 0.1659, "middle": 0.1648, "none": 0.4048},
+  "jumps": {"upright": 0.4661, "hips": 0.506, "middle": 0.519, "recorded": 0.3074}
+ },
+ "moved": {
+  "moved_deg": 20.0,
+  "moments": 32,
+  "as_it_is": 0.2042,
+  "joints": {"hip_extension": [0.2387, 0.188], "Knee_Flexion": [0.1327, 0.3188], "Ankle_Dflexion": [0.2707, 0.171], "foot_lift": [0.2593, 0.1719], "hip_abduction": [0.2285, 0.1935], "hip_rotation": [0.2632, 0.1645]}
+ },
+ "ranges": {"hip_extension": [-79.1, 82.73], "Knee_Flexion": [25.65, 130.6], "Ankle_Dflexion": [-0.2614, 154.2], "foot_lift": [-162.3, 32.87], "hip_abduction": [-2.742, 67.7], "hip_rotation": [-31.58, 71.37], "foot_swivel": [-96.31, 94.44], "foot_roll": [-91.43, 101.8]},
+ "read": {
+  "fits": 204,
+  "animals": {
+   "al11": {"off_deg": [1.586, 7.332], "left_over": [0.004559, 0.2242], "least_left_over": 0.0006407},
+   "al12": {"off_deg": [1.812, 28.41], "left_over": [0.009147, 0.2834], "least_left_over": 0.0009509},
+   "al10": {"off_deg": [1.768, 47.85], "left_over": [0.003627, 0.3415], "least_left_over": 0.0005198},
+   "al07": {"off_deg": [0.5503, 7.367], "left_over": [0.0004469, 0.03334], "least_left_over": 9.102e-05},
+   "al08": {"off_deg": [0.5904, 7.928], "left_over": [0.0003091, 0.02045], "least_left_over": 0.0001305},
+   "al09": {"off_deg": [0.5395, 16.7], "left_over": [0.0004992, 0.08466], "least_left_over": 8.456e-05},
+   "al05": {"off_deg": [0.3129, 7.125], "left_over": [7.273e-05, 0.02911], "least_left_over": 3.527e-06},
+   "Flounder": {"off_deg": [0.4081, 2.273], "left_over": [2.583e-05, 0.001248], "least_left_over": 1.554e-06}
+  }
+ },
+ "tyrannosaurus": {
+  "hips_down_m": 0.238,
+  "thigh_m": 1.22,
+  "poses": {
+   "upright": {"hip_extension": -13.56, "knee_angle": 38.01, "ankle_angle": -45.83, "mtp_angle": 21.49, "hip_abduction": 1e-10, "hip_rotation": 4.158e-11, "knee_varus": -1.774e-10, "toe_roll": 7.247e-11, "phalanx_angle": -0.1138},
+   "hips": {"hip_extension": -13.02, "knee_angle": 37.08, "ankle_angle": -45.9, "mtp_angle": 21.91, "hip_abduction": 2.734, "hip_rotation": 1.087, "knee_varus": -4.828, "toe_roll": 1.97, "phalanx_angle": -0.07518},
+   "middle": {"hip_extension": -16.42, "knee_angle": 42.52, "ankle_angle": -48.43, "mtp_angle": 41.32, "hip_abduction": 10.01, "hip_rotation": 5.04, "knee_varus": -17.96, "toe_roll": 7.232, "phalanx_angle": -19.12}
+  },
+  "knee_from_upright_m": {"hips": 0.06314, "middle": 0.2387}
+ }
+}
