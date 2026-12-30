@@ -67,7 +67,7 @@ The limit cut the stride of three animals. The knee came nearer in two of them, 
 ## What this does not show
 
 - **How Deinosuchus walked.** The bones are an alligator's, the numbers are living alligators' and the poses are a rule's.
-- **That a large animal's step is as short as this says.** The rule turns the foot about one point at the base of the toes. A living foot rolls on to its toes, which is likely why it reaches farther, though that was not tried here. The 140 kg alligator took a stride of 2.21 where the rule, told all its other numbers, has 1.61 as the longest. The enlarged leg may fall short as much.
+- **That a large animal's step is as short as this says.** The rule turns the foot about one point at the base of the toes. A living foot rolls on to its toes, which is likely why it reaches farther, though that was not tried here. [Bones V34](../v34/README.md) tries it. The 140 kg alligator took a stride of 2.21 where the rule, told all its other numbers, has 1.61 as the longest. The enlarged leg may fall short as much.
 - **Where the toes are.** They are stiff here, and go up to 22 cm into the ground as the heel lifts. The pictures show it.
 - **A smooth leg.** Each moment is posed by itself. The knee jumps where the heel passes over the toes and just after the foot lifts, by up to 0.41 of a thigh in 1/68 of a stride. The one alligator recorded with its swing never went faster than 0.23. Posing a stride's moments together was tried on that alligator and on the tinamou, and left the knees as far off and the jump nearly as large, so it was dropped.
 - **Balance, load or strength.** Whether muscles could hold either stand was not asked.
