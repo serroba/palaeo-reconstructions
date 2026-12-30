@@ -124,12 +124,20 @@ def places(few: Few, at: Moment, outward: float) -> tuple[Array, Array]:
     return hip, foot
 
 
+def paced(ahead: Array, stride: float) -> float:
+    """How far a body goes from one moment to the next, by how far it goes in a whole stride. A record shorter than one tells only the straight line nearest to it, which a body that hurries and lingers bends a little."""
+    whole = round(stride)
+    if len(ahead) > whole > 0:
+        return float((ahead[whole:] - ahead[:-whole]).mean()) / whole
+    return float(np.polyfit(np.arange(len(ahead)), ahead, 1)[0]) if len(ahead) > 1 else 0.0
+
+
 def read(hip: Array, foot: Array, turns: Sequence[Array], down: NDArray[np.bool_], stride: float, share: float, outward: float) -> Few:
     """The numbers of a recorded walk: from where the hip and the foot were along the ground's axes, how the body was turned in them, when the foot was down, and how many moments a stride takes."""
     at = phases(down, stride, share)
     on = np.flatnonzero(down)
     height = float((hip - foot)[on, UP].mean())
-    pace = float(np.polyfit(np.arange(len(hip)), hip[:, AHEAD], 1)[0]) if len(hip) > 1 else 0.0
+    pace = paced(hip[:, AHEAD], stride)
     # The foot is as far ahead of the hip halfway through as an even pace makes it over all the moments it is down.
     ahead = [foot[k, AHEAD] - hip[k, AHEAD] - pace * stride * share * (0.5 - at[k].share) for k in on]
     ways = swing.swings(foot, down, 1.0, outward) if not down.all() else []

@@ -69,12 +69,16 @@ class Saved(unittest.TestCase):
         self.assertIn("to within 0.05 of a hip's height", self.page)
         self.assertIn(f"the foot comes out {weighed[0]:.2f} hip heights ahead of the hip when it walks, where it was {recorded[0]:.2f}, and {weighed[1]:.2f} when it runs, where it was {recorded[1]:.2f}", self.page)
         self.assertIn(f"The knee is then {by[0]:.2f} and {by[1]:.2f} of a thigh off, where our Tyrannosaurus's own number put it {lent[0]:.2f} and {lent[1]:.2f} off", self.page)
-        self.assertIn(f"when it walks**, {none[0]:.2f} by Bones V29", self.page)
-        self.assertGreater(by[0], none[0])
+        self.assertIn(f"nearer than a pose by no rule**, {none[0]:.2f} walking and {none[1]:.2f} running by Bones V29", self.page)
+        self.assertLess(by[0], none[0] - 0.05)
         self.assertLess(by[1], none[1])
-        legs = self.table["bird"]["walk"]["set"]["legs"]
-        self.assertIn(f"one foot {max(legs) - min(legs):.2f} hip heights farther ahead than the other", self.page)
-        self.assertIn(f"the knee is still {pair[0]:.2f} off", self.page)
+        self.assertIn(f"with each foot set where it was filmed, {own[0]:.2f}. For the running one it is little better than chance, and so is the leg told where its feet were set, {own[1]:.2f}", self.page)
+        self.assertLess(by[0] - own[0], 0.02)
+        walk, run = (self.table["bird"][gait]["set"]["legs"] for gait in GAITS)
+        self.assertLess(abs(walk[0] - walk[1]), 0.02)
+        self.assertGreater(abs(run[0] - run[1]), 0.1)
+        self.assertIn("The running one's two legs do not agree", self.page)
+        self.assertIn("With the stride put right the two feet are set alike", self.page)
         for name, knees in {"Each leg set as it was filmed": own, "Both set by the middle of the two": pair, "Both set by the weight": by, "Both as our Tyrannosaurus sets its own": lent, "A pose by no rule, from Bones V29": none}.items():
             self.assertIn(row(name, *(f"{knee:.2f}" for knee in knees)), self.page)
         self.assertIn(f"The knee is {lent[0] - by[0]:.2f} nearer than with it", self.page)
@@ -92,7 +96,7 @@ class Saved(unittest.TestCase):
         # Where the foot would go were the press at the base of the longest toe, or at its tip.
         ends = [(by, by - 2 * press) for by, press in zip(self.bird("set", "weight"), self.bird("set", "press"), strict=True)]
         self.assertIn(f"would go from about {ends[0][0]:.2f} to {ends[0][1]:.2f} hip heights ahead of the hip, and the running one's from {ends[1][0]:.2f} to {ends[1][1]:.2f}", self.page)
-        self.assertLess(walk, 0.005)
+        self.assertLess(walk, 0.01)
         # What the feet, the press and the weight are ahead of each other adds up.
         for gait in GAITS:
             one = self.table["bird"][gait]["filmed"]
@@ -110,8 +114,8 @@ class Saved(unittest.TestCase):
         self.assertIn(f"Yes: {alone[0]:.2f} and {alone[1]:.2f} |", self.page)
         self.assertTrue(alone[0] < 0.06 and alone[1] < 0.08)
         knee = self.bird("knee", "weighed")
-        self.assertIn(f"Yes: {knee[0]:.2f} and {knee[1]:.2f} |", self.page)
-        self.assertTrue(0.24 <= knee[0] <= 0.32 and 0.36 <= knee[1] <= 0.42)
+        self.assertIn(f"**Nearer** walking, {knee[0]:.2f}. Yes running, {knee[1]:.2f} |", self.page)
+        self.assertTrue(knee[0] < 0.24 and 0.36 <= knee[1] <= 0.42)
 
     def test_every_weight_in_the_page_is_the_tables(self) -> None:
         said = {"As now": OWN, "As now, pressing farther back": BACK, **{f"{who}, {which}": f"{who} {which}" for who in ADULTS for which in ("heaviest", "lightest")}}

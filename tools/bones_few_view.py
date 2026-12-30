@@ -72,7 +72,9 @@ BOX = (-2.6, 7.6, -1.45, 11.3)
 PACE = {"alligator": (10, 1), "tinamou": (20, 2)}
 KINDS = {"alligator": "Alligators, walking", "tinamou.walk": "Bird, walking", "tinamou.run": "Bird, running"}
 PARTS = {"down": "Foot on the ground", "air": "Foot in the air"}
-LONG, TOP, APART = 13.5, 6.05, 0.62
+LONG, TOP, APART = 11.4, 6.05, 0.62
+# The chart's left and right edges, and how far from a dot's middle it still is.
+SHEET, DOT = (-3.65, 8.65), 0.12
 # How many corners a ring has round it.
 ROUND = 64
 
@@ -141,12 +143,12 @@ def charted(table: Mapping[str, Any], into: Any) -> tuple[float, float, float, f
         if way == OURS:
             ring(name, (x, -0.5 * depth, z), colours[way], into)
         else:
-            view.ball(name, (x, -0.5 * depth, z), 0.12, colours[way], into)
+            view.ball(name, (x, -0.5 * depth, z), DOT, colours[way], into)
 
     for way, x in zip(said, (-3.3, 0.15, 2.4, 5.65), strict=True):
         dot(f"key.{way}", x, TOP + 0.7, way, 0)
         view.words(said[way], x + 0.2, TOP + 0.64, 0.17, into)
-    for k, share in enumerate((0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6)):
+    for k, share in enumerate((0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7)):
         view.bar("Rule", LONG * share - 0.008, LONG * share + 0.008, low, TOP - 0.4, 6.0, INK if not k else paint("#c9cbcf"), into)
         view.words(f"{share:g}", LONG * share, low - 0.27, 0.17, into, QUIET, "CENTER")
     for part, words in PARTS.items():
@@ -164,7 +166,7 @@ def charted(table: Mapping[str, Any], into: Any) -> tuple[float, float, float, f
     view.words("Four supposed: how long the foot is down, how far ahead it is set, and how it is lifted. The rest are the animal's own.", -3.4, low - 0.93, 0.17, into)
     view.words(f"{CREDITS['alligator']} · {CREDITS['tinamou']}", -3.4, low - 1.23, 0.105, into, QUIET)
     view.words("Not reviewed by a specialist", -3.4, low - 1.4, 0.105, into, QUIET)
-    return (-3.65, 8.65, low - 1.63, TOP + 2.1)
+    return (*SHEET, low - 1.63, TOP + 2.1)
 
 
 def misdrawn(table: Mapping[str, Any]) -> list[str]:
@@ -178,6 +180,8 @@ def misdrawn(table: Mapping[str, Any]) -> list[str]:
             continue
         if abs(thing.matrix_world.translation.x - x) > 1e-5 or abs(thing.matrix_world.translation.z - z) > 1e-5:
             faults.append(f"{name}: not at its place")
+        if not SHEET[0] < x - DOT < x + DOT < SHEET[1]:
+            faults.append(f"{name}: off the chart's edge")
         wanted = NONE if way == "none" else WAYS[FULL if way == FULL else TOLD][0]
         if max(abs(a - b) for a, b in zip(thing.color, wanted, strict=True)) > 1e-4:
             faults.append(f"{name}: not in its colour")
@@ -192,7 +196,7 @@ def tested_chart() -> None:
     """The chart of a made-up table, whole and spoiled, with two dots' places worked out by hand."""
     table = {"legs": {f"{kind}.{part}": {"legs": 3, **{way: {"knee": 0.05 + 0.1 * w + 0.01 * k} for w, way in enumerate((FULL, TOLD, OURS, "none"))}} for k, kind in enumerate(KINDS) for part in PARTS}}
 
-    def fresh() -> None:
+    def fresh(table: Mapping[str, Any] = table) -> None:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         view.studio()
         charted(table, view.group("Chart"))
@@ -222,7 +226,7 @@ def tested_chart() -> None:
     if misdrawn(table):
         raise SystemExit(f"bones few view self-test: the chart is not as its table: {misdrawn(table)[0]}")
     # The running bird told eight numbers, 0.17 of a thigh off: third row of the first part. The alligators by no rule, 0.35: first row of the second.
-    for name, x, z in (("down.tinamou.run.told", 2.295, 4.06), ("air.alligator.none", 4.725, 2.69)):
+    for name, x, z in (("down.tinamou.run.told", 1.938, 4.06), ("air.alligator.none", 3.99, 2.69)):
         at = bpy.data.objects[name].matrix_world.translation
         if abs(at.x - x) > 1e-5 or abs(at.z - z) > 1e-5:
             raise SystemExit(f"bones few view self-test: {name} is at {at.x:.3f}, {at.z:.3f}")
@@ -232,7 +236,12 @@ def tested_chart() -> None:
         bpy.context.view_layer.update()
         if not misdrawn(table):
             raise SystemExit(f"bones few view self-test: {said}, and it was not noticed")
-    print(json.dumps({"chart": "passed", "spoiled_and_noticed": len(spoils)}))
+    # A knee so far off that its dot would be past the picture's right edge.
+    far = {"legs": {**table["legs"], "tinamou.walk.air": {**table["legs"]["tinamou.walk.air"], OURS: {"knee": 0.8}}}}
+    fresh(far)
+    if misdrawn(far) != ["air.tinamou.walk.ours: off the chart's edge"]:
+        raise SystemExit("bones few view self-test: a dot off the chart's edge, and it was not noticed")
+    print(json.dumps({"chart": "passed", "spoiled_and_noticed": len(spoils) + 1}))
 
 
 def as_told(stride: Mapping[str, Any], held: Mapping[str, Any]) -> None:
