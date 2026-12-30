@@ -502,6 +502,18 @@ bones-round-view *FLAGS:
 bones-round-check:
     {{ HEADLESS }} tools/bones_round_view.py -- --self-test
 
+# Give the rule that poses the Tyrannosaurus leg the hips and feet of living alligators, and say how far its leg lands from the recorded one. No Blender, about a minute on eight cores: just bones-gator osim_analysis.zip "Hutchinson Trex SIMM 2005-2013.zip" --verify
+bones-gator STEPS LEG *FLAGS:
+    {{ PYTHON }} -I tools/bones_gator.py --steps "{{ STEPS }}" --leg "{{ LEG }}" {{ FLAGS }}
+
+# Draw the recorded leg with the rule's leg over it and, with --film, film the step. Needs what bones-gator wrote
+bones-gator-view *FLAGS:
+    {{ HEADLESS }} tools/bones_gator_view.py -- {{ FLAGS }}
+
+# Stage a made-up leg, open the saved scene again, hold every bone against the arrays at every moment, and see nine spoiled scenes noticed, with no deposit
+bones-gator-check:
+    {{ HEADLESS }} tools/bones_gator_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

@@ -558,6 +558,19 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V19. The recorded alligator leg of Iijima, Blob and Hutchinson, and
+# the Tyrannosaurus leg posed the same way. The DOI records of both deposits
+# give CC BY 4.0 and their figshare records state no licence: see
+# docs/bones/v19/README.md.
+[[annotations]]
+path = ["docs/bones/v19/*.json", "docs/bones/v19/*.webp"]
+SPDX-FileCopyrightText = [
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2017 John Hutchinson, Scott Delp, F. Clay Anderson and Silvia S. Blemker",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
