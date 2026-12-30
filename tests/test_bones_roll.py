@@ -34,7 +34,7 @@ from bones.kin import Relative
 from bones.legs import ALLIGATOR
 from bones.recorded import Asked, answered
 from bones_roll import CUT, HIGH, LINE, LOW, OWN, ROLLS, SIZED, TOES, Still
-from test_bones_far import boned
+from test_bones_far import alike, boned
 from test_bones_few import WALK, WAY
 from test_bones_kin import FAMILY, LARGER, LARGEST, MID, SMALL, stepped
 
@@ -318,7 +318,8 @@ class Deposits(unittest.TestCase):
             for row, saying in zip(rows, sayings, strict=True):
                 _, family = told_by([], {name: longs[name] for name in order}, by[row.animal])
                 guess = kin.guessed([one for one in family if one.name != row.animal], longs[row.animal])
-                self.assertEqual((saying[SIZED], saying[OWN]), (guess, row.numbers))
+                alike(saying[SIZED], guess)
+                alike(saying[OWN], row.numbers)
                 most = (1.6 - guess.hip / longs[row.animal]) * longs[row.animal]
                 self.assertAlmostEqual(saying[CUT].stride, min(guess.stride, most))
             self.assertTrue(any(one[CUT] != one[SIZED] for one in sayings))
@@ -457,7 +458,7 @@ class Sums(unittest.TestCase):
         self.assertEqual(sayings[1]["told"], kin.guessed([replace(one, walks=(one.walks[0].times(1.1),)) for one in (SMALL, LARGEST)], LARGER.reach))
         rows, sayings = seen[11]
         self.assertEqual(([row.name for row in rows], rows[0].stride), (["run.left", "run.right"], 100.0 * 1.1))
-        self.assertEqual(sayings[0]["told"], rows[0].numbers)
+        alike(sayings[0]["told"], rows[0].numbers)
 
     def test_a_flat_foot_is_the_first_half_of_its_time_down(self) -> None:
         self.assertEqual(tool.flat(np.array([3.0, 1.0, 2.0, -9.0, -9.0, -9.0, -9.0])), 2.0)

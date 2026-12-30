@@ -12,7 +12,7 @@ import tempfile
 import unittest
 import zipfile
 from collections.abc import Sequence
-from dataclasses import replace
+from dataclasses import astuple, replace
 from pathlib import Path
 from typing import Any
 from unittest import mock
@@ -38,6 +38,11 @@ from test_bones_kin import FAMILY, HIGH, LARGER, LARGEST, MID, SMALL, stepped
 
 LEG = ALLIGATOR
 WAYS = bird.BODY_AXES
+
+
+def alike(one: few.Few, other: few.Few) -> None:
+    """Hold two walks' numbers to be the same. They are not asked with ==, which says that nothing equals a number that is not known, and which a last digit rounded otherwise would fail."""
+    np.testing.assert_allclose(astuple(one), astuple(other), rtol=1e-12, atol=1e-12)
 
 
 def boned(outward: float = 1.0) -> far.Bones:
@@ -196,7 +201,8 @@ class Sums(unittest.TestCase):
         self.assertEqual(got["kin", "small"][1], kin.guessed([LARGER, LARGEST], 0.1))
         self.assertLess(got["kin", "small"][1].hip / 0.1, 0.45)
         self.assertEqual(got["own", "largest"][1:], (HIGH.times(0.4), 0.4))
-        self.assertEqual((got["own", "tinamou.walk.left"][0].outward, got["own", "tinamou.walk.left"][1]), (-1.0, birds[0].numbers))
+        self.assertEqual(got["own", "tinamou.walk.left"][0].outward, -1.0)
+        alike(got["own", "tinamou.walk.left"][1], birds[0].numbers)
         guess = kin.guessed(FAMILY, 0.8)
         self.assertEqual(got["at", "high"][1:], (replace(guess, hip=0.6 * 0.8), 0.8))
         self.assertEqual(got["curve", "0.45"][1].hip, 0.45 * 0.8)
