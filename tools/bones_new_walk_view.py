@@ -26,6 +26,7 @@ import tempfile
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -107,12 +108,29 @@ def misplaced(knees: Mapping[str, np.ndarray], told: Mapping[str, np.ndarray], f
     return None
 
 
-def dressed_alike(wanted: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]]) -> str | None:
-    """What is wrong with the skin both animals wear, which is one skin: only the walk may differ."""
-    first, second = (bpy.data.objects[f"{name}.skin.{SKIN}"].data for name in WALKS)
-    if first != second:
-        return "the two animals do not wear one skin"
-    return shaped.misfit(wanted, next(iter(WALKS)))
+def dressed_alike(wanted: Mapping[str, tuple[np.ndarray, np.ndarray, np.ndarray]], names: Sequence[str] = tuple(WALKS)) -> str | None:
+    """What is wrong with the skin the animals wear, which is one skin: only the walk may differ."""
+    first, *others = (bpy.data.objects[f"{name}.skin.{SKIN}"].data for name in names)
+    if any(other != first for other in others):
+        return "the two animals do not wear one skin" if len(others) == 1 else "the animals do not wear one skin"
+    return shaped.misfit(wanted, names[0])
+
+
+def rounded_again(got: dress.Taken, done: Mapping[str, Any]) -> tuple[Worn, rounding.Net]:
+    """The hung skin rounded as the rounding study rounded it, and the net it lies on."""
+    known = np.column_stack([got.worn.shares, got.soft, got.bare])
+    net = rounding.after(rounding.whole(got.worn.points, got.faces.astype(np.int64), known, done["free"], float(done["tip"])), int(done["rounds"]))
+    if len(net.points) != len(done["points"]) or (net.faces != done["faces"]).any() or np.abs(net.points - done["points"]).max() > shaped.SAME:
+        fail("rounded again, the skin is not the one the table was made from")
+    return replace(got.worn, points=net.points, shares=net.values[:, : got.worn.shares.shape[1]]), net
+
+
+def in_hide(got: dress.Taken, net: rounding.Net) -> tuple[Any, tuple[np.ndarray, np.ndarray, np.ndarray], dict[str, tuple[Any, np.ndarray, str]]]:
+    """The rounded skin as a mesh in the leathery hide, what its triangles have to be, and what hangs on the head beside it."""
+    hides = [dress.leather(one, f"leather {one.name}") for one in got.artists]
+    mesh, *rest = shaped.skins(got.worn, got.faces, got.laid, got.which, got.soft, got.bare, net, hides)[SKIN]
+    beside = {name: (dress.covered(mesh_of(name, there, tris), *got.coats[name]), there, PELVIS) for name, (there, tris) in got.hung.items()}
+    return mesh, (rest[0], rest[1], rest[2]), beside
 
 
 def alone(who: str) -> None:
@@ -257,11 +275,7 @@ def main() -> None:
     if str(got.held["marked"]) != marks[0] or str(done["marked"]) != marks[0]:
         fail("the skin was hung on another walk than the one the table calls the old one")
     count = len(got.world)
-    known = np.column_stack([got.worn.shares, got.soft, got.bare])
-    net = rounding.after(rounding.whole(got.worn.points, got.faces.astype(np.int64), known, done["free"], float(done["tip"])), int(done["rounds"]))
-    if len(net.points) != len(done["points"]) or (net.faces != done["faces"]).any() or np.abs(net.points - done["points"]).max() > shaped.SAME:
-        fail("rounded again, the skin is not the one the table was made from")
-    worn = replace(got.worn, points=net.points, shares=net.values[:, : got.worn.shares.shape[1]])
+    worn, net = rounded_again(got, done)
     films = {key: walks.held(walk.poses) for key, walk in WALKS.items()}
     worlds = {key: np.asarray(films[key][f"{walk.name}.world"], dtype=np.float64) for key, walk in WALKS.items()}
     out = float(carried["out"])
@@ -271,9 +285,7 @@ def main() -> None:
     scene.frame_start, scene.frame_end, scene.render.fps = 1, count, FPS
     dress.outside(scene)
     dress.cleared(got.coats)
-    hides = [dress.leather(one, f"leather {one.name}") for one in got.artists]
-    mesh, *rest = shaped.skins(got.worn, got.faces, got.laid, got.which, got.soft, got.bare, net, hides)[SKIN]
-    beside = {name: (dress.covered(mesh_of(name, there, tris), *got.coats[name]), there, PELVIS) for name, (there, tris) in got.hung.items()}
+    mesh, rest, beside = in_hide(got, net)
     whole, every = np.arange(len(worn.points)), list(range(count))
 
     def ground(_: int) -> np.ndarray:
@@ -315,7 +327,7 @@ def main() -> None:
     scene = bpy.context.scene
     checked = sorted({0, passing, count // 2, count - 1})
     found = worn_view.held_up([*staged, *stills], checked)
-    whys = [worn_view.failing(found), dressed_alike({SKIN: tuple(rest)}), misplaced(kneed(worn), {key: carried[f"{key}.set_out.knees"] for key in WALKS}, checked)]
+    whys = [worn_view.failing(found), dressed_alike({SKIN: rest}), misplaced(kneed(worn), {key: carried[f"{key}.set_out.knees"] for key in WALKS}, checked)]
     if any(whys) or scene.frame_end != count:
         fail(f"opened again, {next((why for why in whys if why), 'the scene has not the walk\'s frames')}")
 
