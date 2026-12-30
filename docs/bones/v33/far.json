@@ -1,0 +1,52 @@
+{
+ "about": {"units": "strides and heights as shares of the leg, from the hip by way of the knee and the ankle to the base of the toes; knees in the animal's own thighs; metres, kilograms and degrees where named", "living": "stride: the one the animal took, its middle step's. relatives: the middle one of the other alligators'. longest: the longest the leg reaches told only the other alligators' numbers and its size. longest_own: the same told its own other numbers. The bird is told its own only, both legs, and the middle one is given", "miss": "how far the stride by each way is from the one taken, as the size of the natural logarithm of one over the other: the middle one of the eight alligators, and for how many of them longest is nearer than relatives", "knee": "how far off the knee is with the foot on the ground, each of the eight alligators counted once. sized: as in docs/bones/v32. cut: the same but the stride no longer than longest. far: the stride longest. not_found: moments at which the leg does not reach", "curve": "the longest stride of the enlarged leg with its hip at each height, told the eight alligators' other numbers. No number: none of 0.3 legs or more", "deinosuchus": "hip: low, as the middle alligator's; high, as the largest one's; line, on a straight line through all eight over the length of the leg. longest: the longest stride it reaches. stride: that or the alligators' middle one, whichever is shorter. whole: moments of 68 at which the leg reaches, in the air as well. uncut: the same with the alligators' stride. thigh: how far from plumb the thigh is halfway through the foot's time down, and how far that is outward. knee: how far it is bent then. at_an_end: the largest share of the foot's time down any joint is at an end of its range. quickest: the most the knee moves about the hip from one moment to the next, in thighs. under: how far the lowest point of the foot goes below the ground while it is down", "recorded_thigh": "how far from plumb each living alligator's thigh is halfway through the foot's time down: the least and the most of 50 steps", "recorded_quickest": "the most the knee of the one alligator recorded with its swing moves about the hip in as long a part of its stride", "scales": "how many times the authors enlarged each part of the alligator", "stride_seconds": "how long the largest alligator's stride took, over the square root of its leg's length over gravity, and what that makes for the enlarged leg. Only the film's pace. How fast a Deinosuchus walked is not known", "not_measured": "a bone of Deinosuchus; how high it stood; how it walked"},
+ "version": "bones-v33",
+ "source": {
+  "bird": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"}
+ },
+ "living": {
+  "al11": {"leg_m": 0.08002, "hip": 0.3721, "stride": 1.975, "relatives": 2.008, "longest": 2.066, "longest_own": 2.294},
+  "al12": {"leg_m": 0.08113, "hip": 0.3803, "stride": 2.008, "relatives": 1.975, "longest": 2.066, "longest_own": 2.275},
+  "al10": {"leg_m": 0.08208, "hip": 0.3465, "stride": 2.232, "relatives": 1.975, "longest": 2.188, "longest_own": 2.003},
+  "al07": {"leg_m": 0.1321, "hip": 0.511, "stride": 1.793, "relatives": 2.008, "longest": 2.078, "longest_own": 1.803},
+  "al08": {"leg_m": 0.1405, "hip": 0.5358, "stride": 1.733, "relatives": 2.008, "longest": 1.903, "longest_own": 2.066},
+  "al09": {"leg_m": 0.147, "hip": 0.5689, "stride": 2.012, "relatives": 1.975, "longest": 2.028, "longest_own": 1.747},
+  "al05": {"leg_m": 0.201, "hip": 0.5275, "stride": 1.767, "relatives": 2.008, "longest": 1.872, "longest_own": 1.637},
+  "Flounder": {"leg_m": 0.4563, "hip": 0.7197, "stride": 2.206, "relatives": 1.975, "longest": 1.106, "longest_own": 1.613},
+  "tinamou.walk": {"leg_m": 0.1699, "hip": 0.8218, "stride": 1.202, "longest_own": 1.37},
+  "tinamou.run": {"leg_m": 0.1699, "hip": 0.6162, "stride": 2.03, "longest_own": 2.742}
+ },
+ "miss": {"relatives": 0.1117, "longest": 0.05118, "longest_own": 0.1331, "nearer": 4},
+ "knee": {
+  "sized": {
+   "knee": 0.3411,
+   "animals": {"al05": 0.3309, "al07": 0.3055, "al08": 0.5533, "al09": 0.3702, "al10": 0.2709, "al11": 0.2902, "al12": 0.3514, "Flounder": 0.493},
+   "not_found": 18
+  },
+  "cut": {
+   "knee": 0.3285,
+   "animals": {"al05": 0.3044, "al07": 0.3055, "al08": 0.4454, "al09": 0.3702, "al10": 0.2709, "al11": 0.2902, "al12": 0.3514, "Flounder": 0.5909},
+   "not_found": 0
+  },
+  "far": {
+   "knee": 0.3345,
+   "animals": {"al05": 0.3044, "al07": 0.3163, "al08": 0.4454, "al09": 0.3793, "al10": 0.2859, "al11": 0.3083, "al12": 0.3527, "Flounder": 0.5909},
+   "not_found": 0
+  }
+ },
+ "curve": {"0.30": 2.188, "0.35": 2.153, "0.40": 2.1, "0.45": 2.034, "0.50": 1.959, "0.55": 1.872, "0.60": 1.775, "0.65": 1.659, "0.70": 1.528, "0.75": 1.372, "0.80": 1.187, "0.85": 0.9562, "0.90": 0.6406, "0.95": null},
+ "deinosuchus": {
+  "leg_m": 1.121,
+  "weight_kg": 3705.0,
+  "scales": {"Body": 6.779, "Thigh_proximal": 5.908, "Thigh_distal": 5.908, "Crus": 5.427, "Pes_digit": 5.276},
+  "relatives_stride": 1.992,
+  "moments": 68,
+  "low": {"hip": 0.5193, "hip_m": 0.5822, "longest": 1.928, "stride": 1.928, "stride_m": 2.162, "uncut": 66, "thigh": 39.92, "thigh_out": 34.06, "knee": 98.88, "at_an_end": 0.01887, "quickest": 0.4098, "under_m": 0.1988},
+  "high": {"hip": 0.7197, "hip_m": 0.8069, "longest": 1.469, "stride": 1.469, "stride_m": 1.647, "uncut": 54, "thigh": 31.38, "thigh_out": 27.72, "knee": 71.49, "at_an_end": 0.01887, "quickest": 0.3682, "under_m": 0.2226},
+  "line": {"hip": 0.9185, "hip_m": 1.03, "longest": 0.4781, "stride": 0.4781, "stride_m": 0.5361, "uncut": 25}
+ },
+ "recorded_thigh": {"least": 13.91, "most": 66.26},
+ "recorded_quickest": 0.2322,
+ "stride_seconds": {"largest": 6.723, "made": 2.273}
+}

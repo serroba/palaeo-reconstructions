@@ -666,6 +666,18 @@ bones-kin-view *FLAGS:
 bones-kin-check:
     {{ HEADLESS }} tools/bones_kin_view.py -- --self-test
 
+# Find how far each living leg reaches, hold guessed walks to it, and walk an alligator's leg enlarged to a Deinosuchus's size at two heights. Needs both deposits. No Blender, about two minutes on eight cores: just bones-far pcbi.1008843.s006.zip osim_analysis.zip --verify
+bones-far BIRD GATOR *FLAGS:
+    {{ PYTHON }} -I tools/bones_far.py --bird "{{ BIRD }}" --steps "{{ GATOR }}" {{ FLAGS }}
+
+# Draw the enlarged leg walking with its hips low and high, chart stride over hip height and, with --film, film both. Needs what bones-far wrote: just bones-far-view --publish docs/bones/v33 --film
+bones-far-view *FLAGS:
+    {{ HEADLESS }} tools/bones_far_view.py -- {{ FLAGS }}
+
+# Stage a made-up animal walking at two heights and a made-up chart, open the saved scene again, hold them to their numbers, and see eighteen spoiled ones noticed, with no deposit
+bones-far-check:
+    {{ HEADLESS }} tools/bones_far_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
