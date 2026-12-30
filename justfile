@@ -570,6 +570,18 @@ bones-fall-view *FLAGS:
 bones-fall-check:
     {{ HEADLESS }} tools/bones_fall_view.py -- --self-test
 
+# Hang the adult's rounded skin on one stride of the walk in use and of the walk that keeps going, with both of its steps, and say how the bones fit it, where the legs' skins meet and how far it is pulled. Needs what bones-skin-read, bones-round, bones-new-walk and bones-fall wrote. No Blender, about three minutes on eight cores: just bones-fall-skin --verify
+bones-fall-skin *FLAGS:
+    {{ PYTHON }} tools/bones_fall_skin.py {{ FLAGS }}
+
+# Draw the adult on the three walks in its hide and, with --film, film it, first in step and then each at its own pace. Needs what bones-fall-skin wrote and the thirteenth refit's study: just bones-fall-skin-view --publish docs/bones/v25 --film
+bones-fall-skin-view *FLAGS:
+    {{ HEADLESS }} tools/bones_fall_skin_view.py -- {{ FLAGS }}
+
+# Hang a made-up animal on three walks, open the saved scene again, hold it and the film's order against the arrays, and see six spoiled scenes noticed, with no study
+bones-fall-skin-check:
+    {{ HEADLESS }} tools/bones_fall_skin_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py
