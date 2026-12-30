@@ -472,6 +472,9 @@ def self_test() -> None:
         thing = found("bird.R_thigh")
         thing.data = mesh_of("Holed", np.array([list(one.co) for one in thing.data.vertices]), [list(one.vertices) for one in thing.data.polygons][1:])
 
+    def loose() -> None:
+        found("bird.R_thigh").data.vertices.add(1)
+
     def another() -> None:
         bpy.context.scene.collection.objects.link(bpy.data.objects.new("stray", found("rex.femur").data))
 
@@ -490,6 +493,7 @@ def self_test() -> None:
         "a far leg as light as the near one": (painted("rex.femur_L", BONE), "rex.femur_L: not in its colour"),
         "a bone in another's place": (swapped("rex.femur", "bird.path"), "rex.femur: not the bone"),
         "a face gone from a bone": (holed, "bird.R_thigh: not the bone"),
+        "a loose corner on a bone": (loose, "bird.R_thigh: not the bone"),
         "a thing too many": (another, "as many things"),
         "a frame too few": (lambda: setattr(bpy.context.scene, "frame_end", 8), "the walk's frames"),
         "a bone gone": (lambda: bpy.data.objects.remove(found("bird.Pelvis"), do_unlink=True), "has no bird.Pelvis"),
