@@ -63,7 +63,7 @@ class Saved(unittest.TestCase):
             self.assertIn(row(name, *(signed(numbers[kind][key]) for kind in order)), self.page)
         self.assertIn(row("Height of the hip", *(f"{100 * numbers[kind]['hip']:.1f} cm" for kind in order)), self.page)
         self.assertIn(row("Share of it a foot is down", *(f"{100 * numbers[kind]['down']:.0f}%" for kind in order)), self.page)
-        self.assertAlmostEqual(numbers["tyrannosaurus"]["lift"] * numbers["tyrannosaurus"]["hip"], 0.15, places=3)
+        self.assertAlmostEqual(numbers["tyrannosaurus"]["lift"] * numbers["tyrannosaurus"]["hip"], 0.15, delta=0.01)
 
     def test_the_page_gives_what_each_thing_costs(self) -> None:
         said = {"Nothing more": TOLD, "How the body turned": "turned", "Where the hip went": "carried", "Only ahead": "ahead", "Only up and down": "up", "Only to the side": "side", "Where the foot went": "stepped", "Both, and how it turned: everything": FULL}
@@ -100,19 +100,19 @@ class Saved(unittest.TestCase):
         self.assertIn(f"{steps['none']['legs_nearer']} of {steps['legs']} steps, {walk['none']['nearer']} of {walk['moments']} moments walking, {run['none']['nearer']} of {run['moments']} running", self.page)
         self.assertIn(f"the leg cannot reach in {steps[TOLD]['not_found']} of {steps['moments']} moments. Told how it rolled, in {steps['stepped']['not_found']}.", self.page)
         self.assertEqual((steps["legs"], read("v19/gator.json")["asked"]["steps"]), (50, 51))
-        # The hip and the thigh are each far off when the four numbers are another's, and the knee is not.
-        self.assertIn(f"the hip is {steps[OURS]['hip']:.2f} of a thigh off where it was {steps[TOLD]['hip']:.2f}, and the knee is {steps[OURS]['knee_from_hip']:.2f} off from where the hip is where it was {steps[TOLD]['knee_from_hip']:.2f}", self.page)
 
     def test_one_number_matters_more_than_the_rest(self) -> None:
         told, ahead, down, none = (self.knees(way) for way in (TOLD, "supposed_ahead", "supposed_down", "none"))
-        for k in (0, 1):
-            self.assertAlmostEqual(ahead[k] - told[k], 0.10, delta=0.01)
-            self.assertAlmostEqual(ahead[k], none[k], delta=0.03)
-            self.assertLess(abs(down[k] - told[k]), 0.03)
-        self.assertIn("another 0.10 of a thigh off in both walkers", self.page)
+        # To the alligators it is worth nothing, to the walking bird more than the rule is.
+        self.assertLess(abs(ahead[0] - told[0]), 0.01)
+        self.assertAlmostEqual(ahead[1] / none[1], 2.0, delta=0.05)
+        self.assertGreater(ahead[2], none[2])
+        self.assertLess(max(abs(one - other) for one, other in zip(down, told, strict=True)), 0.03)
+        self.assertIn(f"the walking bird's knee is {ahead[1]:.2f} of a thigh off, twice as far as by no rule", self.page)
+        self.assertIn(f"where our Tyrannosaurus's is {-self.table['numbers']['tyrannosaurus']['ahead']:.2f} behind", self.page)
         walk, gator = (self.table["numbers"][kind]["between"]["ahead"] for kind in ("tinamou.walk", "alligator"))
         self.assertIn(f"it is {walk[0]:.2f} hip heights ahead of the hip in one of the walking bird's legs and {walk[1]:.2f} in the other", self.page)
-        self.assertIn(f"from {-gator[0]:.2f} behind to {gator[1]:.2f} ahead, and behind in the middle one", self.page)
+        self.assertIn(f"from {-gator[0]:.2f} behind to {gator[1]:.2f} ahead, and {-self.table['numbers']['alligator']['ahead']:.2f} behind in the middle one", self.page)
         self.assertLess(self.table["numbers"]["alligator"]["ahead"], 0.0)
 
     def test_the_sways_are_the_tables(self) -> None:

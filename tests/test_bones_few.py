@@ -483,16 +483,17 @@ class Deposits(unittest.TestCase):
 
     def test_the_tyrannosaurus_is_read_by_its_right_leg_over_one_stride(self) -> None:
         film = self.film()
-        got = tool.tyrannosaurus(film, (("left_toes", "left_foot"), ("right_toes", "right_foot"))[::-1])
+        got = tool.tyrannosaurus(film)
         for name in Few.__dataclass_fields__:
             self.assertAlmostEqual(getattr(got, name), getattr(replace(WALK, tilt=0.0), name), places=6, msg=name)
 
     def film(self) -> dict[str, Any]:
         """A made-up walk of the Tyrannosaurus's right leg: its stride, with frames before and after that are another walk's."""
         hip, foot, down = walked(WALK, 50, begins=10)
-        order = ["pelvis", "femur", "right_foot", "left_foot"]
+        # The ground the foot stands in begins at the tips of its toes, which is not where the living animals' feet are told.
+        order = ["pelvis", "femur", "phalanx1", "ground"]
         world = np.tile(np.eye(4), (54, len(order), 1, 1))
-        world[2:52, 1, :3, 3], world[2:52, 2, :3, 3] = hip, foot
+        world[2:52, 1, :3, 3], world[2:52, 2, :3, 3], world[2:52, 3, :3, 3] = hip, foot, foot + np.array([0.6, 0.0, 0.0])
         name = tool.IN_USE.name
         return {"segments": np.array(order), f"{name}.world": world, f"{name}.stride": np.array([2, 52]), f"{name}.down": np.stack([np.concatenate([[False] * 2, down, [False] * 2]), np.ones(54, dtype=bool)], axis=1), "walks": np.array([name])}
 
@@ -518,8 +519,8 @@ class Deposits(unittest.TestCase):
         said = io.StringIO()
         with (
             mock.patch.object(bird, "SOURCE", self.sources[bird]), mock.patch.object(gator, "SOURCE", self.sources[gator]), mock.patch.object(tool, "FELL", where / "fall.json"),
-            mock.patch.multiple(tool, each=reaches, study=study, timed=lambda down: (20.0, 0.5)), mock.patch.object(tool.bones_sway, "FEET", (("t", "right_foot"), ("t", "left_foot"))),
-            mock.patch.object(tool.tyrannosaurus, "__defaults__", ((("t", "right_foot"), ("t", "left_foot")),)), contextlib.redirect_stdout(said),
+            mock.patch.multiple(tool, each=reaches, study=study, timed=lambda down: (20.0, 0.5)),
+            contextlib.redirect_stdout(said),
         ):  # fmt: skip
             tool.main(args)
             tool.main([*args, "--verify"])

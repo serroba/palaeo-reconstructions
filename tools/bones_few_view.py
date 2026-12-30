@@ -72,7 +72,7 @@ BOX = (-2.6, 7.6, -1.45, 11.3)
 PACE = {"alligator": (10, 1), "tinamou": (20, 2)}
 KINDS = {"alligator": "Alligators, walking", "tinamou.walk": "Bird, walking", "tinamou.run": "Bird, running"}
 PARTS = {"down": "Foot on the ground", "air": "Foot in the air"}
-LONG, TOP, APART = 15.0, 6.05, 0.62
+LONG, TOP, APART = 13.5, 6.05, 0.62
 # How many corners a ring has round it.
 ROUND = 64
 
@@ -146,7 +146,7 @@ def charted(table: Mapping[str, Any], into: Any) -> tuple[float, float, float, f
     for way, x in zip(said, (-3.3, 0.15, 2.4, 5.65), strict=True):
         dot(f"key.{way}", x, TOP + 0.7, way, 0)
         view.words(said[way], x + 0.2, TOP + 0.64, 0.17, into)
-    for k, share in enumerate((0.0, 0.1, 0.2, 0.3, 0.4, 0.5)):
+    for k, share in enumerate((0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6)):
         view.bar("Rule", LONG * share - 0.008, LONG * share + 0.008, low, TOP - 0.4, 6.0, INK if not k else paint("#c9cbcf"), into)
         view.words(f"{share:g}", LONG * share, low - 0.27, 0.17, into, QUIET, "CENTER")
     for part, words in PARTS.items():
@@ -222,7 +222,7 @@ def tested_chart() -> None:
     if misdrawn(table):
         raise SystemExit(f"bones few view self-test: the chart is not as its table: {misdrawn(table)[0]}")
     # The running bird told eight numbers, 0.17 of a thigh off: third row of the first part. The alligators by no rule, 0.35: first row of the second.
-    for name, x, z in (("down.tinamou.run.told", 2.55, 4.06), ("air.alligator.none", 5.25, 2.69)):
+    for name, x, z in (("down.tinamou.run.told", 2.295, 4.06), ("air.alligator.none", 4.725, 2.69)):
         at = bpy.data.objects[name].matrix_world.translation
         if abs(at.x - x) > 1e-5 or abs(at.z - z) > 1e-5:
             raise SystemExit(f"bones few view self-test: {name} is at {at.x:.3f}, {at.z:.3f}")

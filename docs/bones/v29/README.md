@@ -8,11 +8,11 @@
 
 **Result** — About halfway between knowing everything and knowing nothing, when the animal walks. Told eight numbers, the rule puts the knee of the leg that stands 0.31 of a thigh's length from where it was in alligators, where it was 0.18 told everything. In a walking bird it is 0.18, where it was 0.11, and in a running one 0.37, where it was 0.25. A pose picked by no rule is 0.43, 0.26 and 0.42 off. With a foot in the air it does worse for the walkers. What is missed most is that the hip does not go ahead at an even pace, and that an alligator's foot rolls up onto its toes long before it leaves the ground.
 
-**One number matters more than the rest**, and no track shows it: how far ahead of the hip the foot is set. Taken from our Tyrannosaurus and not from the animal itself, that one alone puts the knee another 0.10 of a thigh off in both walkers, which is about where chance has it.
+**One number matters more than the rest to the birds**, and no track shows it: how far ahead of the hip the foot is set. Our Tyrannosaurus sets the base of its toes just behind its hip, and a tinamou well ahead of it. Lent the Tyrannosaurus's number, the walking bird's knee is 0.52 of a thigh off, twice as far as by no rule. To the alligators the same loan costs nothing.
 
 So this is how far a leg posed from bones and a track should be trusted. Our Tyrannosaurus's thigh is 1.22 m from hip to knee. If the rule fits it as well as it fits these walking animals, and if all eight numbers were right, its standing knee would still be some 22 to 38 cm from where the animal had it.
 
-![A chart of how far off the knee is in six rows: alligators, a walking bird and a running bird, with the foot on the ground and in the air. In every row the rule told everything is nearest nought, told eight numbers it is farther off, and a pose by no rule is farther still. A hollow dot, with four of the eight numbers our Tyrannosaurus's, lies near the full one for the alligators on the ground and on the no-rule dot for the walking bird.](worth.webp)
+![A chart of how far off the knee is in six rows: alligators, a walking bird and a running bird, with the foot on the ground and in the air. In every row the rule told everything is nearest nought, told eight numbers it is farther off, and a pose by no rule is farther still. A hollow dot, with four of the eight numbers our Tyrannosaurus's, lies near the full one for the alligators on the ground and farther out than every other for both birds.](worth.webp)
 
 ![One moment of an alligator's step, from its right side and from behind, twice. On the left a blue leg lies close over the bone-coloured one and starts at the same hip. On the right an orange hip and leg lie ahead of the recorded ones by about the width of the thigh bone's head.](alligator.webp)
 
@@ -24,15 +24,15 @@ How high the hip is, how long the stride, what share of it the foot is down, how
 
 | In hip heights, the middle leg of each kind | Alligators | Bird walking | Bird running | Our Tyrannosaurus |
 |---|---:|---:|---:|---:|
-| Height of the hip | 6.9 cm | 14.0 cm | 10.5 cm | 298.7 cm |
-| Stride | 3.82 | 1.63 | 3.30 | 1.23 |
+| Height of the hip | 6.9 cm | 14.0 cm | 10.5 cm | 292.1 cm |
+| Stride | 3.82 | 1.63 | 3.30 | 1.26 |
 | Share of it a foot is down | 78% | 64% | 49% | 60% |
 | Foot set to the outside of the hip | 0.54 | 0.00 | −0.12 | −0.02 |
-| Foot ahead of the hip, halfway through its time down | −0.16 | 0.19 | 0.16 | 0.19 |
+| Foot ahead of the hip, halfway through its time down | −0.16 | 0.19 | 0.16 | −0.03 |
 | Lifted | 0.27 | 0.27 | 0.42 | 0.05 |
 | Out of its straight way | −0.12 | −0.14 | 0.25 | 0.00 |
 
-The tilt is in the table only, as each file counts it from a rest of its own. An alligator's lift is from the one step recorded in the air.
+A foot is told by the base of its toes in all four, and the hip's height is from there. The tilt is in the table only, as each file counts it from a rest of its own. An alligator's lift is from the one step recorded in the air.
 
 ## What each thing left out costs
 
@@ -63,15 +63,13 @@ A skeleton and a track give the hip's height, the stride and how far to the side
 |---|---:|---:|---:|
 | Its own eight numbers | 0.31 | 0.18 | 0.37 |
 | How long the foot is down, our Tyrannosaurus's | 0.33 | 0.16 | 0.40 |
-| How far ahead it is set, our Tyrannosaurus's | 0.41 | 0.28 | 0.40 |
-| All four, our Tyrannosaurus's | 0.32 | 0.26 | 0.40 |
+| How far ahead it is set, our Tyrannosaurus's | 0.30 | 0.52 | 0.62 |
+| All four, our Tyrannosaurus's | 0.30 | 0.54 | 0.48 |
 | No rule | 0.43 | 0.26 | 0.42 |
 
-How a foot is lifted cannot matter while it is down, and how long it is down hardly does. Where it is set ahead of the hip does. Halfway through its time down it is 0.12 hip heights ahead of the hip in one of the walking bird's legs and 0.27 in the other. In the alligators it is anywhere from 0.76 behind to 0.31 ahead, and behind in the middle one. Our Tyrannosaurus's 0.19 falls between the bird's two and fits neither.
+How a foot is lifted cannot matter while it is down, and how long it is down hardly does. To the birds, where it is set ahead of the hip does. Halfway through its time down it is 0.12 hip heights ahead of the hip in one of the walking bird's legs and 0.27 in the other, where our Tyrannosaurus's is 0.03 behind. In the alligators it is anywhere from 0.76 behind to 0.31 ahead, and 0.16 behind in the middle one, so the Tyrannosaurus's is as good a guess as most.
 
-With all four supposed the alligators' knees seem to be spared. They are not. Then the hip is 0.44 of a thigh off where it was 0.23, and the knee is 0.43 off from where the hip is where it was 0.26. The two happen to undo each other at the knee.
-
-An animal on two legs has to have its feet under its weight on the average, so for the birds' line this one number might be had from how the body's weight is spread. That has not been tried here. An alligator also stands on its front legs, so its weight would not tell.
+So a living bird is no pattern for this Tyrannosaurus's leg, nor the other way round, until this one number is had from the animal itself. An animal on two legs has to have its feet under its weight on the average, so for the birds' line it might be had from how the body's weight is spread. That has not been tried here. An alligator also stands on its front legs, so its weight would not tell.
 
 ## What this does not show
 
@@ -90,7 +88,7 @@ Written before any leg was posed from numbers, but for the last row, which was w
 | Still nearer than no rule in at least 40 of 51 alligator steps and five in six of the walking moments, and in fewer than three in four when running | Yes: 47 of 50 steps, 22 of 24 moments walking, 16 of 24 running |
 | Putting back how the body turned helps the alligators more than putting back where it went, and the other way round for the running bird | **No** for the alligators, yes for the bird |
 | Farther off in the air than on the ground, for every animal | **No** for the running bird: 0.34 in the air and 0.37 on the ground |
-| Four numbers taken from our Tyrannosaurus put the knee at least 0.05 farther off | **No** for the alligators, 0.01, and the running bird, 0.03. Yes for the walking one, 0.08 |
+| Four numbers taken from our Tyrannosaurus put the knee at least 0.05 farther off | **No** for the alligators, which come 0.01 nearer. Yes for the running bird, 0.10, and the walking one, 0.36 |
 | Of the hip's three directions up matters most to the running bird and the side to the walkers | **No**: ahead does, to all |
 
 ## How it was checked
@@ -99,12 +97,16 @@ Written before any leg was posed from numbers, but for the last row, which was w
 - **A made-up walk** that goes by its own eight numbers is read back as those eight, and the rule is then told exactly where its body and foot were.
 - **The table** was found four times over and came out the same.
 - **The sums** have 34 tests on made-up walks and made-up deposits, and 10 more hold this page, the README and the roadmap to the saved table.
-- **The checks themselves** were tried on 104 deliberate mistakes in copies of the code, the table and this page. At first 3 went unnoticed. The checks were made stronger and all 104 are noticed now.
+- **The checks themselves** were tried on 105 deliberate mistakes in copies of the code, the table and this page. At first 3 went unnoticed. The checks were made stronger and all 105 are noticed now.
 - **Bones V19 and V20** share code this study changed. Both were done again and drawn again, and their four pictures are the same to the last pixel.
 - **Both scenes** were saved, opened again and held against the arrays at every moment. Nine spoiled scenes of each and five spoiled charts were noticed.
 - **The pictures and the film** were looked at.
 
 One step has no stride time in its authors' table and is left out, so there are 50 where Bones V19 had 51.
+
+## A mistake that was made and caught
+
+This page first gave our Tyrannosaurus's foot as 0.19 hip heights ahead of the hip and said that lending it to the living animals cost both walkers 0.10. That was wrong. The Tyrannosaurus file begins its piece of ground at the tips of the toes, and the living animals' feet are told by the base of theirs. On the Tyrannosaurus that is 0.65 m apart. It was found when its weight was set against its feet for the next study. All four are now told by the base of the toes, and a test holds it. Nothing in which only the living animals' own numbers are used was touched by it.
 
 ## Files and commands
 

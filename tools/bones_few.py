@@ -41,7 +41,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bones_bird as bird
 import bones_gator as gator
-import bones_sway
 import numpy as np
 from bones import clear, few, osim, simm, swing, walks
 from bones.few import Few
@@ -70,6 +69,8 @@ WAYS = (FULL, TOLD, TURNED, CARRIED, *ALONG, STEPPED, OURS, *ALONE)
 # The numbers a track and a skeleton give, and the tilt, which each file counts from a rest of its own. The others have to be supposed.
 SEEN = ("hip", "stride", "aside", "tilt")
 DOWN, UP, PICKS = 12, 8, 8
+# The segment of the Tyrannosaurus file that begins at the base of the right foot's toes.
+TOES = "phalanx1"
 MEASURES = ("knee", "ankle", "hip", "knee_from_hip")
 # The two strides the pictures show, and the two ways of telling drawn on them.
 SHOWN, DRAWN = {"tinamou": "tinamou.walk.right", "alligator": f"alligator.air.{gator.WHOLE}"}, (FULL, TOLD)
@@ -219,13 +220,13 @@ def alligators(steps: Sequence[gator.Step], whole: gator.Step, gaits: Mapping[st
     return out
 
 
-def tyrannosaurus(film: Mapping[str, Any], feet: Sequence[tuple[str, str]] = bones_sway.FEET) -> Few:
-    """The numbers of this project's own walk, by its right leg."""
+def tyrannosaurus(film: Mapping[str, Any], toes: str = TOES) -> Few:
+    """The numbers of this project's own walk, by its right leg. Its foot is told by the base of the toes, as the living animals' are, and not by the piece of ground it stands in, which its file puts at their tips."""
     name, order = IN_USE.name, [str(one) for one in film["segments"]]
     span = slice(*(int(k) for k in film[f"{name}.stride"]))
     world = film[f"{name}.world"][span]
     down = film[f"{name}.down"][span][:, 0].astype(bool)
-    hip, foot, body = (world[:, order.index(one)] for one in (TYRANNOSAURUS.bones[0], feet[0][1], TYRANNOSAURUS.body))
+    hip, foot, body = (world[:, order.index(one)] for one in (TYRANNOSAURUS.bones[0], toes, TYRANNOSAURUS.body))
     return few.read(hip[:, :3, 3], foot[:, :3, 3], body[:, :3, :3], down, float(len(down)), float(down.mean()), 1.0)
 
 
