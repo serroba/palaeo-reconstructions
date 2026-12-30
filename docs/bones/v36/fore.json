@@ -1,0 +1,105 @@
+{
+ "about": {"units": "lengths of the animal's own upper bone for how far off a joint is; lengths of the limb from the shoulder to the wrist, or from the hip to the ankle, for places; degrees; millimetres of the scan where named", "elbow": "how far off the elbow is, told only where the wrist was from the shoulder, with the hand on the ground: the middle moment of each animal's steps, and the middle one of the seven animals. straight: straight behind the line from the shoulder to the wrist. side: straight out to the animal's side from it. others: as far round from there as the middle one of the other six animals' elbows is. rule: where the leg rule has it, the shoulder's three angles nearest the middle of the other six animals' ranges, each as a share of its range. left: the rule again, with so many hundredths of the others' angles left out at each end of a range and not 2.5. none: the middle of every place it could be", "knee": "the same of the back leg, by its recorded steps: told where the ankle was from the hip. straight: straight ahead of the line from the hip to the ankle", "shares": "the elbow again, were the upper bone a half or three fifths of the limb and not as the scanned one's", "seen": "how far off a back leg's knee is by the published angles, read as this study reads the front leg's, from the same step recorded in full, in thighs: about how well a front leg's own elbow is known", "weights": "kilograms, the middle of each animal's steps", "out": "how far round from straight behind an elbow is, or from straight ahead a knee, toward the animal's side: the middle moment of each animal, 0 straight and 90 straight out", "kin": "how far off the wrist and the elbow are, told no more than the length of the animal's own limb and the middle path of the other six animals' wrists, with the elbow by the leg rule and the other six animals' ranges. still: the wrist held at the middle of that path all through", "base": "what a front leg of another animal of this line can be posed by, from all seven. share: the upper bone's of the limb. low, high: the shoulder's extension, abduction and rotation, which are how far back the upper bone swings in the plane the limb folds in, how far out that plane leans and how far the forearm in it faces out, all nought with the upper bone straight down and the forearm folded straight ahead. path: the wrist from the shoulder, out, back and down, at twenty-one even moments from the hand's landing to its leaving", "scan": "the front leg of a scanned alligator. shoulder: the middle of a sphere fitted to the head of the upper bone. elbow: the middle of a cylinder fitted to its far end, and that cylinder's axis. wrist: halfway from the far end of the forearm to the wrist bones. moved: how far each goes when more or less of the bone is fitted, the most. socket: how far the shoulder is from the middle of the hollow of the shoulder blade. square: the angle between the elbow's axis and the upper bone. upper, lower: from joint to joint", "drawn": "one step of a living alligator set on the scanned bones, as drawn: how far off the elbow is put straight out to the side and by the leg rule, the middle moment", "not_measured": "any front leg joint by joint here, though others have filmed them by X-ray; how the hand was held; how the shoulder blade moved, which it does in living crocodilians"},
+ "version": "bones-v36",
+ "source": {
+  "angles": {"doi": "10.6084/m9.figshare.16669747", "file": "Tables A3-12_limb joint angles.xlsx", "bytes": 195032, "md5": "892d12fe3a817a72dbe74d699c6f01a7"},
+  "sizes": {"doi": "10.6084/m9.figshare.16669747", "file": "Tables A1-2_body size speed and stride parameters.xlsx", "bytes": 27109, "md5": "ca1ff6cbb93ab34bdf97d6505d92ce76"},
+  "alligator": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"},
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"}
+ },
+ "animals": {
+  "al12": {"steps": 6},
+  "al11": {"steps": 13},
+  "al10": {"steps": 12},
+  "al07": {"steps": 10},
+  "al08": {"steps": 7},
+  "al09": {"steps": 8},
+  "al05": {"steps": 16}
+ },
+ "weights": {"al11": 0.24, "al12": 0.2205, "al10": 0.2443, "al07": 1.449, "al08": 1.579, "al09": 2.057, "al05": 5.642, "Flounder": 140.0},
+ "elbow": {
+  "straight": {
+   "middle": 0.1563,
+   "animals": {"al12": 0.3074, "al11": 0.2671, "al10": 0.3481, "al07": 0.1002, "al08": 0.1563, "al09": 0.0988, "al05": 0.1374}
+  },
+  "side": {
+   "middle": 0.7668,
+   "animals": {"al12": 0.6794, "al11": 0.6409, "al10": 0.5625, "al07": 0.8493, "al08": 0.7668, "al09": 0.8817, "al05": 0.769}
+  },
+  "others": {
+   "middle": 0.1693,
+   "animals": {"al12": 0.1666, "al11": 0.1693, "al10": 0.2203, "al07": 0.2333, "al08": 0.1373, "al09": 0.2056, "al05": 0.138}
+  },
+  "rule": {
+   "middle": 0.1507,
+   "animals": {"al12": 0.1507, "al11": 0.154, "al10": 0.208, "al07": 0.1863, "al08": 0.09119, "al09": 0.132, "al05": 0.1148}
+  },
+  "none": {
+   "middle": 0.881,
+   "animals": {"al12": 0.9328, "al11": 0.8373, "al10": 0.8693, "al07": 0.8558, "al08": 0.9135, "al09": 0.9345, "al05": 0.881}
+  },
+  "left": {"0": 0.3691, "1": 0.1413, "5": 0.1641, "10": 0.1539, "25": 0.1581},
+  "out": {"al12": 27.65, "al11": 27.6, "al10": 35.97, "al07": -4.418, "al08": 13.38, "al09": 0.7047, "al05": 12.52}
+ },
+ "knee": {
+  "straight": {
+   "middle": 0.2593,
+   "animals": {"al11": 0.2389, "al12": 0.2976, "al10": 0.1998, "al07": 0.2797, "al08": 0.3172, "al09": 0.231, "al05": 0.2048, "Flounder": 0.292}
+  },
+  "side": {
+   "middle": 0.6615,
+   "animals": {"al11": 0.8393, "al12": 0.8465, "al10": 0.8227, "al07": 0.6452, "al08": 0.5398, "al09": 0.5458, "al05": 0.6779, "Flounder": 0.2467}
+  },
+  "others": {
+   "middle": 0.08134,
+   "animals": {"al11": 0.08073, "al12": 0.06843, "al10": 0.1215, "al07": 0.053, "al08": 0.1042, "al09": 0.03217, "al05": 0.08195, "Flounder": 0.1586}
+  },
+  "rule": {
+   "middle": 0.104,
+   "animals": {"al11": 0.1014, "al12": 0.1065, "al10": 0.05552, "al07": 0.111, "al08": 0.1159, "al09": 0.06088, "al05": 0.06807, "Flounder": 0.2023}
+  },
+  "none": {
+   "middle": 0.8608,
+   "animals": {"al11": 1.031, "al12": 1.101, "al10": 0.9422, "al07": 0.8593, "al08": 0.8133, "al09": 0.7303, "al05": 0.8623, "Flounder": 0.5728}
+  },
+  "left": {"0": 0.1061, "1": 0.1034, "5": 0.08697, "10": 0.0812, "25": 0.07447},
+  "out": {"al11": 19.42, "al12": 23.13, "al10": 15.29, "al07": 26.09, "al08": 33.55, "al09": 25.68, "al05": 19.14, "Flounder": 52.06}
+ },
+ "shares": {
+  "0.5": {"straight": 0.1587, "side": 0.7819, "others": 0.1739, "rule": 0.1517, "none": 0.8972},
+  "0.6": {"straight": 0.1248, "side": 0.6156, "others": 0.1411, "rule": 0.1118, "none": 0.7083}
+ },
+ "seen": {
+  "middle": 0.1278,
+  "steps": 50,
+  "animals": {"al10": 0.1277, "al11": 0.1278, "al12": 0.1645, "al07": 0.09399, "al08": 0.1168, "al09": 0.1878, "al05": 0.1385}
+ },
+ "kin": {
+  "elbow": {
+   "middle": 0.2479,
+   "animals": {"al12": 0.3627, "al11": 0.2321, "al10": 0.3057, "al07": 0.3024, "al08": 0.2329, "al09": 0.2253, "al05": 0.2479}
+  },
+  "wrist": {
+   "middle": 0.2851,
+   "animals": {"al12": 0.4393, "al11": 0.2739, "al10": 0.3249, "al07": 0.2735, "al08": 0.2851, "al09": 0.2353, "al05": 0.2991}
+  },
+  "still": {
+   "middle": 0.6412,
+   "animals": {"al12": 0.8848, "al11": 0.7824, "al10": 0.7652, "al07": 0.5351, "al08": 0.5888, "al09": 0.6412, "al05": 0.5809}
+  }
+ },
+ "base": {"share": 0.509, "low": [2.593, -18.86, -50.17], "high": [85.36, 50.93, 15.42], "path": [[0.2075, -0.6226, 0.5132], [0.2083, -0.5705, 0.5498], [0.252, -0.4555, 0.5784], [0.2674, -0.3299, 0.5879], [0.2619, -0.2308, 0.6123], [0.2657, -0.129, 0.6457], [0.2351, -0.04581, 0.6652], [0.2064, 0.01559, 0.6781], [0.1778, 0.07585, 0.6853], [0.1566, 0.1058, 0.6843], [0.137, 0.1552, 0.6789], [0.1173, 0.1918, 0.6798], [0.114, 0.2329, 0.6796], [0.1454, 0.2754, 0.6601], [0.1714, 0.331, 0.6482], [0.1891, 0.4055, 0.6348], [0.1908, 0.493, 0.6251], [0.1665, 0.596, 0.6138], [0.1554, 0.6872, 0.5999], [0.1321, 0.7153, 0.5914], [0.1542, 0.6458, 0.6372]]},
+ "scan": {
+  "shoulder": [-44.23, -79.01, 14.48],
+  "elbow": [-69.55, -40.97, -23.65],
+  "axis": [-0.7159, 0.1954, 0.6703],
+  "wrist": [-106.0, -62.0, -62.71],
+  "upper": 59.52,
+  "lower": 57.42,
+  "share": 0.509,
+  "socket": 1.252,
+  "square": 90.0,
+  "moved": {"shoulder": 1.725, "elbow": 1.873, "axis": 4.898}
+ },
+ "drawn": {"step": "al05f79", "moments": 21, "side": 0.9523, "rule": 0.1413}
+}

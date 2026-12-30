@@ -757,6 +757,18 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V36. The front leg of the alligator Macaulay et al. scanned, set by a step of the angles
+# in Figshare 16669747, and the knees of Bones V19's alligators.
+[[annotations]]
+path = ["docs/bones/v36/*.json", "docs/bones/v36/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Masaya Iijima, V. David Munteanu, Ruth M. Elsey and Richard W. Blob",
+  "2023 Macaulay et al.",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2026 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

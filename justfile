@@ -702,6 +702,18 @@ bones-tipped-view *FLAGS:
 bones-tipped-check:
     {{ HEADLESS }} tools/bones_tipped_view.py -- --self-test
 
+# Ask where an alligator's elbow goes, told only where its wrist was, and set a scanned front leg by one living step. Needs both tables, the alligator deposit and the scan. No Blender, half a minute: just bones-fore "Tables A3-12_limb joint angles.xlsx" "Tables A1-2_body size speed and stride parameters.xlsx" osim_analysis.zip Alligator.zip --verify
+bones-fore ANGLES SIZES GATOR SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_fore.py --angles "{{ ANGLES }}" --sizes "{{ SIZES }}" --steps "{{ GATOR }}" --scan "{{ SCAN }}" {{ FLAGS }}
+
+# Draw a scanned front leg in a living step with the elbow put two ways, chart how far off each animal's elbow and knee are and, with --film, film the step. Needs what bones-fore wrote: just bones-fore-view --publish docs/bones/v36 --film
+bones-fore-view *FLAGS:
+    {{ HEADLESS }} tools/bones_fore_view.py -- {{ FLAGS }}
+
+# Stage a made-up front leg and a made-up chart, open the saved scene again, hold them to their numbers, and see seventeen spoiled ones noticed, with no deposit
+bones-fore-check:
+    {{ HEADLESS }} tools/bones_fore_view.py -- --self-test
+
 # Measure by direction how far skin stands off the hulls of its bones, on a scanned alligator and on the adult and each refit of it. From the study rex-knees built: just body-direction Alligator.zip scripts.zip --verify
 body-direction ARCHIVE TABLES *FLAGS:
     {{ HEADLESS }} tools/rex_skins.py

@@ -10,7 +10,7 @@
 
 **This is a mistake in a study already published here.** V7's thigh hangs as far below level as it should, since both readings give the same for that. But it points up to 13° wrong, and it is turned about its own length by much more late in the step. V7 is kept as it was, with a note that leads here.
 
-**It also opens the front leg.** The front leg's angles are in the same tables, for 72 steps, and no front leg was recorded joint by joint. Read as tilts they carry the wrist back at 0.65 of the walking speed, as the ankle goes at 0.67.
+**It also opens the front leg.** The front leg's angles are in the same tables, for 72 steps, and no front leg in either deposit was recorded joint by joint. Read as tilts they carry the wrist back at 0.65 of the walking speed, as the ankle goes at 0.67.
 
 ![The leg of a living alligator late in its step, drawn twice from the side and twice from behind. The bone-coloured leg was recorded in full. In blue is the same leg set by the published angles read as three turns: its shin points steeply down where the recorded one is nearly level, and its foot is far from the recorded foot. In orange is the leg set by the same angles read as three tilts, and it lies almost on the recorded one.](alligator.webp)
 
@@ -64,7 +64,7 @@ V7 played the mean angles of the large alligator. Against the mean recorded thig
 
 ## The front leg
 
-No front leg was recorded joint by joint, so nothing here shows where the elbow was. What can be asked is whether the wrist goes back as a planted foot's should. The table gives each animal's speed.
+No front leg in either deposit was recorded joint by joint, so nothing here shows where the elbow was. Others have filmed alligators' front legs by X-ray, which [Bones V36](../v36/README.md) names. What can be asked is whether the wrist goes back as a planted foot's should. The table gives each animal's speed.
 
 | | Read as turns | Read as tilts | Recorded |
 |---|---:|---:|---:|
