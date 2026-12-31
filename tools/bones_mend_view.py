@@ -230,13 +230,13 @@ def shown(thing: Any, parts: tuple[int, ...]) -> None:
             thing.keyframe_insert("hide_render", frame=frame)
 
 
-def stage(held: Mapping[str, Any]) -> None:
+def stage(every: Mapping[str, Thing], last: int = LAST) -> None:
     """Every piece, keyed at every moment it moves in. Moment n of the film is frame n + 1."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     view.studio()
-    scene, groups = bpy.context.scene, {name: view.group(name) for name in ("Film", "Stills")}
+    scene, groups = bpy.context.scene, {name: view.group(name) for name in dict.fromkeys(one.group for one in every.values())}
     meshes: dict[int, Any] = {}
-    for name, one in things(held).items():
+    for name, one in every.items():
         if id(one.points) not in meshes:
             mesh = bpy.data.meshes.new(name)
             mesh.from_pydata(one.points.tolist(), [], one.faces.tolist())
@@ -247,7 +247,7 @@ def stage(held: Mapping[str, Any]) -> None:
         groups[one.group].objects.link(thing)
         thing.rotation_mode = "QUATERNION"
         before = None
-        for moment in range(LAST + 1) if one.parts else (0,):
+        for moment in range(last + 1) if one.parts else (0,):
             place, turn, size = Matrix(one.at(moment).tolist()).decompose()
             if before is not None and before.dot(turn) < 0.0:
                 turn.negate()
@@ -259,13 +259,13 @@ def stage(held: Mapping[str, Any]) -> None:
         if one.parts:
             thing.keyframe_insert("scale", frame=1)
             shown(thing, one.parts)
-    scene.frame_start, scene.frame_end = 1, LAST + 1
+    scene.frame_start, scene.frame_end = 1, last + 1
     bpy.context.view_layer.update()
 
 
-def held_up(held: Mapping[str, Any], moments: tuple[int, ...]) -> tuple[list[str], int]:
+def held_up(every: Mapping[str, Thing], moments: tuple[int, ...]) -> tuple[list[str], int]:
     """What of the open scene is not as the arrays have it, and how many corners were held against them."""
-    faults, count, every = [], 0, things(held)
+    faults, count = [], 0
     for moment in moments:
         bpy.context.scene.frame_set(moment + 1)
         for name, one in every.items():
@@ -290,13 +290,13 @@ def held_up(held: Mapping[str, Any], moments: tuple[int, ...]) -> tuple[list[str
     return faults, count
 
 
-def saved(held: Mapping[str, Any], path: Path) -> int:
+def saved(every: Mapping[str, Thing], path: Path, moments: tuple[int, ...] = MOMENTS, last: int = LAST) -> int:
     """Stage it, save it, open it again with scripts off and hold it against the arrays."""
-    stage(held)
+    stage(every, last)
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
     bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
-    faults, count = held_up(held, MOMENTS)
+    faults, count = held_up(every, moments)
     if faults:
         raise SystemExit(f"bones mend view: {faults[0]}")
     return count
@@ -520,7 +520,8 @@ def tested() -> dict[str, int]:
 
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "made.blend"
-        count = saved(held, path)
+        every = things(held)
+        count = saved(every, path)
         still = ("published.side.RFemur", "laid.ahead.RTibiotarsus", "whole.side", "whole.ahead.RFemur.left")
         spoils: list[Callable[[], None]] = [
             *(lambda name=name: nudged(name) for name in ("skin.Torso", "bone.RFemur", "whole")), *(lambda name=name: later(name, "location") for name in ("skin.RFemur", "bone.RTibiotarsus.left", "clear")),
@@ -530,7 +531,7 @@ def tested() -> dict[str, int]:
         for spoil in spoils:
             bpy.ops.wm.open_mainfile(filepath=str(path))
             spoil()
-            if not held_up(held, MOMENTS)[0]:
+            if not held_up(every, MOMENTS)[0]:
                 raise SystemExit(f"bones mend view self-test: spoil {spoils.index(spoil)} of the scene was not noticed")
             noticed += 1
     # The pieces begin as published and end as they lay, and half way a shank is still on its thigh: its pivot is half way along.
@@ -586,7 +587,7 @@ def main() -> None:
     with np.load(args.mend, allow_pickle=False) as opened:
         held = {name: opened[name] for name in opened.files}
     as_told(table, held)
-    said: dict[str, Any] = {"corners_held": saved(held, args.out / "mend.blend"), "pictures": []}
+    said: dict[str, Any] = {"corners_held": saved(things(held), args.out / "mend.blend"), "pictures": []}
     film, stills = (bpy.data.collections[name] for name in ("Film", "Stills"))
     letters, moving = view.group("Words"), view.group("Film words")
     lettered(table, letters)

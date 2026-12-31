@@ -811,6 +811,18 @@ bones-chicken-view *FLAGS:
 bones-chicken-check:
     {{ HEADLESS }} tools/bones_chicken_view.py -- --self-test
 
+# Put the scanned alligator's tail bones, published straight, back where the scan had them, and see what that changes. Needs what bones-coat-join, bones-coat and bones-tailor-join wrote. No Blender, a minute and a quarter on ten cores: just bones-tail-back Alligator.zip Caiman.zip --verify
+bones-tail-back SCAN OTHER *FLAGS:
+    {{ PYTHON }} -I tools/bones_tail_back.py --scan "{{ SCAN }}" --other "{{ OTHER }}" {{ FLAGS }}
+
+# Draw the tail as published, as Bones V39 had it and as it lay, chart how each length stands out and, with --film, film the lengths going back and the two walks. Needs what bones-tail-back wrote: just bones-tail-back-view --publish docs/bones/v44 --film
+bones-tail-back-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tail_back_view.py -- {{ FLAGS }}
+
+# Stage a made-up tail in three states and a made-up chart, open the saved scene again, hold them to their numbers, and see forty-five spoiled ones noticed, with no scan
+bones-tail-back-check:
+    {{ HEADLESS }} tools/bones_tail_back_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

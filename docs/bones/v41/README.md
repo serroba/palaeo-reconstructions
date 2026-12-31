@@ -4,6 +4,8 @@
 
 [The table](lean.json) · [Bones V40: the skin cut to other bones](../v40/README.md) · [How much room skin takes over bones, in 50 animals](../../body-volume/README.md)
 
+*Note, 1 January 2027: [Bones V44](../v44/README.md) found that the alligator's tail bones lay up to 11.3 mm from where this study has them. With them put back and each part told, the skin lies 2.4 mm from the caiman's own at the tail and not 5.4. The numbers here are this study's own.*
+
 **Question** — Bones V40 found that bones do not tell how lean an animal was. That has to be chosen for every animal the base becomes. Must it be chosen for each part of the body, or will one number do?
 
 **Result** — For crocodilians one number helps. An animal that is lean in one part is mostly lean in the others. Guessing how full a part is from the other crocodilians alone is off by 22%, by the middle error. With one number read from the rest of its body it is off by 14%. In birds the same number does not help: 25% without it and 27% with it.

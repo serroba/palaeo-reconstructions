@@ -393,8 +393,8 @@ class Laid:
     whole: Surface
 
 
-def laid_on(scan: Path, onto: Path, skin_of: Path) -> Laid:
-    """Read both scans and lay the bones."""
+def laid_on(scan: Path, onto: Path, skin_of: Path, laying: coated.Laying = coated.laid_in) -> Laid:
+    """Read both scans and lay the bones. `laying` puts the alligator's tail in its skin."""
     meshes = walk.opened(scan)
     with np.load(skin_of) as one:
         made = {name: one[name] for name in one.files}
@@ -402,7 +402,7 @@ def laid_on(scan: Path, onto: Path, skin_of: Path) -> Laid:
         fail("the base's skin was made of another scan")
     (front, _), back = arms.fitted(meshes), walk.hind_leg(meshes)
     whole = made["points"], coat.halved(made["faces"])
-    bones, _ = coated.bones_of(meshes, front, back, whole)
+    bones, _ = coated.bones_of(meshes, front, back, whole, laying)
     base, other = base_of(meshes, bones), other_of(onto)
     joints = {"shoulder": front.shoulder, "hip": back.shoulder}
     return Laid(base, other, fitted(base, other, float(joints["shoulder"][2]), float(joints["hip"][2])), joints, bones, made, whole)

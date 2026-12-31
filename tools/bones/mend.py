@@ -96,11 +96,11 @@ def sharpened(points: Array, turn: Array, waves: Array) -> tuple[Array, Array]:
     return turn, np.abs(beat(points, waves @ turn.T))
 
 
-def read_grid(points: Array, voxel: Sequence[float], seed: int = 0) -> Grid:
-    """The grid a piece's corners lie on: the one whose weakest wave beats the strongest."""
+def read_grid(points: Array, voxel: Sequence[float], seed: int = 0, waves: Array = WAVES) -> Grid:
+    """The grid a piece's corners lie on: the one whose weakest wave beats the strongest. The first of the waves is the one the ways are looked for by."""
     best: Grid | None = None
     for again in range(TRIES):
-        found = looked_for(points, voxel, seed + again)
+        found = looked_for(points, voxel, seed + again, waves)
         if found is not None and (best is None or found.beats.min() > best.beats.min()):
             best = found
         if best is not None and best.beats.min() > FAINT:
@@ -119,9 +119,9 @@ def picked(asked: Array, strong: Array) -> list[Array]:
     return kept
 
 
-def looked_for(points: Array, voxel: Sequence[float], seed: int) -> Grid | None:
+def looked_for(points: Array, voxel: Sequence[float], seed: int, waves: Array = WAVES) -> Grid | None:
     """The best grid found from one deal of lumps, or none."""
-    dealt, waves = np.random.default_rng(seed), WAVES / np.asarray(voxel, dtype=float)
+    dealt, waves = np.random.default_rng(seed), waves / np.asarray(voxel, dtype=float)
     asked, near = ways(WAYS), cKDTree(points)
     lumps = [points[near.query_ball_point(points[dealt.integers(len(points))], LUMP)] for _ in range(LUMPS)]
     lumps = [one[dealt.permutation(len(one))[:SOME]] for one in lumps]

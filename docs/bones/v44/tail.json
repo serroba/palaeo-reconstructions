@@ -1,0 +1,120 @@
+{
+ "about": {"units": "millimetres, degrees, or shares unless a key says otherwise", "stood": "whether anything else was moved: how many files of skin and bone each scan has, not counting the alligator's tail bones, and the least and the most share of the corners of any that lie in the middle of an edge of the scan's voxels, just as published, to three thousandths of a millimetre. A file that was turned or moved would have next to none. straight: the same for the six lengths of the alligator's tail bones as published", "lengths": "the six lengths the authors cut the tail's bones into, from the trunk to the tip, by the names in their file. corners: how many; on: the share that lie in the middle of an edge once put back; turned: how far the authors had turned it; bent: how far of that against the length before it", "joints": "each length against the one before it, the first against the trunk. shared: how many corners of the two fall on each other, with those in the middle of an edge left out, [where it was put, at the best of the places next to it, at the best other place within 6 mm]; places: how many places have any; stands: how many more it has there than at the best place next to it, by the root of how many that has, [there, at the next best place anywhere]", "tried": "the same for the nine lengths of the caiman's tail, which were never moved, each turned and moved at random first and put back on the one before it. turned: how far it had been turned; off: how far its furthest corner then is from where it was published, which nothing was told of", "hinge": "asked of the turns alone, with no corner. slid: how far a length was slid along the line it was turned about, where it was put; off: how far that line passes from the middle of the length's front end; alike: how many of the places asked have it slid as little and turned as near the joint as there or nearer, itself with them, out of how many. The first length has none, as where the file puts the whole tail is not known", "was": "how far Bones V39 had each length from where it lay, on the whole, and by how much it was turned another way", "file": "how far the whole tail must be moved, as it is published, straight, to begin where the trunk ends, against where docs/alligator/README.md and every study since has put it", "out": "the share of the tail bones' corners that the skin does not go round. Nothing was fitted to the skin", "high": "how high in the tail the bones lie, of its height, and how far they are from its middle from side to side, by the middle one of the cuts, [the front half, the back half]. ends: the same height at the first cut, the least of it anywhere, and the least and the most in the last eighth of the cuts. caiman: another animal, whose bones were never moved", "walk": "the walk of docs/bones/v39 with the tail so, with the twists strung along the limbs, by the same measures, which its own table explains", "caiman": "the alligator's skin on the caiman's bones, as docs/bones/v40 has it, by `own`: how much room the tail takes against the caiman's own, how far off it is, [the middle place, nine in ten], and the same room behind the 46th vertebra; whole: for the whole animal; set: the same skin with each part let out to the caiman's own room, as the last row of docs/bones/v41 has it", "supposed": "that each length was moved as one lump, and that the tail is straight and upright in the walk"},
+ "version": "bones-v44",
+ "source": {
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"},
+  "other": {"doi": "10.1038/s41467-023-37317-y", "file": "Caiman.zip", "sha256": "97a091e149d4f0aa07812b41902d031ac01d09cf45202c89c67bd5f569747b8a"}
+ },
+ "stood": {
+  "alligator": {"files": 55, "on": [0.05961, 0.6203]},
+  "caiman": {"files": 45, "on": [0.009588, 0.6576]},
+  "straight": 4.515e-05
+ },
+ "tried": {
+  "Tail1": {"corners": 11294, "turned": 3.076, "shared": [117, 2, 5], "places": 329498, "stands": [81.32, 5.0], "off": 0.0009242},
+  "Tail2": {"corners": 11443, "turned": 8.123, "shared": [423, 7, 7], "places": 97364, "stands": [157.2, 5.0], "off": 0.0009561},
+  "Tail3": {"corners": 13101, "turned": 12.23, "shared": [124, 4, 5], "places": 93630, "stands": [60.0, 4.041], "off": 0.0009508},
+  "Tail4": {"corners": 8252, "turned": 5.211, "shared": [104, 4, 5], "places": 70669, "stands": [50.0, 4.0], "off": 0.0009154},
+  "Tail5": {"corners": 9541, "turned": 5.422, "shared": [103, 3, 6], "places": 48786, "stands": [57.74, 3.464], "off": 0.0009339},
+  "Tail6": {"corners": 3832, "turned": 4.819, "shared": [76, 2, 5], "places": 20957, "stands": [52.33, 8.497], "off": 0.0009339},
+  "Tail7": {"corners": 2614, "turned": 4.753, "shared": [61, 2, 5], "places": 10714, "stands": [41.72, 3.464], "off": 0.0008861},
+  "Tail8": {"corners": 1020, "turned": 7.291, "shared": [5, 2, 6], "places": 2455, "stands": [2.121, 2.121], "off": 25.45},
+  "Tail9": {"corners": 660, "turned": 10.43, "shared": [4, 1, 4], "places": 1497, "stands": [3.0, 2.0], "off": 27.01}
+ },
+ "lengths": {
+  "Tail7": {
+   "corners": 22149,
+   "on": 0.3982,
+   "turned": 2.872,
+   "bent": 2.872,
+   "shared": [154, 10, 10],
+   "places": 358893,
+   "stands": [45.54, 7.0],
+   "was": {"off": 9.192, "turned": 2.872}
+  },
+  "Tail8": {
+   "corners": 15646,
+   "on": 0.4167,
+   "turned": 6.483,
+   "bent": 8.714,
+   "shared": [53, 3, 5],
+   "places": 61867,
+   "stands": [28.87, 4.0],
+   "hinge": {"slid": 4.251e-06, "off": 2.822, "alike": [2, 174267]},
+   "was": {"off": 11.29, "turned": 2.656}
+  },
+  "Tail9": {
+   "corners": 17650,
+   "on": 0.4082,
+   "turned": 7.29,
+   "bent": 3.661,
+   "shared": [56, 1, 4],
+   "places": 42964,
+   "stands": [55.0, 4.041],
+   "hinge": {"slid": 8.341e-05, "off": 0.619, "alike": [1, 174267]},
+   "was": {"off": 10.51, "turned": 2.455}
+  },
+  "Tail10": {
+   "corners": 6588,
+   "on": 0.3811,
+   "turned": 8.163,
+   "bent": 3.157,
+   "shared": [29, 0, 4],
+   "places": 20628,
+   "stands": [29.0, 3.464],
+   "hinge": {"slid": 2.333e-05, "off": 0.6707, "alike": [1, 174267]},
+   "was": {"off": 5.263, "turned": 2.303}
+  },
+  "Tail11": {
+   "corners": 4618,
+   "on": 0.3356,
+   "turned": 11.31,
+   "bent": 5.893,
+   "shared": [17, 1, 3],
+   "places": 9543,
+   "stands": [16.0, 3.0],
+   "hinge": {"slid": 5.666e-06, "off": 1.415, "alike": [1, 174267]},
+   "was": {"off": 3.276, "turned": 1.049}
+  },
+  "Tail6": {
+   "corners": 2069,
+   "on": 0.2769,
+   "turned": 8.951,
+   "bent": 5.478,
+   "shared": [6, 0, 2],
+   "places": 3111,
+   "stands": [6.0, 4.0],
+   "hinge": {"slid": 0.0419, "off": 4.471, "alike": [1, 174267]},
+   "was": {"off": 3.908, "turned": 5.913}
+  }
+ },
+ "file": {"moved": [-0.002006, 7.766, 1.713], "far": 7.953},
+ "out": {"published": 0.2532, "was": 0.007712, "back": 0.001324},
+ "high": {
+  "supposed": 0.3117,
+  "was": {"high": [0.3223, 0.3072], "ends": [0.5002, 0.2442, 0.2442, 0.312], "side": [1.854, 0.3985]},
+  "back": {"high": [0.5176, 0.3947], "ends": [0.6111, 0.3481, 0.3997, 0.4949], "side": [1.294, 0.1595]},
+  "caiman": {"high": [0.5132, 0.3914], "ends": [0.6229, 0.2924, 0.2924, 0.3704], "side": [1.85, 0.3477]}
+ },
+ "walk": {
+  "still": 0.002526,
+  "worst still": {"tail.12": 0.1475, "right.hand.I": 0.06375, "left.hand.I": 0.06175},
+  "room": [0.989, 0.9938],
+  "twice": [8.079, 25.03],
+  "out": [0.002581, 0.004051],
+  "long": [0.04391, 0.05656],
+  "short": [0.02676, 0.03896],
+  "hundredth": [2.307, 2.83],
+  "girth": {"shoulder": [0.8055, 0.9106], "elbow": [0.9195, 0.9877], "wrist": [0.8116, 0.9964], "hip": [0.8032, 0.9054], "knee": [0.9443, 1.035], "ankle": [0.9234, 1.017]},
+  "worst": {"tail.12": 0.1588, "right.hand.I": 0.08964, "left.hand.I": 0.06773, "left.hand.III": 0.06457}
+ },
+ "caiman": {
+  "tail": {"room": 1.408, "off": [4.587, 8.873], "tip": 0.6839},
+  "whole": {"room": 1.195, "off": [3.513, 8.547]},
+  "set": {
+   "tail": {"room": 1.0, "off": [2.373, 7.966]},
+   "whole": {"room": 0.9984, "off": [2.302, 6.741]}
+  }
+ },
+ "chosen": {"asked": 26.0, "nearby": 6.0, "thrown": [8.0, 15.0], "halves": 2, "across": 10.0, "slid": 0.002, "reach": [15.0, 15.0, 20.0]}
+}
