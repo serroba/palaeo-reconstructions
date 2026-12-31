@@ -1,16 +1,17 @@
 {
- "about": {"units": "millimetres, millilitres, or times as much as the alligator's or the caiman's own", "count": "vertebrae that both animals have, counted from the head by the tips of their spines, and how many more the alligator has; joints: the number of the vertebra beside the shoulder and the hip in each, which were not used to count", "fit": "off: how far the alligator's bones, laid on the caiman's, are from them and the other way about, by the middle corner; long: how many times as long each was made; wide, or up, down and side: how many times as wide, or as far from the middle of the backbone; [least, most] over the vertebrae", "rooms": "how much skin holds: the alligator's own, the caiman's own, and the caiman's as told by how much fuller the alligator's skin is than the hulls of its bones: of each bone of a limb, and of each vertebra with the ribs beside it", "over": "how many times as much room skin takes as those hulls: the alligator's, the caiman's", "kin": "the same as the deposit's own table has it, with one hull for the neck and one for the trunk, for every crocodilian in it: the alligator's, the caiman's, the least, the middle one and the most, and which places the alligator and the caiman take, counted from the least", "ways": "how thick the flesh is made. size: the whole animal by one size, that of the length from the snout to the hip. long: each bone's flesh by how much longer the bone is, the same in every way. girth: by its length along and its width across. own: just as the bone is. room: the alligator's skin, carried so, against the caiman's own; off: how far a place of the caiman's skin is from the skin carried to it, [the middle place, nine in ten]; side: the middle place again, more than nothing where the carried skin is outside the caiman's own", "thinner": "how many times as wide the carried flesh would have to be, by `own`, to take up just the room the caiman's own does", "tip": "the end of the tail by itself, behind the vertebra named: the carried skin by `own` against the caiman's own, and how far the caiman's bones reach there, [least, most]", "tried": "the same for `own` with one thing that was chosen changed", "supposed": "that a vertebra is the same one in both if its number from the head is; that the hand is as the forearm; that the caiman's right limbs are its left ones in a mirror; that flesh over a bone is as many times as thick as the bone is wide"},
+ "about": {"units": "millimetres, millilitres, or times as much as the alligator's or the caiman's own", "count": "vertebrae that both animals have, counted from the head by the tips of their spines, and how many more the alligator has; joints: the number of the vertebra beside the shoulder and the hip in each, which were not used to count", "fit": "off: how far the alligator's bones, laid on the caiman's, are from them and the other way about, by the middle corner; holds: what the hull of a limb's bones, laid so, holds against the caiman's; long: how many times as long each was made; wide, or up, down and side: how many times as wide, or as far from the middle of the backbone; [least, most] over the vertebrae", "rooms": "how much skin holds: the alligator's own, the caiman's own, and the caiman's as told by how much fuller the alligator's skin is than the hulls of its bones: of each bone of a limb, and of each vertebra with the ribs beside it", "over": "how many times as much room skin takes as those hulls: the alligator's, the caiman's", "kin": "the same as the deposit's own table has it, with one hull for the neck and one for the trunk, for every crocodilian in it: the alligator's, the caiman's, the least, the middle one and the most, and which places the alligator and the caiman take, counted from the least", "ways": "how thick the flesh is made. size: the whole animal by one size, that of the length from the snout to the hip. long: each bone's flesh by how much longer the bone is, the same in every way. girth: by its length along and its width across. own: just as the bone is. room: the alligator's skin, carried so, against the caiman's own; off: how far a place of the caiman's skin is from the skin carried to it, [the middle place, nine in ten]; side: the middle place again, more than nothing where the carried skin is outside the caiman's own", "thinner": "how many times as wide the carried flesh would have to be, by `own`, to take up just the room the caiman's own does", "tip": "the end of the tail by itself, behind the vertebra named: the carried skin by `own` against the caiman's own, and how far the caiman's bones reach there, [least, most]", "tried": "the same for `own` with one thing that was chosen changed", "supposed": "that a vertebra is the same one in both if its number from the head is; that the hand is as the forearm; that the caiman's right limbs are its left ones in a mirror; that flesh over a bone is as many times as thick as the bone is wide"},
  "version": "bones-v40",
  "source": {
   "base": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"},
   "other": {"doi": "10.1038/s41467-023-37317-y", "file": "Caiman.zip", "sha256": "97a091e149d4f0aa07812b41902d031ac01d09cf45202c89c67bd5f569747b8a"},
   "volumes": {"doi": "10.1038/s41467-023-37317-y", "file": "scripts.zip", "sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26"},
-  "nearest": {"doi": "10.1109/34.121791"}
+  "nearest": {"doi": "10.1109/34.121791"},
+  "shrinks": {"doi": "10.1016/j.patrec.2010.01.020"}
  },
  "count": {
   "both": 56,
   "more": 3,
-  "joints": {"shoulder": [9.656, 9.403], "hip": [25.57, 26.12]}
+  "joints": {"shoulder": [9.656, 9.357], "hip": [25.57, 26.1]}
  },
  "size": 0.858,
  "fit": {
@@ -18,11 +19,11 @@
   "neck": {"off": [0.9511, 1.008], "long": [0.8391, 1.081], "up": [0.8526, 1.071], "down": [0.6449, 1.337], "side": [0.8868, 0.9884]},
   "trunk": {"off": [1.233, 1.588], "long": [0.7362, 1.007], "up": [0.9056, 1.228], "down": [0.4648, 0.878], "side": [0.7858, 0.9126]},
   "tail": {"off": [0.8713, 0.7326], "long": [0.8095, 0.9868], "up": [0.1687, 1.101], "down": [0.2141, 0.9853], "side": [0.3019, 1.257]},
-  "upper arm": {"off": [0.3739, 0.3726], "long": 0.7886, "wide": 0.8326},
-  "forearm": {"off": [0.3829, 0.5027], "long": 0.8152, "wide": 0.6314},
-  "thigh": {"off": [0.3962, 0.3806], "long": 0.8811, "wide": 0.8833},
-  "shank": {"off": [0.3488, 0.3794], "long": 0.8668, "wide": 0.8267},
-  "foot": {"off": [0.3993, 0.4886], "long": 0.9048, "wide": 0.7579}
+  "upper arm": {"off": [0.4471, 0.4224], "holds": 1.013, "long": 0.7983, "wide": 0.9039},
+  "forearm": {"off": [0.5307, 0.6113], "holds": 0.961, "long": 0.8596, "wide": 0.7294},
+  "thigh": {"off": [0.4443, 0.4122], "holds": 1.004, "long": 0.8957, "wide": 0.9119},
+  "shank": {"off": [0.413, 0.4264], "holds": 0.9915, "long": 0.9276, "wide": 0.8665},
+  "foot": {"off": [0.5284, 0.5517], "holds": 0.992, "long": 0.9271, "wide": 0.8757}
  },
  "rooms": {"neck": [329.3, 174.7, 245.1], "trunk": [2098.0, 963.9, 999.7], "tail": [964.2, 531.4, 716.8], "upper arm": [39.18, 18.68, 25.22], "forearm": [20.06, 5.192, 9.546], "thigh": [74.84, 36.34, 55.51], "shank": [36.61, 17.25, 25.72], "foot": [23.56, 7.044, 20.22], "all": [3586.0, 1755.0, 2098.0]},
  "over": {"neck": [4.199, 2.978], "trunk": [1.727, 1.809], "tail": [11.14, 8.309], "upper arm": [4.05, 3.0], "forearm": [3.007, 1.636], "thigh": [6.705, 4.389], "shank": [3.338, 2.239], "foot": [4.585, 1.598]},
@@ -37,57 +38,57 @@
  },
  "ways": {
   "size": {
-   "all": {"room": 1.283, "off": [4.493, 11.37], "side": 2.614},
-   "neck": {"room": 1.21, "off": [3.493, 8.346], "side": 2.887},
-   "trunk": {"room": 1.346, "off": [4.181, 17.59], "side": 2.793},
-   "tail": {"room": 1.161, "off": [5.688, 10.2], "side": 2.551},
-   "upper arm": {"room": 1.016, "off": [2.467, 5.6], "side": 1.006},
-   "forearm": {"room": 2.36, "off": [2.768, 4.349], "side": 2.768},
-   "thigh": {"room": 1.488, "off": [2.792, 9.924], "side": 1.89},
-   "shank": {"room": 1.391, "off": [2.261, 4.87], "side": 2.261},
-   "foot": {"room": 2.199, "off": [3.153, 5.087], "side": 3.099}
+   "all": {"room": 1.284, "off": [4.493, 11.38], "side": 2.606},
+   "neck": {"room": 1.213, "off": [3.522, 8.357], "side": 2.904},
+   "trunk": {"room": 1.347, "off": [4.182, 17.59], "side": 2.803},
+   "tail": {"room": 1.161, "off": [5.693, 10.2], "side": 2.551},
+   "upper arm": {"room": 1.016, "off": [2.399, 5.494], "side": 1.052},
+   "forearm": {"room": 2.337, "off": [2.767, 4.274], "side": 2.767},
+   "thigh": {"room": 1.474, "off": [2.876, 10.05], "side": 2.028},
+   "shank": {"room": 1.43, "off": [2.295, 4.796], "side": 2.295},
+   "foot": {"room": 2.254, "off": [2.877, 5.499], "side": 2.851}
   },
   "long": {
-   "all": {"room": 1.249, "off": [4.946, 11.68], "side": 2.611},
-   "neck": {"room": 1.363, "off": [5.24, 11.77], "side": 5.206},
-   "trunk": {"room": 1.233, "off": [4.624, 15.26], "side": 1.318},
-   "tail": {"room": 1.206, "off": [5.991, 10.42], "side": 2.999},
-   "upper arm": {"room": 0.7626, "off": [1.974, 4.553], "side": 0.4608},
-   "forearm": {"room": 2.043, "off": [2.391, 3.927], "side": 2.302},
-   "thigh": {"room": 1.555, "off": [2.817, 10.31], "side": 2.257},
-   "shank": {"room": 1.421, "off": [2.395, 5.045], "side": 2.395},
-   "foot": {"room": 2.537, "off": [3.701, 5.524], "side": 3.701}
+   "all": {"room": 1.255, "off": [4.982, 11.71], "side": 2.732},
+   "neck": {"room": 1.367, "off": [5.244, 11.77], "side": 5.215},
+   "trunk": {"room": 1.234, "off": [4.633, 15.27], "side": 1.318},
+   "tail": {"room": 1.206, "off": [5.992, 10.42], "side": 2.997},
+   "upper arm": {"room": 0.7834, "off": [2.017, 4.435], "side": 0.6268},
+   "forearm": {"room": 2.345, "off": [2.751, 4.365], "side": 2.751},
+   "thigh": {"room": 1.594, "off": [3.004, 10.8], "side": 2.735},
+   "shank": {"room": 1.685, "off": [3.267, 5.595], "side": 3.267},
+   "foot": {"room": 2.734, "off": [3.721, 6.169], "side": 3.721}
   },
   "girth": {
-   "all": {"room": 1.203, "off": [5.451, 11.72], "side": 1.466},
-   "neck": {"room": 1.331, "off": [6.058, 10.65], "side": 5.805},
-   "trunk": {"room": 1.051, "off": [5.496, 11.29], "side": -1.115},
-   "tail": {"room": 1.41, "off": [6.82, 12.98], "side": 1.167},
-   "upper arm": {"room": 0.9285, "off": [2.256, 5.568], "side": 0.594},
-   "forearm": {"room": 1.252, "off": [1.094, 2.526], "side": 0.736},
-   "thigh": {"room": 1.541, "off": [2.954, 10.32], "side": 2.239},
-   "shank": {"room": 1.316, "off": [1.928, 4.491], "side": 1.928},
-   "foot": {"room": 1.83, "off": [2.27, 4.366], "side": 2.126}
+   "all": {"room": 1.212, "off": [5.496, 11.75], "side": 1.726},
+   "neck": {"room": 1.334, "off": [6.052, 10.68], "side": 5.806},
+   "trunk": {"room": 1.052, "off": [5.497, 11.3], "side": -1.066},
+   "tail": {"room": 1.41, "off": [6.821, 12.99], "side": 1.169},
+   "upper arm": {"room": 1.067, "off": [2.315, 5.647], "side": 1.207},
+   "forearm": {"room": 1.702, "off": [1.698, 3.313], "side": 1.575},
+   "thigh": {"room": 1.605, "off": [3.175, 10.88], "side": 2.925},
+   "shank": {"room": 1.508, "off": [2.56, 5.064], "side": 2.56},
+   "foot": {"room": 2.448, "off": [3.209, 5.697], "side": 3.172}
   },
   "own": {
-   "all": {"room": 1.187, "off": [3.896, 11.15], "side": 1.116},
-   "neck": {"room": 1.337, "off": [4.614, 11.61], "side": 4.508},
-   "trunk": {"room": 1.012, "off": [2.737, 6.938], "side": -0.3747},
-   "tail": {"room": 1.428, "off": [7.342, 13.52], "side": 1.177},
-   "upper arm": {"room": 0.8834, "off": [1.979, 4.546], "side": 0.599},
-   "forearm": {"room": 1.266, "off": [0.9906, 2.048], "side": 0.8171},
-   "thigh": {"room": 1.532, "off": [3.173, 10.27], "side": 2.383},
-   "shank": {"room": 1.307, "off": [1.87, 4.456], "side": 1.87},
-   "foot": {"room": 1.827, "off": [2.193, 3.604], "side": 2.124}
+   "all": {"room": 1.198, "off": [4.005, 11.2], "side": 1.357},
+   "neck": {"room": 1.34, "off": [4.648, 11.61], "side": 4.527},
+   "trunk": {"room": 1.017, "off": [2.721, 7.016], "side": -0.2994},
+   "tail": {"room": 1.426, "off": [7.342, 13.5], "side": 1.153},
+   "upper arm": {"room": 1.012, "off": [1.946, 5.095], "side": 1.178},
+   "forearm": {"room": 1.713, "off": [1.749, 3.212], "side": 1.719},
+   "thigh": {"room": 1.612, "off": [3.438, 10.94], "side": 3.102},
+   "shank": {"room": 1.551, "off": [2.625, 5.22], "side": 2.625},
+   "foot": {"room": 2.471, "off": [3.72, 5.292], "side": 3.72}
   }
  },
- "thinner": {"neck": 0.8648, "trunk": 0.9941, "tail": 0.8369, "upper arm": 1.064, "forearm": 0.8886, "thigh": 0.808, "shank": 0.8748, "foot": 0.7398},
+ "thinner": {"neck": 0.8639, "trunk": 0.9918, "tail": 0.8374, "upper arm": 0.994, "forearm": 0.764, "thigh": 0.7877, "shank": 0.8031, "foot": 0.6362},
  "tip": {"behind": 46.0, "room": 0.7171, "reach": [0.8287, 9.058]},
  "tried": {
-  "evened over 3": {"room": 1.182, "off": [3.929, 11.25], "side": 1.122},
-  "evened over 9": {"room": 1.18, "off": [3.821, 10.61], "side": 1.136},
-  "caiman counted one ahead": {"room": 1.18, "off": [3.978, 10.76], "side": 1.211},
-  "alligator counted one ahead": {"room": 1.173, "off": [3.985, 11.72], "side": 0.9073}
+  "evened over 3": {"room": 1.194, "off": [4.054, 11.29], "side": 1.375},
+  "evened over 9": {"room": 1.192, "off": [3.913, 10.65], "side": 1.36},
+  "caiman counted one ahead": {"room": 1.191, "off": [4.084, 10.82], "side": 1.449},
+  "alligator counted one ahead": {"room": 1.186, "off": [4.092, 11.75], "side": 1.147}
  },
  "asked": 20030,
  "drawn": {"alligator": 176562, "caiman": 117064},
