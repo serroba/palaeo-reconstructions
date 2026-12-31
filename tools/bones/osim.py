@@ -292,7 +292,7 @@ def filmed(text: str) -> tuple[tuple[str, ...], Array]:
 
 
 def read_mesh(text: str, scale: tuple[float, float, float] = (1.0, 1.0, 1.0)) -> Mesh:
-    """A Wavefront mesh file's corners and faces, stretched along each axis."""
+    """A Wavefront mesh file's corners and faces, stretched along each axis. A corner told by a number below nought is counted back from the last one named so far."""
     points: list[list[float]] = []
     faces: list[tuple[int, ...]] = []
     for row in text.split("\n"):
@@ -300,7 +300,8 @@ def read_mesh(text: str, scale: tuple[float, float, float] = (1.0, 1.0, 1.0)) ->
         if words[:1] == ["v"]:
             points.append([float(word) for word in words[1:4]])
         elif words[:1] == ["f"]:
-            faces.append(tuple(int(word.split("/")[0]) - 1 for word in words[1:]))
+            corners = [int(word.split("/")[0]) for word in words[1:]]
+            faces.append(tuple(one - 1 if one > 0 else len(points) + one if one < 0 else -1 for one in corners))
     if not points or not faces or min(map(min, faces)) < 0 or max(map(max, faces)) >= len(points):
         raise ValueError("a mesh file whose faces name corners it does not hold")
     return Mesh(np.array(points, dtype=np.float64) * np.array(scale), tuple(faces))

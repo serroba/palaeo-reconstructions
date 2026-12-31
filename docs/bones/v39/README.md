@@ -39,7 +39,7 @@ All three use the same bones, the same walk and the same shares. They were measu
 - **One skin.** The scan's authors cut the skin into closed pieces, one for each part of the body. The left limbs are the right ones in a mirror. All 22 were joined as distances on a grid of 1.5 mm. The pieces hold 4,348 ml and the one skin 4,336 ml. Half of the pieces' corners are within 0.4 mm of it and 99 in 100 within 3.1 mm. In the scan the left foot and shank lean on the tail once they are mirrored, and a gap of 3 mm was left there.
 - **Whose skin is whose.** The body was filled with cubes of 2 mm. A cube with bone in it belongs to that bone. Every other cube takes the middle of its neighbours' shares until nothing changes. These are the harmonic shares of Joshi and others (2007), spread through the body as Dionne and de Lasa (2013) do. No share was painted or moved by hand. Each place keeps its four largest.
 - **The tail.** It was cut across every 10 mm. In each cut the bones lie in the middle from side to side and 31% of the way up, as they do just behind the legs. They are laid as twelve stiff lengths, and no bone is cut in two. In the walk each length is also rolled upright, by as much as the skin leans.
-- **A rig to go on from.** The scene is a Blender file with one armature of 69 bones, 24 of them helpers, that carries both the skin and the skeleton. Every bone can be posed.
+- **A rig to go on from.** The scene is a Blender file with one armature of 69 bones, 24 of them helpers, that carries both the skin and the skeleton. Every bone can be posed. [Bones V40](../v40/README.md) cuts this skin to a caiman's bones.
 
 ## What this does not show
 
