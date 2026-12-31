@@ -8,7 +8,10 @@ animal's, the same move and stretch can be given to the flesh round it.
 for the whole bone. From there it is let stretch by itself in every way: at
 each round the straight-line map that brings the paired points nearest is found
 at once. Which end is which, and how it is rolled, is found by trying sixteen
-ways.
+ways. A stretch found so comes out too small, as a bone that is made smaller
+comes nearer to everything. So only its turn is kept. How large the bone is
+made, along it and across, is told by the room in the hull of each and by how
+that room is spread.
 
 **A backbone** cannot be laid on so. Its vertebrae are like the teeth of a
 comb: by closest points alone, one animal's come to lie between the other's,
@@ -35,7 +38,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.signal import find_peaks
-from scipy.spatial import cKDTree
+from scipy.spatial import ConvexHull, cKDTree
 
 from .coat import WORKERS, about
 from .laid import Laid, lay, matched
@@ -134,6 +137,33 @@ def rounded(points: Array, onto: Array, start: Laid, rounds: int) -> tuple[float
         mine, theirs = paired(now.at(points), onto, there, KEEP)
         now = matched(points[mine], onto[theirs])
     return sum(apart(now.at(points), onto)), now
+
+
+def solid(points: Array) -> tuple[float, Array, Array]:
+    """What the hull of some points holds, the middle of that room, and how it is spread about its middle."""
+    found = ConvexHull(points)
+    here = points[found.vertices].mean(axis=0)
+    # A pyramid from there to every face. Its spread is that of its four corners, the first of which is nought.
+    corners = points[found.simplices] - here
+    room = np.abs(np.linalg.det(corners)) / 6.0
+    total, sums = room.sum(), corners.sum(axis=1)
+    middle = (room[:, None] * sums).sum(axis=0) / (4.0 * total)
+    spread = (np.einsum("n,nki,nkj->ij", room, corners, corners) + np.einsum("n,ni,nj->ij", room, sums, sums)) / (20.0 * total)
+    return float(total), here + middle, spread - np.outer(middle, middle)
+
+
+def sized(points: Array, onto: Array, by: Array) -> Array:
+    """The same turn as a map gives a bone, with the size that makes the room in its hull lie as that of the other's does."""
+
+    def root(spread: Array) -> Array:
+        size, axes = np.linalg.eigh(spread)
+        out: Array = (axes * np.sqrt(size)) @ axes.T
+        return out
+
+    (_, here, mine), (_, there, theirs) = solid(points), solid(onto)
+    left, _, right = np.linalg.svd(np.linalg.inv(root(theirs)) @ by[:3, :3] @ root(mine))
+    linear = root(theirs) @ left @ right @ np.linalg.inv(root(mine))
+    return matrix(linear, there - linear @ here)
 
 
 def bone(points: Array, onto: Array) -> tuple[Laid, Array]:

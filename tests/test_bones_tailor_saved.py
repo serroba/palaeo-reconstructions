@@ -54,7 +54,9 @@ class Saved(unittest.TestCase):
         self.assertIn(f"Its trunk then takes {share(trunk['room'])} of the room the caiman's own does and lies {trunk['off'][0]:.1f} mm from its skin.", self.page)
         self.assertIn(f"One size for the whole animal gives {share(plain['room'])} and {plain['off'][0]:.1f} mm.", self.page)
         rest = [self.over(part) for part in (*BODY, *LIMBS) if part not in ("trunk", "upper arm")]
-        self.assertIn(f"every part of the limbs but the upper arm come out {min(rest)}% to {max(rest)}% too full. The upper arm comes out {-self.over('upper arm')}% too thin.", self.page)
+        self.assertIn(f"The upper arm comes to {share(self.own['upper arm']['room'])}. The neck, the tail and every other part of the limbs come out {min(rest)}% to {max(rest)}% too full.", self.page)
+        rooms = self.table["rooms"]["upper arm"]
+        self.assertIn(f"By the hulls of the bones alone it would be {100 * rooms[2] / rooms[1] - 100:.0f}% too full", self.page)
 
     def test_the_seven(self) -> None:
         kin = self.table["kin"]
@@ -82,17 +84,17 @@ class Saved(unittest.TestCase):
 
     def test_where_one_size_does_better(self) -> None:
         better = [part for part in (*BODY, *LIMBS) if abs(self.plain[part]["room"] - 1) < abs(self.own[part]["room"] - 1) and self.plain[part]["off"][0] < self.own[part]["off"][0]]
-        self.assertEqual(better, ["neck", "tail", "thigh"])
-        self.assertIn("**At the neck, the tail and the thigh one size does better.**", self.page)
-        thigh, size = self.table["fit"]["thigh"], self.table["size"]
-        self.assertLess(size, min(thigh["long"], thigh["wide"]))
+        self.assertEqual(better, ["neck", "tail", "thigh", "shank", "foot"])
+        self.assertIn("**At the neck, the tail, the thigh, the shank and the foot one size does better.**", self.page)
+        size = self.table["size"]
+        for part in better[2:]:
+            self.assertLess(size, min(self.table["fit"][part]["long"], self.table["fit"][part]["wide"]))
         for part in ("neck", "tail"):
             self.assertLess(size, sum(self.table["fit"][part]["side"]) / 2 + 0.09)
 
     def test_the_leanness_without_carrying(self) -> None:
         thigh, (mine, theirs, _) = self.table["fit"]["thigh"], self.table["rooms"]["thigh"]
-        self.assertEqual(f"{thigh['long']:.2f}", f"{thigh['wide']:.2f}")
-        self.assertIn(f"The caiman's thigh bone is {thigh['long']:.2f} times as long and as wide as the alligator's. That would give its thigh {share(thigh['long'] * thigh['wide'] ** 2)} of the room of the alligator's. It has {share(theirs / mine)}.", self.page)
+        self.assertIn(f"The caiman's thigh bone is {thigh['long']:.2f} times as long as the alligator's and {thigh['wide']:.2f} times as wide. That would give its thigh {share(thigh['long'] * thigh['wide'] ** 2)} of the room of the alligator's. It has {share(theirs / mine)}.", self.page)
         one, two = self.table["over"]["tail"]
         said = f"{one:.1f} times the room of the hulls"
         self.assertIn(f"the alligator's skin takes {said} and the caiman's {two:.1f} times", self.page)
@@ -109,7 +111,9 @@ class Saved(unittest.TestCase):
 
     def test_how_the_bones_lie(self) -> None:
         fit, count = self.table["fit"], self.table["count"]
-        for parts, said in ((LIMBS, "The limb bones lie {} to {} mm from the caiman's."), (BODY, "The backbones lie {} to {} mm from each other.")):
+        holds = [fit[part]["holds"] for part in LIMBS]
+        self.assertIn(f"and their hulls hold {share(min(holds))} to {share(max(holds))} of what the caiman's do.", self.page)
+        for parts, said in ((LIMBS, "The limb bones lie {} to {} mm from the caiman's,"), (BODY, "The backbones lie {} to {} mm from each other.")):
             off = [one for part in parts for one in fit[part]["off"]]
             self.assertIn(said.format(f"{min(off):.1f}", f"{max(off):.1f}"), self.page)
         self.assertIn(f"counted by the tips of their spines, {count['both']} in both", self.page)
@@ -123,7 +127,8 @@ class Saved(unittest.TestCase):
         self.assertIn(f"They give {share(ways['long']['all']['room'])} and {share(ways['girth']['all']['room'])} over all, and the trunk {share(ways['long']['trunk']['room'])} and {share(ways['girth']['trunk']['room'])}.", self.page)
         room, off = [one["room"] for one in tried], [one["off"][0] for one in tried]
         self.assertEqual((len(room), self.table["chosen"]["evened"]), (4, 5))
-        self.assertIn(f"gives {share(min(room))} to {share(max(room))} over all and {min(off):.1f} to {max(off):.1f} mm.", self.page)
+        self.assertEqual({share(one) for one in room}, {"119%"})
+        self.assertIn(f"gives 119% over all each time and {min(off):.1f} to {max(off):.1f} mm.", self.page)
         self.assertIn(f"asked after at {self.table['asked']:,} places, {self.table['chosen']['asked']:.0f} mm apart", self.page)
 
     def test_the_end_of_the_tail(self) -> None:
@@ -158,7 +163,7 @@ class Saved(unittest.TestCase):
 
     def test_what_it_was_made_from(self) -> None:
         source = self.table["source"]
-        self.assertEqual(sorted(source), ["base", "nearest", "other", "volumes"])
+        self.assertEqual(sorted(source), ["base", "nearest", "other", "shrinks", "volumes"])
         for one in source.values():
             self.assertIn(f"https://doi.org/{one['doi']}", self.page)
         self.assertEqual(self.table["version"], tool.VERSION)

@@ -60,6 +60,7 @@ SOURCES: dict[str, Any] = {
     "other": {"doi": arms.SCAN["doi"], "file": "Caiman.zip", "sha256": "97a091e149d4f0aa07812b41902d031ac01d09cf45202c89c67bd5f569747b8a"},
     "volumes": {"doi": arms.SCAN["doi"], "file": "scripts.zip", "sha256": source.SHA256},
     "nearest": {"doi": "10.1109/34.121791"},
+    "shrinks": {"doi": "10.1016/j.patrec.2010.01.020"},
 }
 # The first number is that of the vertebra whose spine is found first. In the caiman the arch of the first one does not stand out.
 FIRST = {"base": 1, "other": 2}
@@ -108,7 +109,7 @@ AHEADWAY = np.array([0.0, 0.0, 1.0])
 ABOUT = {
     "units": "millimetres, millilitres, or times as much as the alligator's or the caiman's own",
     "count": "vertebrae that both animals have, counted from the head by the tips of their spines, and how many more the alligator has; joints: the number of the vertebra beside the shoulder and the hip in each, which were not used to count",
-    "fit": "off: how far the alligator's bones, laid on the caiman's, are from them and the other way about, by the middle corner; long: how many times as long each was made; wide, or up, down and side: how many times as wide, or as far from the middle of the backbone; [least, most] over the vertebrae",
+    "fit": "off: how far the alligator's bones, laid on the caiman's, are from them and the other way about, by the middle corner; holds: what the hull of a limb's bones, laid so, holds against the caiman's; long: how many times as long each was made; wide, or up, down and side: how many times as wide, or as far from the middle of the backbone; [least, most] over the vertebrae",
     "rooms": "how much skin holds: the alligator's own, the caiman's own, and the caiman's as told by how much fuller the alligator's skin is than the hulls of its bones: of each bone of a limb, and of each vertebra with the ribs beside it",
     "over": "how many times as much room skin takes as those hulls: the alligator's, the caiman's",
     "kin": "the same as the deposit's own table has it, with one hull for the neck and one for the trunk, for every crocodilian in it: the alligator's, the caiman's, the least, the middle one and the most, and which places the alligator and the caiman take, counted from the least",
@@ -196,7 +197,9 @@ def fitted(base: Animal, other: Animal, shoulder: float, hip: float) -> Fit:
     linear = (here[1:] - here[0]).T
     skull = tailor.stretched(tailor.even(base.skull, COARSE), tailor.even(other.skull, COARSE), tailor.matrix(linear, here[0] - linear @ front))
     laid = tailor.together([(tailor.even(base.limbs[part], GRAIN), tailor.even(other.limbs[part], GRAIN)) for part in LIMBS])
-    return Fit(skull, back, {part: by for part, (_, by) in zip(LIMBS, laid, strict=True)}, {name: tailor.mirror(*back.frame(at)) for name, at in (("fore", shoulder), ("hind", hip))})
+    # Every corner is asked for the size, as a hull is told by the outermost ones.
+    limbs = {part: tailor.sized(base.limbs[part], other.limbs[part], by) for part, (_, by) in zip(LIMBS, laid, strict=True)}
+    return Fit(skull, back, limbs, {name: tailor.mirror(*back.frame(at)) for name, at in (("fore", shoulder), ("hind", hip))})
 
 
 def axis_of(points: Array) -> Array:
@@ -229,7 +232,8 @@ def lies(base: Animal, other: Animal, fit: Fit) -> dict[str, Any]:
             "long": ends(fit.back.lengths[some]), **{name: ends(fit.back.scale[some, way]) for way, name in enumerate(("up", "down", "side"))},
         }  # fmt: skip
     for part, by in fit.limbs.items():
-        out[part] = {"off": list(tailor.apart(tailor.moved(base.limbs[part], by), other.limbs[part])), **dict(zip(("long", "wide"), tailor.stretches(by, axis_of(base.limbs[part])), strict=True))}
+        here = tailor.moved(base.limbs[part], by)
+        out[part] = {"off": list(tailor.apart(here, other.limbs[part])), "holds": tailor.solid(here)[0] / tailor.solid(other.limbs[part])[0], **dict(zip(("long", "wide"), tailor.stretches(by, axis_of(base.limbs[part])), strict=True))}
     return out
 
 
@@ -343,6 +347,11 @@ def fullness(found: Sequence[Listed]) -> dict[str, Any]:
     return out
 
 
+def thinner(room: float) -> float:
+    """How many times as wide flesh would have to be to take up just the room it should, if it takes this many times as much."""
+    return float(room**-0.5)
+
+
 def held(points: Array, carried: Surface, asked: Mapping[str, Flags], every: Flags) -> dict[str, dict[str, Any]]:
     """How far the caiman's skin is from the one carried to it, part by part. `asked` tells which of its places are of which part."""
     corners, faces = carried
@@ -452,7 +461,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     result = {
         "count": {"both": int(last), "more": len(base.told) - len(other.told), "joints": beside}, "size": size, "fit": laid,
         "rooms": {part: [one / 1000.0 for one in (room[part], wanted[part], guess[part])] for part in room} | {"all": [sum(one.values()) / 1000.0 for one in (room, wanted, guess)]},
-        "over": over, "kin": listed, "ways": ways, "thinner": {part: ways["own"][part]["room"] ** -0.5 for part in room}, "tip": {"behind": TIP, "room": end, "reach": [float(thin.min()), float(thin.max())]}, "tried": again, "asked": int(every.sum()), "drawn": {"alligator": len(whole[0]), "caiman": len(theirs["points"])}, "chosen": {"evened": tailor.EVEN, "keep": tailor.KEEP, "asked": ASKED},
+        "over": over, "kin": listed, "ways": ways, "thinner": {part: thinner(ways["own"][part]["room"]) for part in room}, "tip": {"behind": TIP, "room": end, "reach": [float(thin.min()), float(thin.max())]}, "tried": again, "asked": int(every.sum()), "drawn": {"alligator": len(whole[0]), "caiman": len(theirs["points"])}, "chosen": {"evened": tailor.EVEN, "keep": tailor.KEEP, "asked": ASKED},
     }  # fmt: skip
     table = {"about": ABOUT, "version": VERSION, "source": SOURCES, **tidy(result, WRITTEN)}
     best, plain = ways["own"]["all"], ways["size"]["all"]

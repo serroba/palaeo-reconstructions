@@ -520,6 +520,7 @@ class Tool(unittest.TestCase):
         for part in tool.LIMBS:
             self.assertAlmostEqual(table["fit"][part]["long"], 0.8, delta=0.01)
             self.assertAlmostEqual(table["fit"][part]["wide"], 0.8, delta=0.01)
+            self.assertAlmostEqual(table["fit"][part]["holds"], 1.0, delta=0.01)
         rooms = table["rooms"]
         for part, (mine, theirs, guess) in rooms.items():
             if part in tool.LIMBS:
@@ -679,6 +680,31 @@ class Tool(unittest.TestCase):
         self.assertAlmostEqual(got["out"]["side"], -4.0, delta=0.1)
         self.assertAlmostEqual(got["all"]["side"], 0.0, delta=0.1)
 
+    def test_the_room_in_a_hull_and_how_it_lies(self) -> None:
+        # A box of 2 by 4 by 6 about (1, 2, 3), with corners inside it that are no corners of its hull.
+        points = np.array([[x, y, z] for x in (0.0, 2.0) for y in (0.0, 4.0) for z in (0.0, 6.0)] + [[0.5, 0.5, 0.5], [0.6, 0.7, 0.5]])
+        room, middle, spread = tailor.solid(points)
+        self.assertAlmostEqual(room, 48.0)
+        np.testing.assert_allclose(middle, [1.0, 2.0, 3.0], atol=1e-9)
+        np.testing.assert_allclose(spread, np.diag([4.0, 16.0, 36.0]) / 12.0, atol=1e-9)
+        # A pyramid's room is not about the middle of its corners: it lies a quarter of the way up.
+        room, middle, spread = tailor.solid(np.array([[x, y, 5.0] for x in (-3.0, 3.0) for y in (-3.0, 3.0)] + [[0.0, 0.0, 13.0]]))
+        self.assertAlmostEqual(room, 96.0)
+        np.testing.assert_allclose(middle, [0.0, 0.0, 7.0], atol=1e-9)
+        np.testing.assert_allclose(spread, np.diag([9.0 / 5.0, 9.0 / 5.0, 3.0 * 64.0 / 80.0]), atol=1e-9)
+
+    def test_a_stretch_by_nearest_points_is_too_small_and_is_sized_again(self) -> None:
+        points = np.random.default_rng(7).normal(size=(400, 3)) * [2.0, 3.0, 12.0]
+        by = tailor.matrix(coat.about(np.array([0.0, 0.6, 0.8]), 25.0) @ np.diag([0.6, 0.8, 0.9]), np.array([4.0, 5.0, 6.0]))
+        # The same bone of another kind has no corner at the same place, which is what makes it shrink.
+        onto = tailor.moved(np.random.default_rng(8).normal(size=(400, 3)) * [2.0, 3.0, 12.0], by)
+        found = tailor.stretched(points, onto, by)
+        self.assertLess(np.linalg.det(found[:3, :3]), 0.93 * np.linalg.det(by[:3, :3]))
+        again = tailor.sized(points, onto, found)
+        self.assertAlmostEqual(tailor.solid(tailor.moved(points, again))[0] / tailor.solid(onto)[0], 1.0, delta=0.06)
+        # Told by its own corners it is put back as it was, whatever size it was given, with the same turn.
+        np.testing.assert_allclose(tailor.sized(points, tailor.moved(points, by), by @ np.diag([0.7, 0.7, 0.7, 1.0])), by, atol=1e-9)
+
     def test_far_from_any_corner_the_middle_of_a_face_counts(self) -> None:
         points = np.array([[-30.0, 0.0, -30.0], [30.0, 0.0, -30.0], [0.0, 0.0, 60.0]])
         got = tool.held(np.array([[0.0, 2.0, 0.0]]), (points, np.array([[0, 1, 2]])), {"on": np.array([True])}, np.ones(1, bool))
@@ -770,6 +796,9 @@ class Tool(unittest.TestCase):
         for name, mirror in (("LFemur", "hind"), ("LForearm", "fore")):
             wanted = tailor.moved(shapes[name][0], fit.mirrors[mirror]).mean(axis=0)
             self.assertLess(min(np.linalg.norm(one.mean(axis=0) - wanted) for one in points.reshape(6, 8, 3)), 1e-6)
+
+    def test_flesh_that_takes_four_times_the_room_is_twice_too_wide(self) -> None:
+        self.assertAlmostEqual(tool.thinner(4.0), 0.5)
 
     def test_corners_told_twice_are_made_one(self) -> None:
         path = self.at / "twice.zip"
