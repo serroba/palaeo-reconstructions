@@ -1,0 +1,81 @@
+{
+ "about": {"units": "millimetres, square millimetres, millilitres and degrees", "grids": "how strongly the waves of the scan's voxels beat over each piece's corners, [the weakest, the strongest] of seven: one if all keep time, and by chance about one over the root of how many there are", "carried": "read: how many lumps of bone are large enough to be asked for a grid, and small: the share of the bones' corners in those that are not. turned: how far the grid of one is turned from that of the skin it lies in, the furthest; agree: how well the waves of the two agree, the least; alone: the lumps that are on another grid, so were moved by themselves, [file, the skin it lies in, corners, how far turned], and are in neither number", "cuts": "each piece on the one it was cut from. faces: how large the two are; off: how far their places are from each other, [the middle one, nine in ten]; next: the same nine in ten for the best other turn the grid allows, before it was moved; matched: how many corners along the cut fall on each other's, where the piece was put and at the best other place within two and a half millimetres; moved: how far that is from where the faces alone put it; agree: how well the waves of the two grids agree; alone: how far the turn told by the edges alone, asking no grid, is from the grid's; edge: how far off the edges are at that turn, and at the best that is more than 15 degrees from it; turned: how far it was turned by the authors", "turned": "how far each piece was turned from how it lay against the trunk, which stays where it is", "blind": "how far the tail is put from where it is published, at its furthest corner. The authors did not move it: its bones and the trunk's are one lump. Nothing here was told so", "toes": "the four toes that one bent face cut from the foot. off: how far each one's faces are from the foot's and each other's, [the middle one, nine in ten], before the corners were matched; matched, moved, agree and turned: as above; all: the root of the mean square of all of them, for the best place, for the next best that is another one, and with each toe at the best other turn its grid allows; found: from how many of the starts the best was found; left: how far the foot's own face is from the nearest toe, [the middle one, nine in ten]", "bones": "for each cut with bones on both sides, which nothing was fitted to. matched: how many of their corners fall on each other's, where the piece was put and at the best other place within so far; sunk: how many corners of the one are inside the other by more than 0.4 mm at those two places; gap: how far apart they are at the nearest, [as published, put back]", "enter": "how many corners of one piece of skin are inside another that it shares no cut with, [as published, put back], for every two that do", "mirror": "off: how far the trunk's bones beside the hips and beside the shoulders are from their own mirror image, by the middle one of the nearest eight in ten; leans: how far the one mirror is turned from the other; cut: how far the faces of the left thigh and upper arm, which are the right ones' in the mirror, are from the faces the authors cut on the left of the trunk, which nothing was fitted to, [the middle one, nine in ten]", "skin": "how: the grid the skin was joined on, how far it was let out to close a cut, and the gap left between parts that only lean on each other; pieces: what the pieces hold together, both sides; whole: what the one skin holds; out: the share of the bones' corners outside the one skin, and by each file of bones; parted: which parts that gap was left between; specks: loose bits left out", "supposed": "that the authors moved each piece and its bones as one lump; that the left limbs are the right ones in a mirror"},
+ "version": "bones-v42",
+ "source": {
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "cuts": {"doi": "10.1145/1141911.1141925"}
+ },
+ "voxel": [0.904, 0.904, 0.3],
+ "grids": {"Torso": [0.6891, 0.7509], "Neck4": [0.625, 0.646], "Neck3": [0.549, 0.6948], "Neck2": [0.487, 0.6054], "Neck1": [0.5715, 0.6173], "Skull": [0.6677, 0.7481], "Tail": [0.6617, 0.7323], "RHumerus": [0.5704, 0.6876], "RForearm": [0.6487, 0.7502], "RHand": [0.5867, 0.7246], "RFemur": [0.4474, 0.5415], "RTibiotarsus": [0.7322, 0.8137], "RTarsometatarsus": [0.5884, 0.7316], "RHDIIb": [0.6672, 0.7945], "RHDIIIb": [0.6243, 0.7177], "RHDIIIc": [0.6272, 0.7615], "RHDIVb": [0.6949, 0.8069], "RHDIb": [0.6042, 0.7161], "RHDIIa": [0.5503, 0.6175], "RHDIIIa": [0.5816, 0.6579], "RHDIVa": [0.4206, 0.4979]},
+ "carried": {"read": 23, "small": 0.004566, "turned": 0.02789, "agree": 0.9997, "alone": [["Pes", "RTarsometatarsus", 666, 43.97]]},
+ "cuts": {
+  "Neck4 on Torso": {"faces": [994.2, 923.7], "off": [0.2362, 0.3647], "next": null, "matched": [207, 174], "moved": 1.868, "agree": 1.0, "alone": 0.9007, "edge": [1.066, 2.377], "turned": 85.66},
+  "Neck3 on Neck4": {"faces": [399.8, 405.2], "off": [0.2597, 0.3756], "next": 2.693, "matched": [190, 54], "moved": 0.11, "agree": 1.0, "alone": 0.2678, "edge": [0.2549, 2.243], "turned": 86.73},
+  "Neck2 on Neck3": {"faces": [401.1, 404.8], "off": [0.2305, 0.3456], "next": 1.487, "matched": [153, 111], "moved": 0.07186, "agree": 1.0, "alone": 0.4889, "edge": [0.1979, 1.935], "turned": 180.0},
+  "Neck1 on Neck2": {"faces": [329.4, 337.4], "off": [0.2903, 0.3973], "next": 1.051, "matched": [126, 61], "moved": 0.2478, "agree": 1.0, "alone": 0.6425, "edge": [0.2494, 0.7365], "turned": 23.47},
+  "Skull on Neck1": {"faces": [646.7, 646.6], "off": [0.3738, 0.5082], "next": null, "matched": [178, 44], "moved": 0.3021, "agree": 1.0, "alone": 0.2889, "edge": [0.2351, 1.26], "turned": 49.76},
+  "Tail on Torso": {"faces": [1171.0, 1172.0], "off": [0.2801, 0.4011], "next": null, "matched": [225, 139], "moved": 0.9903, "agree": 1.0, "alone": 0.3623, "edge": [0.369, 1.673], "turned": 0.003059},
+  "RHumerus on Torso": {"faces": [959.5, 939.8], "off": [0.4753, 1.62], "next": null, "matched": [266, 126], "moved": 1.038, "agree": 1.0, "alone": 0.3364, "edge": [0.477, 2.107], "turned": 57.3},
+  "RForearm on RHumerus": {"faces": [271.5, 281.1], "off": [0.362, 0.5452], "next": null, "matched": [129, 40], "moved": 0.3756, "agree": 1.0, "alone": 0.7813, "edge": [0.3106, 0.6552], "turned": 96.74},
+  "RHand on RForearm": {"faces": [118.7, 115.1], "off": [0.4172, 0.624], "next": 1.781, "matched": [79, 37], "moved": 0.4602, "agree": 1.0, "alone": 2.057, "edge": [0.3385, 0.7209], "turned": 66.52},
+  "RFemur on Torso": {"faces": [2778.0, 2810.0], "off": [0.4056, 1.281], "next": 6.701, "matched": [406, 164], "moved": 0.7493, "agree": 1.0, "alone": 3.801, "edge": [2.291, 5.132], "turned": 35.14},
+  "RTibiotarsus on RFemur": {"faces": [753.2, 752.9], "off": [0.5088, 0.7975], "next": null, "matched": [198, 102], "moved": 0.4929, "agree": 1.0, "alone": 0.2952, "edge": [0.3412, 1.708], "turned": 64.49},
+  "RTarsometatarsus on RTibiotarsus": {"faces": [191.4, 193.2], "off": [0.306, 0.4795], "next": 13.36, "matched": [83, 25], "moved": 0.1975, "agree": 1.0, "alone": 1.127, "edge": [0.3, 0.4765], "turned": 27.49},
+  "RHDIIb on RHDIIa": {"faces": [42.1, 42.12], "off": [0.3027, 0.4134], "next": null, "matched": [40, 16], "moved": 0.2295, "agree": 0.9992, "alone": 0.3781, "edge": [0.2427, 0.3393], "turned": 25.97},
+  "RHDIIIb on RHDIIIa": {"faces": [52.75, 51.78], "off": [0.3136, 0.4278], "next": 0.5151, "matched": [43, 21], "moved": 0.2324, "agree": 0.9998, "alone": 3.076, "edge": [0.2075, 0.2833], "turned": 22.56},
+  "RHDIIIc on RHDIIIb": {"faces": [36.3, 34.27], "off": [0.333, 0.4283], "next": null, "matched": [36, 7], "moved": 0.2414, "agree": 0.9998, "alone": 3.228, "edge": [0.2471, 0.3986], "turned": 19.05},
+  "RHDIVb on RHDIVa": {"faces": [44.13, 43.91], "off": [0.3139, 0.4346], "next": null, "matched": [50, 7], "moved": 0.2485, "agree": 0.9992, "alone": 3.03, "edge": [0.198, 0.2677], "turned": 20.25}
+ },
+ "toes": {
+  "RHDIb": {"off": [0.3499, 0.5454], "matched": [45, 19], "moved": 0.8378, "agree": 0.9999, "turned": 38.11},
+  "RHDIIa": {"off": [0.3956, 0.707], "matched": [16, 4], "moved": 0.5048, "agree": 0.9997, "turned": 59.86},
+  "RHDIIIa": {"off": [0.4022, 0.5908], "matched": [29, 12], "moved": 1.263, "agree": 0.9999, "turned": 47.18},
+  "RHDIVa": {"off": [0.4208, 1.014], "matched": [34, 19], "moved": 0.6661, "agree": 0.9996, "turned": 51.6},
+  "all": {"off": 0.6346, "next": 1.044, "RHDIb": 0.8271, "RHDIIa": 0.996, "RHDIIIa": 0.836, "RHDIVa": 1.075, "found": 20, "starts": 60, "left": [0.2884, 1.071]}
+ },
+ "turned": {"Torso": 0.0, "Neck4": 85.66, "Neck3": 168.9, "Neck2": 42.54, "Neck1": 55.51, "Skull": 23.67, "Tail": 0.003059, "RHumerus": 57.3, "RForearm": 109.2, "RHand": 75.19, "RFemur": 35.14, "RTibiotarsus": 30.19, "RTarsometatarsus": 5.926, "RHDIIb": 83.93, "RHDIIIb": 69.7, "RHDIIIc": 87.68, "RHDIVb": 72.19, "RHDIb": 34.6, "RHDIIa": 60.98, "RHDIIIa": 48.06, "RHDIVa": 52.39},
+ "blind": 0.002273,
+ "bones": {
+  "Neck4 on Torso": {"matched": [72, 62], "sunk": [67, 226], "gap": [0.09482, 0.00095]},
+  "Neck3 on Neck4": {"matched": [66, 89], "sunk": [48, 66], "gap": [0.0474, 0.002916]},
+  "Skull on Neck1": {"matched": [73, 43], "sunk": [123, 233], "gap": [0.0717, 0.000497]},
+  "RHumerus on Torso": {"matched": [0, 18], "sunk": [370, 473], "gap": [0.07057, 0.6543]},
+  "RForearm on RHumerus": {"matched": [129, 69], "sunk": [67, 258], "gap": [0.07537, 0.001487]},
+  "RHand on RForearm": {"matched": [119, 48], "sunk": [165, 334], "gap": [0.1336, 0.001442]},
+  "RFemur on Torso": {"matched": [11, 23], "sunk": [472, 573], "gap": [0.06524, 0.001781]},
+  "RTibiotarsus on RFemur": {"matched": [0, 9], "sunk": [0, 0], "gap": [1.558, 1.163]},
+  "RTarsometatarsus on RTibiotarsus": {"matched": [177, 68], "sunk": [263, 538], "gap": [0.03764, 0.0002396]},
+  "RHDIIb on RHDIIa": {"matched": [26, 38], "sunk": [17, 34], "gap": [0.045, 0.003144]},
+  "RHDIIIb on RHDIIIa": {"matched": [36, 46], "sunk": [24, 56], "gap": [0.1394, 0.001625]},
+  "RHDIIIc on RHDIIIb": {"matched": [34, 29], "sunk": [1, 28], "gap": [0.06574, 0.002352]},
+  "RHDIVb on RHDIVa": {"matched": [34, 32], "sunk": [24, 66], "gap": [0.1188, 0.002868]},
+  "RHDIb on RTarsometatarsus": {"matched": [0, 0], "sunk": [0, 0], "gap": [0.09985, 2.423]},
+  "RHDIIa on RTarsometatarsus": {"matched": [35, 20], "sunk": [5, 13], "gap": [0.08565, 0.001007]},
+  "RHDIIIa on RTarsometatarsus": {"matched": [50, 25], "sunk": [27, 79], "gap": [0.1126, 0.00227]},
+  "RHDIVa on RTarsometatarsus": {"matched": [32, 23], "sunk": [0, 30], "gap": [0.06589, 0.002904]}
+ },
+ "enter": {"Torso and RTibiotarsus": [343, 0], "RHDIIIb and RHDIVb": [225, 22], "RHDIVb and RHDIIIa": [361, 6]},
+ "mirror": {
+  "hips": {"off": 0.3574, "cut": [0.9494, 2.273]},
+  "shoulders": {"off": 0.4178, "cut": [2.774, 5.714]},
+  "leans": 8.762
+ },
+ "skin": {
+  "pieces": 955.0,
+  "whole": 960.4,
+  "faces": 167542,
+  "specks": 14,
+  "how": [1.0, 0.6, 1.5],
+  "parted": [
+   "left.RHDIIIa left.RHDIVb",
+   "left.RHDIIIb left.RHDIVb",
+   "left.RHDIb left.RHDIIa",
+   "left.RHDIb left.RHDIVa",
+   "right.RHDIIIa right.RHDIVb",
+   "right.RHDIIIb right.RHDIVb",
+   "right.RHDIb right.RHDIIa",
+   "right.RHDIb right.RHDIVa"
+  ],
+  "out": {"all": 0.006803, "TorsoTail": 2.546e-05, "Skull": 0.01661, "Neck": 0.0, "Humerus": 0.0262, "Forearm": 0.0008457, "Manus": 0.02672, "Femur": 0.0, "Shank": 0.004505, "MTs": 0.01376, "Pes": 0.02463}
+ }
+}

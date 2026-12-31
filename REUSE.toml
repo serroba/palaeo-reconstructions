@@ -817,6 +817,12 @@ path = ["docs/bones/v41/*.json", "docs/bones/v41/*.webp"]
 SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V42. The skin and the bones of the chicken of Macaulay et al.
+[[annotations]]
+path = ["docs/bones/v42/*.json", "docs/bones/v42/*.webp"]
+SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2026 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
