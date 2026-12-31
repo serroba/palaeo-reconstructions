@@ -8,7 +8,9 @@
 
 **Result** — Yes, with help at the joints that are wrung. The body keeps 99% of its volume at every moment measured. Its joints stay at 81% or more of their thickness in the scan. At most 0.7% of the points on its bones come out of the skin, and 0.6% do in the scan itself.
 
-**The tail had to be mended first.** The published tail bones are straight, and the skin lay bent to the left and leaning over. Behind the legs 44% of the points on the tail's bones were outside it. The two belong together: from there to the tip the bones are 428.4 mm long and the line through the skin 428.0 mm, and at the tip both lean 57°. The bones are now laid along the bent tail, and the walk straightens bones and skin together. That leaves 1.4% outside, most of it at the tip.
+**The tail had to be mended first.** The published tail bones are straight, and the skin lay bent to the right and leaning over to its left. Behind the legs 44% of the points on the tail's bones were outside it. The two belong together: from there to the tip the bones are 428.4 mm long and the line through the skin 428.0 mm, and at the tip both lean 57°. The bones are now laid along the bent tail, and the walk straightens bones and skin together. That leaves 1.4% outside, most of it at the tip.
+
+*Note, 1 January 2027: [Bones V44](../v44/README.md) found from the scan's own grid where the tail's bones lay. They were 3.3 to 11.3 mm from where this study laid them, mostly higher. The numbers here are this study's own. Before that date this page said that the tail lay bent to the left, which was wrong.*
 
 ![A scanned alligator walking, seen from ahead and above and to its right. Its whole skin is drawn in green, with the rows of plates along its back and a straight tail that stands upright. Below, the same moment from the right side with the skin made clear and the bones inside it, from the skull to the last bone of the tail.](coat.webp)
 

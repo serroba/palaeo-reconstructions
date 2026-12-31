@@ -184,10 +184,19 @@ def smooth(at: Array, values: Array, many: int) -> Callable[[Array], Array]:
     return lambda z: np.asarray(curve(z), dtype=float)
 
 
+def lengths(points: Array, faces: NDArray[np.int64]) -> tuple[Array, NDArray[np.int64]]:
+    """The ends of the straight tail's stiff lengths, and which of them each corner is of, by the piece of bone it is on: 0 for what stays with the trunk."""
+    straight = np.array([[0.0, float(np.median(points[np.abs(points[:, 2] - z) < ACROSS][:, 1])), z] for z in np.linspace(BENDS_AT, float(points[:, 2].min()), LENGTHS + 1)])
+    whose = np.zeros(len(points), dtype=np.int64)
+    for sheet in arms.pieces(points, faces):
+        whose[sheet] = min(LENGTHS, int(np.searchsorted(-straight[:, 2], -points[sheet][:, 2].mean())))
+    return straight, whose
+
+
 def laid_in(points: Array, faces: NDArray[np.int64], hide: tuple[Array, NDArray[np.int64]], trunk: Array) -> tuple[tuple[Array, NDArray[np.int64]], dict[str, Bone], dict[str, Any]]:
     """The straight tail in its bent skin: what stays with the trunk, the rest as stiff lengths that each hang on the one before, and what was found of the two. No piece of bone is cut. In the walk each length is straight behind the trunk again, and rolled upright by as much as the skin leans."""
-    tip, end = float(points[:, 2].min()), float(hide[0][:, 2].min())
-    straight = np.array([[0.0, float(np.median(points[np.abs(points[:, 2] - z) < ACROSS][:, 1])), z] for z in np.linspace(BENDS_AT, tip, LENGTHS + 1)])
+    end = float(hide[0][:, 2].min())
+    straight, whose = lengths(points, faces)
     place, lean, told = tail_line(hide, points)
     # The line goes on a little past the tip, in case the bones are the longer.
     z = np.arange(BENDS_AT, end - 20.0, -0.1)
@@ -199,9 +208,6 @@ def laid_in(points: Array, faces: NDArray[np.int64], hide: tuple[Array, NDArray[
             fail("the tail's bones are longer than its skin")
         passed += int(np.argmax(reach))
         joints.append(line[passed])
-    whose = np.zeros(len(points), dtype=np.int64)
-    for sheet in arms.pieces(points, faces):
-        whose[sheet] = min(LENGTHS, int(np.searchsorted(-straight[:, 2], -points[sheet][:, 2].mean())))
     out, bends = {}, []
     before = np.array([0.0, 0.0, -1.0])
     for n in range(1, LENGTHS + 1):
@@ -221,8 +227,11 @@ def laid_in(points: Array, faces: NDArray[np.int64], hide: tuple[Array, NDArray[
     return cut(points, faces, whose == 0), out, told
 
 
-def bones_of(meshes: Mapping[str, Mesh], front: Scanned, back: Scanned, hide: tuple[Array, NDArray[np.int64]]) -> tuple[dict[str, Bone], dict[str, Any]]:
-    """The trunk with all that is fixed to it, the tail in its skin, and every bone of the right limbs; and what was found of the tail."""
+Laying = Callable[[Array, NDArray[np.int64], tuple[Array, NDArray[np.int64]], Array], tuple[tuple[Array, NDArray[np.int64]], dict[str, Bone], dict[str, Any]]]
+
+
+def bones_of(meshes: Mapping[str, Mesh], front: Scanned, back: Scanned, hide: tuple[Array, NDArray[np.int64]], laying: Laying = laid_in) -> tuple[dict[str, Bone], dict[str, Any]]:
+    """The trunk with all that is fixed to it, the tail in its skin, and every bone of the right limbs; and what was found of the tail. `laying` puts the tail in its skin."""
     torso, faces = meshes["Torso"].points, arms.cornered(meshes["Torso"])
     sheets = arms.pieces(torso, faces)[:12]
     blades = [one for one in sheets if arms.GIRDLE[0] < torso[one].mean(axis=0)[2] < arms.GIRDLE[1] and arms.PIECES[0] < len(one) < arms.PIECES[1]]
@@ -232,7 +241,7 @@ def bones_of(meshes: Mapping[str, Mesh], front: Scanned, back: Scanned, hide: tu
     right[np.concatenate([one for one in blades if torso[one].mean(axis=0)[0] < 0.0])] = True
     fixed = [cut(torso, faces, ~of_blade), *((meshes[name].points, arms.cornered(meshes[name])) for name in ("Neck", "Skull-left", "Skull-right"))]
     level = matrix(arms.LAID, np.array([0.0, 0.0, walk.across(back)]) - arms.LAID @ back.shoulder)
-    fore, tail, told = laid_in(meshes["WholeTail"].points * walk.TAIL + walk.TAIL_TO, arms.cornered(meshes["WholeTail"]), hide, level)
+    fore, tail, told = laying(meshes["WholeTail"].points * walk.TAIL + walk.TAIL_TO, arms.cornered(meshes["WholeTail"]), hide, level)
     out = {
         "trunk": Bone(*together([*fixed, fore]), level, "trunk"),
         **tail,

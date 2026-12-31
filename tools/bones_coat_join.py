@@ -20,8 +20,9 @@ body. OpenVDB, which comes with Blender, does that work.
 
 A cut is closed by letting the body out a little and taking it in again.
 Where two parts only lean on each other, a gap is left between them, or the
-skin would grow across. In the scan the tail bends to the left, and the left
-foot, which is the right one in a mirror, leans on it.
+skin would grow across. In the scan the tail lies a little to the left beside
+the feet, before it bends to the right, and the left foot, which is the right
+one in a mirror, leans on it.
 
 The chicken lay with its toes curled against each other, and the skin made
 of it grows from toe to toe. It cannot be walked in: as the toes spread, it

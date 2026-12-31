@@ -831,6 +831,18 @@ path = ["docs/bones/v43/*.json", "docs/bones/v43/*.webp"]
 SPDX-FileCopyrightText = ["2012 Caplen et al.", "2014 Grossi et al.", "2021 Bishop et al.", "2023 Macaulay et al.", "2026 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V44. The skins and the bones of the alligator and the caiman of
+# Macaulay et al., and numbers of the walk of Iijima et al.
+[[annotations]]
+path = ["docs/bones/v44/*.json", "docs/bones/v44/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Masaya Iijima, V. David Munteanu, Ruth M. Elsey and Richard W. Blob",
+  "2023 Macaulay et al.",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2027 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

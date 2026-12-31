@@ -4,6 +4,8 @@
 
 [The table](tailor.json) · [Bones V39: the skin and the rig](../v39/README.md) · [How much room skin takes over bones, in 50 animals](../../body-volume/README.md)
 
+*Note, 1 January 2027: [Bones V44](../v44/README.md) found that the alligator's tail bones lay up to 11.3 mm from where this study has them. With them put back the skin lies 4.6 mm from the caiman's own at the tail and not 7.3. The numbers here are this study's own.*
+
 **Question** — The crocodile base is meant to become other animals. A new animal gives its bones, and the base gives the skin. Does that work? The scans' authors also scanned a spectacled caiman with its skin, so the answer can be checked.
 
 **Result** — Bones tell the shape of the trunk. They do not tell how lean the animal was. The alligator's skin was cut to the caiman's bones without looking at the caiman's skin. Its trunk then takes 102% of the room the caiman's own does and lies 2.7 mm from its skin. One size for the whole animal gives 135% and 4.2 mm. The upper arm comes to 101%. The neck, the tail and every other part of the limbs come out 34% to 147% too full.
