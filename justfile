@@ -763,6 +763,18 @@ bones-tailor-view *FLAGS:
 bones-tailor-check:
     {{ HEADLESS }} tools/bones_tailor_view.py -- --self-test
 
+# Ask whether one number tells how lean an animal is, and draw the alligator's skin in and let it out over the caiman's bones by it. Needs what bones-coat-join and bones-tailor-join wrote. No Blender, a minute on ten cores: just bones-lean Alligator.zip Caiman.zip scripts.zip --verify
+bones-lean BASE OTHER VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_lean.py --base "{{ BASE }}" --other "{{ OTHER }}" --volumes "{{ VOLUMES }}" {{ FLAGS }}
+
+# Draw the three settings over the caiman in its own skin, chart them and, with --film, film the number being turned. Needs what bones-lean wrote: just bones-lean-view --publish docs/bones/v41 --film
+bones-lean-view *FLAGS:
+    {{ HEADLESS }} tools/bones_lean_view.py -- {{ FLAGS }}
+
+# Stage a made-up animal at three settings and a made-up chart, open the saved scene again, hold them to their numbers, and see forty-six spoiled ones noticed, with no scan
+bones-lean-check:
+    {{ HEADLESS }} tools/bones_lean_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

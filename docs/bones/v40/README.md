@@ -51,6 +51,7 @@ Room is how much the carried skin holds against the caiman's own. Off is how far
 - **The head is left out.** The scan's skin over the caiman's head is a smooth wrap and not its own. The toes lie another way in the two animals. The caiman's hand has no bones in the scan.
 - **The caiman lay on its back** and the alligator on its belly. That may have flattened the caiman's ribs, and a flat rib cage is part of what the bones told.
 - **The end of the tail is pinched.** Behind the 46th vertebra the caiman's bones reach only 0.8 to 9.1 mm from their middle in the scan. The skin carried there takes 72% of the room it should.
+- **There is a step under the throat.** The first two versions of this page did not say so. The skin goes over from the skull to the neck within 16 mm there, and the two were made larger by different amounts. [Bones V41](../v41/README.md) found it and evens it out.
 - **The hide is still an alligator's.** The rows and the number of its plates came along, whatever a caiman's are.
 - **A vertebra is taken for the same one if its number is.** The alligator has three more at the end of its tail. They were left out. The shoulder lies beside vertebra 9.7 in one and 9.4 in the other, and the hip beside 25.6 and 26.1, which were not used to count.
 - **The caiman's right limbs are its left ones in a mirror**, and the alligator's left ones are its right.
