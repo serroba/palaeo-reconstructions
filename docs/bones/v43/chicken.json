@@ -1,0 +1,105 @@
+{
+ "about": {"units": "millimetres, millilitres, degrees, seconds, or shares; [least, most] over the moments", "laid": "each of the tinamou's leg bones on the chicken's: how many times as large it was made, and how far its corners then are from the nearest of the chicken's, the middle one and the ninetieth of a hundred. joints: how far apart a joint is told from the bone on its one side and on its other. hips: how much larger the tinamou's are made with both hip joints held, how far the scan's trunk is tilted on them, nose down as negative, and how far off the nearer four fifths of their corners are on average", "bones": "from joint to joint, the tinamou's and the chicken's", "stride": "stands: the share of the stride one foot is down, in hundredths; seconds: the tinamou's, longer by the root of how much longer the leg is; sway and bob: how far the body goes from side to side and up and down; over: how high the joint at the base of the toes is with the toes flat, and the hip over the ground; published: two other groups of birds, the middle and the spread", "angles": "each bone below level as the foot comes down and at the last moment it stands: carried, as the tinamou has them; asked, as published for chickens; walked, once the foot is kept in its place. knee and ankle: the angle in the joint", "planted": "slid: how far a standing foot would go from its place with the published angles alone; turned: the most that each bone, and the whole leg to its side, is turned to keep it there", "toes": "pitch: how far each front toe is tipped up from level as it stands; yaw: how far each points to the right of the way ahead, as the tinamou's; parted: the widest gap that opens between each toe's first bone and the foot's; lifts: from which part of the stand on the toes come up from the back; steep: how far they are tipped at the last moment they stand; bent: the most the first toe is bent up from the foot to stay out of the ground", "skin": "as in docs/bones/v39/coat.json: scan, in the pose of the scan; ways, three ways to carry the skin through the walk", "drawn_out": "how many times as long some way as in the scan the most stretched triangle of the skin is: apart, with a gap between the toes, as it is used here; touching, with the toes grown together where they touched in the scanner, as docs/bones/v42 has it", "ground": "sole: how far the lowest skin is under the ground, less than nothing where it is over it; clear: how high the lowest skin of the right foot is over the ground, at the moment it is highest and at the one it is lowest", "turns": "how far each right bone is turned from where it lay in the scan, as seen from the bone before it", "twist": "how far the thigh is turned about its own line against the trunk", "supposed": "that the leg's joints are where the tinamou's are on the same bones; that a chicken goes between the two published poses as the tinamou does, and to its sides as the tinamou does; that both legs do the same half a stride apart; that the left leg is the right one in a mirror; that the front toes are straight, and stand as wide as the tinamou's; that the trunk, the neck, the head, the wings and the tail are one stiff piece that stays as it lay in the scanner; and that the skin is held by the bones alone"},
+ "version": "bones-v43",
+ "source": {
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "stride": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "angles": {"doi": "10.1371/journal.pone.0088458", "table": "the control group: four chickens, filmed from the side, by marks on the skin"},
+  "beside": {"doi": "10.1371/journal.pone.0040800", "table": 2}
+ },
+ "laid": {
+  "RFemur": {"size": 1.372, "off": [0.4532, 0.7875]},
+  "RTibiotarsus": {"size": 1.44, "off": [0.4757, 0.8675]},
+  "RTarsometatarsus": {"size": 1.579, "off": [0.4754, 0.9771]},
+  "joints": {"knee": 2.876, "ankle": 0.9371},
+  "hips": {"size": 1.2, "tilt": -4.0, "off": 1.332}
+ },
+ "bones": {"RFemur": [47.35, 66.24], "RTibiotarsus": [74.86, 108.7], "RTarsometatarsus": [47.72, 75.58]},
+ "stride": {
+  "millimetres": 364.6,
+  "seconds": 0.6332,
+  "speed": 575.8,
+  "stands": 52.26,
+  "sway": 27.29,
+  "bob": 5.593,
+  "over": {"toes": 12.56, "hip": 213.2},
+  "tinamou": 0.5216,
+  "published": {
+   "jungle_fowl": {"seconds": [0.77, 0.12], "stride": [401.2, 28.31], "stands": [56.35, 2.27], "sway": [26.7, 6.23], "bob": [6.41, 1.41], "speed": [562.8, 112.0]},
+   "broilers": {"seconds": [0.63, 0.14], "stride": [514.0, 106.6], "stands": [52.46, 7.06], "sway": [71.07, 17.19], "bob": [24.75, 5.54], "speed": [1006.0, 357.4]}
+  }
+ },
+ "angles": {
+  "carried": {
+   "down": {"RFemur": 32.3, "RTibiotarsus": 108.4, "RTarsometatarsus": 49.74, "knee": 139.3, "ankle": 157.5},
+   "up": {"RFemur": 45.64, "RTibiotarsus": 42.54, "RTarsometatarsus": 95.91, "knee": 88.77, "ankle": 138.2}
+  },
+  "asked": {
+   "down": {"RFemur": 36.9, "RTibiotarsus": 88.7, "RTarsometatarsus": 42.1},
+   "up": {"RFemur": 52.3, "RTibiotarsus": 26.6, "RTarsometatarsus": 108.2}
+  },
+  "walked": {
+   "down": {"RFemur": 36.96, "RTibiotarsus": 87.08, "RTarsometatarsus": 42.38, "knee": 123.3, "ankle": 129.2},
+   "up": {"RFemur": 49.62, "RTibiotarsus": 26.71, "RTarsometatarsus": 105.5, "knee": 76.98, "ankle": 131.9}
+  }
+ },
+ "planted": {
+  "slid": [3.613, 8.301],
+  "turned": {"RFemur": 3.376, "RTibiotarsus": 2.731, "RTarsometatarsus": 2.715, "aside": 1.901}
+ },
+ "toes": {
+  "pitch": {"RHDIIa": -16.01, "RHDIIIa": -5.329, "RHDIVa": -13.97},
+  "yaw": {"II": -24.47, "III": 0.5418, "IV": 33.23},
+  "parted": {"RHDIIa": 0.4009, "RHDIIIa": 0.1377, "RHDIVa": 0.1318, "RHDIb": 0.09985},
+  "lifts": 0.86,
+  "steep": 33.86,
+  "bent": 5.103
+ },
+ "skin": {
+  "room": 958.6,
+  "corners": 168394,
+  "faces": 168392,
+  "scan": {
+   "twice": 0.0,
+   "out": 0.02247,
+   "worst": {"left.RHDIIa": 0.0917, "right.RHDIVa": 0.09159, "left.RHDIIIa": 0.08999, "right.RHDIIIa": 0.08849}
+  },
+  "ways": {
+   "blend": {
+    "room": [0.9889, 0.9964],
+    "twice": [0.08747, 0.3009],
+    "out": [0.01932, 0.02345],
+    "long": [0.0127, 0.01954],
+    "short": [0.01342, 0.01906],
+    "hundredth": [1.589, 1.782],
+    "girth": {"hip": [0.9763, 1.003], "knee": [0.8847, 0.9997], "ankle": [0.853, 0.9824], "toes": [0.7788, 0.973]},
+    "worst": {"left.RHDIIa": 0.147, "right.RHDIIa": 0.1431, "left.RHDIIIa": 0.09804, "right.RHDIIIa": 0.09402}
+   },
+   "dual": {
+    "room": [0.9919, 0.9997],
+    "twice": [0.02613, 0.1024],
+    "out": [0.01849, 0.02332],
+    "long": [0.01437, 0.02125],
+    "short": [0.01225, 0.01878],
+    "hundredth": [1.655, 1.883],
+    "girth": {"hip": [0.9768, 1.003], "knee": [0.9618, 1.006], "ankle": [1.001, 1.017], "toes": [0.9905, 1.004]},
+    "worst": {"left.RHDIIa": 0.1636, "right.RHDIIa": 0.1542, "left.RHDIIIa": 0.08497, "right.RHDIIIa": 0.08095}
+   },
+   "strung": {
+    "room": [0.9912, 0.9976],
+    "twice": [0.04721, 0.1981],
+    "out": [0.01806, 0.02253],
+    "long": [0.01448, 0.0208],
+    "short": [0.0126, 0.01848],
+    "hundredth": [1.658, 1.859],
+    "girth": {"hip": [0.9769, 1.003], "knee": [0.9532, 0.9999], "ankle": [0.9844, 0.9993], "toes": [0.9591, 0.9946]},
+    "worst": {"right.RHDIIa": 0.1281, "left.RHDIIa": 0.1273, "left.RHDIIIa": 0.08245, "right.RHDIIIa": 0.08195}
+   }
+  }
+ },
+ "drawn_out": {"apart": 12.5, "touching": 60.47},
+ "turns": {"RFemur": [0.6322, 22.08], "RTibiotarsus": [6.483, 67.11], "RTarsometatarsus": [26.26, 92.39]},
+ "twist": [0.05843, 10.0],
+ "ground": {"sole": [-0.2854, -0.102], "clear": [45.88, 0.1577]},
+ "chosen": {"cube": 1.0, "keep": 4, "helpers": 4, "moments": 96, "measured": 12, "waves": [6, 4]}
+}

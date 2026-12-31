@@ -26,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -75,6 +76,27 @@ FILM, SHEETS = (1080, 1248), (1440, 1664)
 PACE = (24, 6)
 MARKS = 3
 GRID = paint("#d9dbde")
+
+
+@dataclass(frozen=True)
+class Page:
+    """How an animal is put on the page: what it is called, each time it is there, the page's edges, where its left margin is, and the colour of its skin, whole and clear.
+
+    The marks on the ground are strips so long to each side of the middle, none of them lower on the page than `floor`, and ticks as far as `ticks`, which is the right margin if nothing is said.
+    """
+
+    name: str
+    views: Mapping[str, tuple[Any, float, tuple[float, float], bool]]
+    box: tuple[float, float, float, float]
+    left: float
+    skin: Any
+    clear: Any
+    strips: float = 150.0
+    floor: float = -math.inf
+    ticks: float | None = None
+
+
+PAGE = Page("Alligator", VIEWS, BOX, LEFT, SKIN, CLEAR)
 CREDIT = "Skin and bones: Macaulay and others 2023, CC BY 4.0 · Walk: Iijima and others 2021 and 2025, figshare 16669747 and 28485011, CC BY 4.0"
 OWN = "Made up from the middle of other alligators' steps, not a recording of this one · the colour is chosen · not reviewed by a specialist"
 
@@ -99,9 +121,9 @@ def square(turn: Any) -> Any:
     return out
 
 
-def holder(held: Mapping[str, Any], name: str, k: int) -> Any:
+def holder(held: Mapping[str, Any], name: str, k: int, page: Page = PAGE) -> Any:
     """The matrix that brings the walk, in Blender's axes and in millimetres, to its place on the page, going along with the body."""
-    turn, larger, at, _ = VIEWS[name]
+    turn, larger, at, _ = page.views[name]
     size = MILLIMETRES * larger
     out = np.eye(4)
     out[:3, :3] = turn * size
@@ -129,12 +151,12 @@ def posed(held: Mapping[str, Any], k: int) -> Any:
     return square(UPRIGHT) @ held["moves"][:, k] @ square(UPRIGHT).T
 
 
-def rigged(held: Mapping[str, Any], into: Any) -> Any:
+def rigged(held: Mapping[str, Any], into: Any, called: str) -> Any:
     """The armature, with every bone where it lay in the scan and keyed to go where the walk has it."""
     names, parents, rest = [str(one) for one in held["names"]], held["parents"], rests(held)
-    data = bpy.data.armatures.new("Alligator")
+    data = bpy.data.armatures.new(called)
     data.display_type = "STICK"
-    rig = bpy.data.objects.new("Alligator", data)
+    rig = bpy.data.objects.new(called, data)
     into.objects.link(rig)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="EDIT")
@@ -181,7 +203,7 @@ def followed(thing: Any, shares: Any, names: list[str], rig: Any) -> None:
     follow.object, follow.use_vertex_groups, follow.use_bone_envelopes = rig, True, False
 
 
-def stage(held: Mapping[str, Any]) -> None:
+def stage(held: Mapping[str, Any], page: Page = PAGE) -> None:
     """The rig, its skin and its skeleton, once for each time it is on the page."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     view.studio()
@@ -191,12 +213,12 @@ def stage(held: Mapping[str, Any]) -> None:
     whose = np.zeros((len(held["bones.whose"]), len(names)))
     whose[np.arange(len(whose)), held["bones.whose"]] = 1.0
     first = None
-    for name, (_, _, _, clear) in VIEWS.items():
+    for name, (_, _, _, clear) in page.views.items():
         place = bpy.data.objects.new(f"{name}.place", None)
         place.rotation_mode = "QUATERNION"
         into.objects.link(place)
         if first is None:
-            rig = rigged(held, into)
+            rig = rigged(held, into, page.name)
             coat = bpy.data.objects.new("skin", surfaced("skin", held["points"], held["faces"]))
             solid = bpy.data.objects.new("bones", surfaced("bones", held["bones.points"], held["bones.faces"]))
             for thing, shares in ((coat, held["shares"]), (solid, whose)):
@@ -213,10 +235,10 @@ def stage(held: Mapping[str, Any]) -> None:
                 thing.parent, thing.modifiers["Follow"].object = rig, rig
         rig.name, coat.name, solid.name = f"{name}.rig", f"{name}.skin", f"{name}.bones"
         rig.parent, rig.hide_render = place, True
-        coat.color, solid.color = CLEAR if clear else SKIN, BONE
+        coat.color, solid.color = page.clear if clear else page.skin, BONE
         solid.hide_render = solid.hide_viewport = not clear
         for k in range(count):
-            place.location, place.rotation_quaternion, place.scale = Matrix(holder(held, name, k).tolist()).decompose()
+            place.location, place.rotation_quaternion, place.scale = Matrix(holder(held, name, k, page).tolist()).decompose()
             place.keyframe_insert("location", frame=k + 1)
     scene.frame_start, scene.frame_end = 1, count
     bpy.context.view_layer.update()
@@ -234,20 +256,20 @@ def told(thing: Any) -> Any:
     return out.reshape(-1, 3).astype(np.float64) @ world[:3, :3].T + world[:3, 3]
 
 
-def held_up(held: Mapping[str, Any], every: int = 1) -> tuple[list[str], int]:
+def held_up(held: Mapping[str, Any], every: int = 1, page: Page = PAGE) -> tuple[list[str], int]:
     """What in the open scene is not as the arrays have it, at every so many moments, and how many corners were looked at."""
     faults: list[str] = []
     looked = 0
     names = [str(one) for one in held["names"]]
     hung = {name: "" if parent < 0 else names[parent] for name, parent in zip(names, held["parents"], strict=True)}
-    wanted = {f"{name}.{kind}" for name in VIEWS for kind in ("skin", "bones")}
+    wanted = {f"{name}.{kind}" for name in page.views for kind in ("skin", "bones")}
     if {one.name for one in bpy.data.objects if one.type == "MESH"} != wanted:
         return ["the scene does not hold the skins and the skeletons that were staged"], 0
-    for name, (_, _, _, clear) in VIEWS.items():
+    for name, (_, _, _, clear) in page.views.items():
         rig = bpy.data.objects.get(f"{name}.rig")
         if rig is None or {bone.name: bone.parent.name if bone.parent else "" for bone in rig.data.bones} != hung:
             return [f"{name}: the rig's bones are not the ones told, or hang from others"], looked
-        for kind, colour in (("skin", CLEAR if clear else SKIN), ("bones", BONE)):
+        for kind, colour in (("skin", page.clear if clear else page.skin), ("bones", BONE)):
             thing = bpy.data.objects[f"{name}.{kind}"]
             points, faces = (held["points"], held["faces"]) if kind == "skin" else (held["bones.points"], held["bones.faces"])
             if len(thing.data.vertices) != len(points) or len(thing.data.polygons) != len(faces):
@@ -263,10 +285,10 @@ def held_up(held: Mapping[str, Any], every: int = 1) -> tuple[list[str], int]:
         bpy.context.scene.frame_set(k + 1)
         matrices = held["moves"][:, k]
         there = {"skin": skin.skinned(held["points"], held["shares"].astype(np.float64), matrices), "bones": np.einsum("nij,nj->ni", matrices[own][:, :3, :3], held["bones.points"]) + matrices[own][:, :3, 3]}
-        for name, (_, _, _, clear) in VIEWS.items():
-            page = holder(held, name, k) @ square(UPRIGHT)
+        for name, (_, _, _, clear) in page.views.items():
+            place = holder(held, name, k, page) @ square(UPRIGHT)
             for kind in ("skin", "bones") if clear else ("skin",):
-                found, meant = told(bpy.data.objects[f"{name}.{kind}"]), there[kind] @ page[:3, :3].T + page[:3, 3]
+                found, meant = told(bpy.data.objects[f"{name}.{kind}"]), there[kind] @ place[:3, :3].T + place[:3, 3]
                 looked += len(meant)
                 far = float(np.linalg.norm(found - meant, axis=1).max())
                 if far > EXACT:
@@ -274,13 +296,13 @@ def held_up(held: Mapping[str, Any], every: int = 1) -> tuple[list[str], int]:
     return faults, looked
 
 
-def saved(held: Mapping[str, Any], path: Path, every: int = 1) -> int:
+def saved(held: Mapping[str, Any], path: Path, every: int = 1, page: Page = PAGE) -> int:
     """Stage the walk, save it, open it again with scripts off and hold the skin and the bones against the arrays."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    stage(held)
+    stage(held, page)
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
     bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
-    faults, looked = held_up(held, every)
+    faults, looked = held_up(held, every, page)
     if faults:
         raise SystemExit(f"bones coat view: {len(faults)} faults in the saved scene, the first: {faults[0]}")
     return looked
@@ -298,17 +320,20 @@ def as_told(table: Mapping[str, Any], held: Mapping[str, Any]) -> None:
 # The page.
 
 
-def marks(held: Mapping[str, Any], k: int, into: Any) -> None:
+def marks(held: Mapping[str, Any], k: int, into: Any, page: Page = PAGE) -> None:
     """Marks still on the ground, a third of a stride apart so that one stride runs into the next: strips across it where it is seen from above, and ticks where it is seen from the side."""
-    apart = float(held["stride"]) / MARKS
-    for name, (_, _, _, clear) in VIEWS.items():
-        page = holder(held, name, k)
+    apart, side = float(held["stride"]) / MARKS, page.strips
+    end = page.box[1] - 0.25 if page.ticks is None else page.ticks
+    for name, (_, _, (_, low), clear) in page.views.items():
+        place = holder(held, name, k, page)
         for n in range(-6, 7):
-            corners = np.array([[apart * n + x, y, -float(held["sole"])] for x, y in ((-1.2, -150.0), (1.2, -150.0), (1.2, 150.0), (-1.2, 150.0))]) @ page[:3, :3].T + page[:3, 3]
+            corners = np.array([[apart * n + x, y, -float(held["sole"])] for x, y in ((-1.2, -side), (1.2, -side), (1.2, side), (-1.2, side))]) @ place[:3, :3].T + place[:3, 3]
             if clear:
                 x = float(corners[:, 0].mean())
-                if LEFT < x < BOX[1] - 0.25:
-                    view.bar("Mark", x - 0.012, x + 0.012, VIEWS[name][2][1] - 0.13, VIEWS[name][2][1], 29.0, SOFT, into)
+                if page.left < x < end:
+                    view.bar("Mark", x - 0.012, x + 0.012, low - 0.13, low, 29.0, SOFT, into)
+                continue
+            if corners[:, 2].min() < page.floor:
                 continue
             mesh = bpy.data.meshes.new("Mark")
             mesh.from_pydata((corners + [0.0, 6.0, 0.0]).tolist(), [], [(0, 1, 2, 3)])

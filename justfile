@@ -795,6 +795,22 @@ bones-mend-view *FLAGS:
 bones-mend-check:
     {{ HEADLESS }} tools/bones_mend_view.py -- --self-test
 
+# Join the scanned chicken's skin again with its toes apart, so that they can spread. Needs what bones-mend-fit wrote: just bones-chicken-join Chicken.zip
+bones-chicken-join SCAN *FLAGS:
+    {{ HEADLESS }} tools/bones_coat_join.py -- --animal chicken-toes-apart --scan "{{ SCAN }}" --mirrors build/bones/v42/fit.npz --out build/bones/v43/apart.npz {{ FLAGS }}
+
+# Walk the scanned chicken in that skin by a tinamou's stride, brought to published chickens' angles, and say how well the skin keeps its shape. Needs what bones-mend-join, bones-mend and bones-chicken-join wrote. No Blender, half a minute on ten cores: just bones-chicken pcbi.1008843.s006.zip --verify
+bones-chicken BIRD *FLAGS:
+    {{ PYTHON }} -I tools/bones_chicken.py --bird "{{ BIRD }}" {{ FLAGS }}
+
+# Draw the chicken walking in its skin, with its bones inside, chart how thick its joints stay and, with --film, film the walk. Needs what bones-chicken wrote: just bones-chicken-view --publish docs/bones/v43 --film
+bones-chicken-view *FLAGS:
+    {{ HEADLESS }} tools/bones_chicken_view.py -- {{ FLAGS }}
+
+# Stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see fifteen spoiled ones noticed, with no scan
+bones-chicken-check:
+    {{ HEADLESS }} tools/bones_chicken_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

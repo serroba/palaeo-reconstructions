@@ -291,6 +291,9 @@ jobs:
       - name: Stage a made-up animal in pieces and a made-up chart and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" bones-mend-check
 
+      - name: Stage a made-up limb in its skin and a made-up chart, as the walking chicken's, and hold them to their numbers
+        run: just BLENDER="$HOME/blender/blender" bones-chicken-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
