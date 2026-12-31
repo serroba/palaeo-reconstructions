@@ -738,10 +738,30 @@ bones-coat SCAN *FLAGS:
 bones-coat-view *FLAGS:
     {{ HEADLESS }} tools/bones_coat_view.py -- {{ FLAGS }}
 
-# Join made-up boxes into a skin, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
+# Join made-up boxes into a skin, read two made-up scans, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
 bones-coat-check:
     {{ HEADLESS }} tools/bones_coat_join.py -- --self-test
     {{ HEADLESS }} tools/bones_coat_view.py -- --self-test
+
+# Lay the scanned alligator's bones on the scanned caiman's and write where the caiman's mirrors stand. Ten seconds: just bones-tailor-fit Alligator.zip Caiman.zip
+bones-tailor-fit BASE OTHER *FLAGS:
+    {{ PYTHON }} -I tools/bones_tailor.py --base "{{ BASE }}" --other "{{ OTHER }}" --fit {{ FLAGS }}
+
+# Join the scanned caiman's pieces of skin into one closed skin, its left limbs again as its right ones. Needs what bones-tailor-fit wrote: just bones-tailor-join Caiman.zip
+bones-tailor-join OTHER *FLAGS:
+    {{ HEADLESS }} tools/bones_coat_join.py -- --animal caiman --scan "{{ OTHER }}" --mirrors build/bones/v40/fit.npz --out build/bones/v40/caiman.npz {{ FLAGS }}
+
+# Cut the alligator's skin to the caiman's bones and hold it to the caiman's own. Needs what bones-coat-join and bones-tailor-join wrote. No Blender, forty seconds on ten cores: just bones-tailor Alligator.zip Caiman.zip scripts.zip --verify
+bones-tailor BASE OTHER VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_tailor.py --base "{{ BASE }}" --other "{{ OTHER }}" --volumes "{{ VOLUMES }}" {{ FLAGS }}
+
+# Draw the alligator, its skin on the caiman's bones and the caiman, chart how much room each part takes and, with --film, film the three. Needs what bones-tailor wrote: just bones-tailor-view --publish docs/bones/v40 --film
+bones-tailor-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tailor_view.py -- {{ FLAGS }}
+
+# Stage three made-up animals and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-six spoiled ones noticed, with no scan
+bones-tailor-check:
+    {{ HEADLESS }} tools/bones_tailor_view.py -- --self-test
 
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
