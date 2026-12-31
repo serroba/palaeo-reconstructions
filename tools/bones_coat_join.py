@@ -4,6 +4,7 @@
         --python tools/bones_coat_join.py -- --scan Alligator.zip
     ... -- --animal caiman --scan Caiman.zip --mirrors fit.npz --out caiman.npz
     ... -- --animal chicken --scan Chicken.zip --mirrors fit.npz --out chicken.npz
+    ... -- --animal chicken-toes-apart --scan Chicken.zip --mirrors fit.npz --out apart.npz
 
 Macaulay and others (2023) cut the skin of their scan at its joints, to
 weigh each part of the body, and gave the limbs of one side only: the
@@ -21,6 +22,11 @@ A cut is closed by letting the body out a little and taking it in again.
 Where two parts only lean on each other, a gap is left between them, or the
 skin would grow across. In the scan the tail bends to the left, and the left
 foot, which is the right one in a mirror, leans on it.
+
+The chicken lay with its toes curled against each other, and the skin made
+of it grows from toe to toe. It cannot be walked in: as the toes spread, it
+is drawn into threads. `chicken-toes-apart` is the same skin with a gap from
+each toe to the next.
 
 The caiman's head is one smooth wrap in the scan, most of it on its own hull,
 and not a skin like the rest.
@@ -63,7 +69,7 @@ JOINED = (
 class Scanned:
     """One animal's scan: its archive's sum, where each piece of skin is in it, the pieces of the body's middle and of the limbs, the side the limbs are of, and which parts the cuts lie between.
 
-    `fore` are the limbs seen in the mirror at the shoulders, and the others are seen in the one at the hips. `turned` says that the pieces do not lie as they did in the scan. The last three are in millimetres: the grid, how far the body is let out to close a cut, and the gap left between two parts that only lean on each other.
+    `fore` are the limbs seen in the mirror at the shoulders, and the others are seen in the one at the hips. `turned` says that the pieces do not lie as they did in the scan. The next three are in millimetres: the grid, how far the body is let out to close a cut, and the gap left between two parts that only lean on each other. `near` has a gap left also where two such parts do not touch but are nearer than the gap.
     """
 
     sha256: str
@@ -77,6 +83,7 @@ class Scanned:
     cell: float = 1.5
     closed: float = 0.75
     gap: float = 3.0
+    near: bool = False
 
 
 TOES = ("HDI", "HDII", "HDIII", "HDIV")
@@ -98,6 +105,8 @@ ANIMALS = {
         WING, True, 1.0, 0.6, 1.5,
     ),
 }  # fmt: skip
+# The same chicken with its toes joined to the foot and not to each other.
+ANIMALS["chicken-toes-apart"] = replace(ANIMALS["chicken"], joined=tuple(pair for pair in ANIMALS["chicken"].joined if not (pair[0] in CLAWS and pair[0][:-1] != pair[1][:-1])), gap=1.5, near=True)
 CELL, CLOSED, GAP = 1.5, 0.75, 3.0
 # A distance is known this many steps from the skin.
 KNOWN = 6
@@ -172,7 +181,7 @@ def meeting(names: Sequence[str], joined: Sequence[tuple[str, str]]) -> Array:
     return np.array([[meet(one, other) for other in names] for one in names])
 
 
-def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str, str]], cell: float = CELL, closed: float = CLOSED, gap: float = GAP) -> dict[str, Any]:
+def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str, str]], cell: float = CELL, closed: float = CLOSED, gap: float = GAP, near: bool = False) -> dict[str, Any]:
     """One closed skin of all the pieces, in four-cornered faces that face outwards, and the grid it came from."""
     names = list(pieces)
     low = np.min([points.min(axis=0) for points, _ in pieces.values()], axis=0) - AROUND
@@ -211,6 +220,14 @@ def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str,
         faces = faces[:, ::-1]
     out = np.minimum(told(points, np.concatenate([faces[:, [0, 1, 2]], faces[:, [0, 2, 3]]]), tuple(slice(0, int(one)) for one in shape)) + closed, whole)
     meets = meeting(names, pairs)
+    if near:
+        # Closing the cuts also fills the hollow between parts that are not joined. What was filled stays only where the two nearest parts are.
+        second, other_ = np.full(shape, KNOWN * cell, dtype=np.float32), np.full(shape, -1, dtype=np.int64)
+        for n, (field, box) in enumerate(zip(fields, boxes, strict=True)):
+            nearer = (part[box] != n) & (field < second[box])
+            second[box][nearer], other_[box][nearer] = field[nearer], n
+        hollow = (whole > 0.0) & (part >= 0) & (other_ >= 0) & ~meets[part, other_]
+        out[hollow] = whole[hollow]
     parted = {}
     for one in range(len(names)):
         for other in range(one + 1, len(names)):
@@ -221,7 +238,7 @@ def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str,
                 continue
             first, second = (fields[n][tuple(slice(side.start - own.start, side.stop - own.start) for side, own in zip(both, boxes[n], strict=True))] for n in (one, other))
             lean = np.maximum(first, second)
-            if (lean < gap).any() and (np.minimum(first, second)[lean < gap] < 0).any():
+            if (lean < gap).any() and (near or (np.minimum(first, second)[lean < gap] < 0).any()):
                 parted[f"{names[one]} {names[other]}"] = float(np.maximum(lean.min(), 0.0))
                 out[both] = np.maximum(out[both], gap - lean)
     if parted:
@@ -284,6 +301,16 @@ def tested() -> dict[str, float]:
         faults.append(f"the skin is in {count} pieces")
     if joined(pieces, (("A", "B"), ("A", "C"), ("B", "C")))["parted"].size or loose(joined(pieces, (("A", "B"), ("A", "C"), ("B", "C")))["faces"]) != 1:
         faults.append("boxes that are all joined were parted")
+    # Two boxes 2.4 mm apart do not touch, and are parted only where that is asked for.
+    beside = {"A": box((0, 0, 0), (20, 30, 30)), "B": box((0, 32.4, 0), (20, 60, 30))}
+    slit = [joined(beside, (), 1.0, 0.6, 1.5, near)["parted"].tolist() for near in (False, True)]
+    if slit != [[], ["A B"]]:
+        faults.append(f"parts that are only near each other are parted as {slit}")
+    # Three boxes round a hollow that is as narrow as the cuts that are closed.
+    round_ = {"A": box((0, 0, 0), (20.4, 20.4, 40)), "B": box((21.4, 0, 0), (40, 20.4, 40)), "C": box((0, 21.4, 0), (40, 40, 40))}
+    filled = [joined(round_, (), 1.0, 0.6, 0.2, near) for near in (False, True)]
+    if [loose(one["faces"]) for one in filled] != [1, 3]:
+        faults.append(f"the hollow between three boxes is filled so that they are {[loose(one['faces']) for one in filled]} pieces")
     inside = joined({name: (points, box_faces[:, ::-1]) for name, (points, box_faces) in pieces.items()}, (("A", "B"), ("A", "C")))
     if size(inside["points"], inside["faces"]) < 0:
         faults.append("a skin faces inwards")
@@ -370,7 +397,7 @@ def main() -> None:
         raise SystemExit("bones coat join: --scan is needed")
     animal = ANIMALS[args.animal]
     pieces = opened(args.scan, animal, mirrors_of(args.animal, args.mirrors), lay_of(args.animal, args.mirrors))
-    made = joined(pieces, animal.joined, animal.cell, animal.closed, animal.gap)
+    made = joined(pieces, animal.joined, animal.cell, animal.closed, animal.gap, animal.near)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.out, sha256=np.array(animal.sha256), corners=np.concatenate([one for one, _ in pieces.values()]).astype(np.float32), **made)
     quads = made["faces"]

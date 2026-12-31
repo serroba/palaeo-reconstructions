@@ -332,19 +332,24 @@ def moves(bones: Mapping[str, Bone], held: Mapping[str, Any]) -> Array:
 
 def fleshed(bones: Mapping[str, Bone], made: Mapping[str, Any]) -> coat.Flesh:
     """The body in cubes, filled with every bone's share."""
-    names, cell, low = sided(bones), float(made["cell"]), made["low"]
-    many = np.floor(np.array(made["field"].shape) * cell / CUBE).astype(int)
-    near = np.stack(np.meshgrid(*(np.clip(np.rint(np.arange(n) * CUBE / cell).astype(int), 0, made["field"].shape[way] - 1) for way, n in enumerate(many)), indexing="ij"), axis=-1)
+    return filled([corners(bones, name) for name in sided(bones)], made, CUBE)
+
+
+def filled(clouds: Sequence[Array], made: Mapping[str, Any], cube: float) -> coat.Flesh:
+    """A joined skin's body in cubes of such a side, filled with the share of every bone, each told by its corners in the scan."""
+    cell, low = float(made["cell"]), made["low"]
+    many = np.floor(np.array(made["field"].shape) * cell / cube).astype(int)
+    near = np.stack(np.meshgrid(*(np.clip(np.rint(np.arange(n) * cube / cell).astype(int), 0, made["field"].shape[way] - 1) for way, n in enumerate(many)), indexing="ij"), axis=-1)
     field, part = made["field"][tuple(np.moveaxis(near, -1, 0))], made["part"][tuple(np.moveaxis(near, -1, 0))]
     # The outermost cubes reach a little out of the skin, so that every place of it has one.
-    part = np.where(field < 0.35 * CUBE, part, -1)
+    part = np.where(field < 0.35 * cube, part, -1)
     holder = np.full(part.shape, -1)
-    for k, name in enumerate(names):
-        cubes = np.unique(np.rint((corners(bones, name) - low) / CUBE).astype(np.int64), axis=0)
+    for k, cloud in enumerate(clouds):
+        cubes = np.unique(np.rint((cloud - low) / cube).astype(np.int64), axis=0)
         cubes = cubes[((cubes >= 0) & (cubes < part.shape)).all(axis=1)]
         free = holder[tuple(cubes.T)] < 0
         holder[tuple(cubes[free].T)] = k
-    return coat.spread(low, CUBE, part, made["joined"], holder, len(names))
+    return coat.spread(low, cube, part, made["joined"], holder, len(clouds))
 
 
 def shared(flesh: coat.Flesh, made: Mapping[str, Any]) -> Array:
@@ -372,26 +377,31 @@ class Hung:
 
 def helped(hung: Hung, ends: Mapping[str, tuple[Array, Array]]) -> tuple[Hung, dict[str, Array]]:
     """The same skin with helpers in the long bones that are wrung, and the twist they let in at every moment of the right ones. `ends` is where each right bone begins and ends in the scan."""
-    shares, names, matrices, told = hung.shares, list(hung.names), list(hung.moves), {}
+    told = {}
     for side in SIDES:
         for bone, by in WRUNG.items():
             near, far = (one * ([1.0, 1.0, 1.0] if side == "right" else [-1.0, 1.0, 1.0]) for one in ends[bone])
-            long = float(np.linalg.norm(far - near))
-            axis, own = (far - near) / long, hung.names.index(f"{side}.{bone}")
-            other = hung.names.index(by if by == "trunk" else f"{side}.{by}")
-            # What is at the wrung end is turned so much more than the bone, about the bone's line.
-            wrung = coat.twist(np.einsum("kji,kjl->kil", hung.moves[own][:, :3, :3], hung.moves[other][:, :3, :3]), axis)
-            along = (hung.points - near) @ axis / long
-            shares = coat.strung(shares, own, 1.0 - along if by == "trunk" else along, HELPERS)
-            for n in range(1, HELPERS + 1):
-                turned = np.tile(np.eye(4), (len(wrung), 1, 1))
-                turned[:, :3, :3] = [coat.about(axis, float(angle) * n / HELPERS) for angle in wrung]
-                turned[:, :3, 3] = near - turned[:, :3, :3] @ near
-                matrices.append(hung.moves[own] @ turned)
-                names.append(f"{side}.{bone}.twist.{n}")
+            hung, wrung = let_in(hung, f"{side}.{bone}", by if by == "trunk" else f"{side}.{by}", near, far, by == "trunk")
             if side == "right":
                 told[bone] = wrung
-    return replace(hung, shares=shares, names=names, moves=np.array(matrices)), told
+    return hung, told
+
+
+def let_in(hung: Hung, bone: str, by: str, near: Array, far: Array, at_near: bool) -> tuple[Hung, Array]:
+    """The skin with helpers strung along one long bone from `near` to `far`, which another wrings at its near end or at its far one, and by how much it is wrung at every moment."""
+    long = float(np.linalg.norm(far - near))
+    axis, own, other = (far - near) / long, hung.names.index(bone), hung.names.index(by)
+    # What is at the wrung end is turned so much more than the bone, about the bone's line.
+    wrung = coat.twist(np.einsum("kji,kjl->kil", hung.moves[own][:, :3, :3], hung.moves[other][:, :3, :3]), axis)
+    along = (hung.points - near) @ axis / long
+    matrices = list(hung.moves)
+    for n in range(1, HELPERS + 1):
+        turned = np.tile(np.eye(4), (len(wrung), 1, 1))
+        turned[:, :3, :3] = [coat.about(axis, float(angle) * n / HELPERS) for angle in wrung]
+        turned[:, :3, 3] = near - turned[:, :3, :3] @ near
+        matrices.append(hung.moves[own] @ turned)
+    names = [*hung.names, *(f"{bone}.twist.{n}" for n in range(1, HELPERS + 1))]
+    return replace(hung, shares=coat.strung(hung.shares, own, 1.0 - along if at_near else along, HELPERS), names=names, moves=np.array(matrices)), wrung
 
 
 def rings(hung: Hung) -> dict[str, NDArray[np.int64]]:
