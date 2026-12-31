@@ -738,7 +738,7 @@ bones-coat SCAN *FLAGS:
 bones-coat-view *FLAGS:
     {{ HEADLESS }} tools/bones_coat_view.py -- {{ FLAGS }}
 
-# Join made-up boxes into a skin, read two made-up scans, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
+# Join made-up boxes into a skin, read three made-up scans, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
 bones-coat-check:
     {{ HEADLESS }} tools/bones_coat_join.py -- --self-test
     {{ HEADLESS }} tools/bones_coat_view.py -- --self-test
@@ -774,6 +774,26 @@ bones-lean-view *FLAGS:
 # Stage a made-up animal at three settings and a made-up chart, open the saved scene again, hold them to their numbers, and see forty-six spoiled ones noticed, with no scan
 bones-lean-check:
     {{ HEADLESS }} tools/bones_lean_view.py -- --self-test
+
+# Find where each piece of the scanned chicken lay before its authors set it straight, and write it down. No Blender, a minute on ten cores: just bones-mend-fit Chicken.zip
+bones-mend-fit SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_mend.py --scan "{{ SCAN }}" --fit {{ FLAGS }}
+
+# Join the scanned chicken's pieces of skin, as they lay, into one closed skin, its right limbs again as its left ones. Needs what bones-mend-fit wrote: just bones-mend-join Chicken.zip
+bones-mend-join SCAN *FLAGS:
+    {{ HEADLESS }} tools/bones_coat_join.py -- --animal chicken --scan "{{ SCAN }}" --mirrors build/bones/v42/fit.npz --out build/bones/v42/chicken.npz {{ FLAGS }}
+
+# Put the scanned chicken back as it lay, and ask its bones whether they agree. Needs what bones-mend-fit and bones-mend-join wrote. No Blender, a minute and a quarter on ten cores: just bones-mend Chicken.zip --verify
+bones-mend SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_mend.py --scan "{{ SCAN }}" {{ FLAGS }}
+
+# Draw the chicken as published, as it lay and in one skin, chart how its cuts match and, with --film, film the pieces going back. Needs what bones-mend wrote: just bones-mend-view --publish docs/bones/v42 --film
+bones-mend-view *FLAGS:
+    {{ HEADLESS }} tools/bones_mend_view.py -- {{ FLAGS }}
+
+# Stage a made-up animal in pieces and a made-up chart, open the saved scene again, hold them to their numbers, and see forty-one spoiled ones noticed, with no scan
+bones-mend-check:
+    {{ HEADLESS }} tools/bones_mend_view.py -- --self-test
 
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:

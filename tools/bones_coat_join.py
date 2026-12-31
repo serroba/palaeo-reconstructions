@@ -3,13 +3,16 @@
     blender -b --factory-startup --disable-autoexec --python-exit-code 1 \\
         --python tools/bones_coat_join.py -- --scan Alligator.zip
     ... -- --animal caiman --scan Caiman.zip --mirrors fit.npz --out caiman.npz
+    ... -- --animal chicken --scan Chicken.zip --mirrors fit.npz --out chicken.npz
 
 Macaulay and others (2023) cut the skin of their scan at its joints, to
 weigh each part of the body, and gave the limbs of one side only: the
 alligator's right ones and the caiman's left ones. The alligator's trunk lies
 straight, so its other limbs are the same in a mirror through its middle. The
 caiman's lies bent, so the mirror at its shoulders and the one at its hips
-are read from what `tools/bones_tailor.py` found of its backbone. Here
+are read from what `tools/bones_tailor.py` found of its backbone. The
+chicken's pieces were turned as well as cut, so where each one lay is read,
+with its two mirrors, from what `tools/bones_mend.py` found. Here
 each piece, and each limb's in a mirror, is told by how far every point of a
 grid is from it, less than nothing inside. The least of those is the whole
 body. OpenVDB, which comes with Blender, does that work.
@@ -34,6 +37,7 @@ import tempfile
 import zipfile
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -57,7 +61,10 @@ JOINED = (
 
 @dataclass(frozen=True)
 class Scanned:
-    """One animal's scan: its archive's sum, where each piece of skin is in it, the pieces of the body's middle and of the limbs, the side the limbs are of, and which parts the cuts lie between."""
+    """One animal's scan: its archive's sum, where each piece of skin is in it, the pieces of the body's middle and of the limbs, the side the limbs are of, and which parts the cuts lie between.
+
+    `fore` are the limbs seen in the mirror at the shoulders, and the others are seen in the one at the hips. `turned` says that the pieces do not lie as they did in the scan. The last three are in millimetres: the grid, how far the body is let out to close a cut, and the gap left between two parts that only lean on each other.
+    """
 
     sha256: str
     files: Mapping[str, str]
@@ -65,9 +72,16 @@ class Scanned:
     limbs: tuple[str, ...]
     side: str
     joined: tuple[tuple[str, str], ...]
+    fore: tuple[str, ...] = ("Humerus", "Forearm")
+    turned: bool = False
+    cell: float = 1.5
+    closed: float = 0.75
+    gap: float = 3.0
 
 
 TOES = ("HDI", "HDII", "HDIII", "HDIV")
+BIRD, WING, LEG = ("Skull", "Neck1", "Neck2", "Neck3", "Neck4", "Torso", "Tail"), ("RHumerus", "RForearm", "RHand"), ("RFemur", "RTibiotarsus", "RTarsometatarsus")
+CLAWS = ("RHDIb", "RHDIIa", "RHDIIb", "RHDIIIa", "RHDIIIb", "RHDIIIc", "RHDIVa", "RHDIVb")
 ANIMALS = {
     "alligator": Scanned(SHA256, {name: f"Alligator/BodyVolumes/{name}_Skin_C.obj" for name in (*MIDDLE, *LIMBS)}, MIDDLE, LIMBS, "right", JOINED),
     "caiman": Scanned(
@@ -76,9 +90,17 @@ ANIMALS = {
         MIDDLE, ("Humerus", "Forearm", "Femur", "TibFib", "Sole", *TOES), "left",
         (("Skull", "Neck"), ("Neck", "Torso"), ("Torso", "Tail"), ("Torso", "Humerus"), ("Humerus", "Forearm"), ("Torso", "Femur"), ("Tail", "Femur"), ("Femur", "TibFib"), ("TibFib", "Sole"), *(("Sole", toe) for toe in TOES)),
     ),
+    # Its toes are thinner than a crocodilian's, so its grid is finer. The three front toes were cut from each other too.
+    "chicken": Scanned(
+        "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a", {name: f"Chicken/BodyVolumes/{name}_Skin.obj" for name in (*BIRD, *WING, *LEG, *CLAWS)}, BIRD, (*WING, *LEG, *CLAWS), "right",
+        (*pairwise(BIRD), ("Torso", "RHumerus"), *pairwise(WING), ("Torso", "RFemur"), *pairwise(LEG), *((LEG[-1], toe) for toe in ("RHDIb", "RHDIIa", "RHDIIIa", "RHDIVa")),
+         ("RHDIIa", "RHDIIIa"), ("RHDIIIa", "RHDIVa"), ("RHDIIa", "RHDIVa"), ("RHDIIa", "RHDIIb"), ("RHDIIIa", "RHDIIIb"), ("RHDIIIb", "RHDIIIc"), ("RHDIVa", "RHDIVb")),
+        WING, True, 1.0, 0.6, 1.5,
+    ),
 }  # fmt: skip
-# In millimetres: the grid, how far the body is let out to close a cut, and the gap left between two parts that only lean on each other. A distance is known this many steps from the skin.
-CELL, CLOSED, GAP, KNOWN = 1.5, 0.75, 3.0, 6
+CELL, CLOSED, GAP = 1.5, 0.75, 3.0
+# A distance is known this many steps from the skin.
+KNOWN = 6
 # A loose piece of skin with less room in it than this, in cubic millimetres, is a speck and is left out.
 SPECK = 10.0
 AROUND = 12.0
@@ -88,16 +110,16 @@ Array = Any
 
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    parser.add_argument("--scan", type=Path, help="Alligator.zip or Caiman.zip of Macaulay and others (2023)")
+    parser.add_argument("--scan", type=Path, help="Alligator.zip, Caiman.zip or Chicken.zip of Macaulay and others (2023)")
     parser.add_argument("--animal", choices=sorted(ANIMALS), default="alligator")
-    parser.add_argument("--mirrors", type=Path, help="what tools/bones_tailor.py --fit wrote, for an animal that lies bent")
+    parser.add_argument("--mirrors", type=Path, help="what tools/bones_tailor.py --fit wrote, for an animal that lies bent, or tools/bones_mend.py --fit, for one that was set straight")
     parser.add_argument("--out", type=Path, default=OUT)
-    parser.add_argument("--self-test", action="store_true", help="join made-up boxes and read two made-up scans, with no real one")
+    parser.add_argument("--self-test", action="store_true", help="join made-up boxes and read three made-up scans, with no real one")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
 
-def opened(path: Path, animal: Scanned, mirrors: Mapping[str, Array]) -> dict[str, tuple[Array, Array]]:
-    """Every piece's corners and triangles, with the limbs' again in a mirror as the other side's. A mirror is told by the name of the limb's piece."""
+def opened(path: Path, animal: Scanned, mirrors: Mapping[str, Array], at: Mapping[str, Array] | None = None) -> dict[str, tuple[Array, Array]]:
+    """Every piece's corners and triangles, laid where it is told to have lain, with the limbs' again in a mirror as the other side's. A mirror is told by the name of the limb's piece."""
     if hashlib.sha256(path.read_bytes()).hexdigest() != animal.sha256:
         raise SystemExit(f"bones coat join: {path.name} is not the scan this study read")
     out: dict[str, tuple[Array, Array]] = {}
@@ -108,6 +130,8 @@ def opened(path: Path, animal: Scanned, mirrors: Mapping[str, Array]) -> dict[st
             # Corners the file tells twice are one.
             first, faces = skin.welded(mesh.points, faces, 1e-4)
             points = mesh.points[first]
+            if at is not None:
+                points = points @ at[name][:3, :3].T + at[name][:3, 3]
             if name in animal.middle:
                 out[name] = points, faces
             else:
@@ -124,7 +148,17 @@ def mirrors_of(name: str, path: Path | None) -> dict[str, Array]:
     if path is None:
         raise SystemExit(f"bones coat join: the {name} lies bent, so --mirrors is needed")
     with np.load(path) as told:
-        return {limb: told["fore" if limb in ("Humerus", "Forearm") else "hind"] for limb in limbs}
+        return {limb: told["fore" if limb in ANIMALS[name].fore else "hind"] for limb in limbs}
+
+
+def lay_of(name: str, path: Path | None) -> dict[str, Array] | None:
+    """Where each piece lay, for an animal whose pieces were turned, and nothing for one whose pieces lie as they did."""
+    if not ANIMALS[name].turned:
+        return None
+    if path is None:
+        raise SystemExit(f"bones coat join: the {name}'s pieces were turned, so --mirrors is needed")
+    with np.load(path) as told:
+        return {piece: told[f"at.{piece}"] for piece in (*ANIMALS[name].middle, *ANIMALS[name].limbs)}
 
 
 def meeting(names: Sequence[str], joined: Sequence[tuple[str, str]]) -> Array:
@@ -145,12 +179,18 @@ def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str,
     shape = np.ceil((np.max([points.max(axis=0) for points, _ in pieces.values()], axis=0) + AROUND - low) / cell).astype(int) + 1
     place = openvdb.createLinearTransform([[cell, 0, 0, 0], [0, cell, 0, 0], [0, 0, cell, 0], [*low.tolist(), 1]])
 
-    def told(points: Array, faces: Array) -> Array:
-        """How far each point of the grid is from a closed surface."""
+    def told(points: Array, faces: Array, box: tuple[slice, ...]) -> Array:
+        """How far each point of the grid in a box is from a closed surface."""
         grid = openvdb.FloatGrid.createLevelSetFromPolygons(points.astype(np.float32), triangles=faces.astype(np.uint32), transform=place, halfWidth=float(KNOWN))
-        out = np.zeros(shape, dtype=np.float32)
-        grid.copyToArray(out)
+        out = np.zeros([one.stop - one.start for one in box], dtype=np.float32)
+        grid.copyToArray(out, ijk=tuple(int(one.start) for one in box))
         return out
+
+    def around(points: Array) -> tuple[slice, ...]:
+        """The box of the grid outside which a surface is too far to be known."""
+        first = np.maximum(np.floor((points.min(axis=0) - low) / cell).astype(int) - KNOWN - 1, 0)
+        last = np.minimum(np.ceil((points.max(axis=0) - low) / cell).astype(int) + KNOWN + 2, shape)
+        return tuple(slice(int(a), int(b)) for a, b in zip(first, last, strict=True))
 
     def surface(field: Array, at: float) -> tuple[Array, Array]:
         grid = openvdb.FloatGrid(KNOWN * cell)
@@ -159,23 +199,34 @@ def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str,
         points, faces = grid.convertToQuads(isovalue=at)
         return points.astype(np.float64), faces.astype(np.int64)
 
-    fields = np.array([told(*one) for one in pieces.values()])
-    whole, part = fields.min(axis=0), fields.argmin(axis=0)
+    boxes = [around(points) for points, _ in pieces.values()]
+    fields = [told(*one, box) for one, box in zip(pieces.values(), boxes, strict=True)]
+    whole, part = np.full(shape, KNOWN * cell, dtype=np.float32), np.full(shape, -1, dtype=np.int64)
+    for n, (field, box) in enumerate(zip(fields, boxes, strict=True)):
+        nearer = field < whole[box]
+        whole[box][nearer], part[box][nearer] = field[nearer], n
     part[whole >= KNOWN * cell * 0.999] = -1
     points, faces = surface(whole, closed)
     if turned(points, faces):
         faces = faces[:, ::-1]
-    out = np.minimum(told(points, np.concatenate([faces[:, [0, 1, 2]], faces[:, [0, 2, 3]]])) + closed, whole)
+    out = np.minimum(told(points, np.concatenate([faces[:, [0, 1, 2]], faces[:, [0, 2, 3]]]), tuple(slice(0, int(one)) for one in shape)) + closed, whole)
     meets = meeting(names, pairs)
     parted = {}
     for one in range(len(names)):
         for other in range(one + 1, len(names)):
             if meets[one, other]:
                 continue
-            lean = np.maximum(fields[one], fields[other])
-            if (lean < gap).any() and (np.minimum(fields[one], fields[other])[lean < gap] < 0).any():
+            both = tuple(slice(max(a.start, b.start), min(a.stop, b.stop)) for a, b in zip(boxes[one], boxes[other], strict=True))
+            if any(side.start >= side.stop for side in both):
+                continue
+            first, second = (fields[n][tuple(slice(side.start - own.start, side.stop - own.start) for side, own in zip(both, boxes[n], strict=True))] for n in (one, other))
+            lean = np.maximum(first, second)
+            if (lean < gap).any() and (np.minimum(first, second)[lean < gap] < 0).any():
                 parted[f"{names[one]} {names[other]}"] = float(np.maximum(lean.min(), 0.0))
-                out = np.maximum(out, gap - lean)
+                out[both] = np.maximum(out[both], gap - lean)
+    if parted:
+        # Away from both of two such parts the gap is as far off as is known.
+        out = np.maximum(out, gap - KNOWN * cell)
     points, faces = surface(out, 0.0)
     if turned(points, faces):
         faces = faces[:, ::-1]
@@ -256,14 +307,18 @@ def misread() -> list[str]:
         # The front limbs' mirror stands at 100 across and the hind limbs' at 200.
         fore, hind = np.diag([-1.0, 1.0, 1.0, 1.0]), np.diag([-1.0, 1.0, 1.0, 1.0])
         fore[0, 3], hind[0, 3] = 200.0, 400.0
-        np.savez(told, fore=fore, hind=hind)
+        # The chicken's pieces were all put ten too high.
+        lower = np.eye(4)
+        lower[1, 3] = -10.0
+        np.savez(told, fore=fore, hind=hind, **{f"at.{piece}": lower for piece in ANIMALS["chicken"].files})
         for name, animal in ANIMALS.items():
             with zipfile.ZipFile(scan, "w") as archive:
                 for piece, file in animal.files.items():
                     points, faces = middle if piece in animal.middle else limb
                     archive.writestr(file, "".join(f"v {x} {y} {z}\n" for x, y, z in points) + "".join(f"f {a + 1} {b + 1} {c + 1}\n" for a, b, c in faces))
             animal = replace(animal, sha256=hashlib.sha256(scan.read_bytes()).hexdigest())
-            pieces = opened(scan, animal, mirrors_of(name, told))
+            pieces = opened(scan, animal, mirrors_of(name, told), lay_of(name, told))
+            down = np.array([0.0, -10.0 if animal.turned else 0.0, 0.0])
             other = {"right": "left", "left": "right"}[animal.side]
             if sorted(pieces) != sorted([*animal.middle, *(f"{side}.{one}" for side in ("left", "right") for one in animal.limbs)]):
                 faults.append(f"the {name}'s pieces are {sorted(pieces)}")
@@ -271,13 +326,13 @@ def misread() -> list[str]:
             if any(size(points, faces[:, [0, 1, 2, 2]]) <= 0 for points, faces in pieces.values()):
                 faults.append(f"a piece of the {name} faces inwards")
             for one in animal.limbs:
-                across = 0.0 if name == "alligator" else 100.0 if one in ("Humerus", "Forearm") else 200.0
-                if np.abs(pieces[f"{animal.side}.{one}"][0] - limb[0]).max() > 1e-9 or np.abs(pieces[f"{other}.{one}"][0] - (limb[0] * [-1.0, 1.0, 1.0] + [2.0 * across, 0.0, 0.0])).max() > 1e-9:
+                across = 0.0 if name == "alligator" else 100.0 if one in animal.fore else 200.0
+                if np.abs(pieces[f"{animal.side}.{one}"][0] - limb[0] - down).max() > 1e-9 or np.abs(pieces[f"{other}.{one}"][0] - (limb[0] * [-1.0, 1.0, 1.0] + [2.0 * across, 0.0, 0.0]) - down).max() > 1e-9:
                     faults.append(f"the {name}'s {one} is not in its place")
             unknown = {one for pair in animal.joined for one in pair} - {*animal.middle, *animal.limbs}
             if unknown:
                 faults.append(f"the {name} is joined at {sorted(unknown)}, which it does not have")
-        for wrong in (lambda: opened(scan, ANIMALS["caiman"], mirrors_of("caiman", told)), lambda: mirrors_of("caiman", None)):
+        for wrong in (lambda: opened(scan, ANIMALS["caiman"], mirrors_of("caiman", told)), lambda: mirrors_of("caiman", None), lambda: lay_of("chicken", None)):
             try:
                 wrong()
             except SystemExit:
@@ -309,13 +364,13 @@ def main() -> None:
     args = arguments()
     if args.self_test:
         found = tested()
-        print(f"bones coat join self-test: four made-up boxes became a skin of {found['ml']:.1f} ml in two pieces, with a gap where one only leans, and two made-up scans were read")
+        print(f"bones coat join self-test: four made-up boxes became a skin of {found['ml']:.1f} ml in two pieces, with a gap where one only leans, and three made-up scans were read")
         return
     if args.scan is None:
         raise SystemExit("bones coat join: --scan is needed")
     animal = ANIMALS[args.animal]
-    pieces = opened(args.scan, animal, mirrors_of(args.animal, args.mirrors))
-    made = joined(pieces, animal.joined)
+    pieces = opened(args.scan, animal, mirrors_of(args.animal, args.mirrors), lay_of(args.animal, args.mirrors))
+    made = joined(pieces, animal.joined, animal.cell, animal.closed, animal.gap)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.out, sha256=np.array(animal.sha256), corners=np.concatenate([one for one, _ in pieces.values()]).astype(np.float32), **made)
     quads = made["faces"]
