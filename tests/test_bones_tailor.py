@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 from unittest import mock
@@ -459,7 +459,9 @@ class Tool(unittest.TestCase):
         np.savez(path.with_suffix(".npz"), points=made["points"], faces=made["faces"], names=np.array(names), part=part, low=low, cell=cell)
         return path
 
-    def run_it(self, deep: float, *more: str, listed: bool = True) -> tuple[str, Path]:
+    @contextlib.contextmanager
+    def staged(self, deep: float, tables: dict[str, str] | None = None) -> Iterator[tuple[list[str], io.StringIO]]:
+        """Both animals where a tool looks for them: what it must be told, and what it says."""
         other = self.other(deep)
         np.savez(self.at / "coat.npz", sha256=np.array(tool.arms.SCAN["sha256"]), points=self.whole["points"], faces=self.whole["faces"], names=np.array(sorted(set(self.whole["whose"].tolist()))))
         names = ["trunk", *(f"{side}.{name}" for side in ("right", "left") for name in ("RHumerus", "RForearm.twist.1", "hand.palm", "RFemur", "RTibFib", "foot.palm"))]
@@ -485,14 +487,18 @@ class Tool(unittest.TestCase):
         source["other"]["sha256"] = hashlib.sha256(other.read_bytes()).hexdigest()
         bones = {"trunk": mock.Mock(points=np.concatenate([self.back[self.back[:, 2] > -100.0], self.skull])), "tail.1": mock.Mock(points=self.back[self.back[:, 2] <= -100.0])}
         said = io.StringIO()
-        out = self.at / ("untouched.json" if "--fit" in more else "table.json")
         with (
-            mock.patch.object(tool, "SOURCES", source), mock.patch.object(tool.source, "members", return_value={tool.source.OTHERS: self.listed}), mock.patch.object(tool.walk, "opened", return_value=self.meshes), mock.patch.object(tool.arms, "fitted", return_value=(mock.Mock(shoulder=joints["front"]), None)),
+            mock.patch.object(tool, "SOURCES", source), mock.patch.object(tool.source, "members", return_value=tables or {tool.source.OTHERS: self.listed}), mock.patch.object(tool.walk, "opened", return_value=self.meshes), mock.patch.object(tool.arms, "fitted", return_value=(mock.Mock(shoulder=joints["front"]), None)),
             mock.patch.object(tool.walk, "hind_leg", return_value=mock.Mock(shoulder=joints["back"])), mock.patch.object(coated, "bones_of", return_value=(bones, None)), mock.patch.object(coated, "sided", return_value=names),
             mock.patch.object(coated, "fleshed", return_value="flesh"), mock.patch.object(coated, "shared", return_value=shares(self.whole["whose"])), mock.patch.object(coat, "taken", side_effect=taken), mock.patch.object(tool.tailor, "along", wraps=tailor.along) as self.alongs, mock.patch.object(tool.tailor, "backbone", wraps=tailor.backbone) as self.backbones,
             contextlib.redirect_stdout(said),
         ):  # fmt: skip
-            tool.main(["--base", str(self.at / "base.zip"), "--other", str(other), *(["--volumes", str(self.at / "volumes.zip")] if listed else []), "--coat", str(self.at / "coat.npz"), "--joined", str(other.with_suffix(".npz")), "--fitted", str(self.at / "fit.npz"), "--out", str(out), "--film", str(self.at / "film.npz"), *more])
+            yield ["--base", str(self.at / "base.zip"), "--other", str(other), "--coat", str(self.at / "coat.npz"), "--joined", str(other.with_suffix(".npz"))], said
+
+    def run_it(self, deep: float, *more: str, listed: bool = True) -> tuple[str, Path]:
+        out = self.at / ("untouched.json" if "--fit" in more else "table.json")
+        with self.staged(deep) as (common, said):
+            tool.main([*common, *(["--volumes", str(self.at / "volumes.zip")] if listed else []), "--fitted", str(self.at / "fit.npz"), "--out", str(out), "--film", str(self.at / "film.npz"), *more])
         return said.getvalue(), out
 
     def test_an_animal_cut_to_a_smaller_flatter_self_gets_its_own_skin(self) -> None:

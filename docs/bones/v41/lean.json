@@ -1,0 +1,135 @@
+{
+ "about": {"units": "millimetres, millilitres, shares, or logarithms where it says so; how full: how many times as much room skin takes as the hull of the bones in it, by the deposit's own table", "kinds": "each kind of animal in the table that has all the parts asked for. agreement: how alike the parts rank the animals, the mean of every two parts' rank correlation; without: the least and the most of it with any one animal left out; chance: how often as much is found with each part's values dealt out again; plain, told: how far off a part of an animal left out is guessed, [the middle one, what nine in ten are under], from the others' middle alone and with its number read from its other parts", "wing": "the agreement among the upper arm, the forearm and the hand alone, and among the other parts, in birds", "as_well": "how often as many birds, drawn at random, agree as well as the crocodilians do", "dial": "the number: the mean, in logarithms, of how much fuller than the middle of the six an animal is, over the parts that follow it. animals: each of the six's; own: the caiman's, not read from its trunk or tail; plain, told: as above, for the six in turn and for the caiman; trunk too: told, if the trunk follows the number as well; bigger: the rank correlation of the number with how much room the animal's skin takes", "skins": "the alligator's skin on the caiman's bones, as Bones V40 has it but for its throat (base), with the number of the leanest, the middle and the fullest of the six, with the caiman's own number, and with each part told to take the caiman's own room. number: in logarithms; room: against the caiman's own; off: how far a place of the caiman's skin is from it, [the middle one, what nine in ten are under]; out: the share of the bones' corners that are not inside it; steep: how many millimetres the throat drops in one along it, at its steepest; between: how many times as much there is between bone and skin as in Bones V40, the middle of the part taken as one", "squeezed": "each part told to take the caiman's own room, by drawing it in towards its middle and not towards the bone under it", "caiman": "the share of its bones' corners that are not inside the caiman's own skin", "throat": "steep, as above, of the alligator's own skin and of its skin as Bones V40 carried it", "tried": "the leanest setting if the trunk follows the number too, and each part told with the way from the bone evened out once or five times", "inside": "the parts whose own room lies between the leanest's and the fullest's", "drawn": "how many corners the two skins drawn have, and how far the leanest is from the fullest, by the mean", "supposed": "that the trunk does not follow the number and every other part does so alike; that the hand is as the forearm; that the head is as Bones V40 left it; that the throat goes over from the skull to the neck along so many vertebrae; that the six's tails were each given one hull, as the alligator's was"},
+ "version": "bones-v41",
+ "source": {
+  "base": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"},
+  "other": {"doi": "10.1038/s41467-023-37317-y", "file": "Caiman.zip", "sha256": "97a091e149d4f0aa07812b41902d031ac01d09cf45202c89c67bd5f569747b8a"},
+  "volumes": {"doi": "10.1038/s41467-023-37317-y", "file": "scripts.zip", "sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26"}
+ },
+ "kinds": {
+  "bird": {"animals": 33, "agreement": 0.1443, "without": [0.1092, 0.166], "chance": 0.0032, "plain": [0.2452, 0.9535], "told": [0.2726, 0.8357]},
+  "crocodilian": {"animals": 7, "agreement": 0.6429, "without": [0.501, 0.8171], "chance": 9.999e-05, "plain": [0.2231, 0.587], "told": [0.137, 0.4891]},
+  "lepidosaur": {"animals": 10, "agreement": 0.3293, "without": [0.2178, 0.4444], "chance": 0.0011, "plain": [0.1888, 0.6523], "told": [0.1803, 0.6322]}
+ },
+ "wing": {"wing": 0.6023, "rest": 0.07537},
+ "as_well": 0.00016,
+ "dial": {
+  "animals": {"Alligator_mississippiensis": 0.1406, "Melanosuchus_niger": 0.366, "Crocodylus_niloticus": -0.1108, "Osteolaemus_tetraspis": -0.2692, "Crocodylus_moreletii": -0.05401, "Crocodylus_johnsoni": -0.07266},
+  "own": -0.4291,
+  "six": {"plain": [0.2337, 0.5691], "told": [0.1303, 0.3943], "trunk too": [0.1419, 0.4019]},
+  "caiman": {"plain": [0.3944, 1.051], "told": [0.1565, 0.5617]},
+  "bigger": 0.3714
+ },
+ "caiman": 0.007712,
+ "throat": {"alligator": 0.4506, "Bones V40": 3.111},
+ "skins": {
+  "base": {
+   "out": 0.008835,
+   "steep": 0.5538,
+   "all": {"room": 1.195, "off": [3.99, 10.82]},
+   "neck": {"room": 1.312, "off": [4.503, 9.339]},
+   "trunk": {"room": 1.017, "off": [2.721, 7.016]},
+   "tail": {"room": 1.426, "off": [7.342, 13.5]},
+   "upper arm": {"room": 1.012, "off": [1.946, 5.095]},
+   "forearm": {"room": 1.713, "off": [1.749, 3.212]},
+   "thigh": {"room": 1.612, "off": [3.438, 10.94]},
+   "shank": {"room": 1.551, "off": [2.625, 5.22]},
+   "foot": {"room": 2.471, "off": [3.72, 5.292]}
+  },
+  "lean": {
+   "number": -0.2692,
+   "between": {"neck": 0.4483, "trunk": 1.113, "tail": 0.4599, "upper arm": 0.8632, "forearm": 0.7226, "thigh": 0.4092, "shank": 0.6881, "foot": 0.7675},
+   "out": 0.009221,
+   "steep": 0.3941,
+   "all": {"room": 0.948, "off": [2.916, 9.175]},
+   "neck": {"room": 0.8948, "off": [2.14, 6.197]},
+   "trunk": {"room": 1.028, "off": [2.732, 6.985]},
+   "tail": {"room": 0.802, "off": [4.378, 13.18]},
+   "upper arm": {"room": 0.934, "off": [2.037, 5.196]},
+   "forearm": {"room": 1.323, "off": [1.049, 2.289]},
+   "thigh": {"room": 0.9101, "off": [2.981, 6.699]},
+   "shank": {"room": 1.089, "off": [1.1, 3.078]},
+   "foot": {"room": 1.985, "off": [2.684, 4.028]}
+  },
+  "middle": {
+   "number": 0.0,
+   "between": {"neck": 0.7953, "trunk": 1.061, "tail": 0.6827, "upper arm": 1.43, "forearm": 1.001, "thigh": 0.6225, "shank": 0.9554, "foot": 1.064},
+   "out": 0.008982,
+   "steep": 0.515,
+   "all": {"room": 1.066, "off": [3.709, 8.959]},
+   "neck": {"room": 1.171, "off": [3.503, 7.536]},
+   "trunk": {"room": 1.028, "off": [2.768, 7.042]},
+   "tail": {"room": 1.05, "off": [5.746, 11.4]},
+   "upper arm": {"room": 1.223, "off": [2.596, 6.075]},
+   "forearm": {"room": 1.732, "off": [1.834, 3.279]},
+   "thigh": {"room": 1.189, "off": [3.183, 7.299]},
+   "shank": {"room": 1.426, "off": [2.209, 4.721]},
+   "foot": {"room": 2.592, "off": [3.99, 5.558]}
+  },
+  "full": {
+   "number": 0.366,
+   "between": {"neck": 1.472, "trunk": 0.9988, "tail": 1.071, "upper arm": 2.457, "forearm": 1.448, "thigh": 1.048, "shank": 1.393, "foot": 1.559},
+   "out": 0.008678,
+   "steep": 0.8607,
+   "all": {"room": 1.289, "off": [4.648, 12.28]},
+   "neck": {"room": 1.688, "off": [7.003, 13.07]},
+   "trunk": {"room": 1.029, "off": [2.822, 7.121]},
+   "tail": {"room": 1.513, "off": [7.229, 14.47]},
+   "upper arm": {"room": 1.762, "off": [3.867, 6.916]},
+   "forearm": {"room": 2.498, "off": [3.045, 5.075]},
+   "thigh": {"room": 1.716, "off": [3.706, 11.78]},
+   "shank": {"room": 2.054, "off": [4.171, 6.983]},
+   "foot": {"room": 3.745, "off": [5.88, 7.745]}
+  },
+  "own number": {
+   "number": -0.4291,
+   "between": {"neck": 0.2836, "trunk": 1.149, "tail": 0.3484, "upper arm": 0.5988, "forearm": 0.5755, "thigh": 0.3077, "shank": 0.5515, "foot": 0.6115},
+   "out": 0.009819,
+   "steep": 0.2912,
+   "all": {"room": 0.8916, "off": [3.003, 9.776]},
+   "neck": {"room": 0.7628, "off": [2.805, 7.166]},
+   "trunk": {"room": 1.028, "off": [2.716, 7.015]},
+   "tail": {"room": 0.6835, "off": [4.771, 14.47]},
+   "upper arm": {"room": 0.7962, "off": [2.12, 5.176]},
+   "forearm": {"room": 1.128, "off": [0.7686, 1.918]},
+   "thigh": {"room": 0.7754, "off": [2.676, 7.542]},
+   "shank": {"room": 0.9292, "off": [0.8346, 2.328]},
+   "foot": {"room": 1.691, "off": [2.029, 3.391]}
+  },
+  "part by part": {
+   "between": {"neck": 0.5826, "trunk": 1.008, "tail": 0.6411, "upper arm": 1.029, "forearm": 0.4588, "thigh": 0.5014, "shank": 0.6362, "foot": 0.1757},
+   "out": 0.01079,
+   "steep": 0.4589,
+   "all": {"room": 1.0, "off": [3.244, 8.663]},
+   "neck": {"room": 0.9994, "off": [2.431, 6.051]},
+   "trunk": {"room": 1.0, "off": [2.681, 6.693]},
+   "tail": {"room": 1.0, "off": [5.401, 11.69]},
+   "upper arm": {"room": 1.0, "off": [1.989, 5.199]},
+   "forearm": {"room": 1.0, "off": [0.6755, 2.074]},
+   "thigh": {"room": 0.9996, "off": [3.127, 6.351]},
+   "shank": {"room": 0.9996, "off": [0.9452, 2.44]},
+   "foot": {"room": 0.9985, "off": [0.7819, 2.12]}
+  }
+ },
+ "squeezed": {
+  "out": 0.02497,
+  "steep": 0.4503,
+  "all": {"room": 0.9998, "off": [3.528, 9.24]},
+  "neck": {"room": 1.0, "off": [2.807, 6.994]},
+  "trunk": {"room": 0.9998, "off": [2.674, 6.762]},
+  "tail": {"room": 0.9998, "off": [6.44, 11.24]},
+  "upper arm": {"room": 1.0, "off": [1.979, 5.655]},
+  "forearm": {"room": 1.0, "off": [0.7548, 2.082]},
+  "thigh": {"room": 0.9997, "off": [3.157, 6.565]},
+  "shank": {"room": 0.9999, "off": [1.044, 2.536]},
+  "foot": {"room": 0.9991, "off": [1.362, 3.129]}
+ },
+ "tried": {
+  "lean, trunk too": {"out": 0.01175, "room": 0.8245, "off": [3.492, 9.433]},
+  "evened 1": {"out": 0.009727, "room": 1.0, "off": [3.248, 8.679]},
+  "evened 5": {"out": 0.01132, "room": 0.9997, "off": [3.244, 8.636]}
+ },
+ "inside": ["neck", "tail", "upper arm", "thigh"],
+ "drawn": {"corners": [176562, 117064], "apart": 5.377},
+ "chosen": {"still": "trunk", "grid": 2.0, "near": 24, "times": 3, "over": 0.7, "ease": 3.5}
+}

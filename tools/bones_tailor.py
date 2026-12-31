@@ -380,35 +380,67 @@ def arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    args = arguments(argv)
-    meshes = walk.opened(args.base)
-    with np.load(args.coat) as one:
+@dataclass(frozen=True)
+class Laid:
+    """Both animals read, the base's bones laid on the other's, and the base's joined skin."""
+
+    base: Animal
+    other: Animal
+    fit: Fit
+    joints: dict[str, Array]
+    bones: dict[str, coated.Bone]
+    made: dict[str, Any]
+    whole: Surface
+
+
+def laid_on(scan: Path, onto: Path, skin_of: Path) -> Laid:
+    """Read both scans and lay the bones."""
+    meshes = walk.opened(scan)
+    with np.load(skin_of) as one:
         made = {name: one[name] for name in one.files}
     if str(made["sha256"]) != arms.SCAN["sha256"]:
         fail("the base's skin was made of another scan")
     (front, _), back = arms.fitted(meshes), walk.hind_leg(meshes)
     whole = made["points"], coat.halved(made["faces"])
     bones, _ = coated.bones_of(meshes, front, back, whole)
-    base, other = base_of(meshes, bones), other_of(args.other)
+    base, other = base_of(meshes, bones), other_of(onto)
     joints = {"shoulder": front.shoulder, "hip": back.shoulder}
-    fit = fitted(base, other, float(joints["shoulder"][2]), float(joints["hip"][2]))
-    laid = lies(base, other, fit)
-    if args.fit:
-        args.fitted.parent.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(args.fitted, fore=fit.mirrors["fore"], hind=fit.mirrors["hind"])
-        print("bones tailor: the alligator's bones lie on the caiman's, by the middle corner, " + ", ".join(f"{part} {one['off'][0]:.1f} mm" for part, one in laid.items()) + f" off · wrote {named(args.fitted, ROOT)}")
-        return
-    if args.volumes is None:
-        fail("--volumes is needed")
-    listed = fullness([one for one in source.animals(source.members(args.volumes)[source.OTHERS]) if one.group == source.CROCODILIAN])
-    if not args.joined.is_file():
-        fail(f"{named(args.joined, ROOT)} is missing. Make it with tools/bones_coat_join.py --animal caiman")
-    with np.load(args.joined) as one:
+    return Laid(base, other, fitted(base, other, float(joints["shoulder"][2]), float(joints["hip"][2])), joints, bones, made, whole)
+
+
+@dataclass(frozen=True)
+class Dressed:
+    """Both animals' skins. `mine` and `yours` are the authors' closed pieces of each, `solid` the base's with their shares, and `shares` those of its joined skin. `some` are the places of the other's joined skin that are asked after, and `asked` tells which are of which part."""
+
+    mine: dict[str, Surface]
+    yours: dict[str, Surface]
+    solid: dict[str, tuple[Array, Whole, Array]]
+    shares: Array
+    theirs: dict[str, Any]
+    some: Array
+    asked: dict[str, Flags]
+    last: float
+
+    @property
+    def every(self) -> Flags:
+        out: Flags = np.any(list(self.asked.values()), axis=0)
+        return out
+
+    def rooms(self, pieces: Mapping[str, Surface], told: tailor.Backbone, column: int) -> dict[str, float]:
+        """How much each part holds, by the names the base's pieces have, 0, or the other's, 1."""
+        return dict(zip(BACK, lengthwise([pieces[name] for name in BODY], told, self.last), strict=True)) | {part: coat.volume(*pieces[own[column]]) for part, own in SKINS.items()}
+
+
+def dressed(here: Laid, scan: Path, onto: Path, joined: Path) -> Dressed:
+    """Read both animals' skins, and which bones each place of the base's hangs on."""
+    if not joined.is_file():
+        fail(f"{named(joined, ROOT)} is missing. Make it with tools/bones_coat_join.py --animal caiman")
+    with np.load(joined) as one:
         theirs = {name: one[name] for name in one.files}
+    base, other, fit, bones, made, whole = here.base, here.other, here.fit, here.bones, here.made, here.whole
     names, last = coated.sided(bones), float(fit.back.own.number[-1])
     flesh = coated.fleshed(bones, made)
-    with zipfile.ZipFile(args.base) as archive, zipfile.ZipFile(args.other) as second:
+    with zipfile.ZipFile(scan) as archive, zipfile.ZipFile(onto) as second:
         mine = surfaces(archive, "Alligator/BodyVolumes/{}_Skin_C.obj", [*BODY, *(own for own, _ in SKINS.values())])
         yours = surfaces(second, "Caiman/BodyVolumes/{}_Skin_C.obj", [*BODY, *(own for _, own in SKINS.values())])
     # The alligator's right limbs' pieces, in a mirror as left ones.
@@ -418,15 +450,6 @@ def main(argv: Sequence[str] | None = None) -> None:
     for name, (points, faces) in mine.items():
         of = np.full(len(points), parts.index(name if name in BODY else f"left.{name}"))
         solid[name] = points, faces, gathered(coat.taken(flesh, points, of), names, points[:, 2], base.told)
-
-    def rooms(pieces: Mapping[str, Surface], told: tailor.Backbone, column: int) -> dict[str, float]:
-        return dict(zip(BACK, lengthwise([pieces[name] for name in BODY], told, last), strict=True)) | {part: coat.volume(*pieces[own[column]]) for part, own in SKINS.items()}
-
-    room, wanted = rooms(mine, base.told, 0), rooms(yours, other.told, 1)
-    (hull, full, whose), (thin_hull, thin_full, _) = (slabbed(animal, [pieces[name] for name in BODY], last) for animal, pieces in ((base, mine), (other, yours)))
-    limb = {part: [animal.hulls[part] for animal in (base, other)] for part in LIMBS}
-    guess = {part: float((full / hull * thin_hull)[whose == n].sum()) for n, part in enumerate(BACK)} | {part: room[part] / one * two for part, (one, two) in limb.items()}
-    over = {part: [float(one[whose == n].sum() / two[whose == n].sum()) for one, two in ((full, hull), (thin_full, thin_hull))] for n, part in enumerate(BACK)} | {part: [room[part] / one, wanted[part] / two] for part, (one, two) in limb.items()}
     shares = gathered(coated.shared(flesh, made), names, whole[0][:, 2], base.told)
     # The caiman's skin, by the piece each place of it was made of, and along the body by the same cuts.
     cell, called = float(theirs["cell"]), [str(one) for one in theirs["names"]]
@@ -434,12 +457,41 @@ def main(argv: Sequence[str] | None = None) -> None:
     of = np.array(called)[theirs["part"][tuple(np.clip(np.rint((some - theirs["low"]) / cell).astype(int), 0, np.array(theirs["part"].shape) - 1).T)]]
     trunk, where = np.isin(of, BODY), parted(some, other.told, last)
     asked = {part: trunk & (where == n) for n, part in enumerate(BACK)} | {part: of == f"left.{own[1:]}" for part, (_, own) in SKINS.items()}
-    every = np.any(list(asked.values()), axis=0)
+    return Dressed(mine, yours, solid, shares, theirs, some, asked, last)
+
+
+def by_hulls(here: Laid, worn: Dressed, room: Mapping[str, float], wanted: Mapping[str, float]) -> tuple[dict[str, float], dict[str, list[float]]]:
+    """How much each part of the other would hold if it were as full for the hulls of its bones as the base is, and how full both are."""
+    base, other, mine, yours, last = here.base, here.other, worn.mine, worn.yours, worn.last
+    (hull, full, whose), (thin_hull, thin_full, _) = (slabbed(animal, [pieces[name] for name in BODY], last) for animal, pieces in ((base, mine), (other, yours)))
+    limb = {part: [animal.hulls[part] for animal in (base, other)] for part in LIMBS}
+    guess = {part: float((full / hull * thin_hull)[whose == n].sum()) for n, part in enumerate(BACK)} | {part: room[part] / one * two for part, (one, two) in limb.items()}
+    over = {part: [float(one[whose == n].sum() / two[whose == n].sum()) for one, two in ((full, hull), (thin_full, thin_hull))] for n, part in enumerate(BACK)} | {part: [room[part] / one, wanted[part] / two] for part, (one, two) in limb.items()}
+    return guess, over
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    args = arguments(argv)
+    here = laid_on(args.base, args.other, args.coat)
+    base, other, fit, joints, whole = here.base, here.other, here.fit, here.joints, here.whole
+    laid = lies(base, other, fit)
+    if args.fit:
+        args.fitted.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(args.fitted, fore=fit.mirrors["fore"], hind=fit.mirrors["hind"])
+        print("bones tailor: the alligator's bones lie on the caiman's, by the middle corner, " + ", ".join(f"{part} {one['off'][0]:.1f} mm" for part, one in laid.items()) + f" off · wrote {named(args.fitted, ROOT)}")
+        return
+    if args.volumes is None:
+        fail("--volumes is needed")
+    listed = fullness([one for one in source.animals(source.members(args.volumes)[source.OTHERS]) if one.group == source.CROCODILIAN])
+    worn = dressed(here, args.base, args.other, args.joined)
+    mine, yours, solid, shares, theirs, some, asked, last, every = worn.mine, worn.yours, worn.solid, worn.shares, worn.theirs, worn.some, worn.asked, worn.last, worn.every
+    room, wanted = worn.rooms(mine, base.told, 0), worn.rooms(yours, other.told, 1)
+    guess, over = by_hulls(here, worn, room, wanted)
     size = (other.snout - other.told.place(TRUNK)) / (base.snout - base.told.place(TRUNK))
 
     def tried(way: str, using: Fit = fit) -> dict[str, Any]:
         told = cut(base, using, way, size)
-        got = rooms({name: (told.at(points, one), faces) for name, (points, faces, one) in solid.items()}, other.told, 0)
+        got = worn.rooms({name: (told.at(points, one), faces) for name, (points, faces, one) in solid.items()}, other.told, 0)
         near = held(some, (told.at(whole[0], shares), whole[1]), asked, every)
         return {"all": {"room": sum(got.values()) / sum(wanted.values()), **near["all"]}} | {part: {"room": got[part] / wanted[part], **near[part]} for part in wanted}
 
@@ -477,7 +529,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     args.film.parent.mkdir(parents=True, exist_ok=True)
     carried = {way: cut(base, fit, way, size).at(whole[0], shares) for way in WAYS}
     caiman = theirs["points"], coat.halved(theirs["faces"])
-    kept: dict[str, Any] = {"points": whole[0], "faces": made["faces"], "other.points": caiman[0], "other.faces": theirs["faces"], "number": fit.back.own.number, "line": fit.back.own.line, "other.line": fit.back.other.line, **carried}
+    kept: dict[str, Any] = {"points": whole[0], "faces": here.made["faces"], "other.points": caiman[0], "other.faces": theirs["faces"], "number": fit.back.own.number, "line": fit.back.own.line, "other.line": fit.back.other.line, **carried}
     kept |= dict(zip(("bones.points", "bones.faces"), skeleton(args.other, fit), strict=True))
     for number in SLICES:
         at = other.told.place(number)
