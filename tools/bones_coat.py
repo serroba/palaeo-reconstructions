@@ -63,6 +63,8 @@ JOINTS = {
     "hip": (("trunk",), "right.RFemur"), "knee": (("right.RFemur",), "right.RTibFib"), "ankle": (("right.RTibFib",), "right.foot.palm"),
 }  # fmt: skip
 SIDES = ("right", "left")
+# What the bones along the body's middle are called, or begin with. A trunk may be one bone or be broken along its back.
+MIDDLE, BACK = ("trunk", "tail.", "back.", "head"), ("back.", "head")
 # The tail's bones are published straight and its skin as it lay, bent. In millimetres along the scan: where the two part, the stretch behind the legs that shows how high in the tail the bones lie, and how far apart the tail is cut across. Then how many stiff lengths the bones are laid as.
 BENDS_AT, ALIKE, ACROSS = -370.0, (-490.0, -390.0), 10.0
 LENGTHS = 12
@@ -94,13 +96,14 @@ def fail(message: str) -> None:
 
 @dataclass(frozen=True)
 class Bone:
-    """One bone, or some that go together: its corners and triangles in the scan, the matrix from there to the axes the walk tells it by, and which of the walk's bones it is."""
+    """One bone, or some that go together: its corners and triangles in the scan, the matrix from there to the axes the walk tells it by, and which of the walk's bones it is. `ends` is where it begins and ends in the scan, if that is told, and `after` which bone it hangs from, if not the usual one."""
 
     points: Array
     faces: NDArray[np.int64]
     rest: Array
     by: str
     ends: Array | None = None
+    after: str = ""
 
 
 def together(sheets: Sequence[tuple[Array, NDArray[np.int64]]]) -> tuple[Array, NDArray[np.int64]]:
@@ -271,8 +274,8 @@ def split(name: str) -> tuple[str, str]:
 
 
 def sided(bones: Mapping[str, Bone]) -> list[str]:
-    """What the bones are called: the trunk and the tail's, then the right ones and the left ones."""
-    alone = [name for name in bones if name == "trunk" or name.startswith("tail.")]
+    """What the bones are called: those of the middle, then the right ones and the left ones."""
+    alone = [name for name in bones if name.startswith(MIDDLE)]
     return [*alone, *(f"{side}.{name}" for side in SIDES for name in bones if name not in alone)]
 
 
@@ -302,8 +305,7 @@ def jointed(bones: Mapping[str, Bone], names: Sequence[str]) -> tuple[Array, Arr
         if (ends_ := bones[own].ends if own in bones else None) is not None:
             heads.append(ends_[0])
             tails.append(ends_[1])
-            number = int(own.split(".")[1])
-            parents.append(names.index("trunk" if number == 1 else f"tail.{number - 1}"))
+            parents.append(names.index(bones[own].after or tail_after(own)))
             continue
         bone, helper = own.split(".twist.")[0], ".twist." in own
         back, one = np.linalg.inv(bones[bone].rest), bones[bone]
@@ -314,9 +316,15 @@ def jointed(bones: Mapping[str, Bone], names: Sequence[str]) -> tuple[Array, Arr
         ends = [(back @ [at, middle[1], middle[2], 1.0])[:3] * ([-1.0, 1.0, 1.0] if side == "left" else [1.0, 1.0, 1.0]) for at in (first, last)]
         heads.append(ends[0])
         tails.append(ends[1])
-        above = bone if helper else PARENTS.get(bone, f"{bone.split('.')[0]}.palm" if bone != "trunk" else "")
-        parents.append(-1 if not above else names.index(above if above == "trunk" else f"{side}.{above}"))
+        above = bone if helper else one.after or PARENTS.get(bone, f"{bone.split('.')[0]}.palm" if bone != "trunk" else "")
+        parents.append(-1 if not above else names.index(above if above in names else f"{side}.{above}"))
     return np.array(heads), np.array(tails), np.array(parents)
+
+
+def tail_after(name: str) -> str:
+    """Which bone a length of the tail hangs from: the one before it, and the first from the trunk."""
+    number = int(name.split(".")[1])
+    return "trunk" if number == 1 else f"tail.{number - 1}"
 
 
 def aside(one: Bone, along: Array, first: float) -> float:
@@ -331,7 +339,7 @@ def moves(bones: Mapping[str, Bone], held: Mapping[str, Any]) -> Array:
     for name in sided(bones):
         side, own = split(name)
         if not side:
-            out.append(held[f"{walk.SLIDING}.trunk"] @ bones[own].rest)
+            out.append(held[f"{walk.SLIDING}.{bones[own].by}"] @ bones[own].rest)
             continue
         world = held[f"{walk.SLIDING}.{side}.{bones[own].by}"]
         # The walk draws a left bone from its right one's corners in a mirror, across the walk's third axis. Across the scan that is its first.
@@ -384,13 +392,13 @@ class Hung:
     moves: Array
 
 
-def helped(hung: Hung, ends: Mapping[str, tuple[Array, Array]]) -> tuple[Hung, dict[str, Array]]:
-    """The same skin with helpers in the long bones that are wrung, and the twist they let in at every moment of the right ones. `ends` is where each right bone begins and ends in the scan."""
+def helped(hung: Hung, ends: Mapping[str, tuple[Array, Array]], wrung_by: Mapping[str, str] = WRUNG) -> tuple[Hung, dict[str, Array]]:
+    """The same skin with helpers in the long bones that are wrung, and the twist they let in at every moment of the right ones. `ends` is where each right bone begins and ends in the scan, and `wrung_by` what wrings it: a bone of the middle at its near end, or one of its own side at its far one."""
     told = {}
     for side in SIDES:
-        for bone, by in WRUNG.items():
+        for bone, by in wrung_by.items():
             near, far = (one * ([1.0, 1.0, 1.0] if side == "right" else [-1.0, 1.0, 1.0]) for one in ends[bone])
-            hung, wrung = let_in(hung, f"{side}.{bone}", by if by == "trunk" else f"{side}.{by}", near, far, by == "trunk")
+            hung, wrung = let_in(hung, f"{side}.{bone}", by if by in hung.names else f"{side}.{by}", near, far, by in hung.names)
             if side == "right":
                 told[bone] = wrung
     return hung, told
@@ -417,7 +425,9 @@ def rings(hung: Hung) -> dict[str, NDArray[np.int64]]:
     """The skin round each right joint."""
     out = {}
     for joint, (before, after) in JOINTS.items():
-        one, other = hung.shares[:, [hung.names.index(name) for name in before]].sum(axis=1), hung.shares[:, hung.names.index(after)]
+        # A trunk broken along its back is still the trunk.
+        near = [n for n, name in enumerate(hung.names) if name in before or ("trunk" in before and name.startswith(BACK))]
+        one, other = hung.shares[:, near].sum(axis=1), hung.shares[:, hung.names.index(after)]
         out[joint] = np.flatnonzero(np.minimum(one, other) > RING)
         if len(out[joint]) < 20:
             fail(f"only {len(out[joint])} corners of the skin are round the {joint}")

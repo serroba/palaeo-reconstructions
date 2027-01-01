@@ -823,6 +823,18 @@ bones-tail-back-view *FLAGS:
 bones-tail-back-check:
     {{ HEADLESS }} tools/bones_tail_back_view.py -- --self-test
 
+# Let the scanned alligator's back and tail swing as it walks, by what living alligators' hips do. Needs what bones-coat-join, bones-four and bones-tail-back wrote. No Blender, half a minute: just bones-wave osim_analysis.zip Alligator.zip --verify
+bones-wave STEPS SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_wave.py --steps "{{ STEPS }}" --scan "{{ SCAN }}" {{ FLAGS }}
+
+# Draw the walk from above, straight and bent, chart how the hips swing in every recorded step and, with --film, film the two walks. Needs what bones-wave and bones-tail-back wrote: just bones-wave-view --publish docs/bones/v45 --film
+bones-wave-view *FLAGS:
+    {{ HEADLESS }} tools/bones_wave_view.py -- {{ FLAGS }}
+
+# Stage a made-up walk from above and a made-up chart, open the saved scenes again, hold them to their numbers, and see twenty-nine spoiled ones noticed, with no scan
+bones-wave-check:
+    {{ HEADLESS }} tools/bones_wave_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

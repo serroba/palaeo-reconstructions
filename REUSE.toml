@@ -843,6 +843,18 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V45. The skin and the bones of the alligator of Macaulay et al.,
+# walking by the steps and the hips' swing of Iijima et al.
+[[annotations]]
+path = ["docs/bones/v45/*.json", "docs/bones/v45/*.webp"]
+SPDX-FileCopyrightText = [
+  "2021 Masaya Iijima, V. David Munteanu, Ruth M. Elsey and Richard W. Blob",
+  "2023 Macaulay et al.",
+  "2025 Masaya Iijima, Richard W. Blob and John R. Hutchinson",
+  "2027 Sebastian Machuca",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]

@@ -10,6 +10,8 @@
 
 **The 73% depends on where a step is taken to begin and end.** Over six choices it is 66% to 76%. The films' figure lies among them, so the two agree, but no more closely than that.
 
+*Note, 1 January 2027: [Bones V45](../v45/README.md) lets the hips and the shoulders swing on this walk, by recorded steps. The feet stay where this study put them, and the shoulder blade slides 36 mm where it slid 41.*
+
 **The hips need much less.** While a back foot is down, the hip strays 0.20 of the leg's length from an even pace. The shoulder is left 0.45 of the front leg's length to go.
 
 ![The bones of a scanned alligator walking on four legs, drawn twice from its right side. Above, its orange shoulder blade slides along the ribs. Below, its blue shoulder blade stands still. Under them the right front leg of each is drawn larger near the end of its step, with an upright mark where the wrist was when the hand came down. The orange one's wrist is still on its mark. The blue one's has slipped well ahead of it.](walk.webp)
