@@ -1,0 +1,76 @@
+{
+ "about": {"units": "millimetres, millilitres, degrees, or times as much as the chicken's or the tinamou's own", "put": "where the tinamou's bones lay. hull: how far the corners of a bone's hull, which was left with the skin, are from the bone's own once it is back, by the middle one; cut: how many corners a piece then shares with the one before it, how many at the best place next to that, how far that place stands out, and how far the best at another turn does; gap: how near the neck's last piece, put back from the skull, comes to the one before it, put back from the trunk, which was not asked for", "fit": "the chicken's bones laid on the tinamou's. off: how far they are from them and the other way about, by the middle corner; long, wide: how many times as long and as wide each was made. The neck's: how long the line through it is in each, and by how much the skull is rolled about its end beyond what the two lines carry to it", "copy": "how far each of the chicken's bones ends from where it should when it is laid on a smaller copy of itself in the tinamou's place, by the middle corner and by the furthest", "rooms": "how much the authors' pieces of skin hold: the chicken's, the tinamou's, and how much the chicken's holds on the tinamou's bones against the tinamou's own, by one size and by each bone's own stretch. all: both legs, both wings and the body", "over": "how many times as much room skin takes as the hull of its bones, by the authors' own table: the chicken, the tinamou, the least, the middle one and the most of all the birds in it, which places the two have from the least on, and of how many", "ways": "size: every bone's flesh made smaller by the one size that lays the trunk's bones on the tinamou's. own: by each bone's own stretch. off: how far the tinamou's skin is from the carried one, by the middle one of the places asked after and by nine in ten; side: the middle one again, more than nothing where the carried skin is outside the tinamou's own. back, sides and underside are the trunk's", "out": "how many in a hundred of the corners of the tinamou's bones are outside the skin: the carried one, by size and by own, and its own joined skin. The toes' bones are not among them", "tried": "the same for all places with one thing that was chosen changed", "asked": "how many places of the tinamou's skin were asked after. Its toes were not", "supposed": "that flesh over a bone is as many times as thick as the bone is; that a place so far along one neck is the same place so far along the other; that the neck's roll is let in evenly; that the tinamou's trunk is alike on both sides, for the leg and the wing the scan does not have, which are drawn and not measured"},
+ "version": "bones-v49",
+ "source": {
+  "base": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "other": {"doi": "10.1038/s41467-023-37317-y", "file": "Tinamou.zip", "sha256": "729abd0b078682133a19aa0210e0b25df535cc93ea960467bf194f1ae9be6677", "animal": "Crypturellus tataupa"},
+  "volumes": {"doi": "10.1038/s41467-023-37317-y", "file": "scripts.zip", "sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26"}
+ },
+ "put": {
+  "hull": {"thigh": 3.736e-05, "shank": 5.561e-05, "foot": 8.954e-05, "upper arm": 0.0004468, "forearm": 4.105e-05, "hand": 4.914e-05, "head": 0.02186},
+  "cut": {"trunk": [47, 2, 31.82, 13.42], "neck.1": [158, 3, 89.49, 15.0], "neck.2": [139, 4, 67.5, 9.0], "neck.3": [136, 3, 76.79, 5.0], "neck.4": [110, 1, 109.0, 5.0], "neck.5": [111, 3, 62.35, 7.0], "neck.6": [64, 2, 43.84, 4.0], "neck.7": [33, 2, 21.92, 9.0]},
+  "gap": 0.07882
+ },
+ "fit": {
+  "size": 0.7081,
+  "trunk": {"off": [1.02, 0.9414], "long": 0.7179, "wide": 0.7132},
+  "head": {"off": [0.9194, 0.7197], "long": 0.9244, "wide": 0.7677},
+  "thigh": {"off": [0.386, 0.4827], "long": 0.7328, "wide": 0.6843},
+  "shank": {"off": [0.3898, 0.4699], "long": 0.7057, "wide": 0.6747},
+  "foot": {"off": [0.3762, 0.4304], "long": 0.6191, "wide": 0.5696},
+  "upper arm": {"off": [0.3455, 0.5201], "long": 0.8772, "wide": 0.79},
+  "forearm": {"off": [0.4382, 0.5775], "long": 0.983, "wide": 0.7753},
+  "hand": {"off": [0.7679, 0.5762], "long": 0.8702, "wide": 0.8729},
+  "neck": {"lengths": [133.3, 91.54], "long": 0.6868, "wide": 0.6346, "roll": -12.72}
+ },
+ "copy": {"trunk": [0.003552, 0.006629], "head": [0.005117, 0.01026], "thigh": [0.0107, 0.02669], "shank": [0.003684, 0.01119], "foot": [0.01369, 0.04072], "upper arm": [0.007584, 0.01779], "forearm": [0.01145, 0.03795], "hand": [0.02691, 0.07369]},
+ "rooms": {"neck": [52.29, 20.92, 0.8873, 0.6912], "trunk": [616.7, 270.3, 0.81, 0.833], "tail": [13.42, 3.745, 1.272, 1.308], "head": [31.92, 14.25, 0.7956, 1.221], "thigh": [26.93, 16.99, 0.5627, 0.5438], "shank": [39.74, 8.359, 1.688, 1.527], "foot": [8.506, 1.643, 1.838, 1.04], "upper arm": [19.63, 6.172, 1.129, 1.741], "forearm": [12.82, 6.571, 0.6924, 1.152], "hand": [3.612, 1.473, 0.8708, 1.626], "all": [936.8, 391.6, 0.8493, 0.8957]},
+ "over": {"neck": [4.358, 4.406, 0.5857, 3.314, 8.822, 22, 23, 33], "trunk": [1.183, 1.342, 1.036, 1.382, 2.179, 5, 16, 33], "head": [1.152, 1.049, 0.7156, 1.008, 1.817, 30, 21, 33], "upper arm": [1.647, 1.514, 0.6889, 1.726, 5.927, 16, 12, 33], "forearm": [1.546, 2.191, 0.6071, 1.593, 3.359, 16, 25, 33], "hand": [0.7648, 0.7459, 0.4797, 1.107, 4.713, 9, 8, 33], "thigh": [1.692, 3.778, 1.692, 3.778, 11.15, 1, 16, 31], "shank": [1.457, 1.183, 0.8692, 1.631, 3.608, 12, 4, 33], "foot": [0.7736, 0.7854, 0.4965, 0.7597, 1.771, 19, 20, 33]},
+ "ways": {
+  "size": {
+   "all": {"off": [2.027, 7.402], "side": -0.7618},
+   "neck": {"off": [2.507, 10.68], "side": -0.4389},
+   "trunk": {"off": [3.018, 8.937], "side": -1.923},
+   "tail": {"off": [2.861, 8.156], "side": -0.8255},
+   "head": {"off": [1.512, 3.773], "side": -1.372},
+   "thigh": {"off": [1.654, 5.921], "side": -1.247},
+   "shank": {"off": [0.8027, 1.915], "side": 0.608},
+   "foot": {"off": [0.7666, 1.596], "side": 0.6818},
+   "upper arm": {"off": [1.227, 4.684], "side": 0.09765},
+   "forearm": {"off": [0.9227, 4.355], "side": -0.776},
+   "hand": {"off": [1.047, 3.429], "side": -0.1909},
+   "back": {"off": [1.812, 3.416], "side": 1.36},
+   "sides": {"off": [4.281, 9.545], "side": -3.939},
+   "underside": {"off": [3.794, 9.737], "side": -3.417}
+  },
+  "own": {
+   "all": {"off": [1.399, 7.798], "side": -0.3859},
+   "neck": {"off": [2.23, 10.74], "side": -0.7107},
+   "trunk": {"off": [2.176, 9.492], "side": -1.427},
+   "tail": {"off": [3.109, 8.626], "side": 0.7937},
+   "head": {"off": [1.031, 2.796], "side": 0.3937},
+   "thigh": {"off": [1.098, 3.932], "side": -0.838},
+   "shank": {"off": [0.7298, 1.699], "side": 0.4031},
+   "foot": {"off": [0.4928, 1.14], "side": 0.2775},
+   "upper arm": {"off": [1.133, 4.243], "side": 0.8984},
+   "forearm": {"off": [0.612, 1.682], "side": 0.3632},
+   "hand": {"off": [1.037, 2.364], "side": 0.8041},
+   "back": {"off": [0.7724, 2.216], "side": -0.2391},
+   "sides": {"off": [2.829, 9.211], "side": -1.912},
+   "underside": {"off": [5.303, 11.15], "side": -5.303}
+  }
+ },
+ "out": {"size": 13.74, "own": 7.193, "other": 4.217},
+ "tried": {
+  "the neck's roll left out": {
+   "all": {"off": [1.395, 7.803], "side": -0.389},
+   "neck": {"off": [2.184, 10.79], "side": -0.7731}
+  },
+  "the neck as wide as it is long": {
+   "all": {"off": [1.415, 7.767], "side": -0.3661},
+   "neck": {"off": [2.376, 10.52], "side": -0.3388}
+  }
+ },
+ "asked": 11872,
+ "drawn": {"corners": [168394, 79464]}
+}

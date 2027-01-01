@@ -738,7 +738,7 @@ bones-coat SCAN *FLAGS:
 bones-coat-view *FLAGS:
     {{ HEADLESS }} tools/bones_coat_view.py -- {{ FLAGS }}
 
-# Join made-up boxes into a skin, read three made-up scans, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
+# Join made-up boxes into a skin, read a made-up scan of every animal, stage a made-up limb in its skin and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-one spoiled ones noticed, with no scan
 bones-coat-check:
     {{ HEADLESS }} tools/bones_coat_join.py -- --self-test
     {{ HEADLESS }} tools/bones_coat_view.py -- --self-test
@@ -870,6 +870,26 @@ bones-wing-view *FLAGS:
 # Stage a made-up wing half open, folded and folding and a made-up chart, open the saved scenes again, hold them to their numbers, and see forty spoiled ones noticed, with no scan
 bones-wing-check:
     {{ HEADLESS }} tools/bones_wing_view.py -- --self-test
+
+# Put the scanned tinamou's bones back where they lay, and write where its missing leg and wing are seen. No Blender, half a minute on ten cores: just bones-tinamou-fit Tinamou.zip
+bones-tinamou-fit SCAN *FLAGS:
+    {{ PYTHON }} -I tools/bones_tinamou.py --scan "{{ SCAN }}" --fit {{ FLAGS }}
+
+# Join the scanned tinamou's pieces of skin into one closed skin, its other leg and wing seen in a mirror. Needs what bones-tinamou-fit wrote: just bones-tinamou-join Tinamou.zip
+bones-tinamou-join SCAN *FLAGS:
+    {{ HEADLESS }} tools/bones_coat_join.py -- --animal tinamou --scan "{{ SCAN }}" --mirrors build/bones/v49/fit.npz --out build/bones/v49/own.npz {{ FLAGS }}
+
+# Cut the chicken's skin to the tinamou's bones and hold it to the tinamou's own. Needs what bones-mend, bones-wing, bones-tinamou-fit and bones-tinamou-join wrote. No Blender, half a minute on ten cores: just bones-tinamou Tinamou.zip scripts.zip --verify
+bones-tinamou SCAN VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_tinamou.py --scan "{{ SCAN }}" --volumes "{{ VOLUMES }}" {{ FLAGS }}
+
+# Draw the chicken, its skin on the tinamou's bones and the tinamou, paint and chart how far the two skins are apart and, with --film, film the one becoming the other. Needs what bones-tinamou wrote: just bones-tinamou-view --publish docs/bones/v49 --film
+bones-tinamou-view *FLAGS:
+    {{ HEADLESS }} tools/bones_tinamou_view.py -- {{ FLAGS }}
+
+# Stage three made-up birds, slices and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-nine spoiled ones noticed, with no scan
+bones-tinamou-check:
+    {{ HEADLESS }} tools/bones_tinamou_view.py -- --self-test
 
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:

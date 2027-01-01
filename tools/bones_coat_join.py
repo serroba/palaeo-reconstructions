@@ -51,7 +51,6 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np
-import openvdb
 from bones import osim, skin
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,7 +69,7 @@ JOINED = (
 class Scanned:
     """One animal's scan: its archive's sum, where each piece of skin is in it, the pieces of the body's middle and of the limbs, the side the limbs are of, and which parts the cuts lie between.
 
-    `fore` are the limbs seen in the mirror at the shoulders, and the others are seen in the one at the hips. `turned` says that the pieces do not lie as they did in the scan. The next three are in millimetres: the grid, how far the body is let out to close a cut, and the gap left between two parts that only lean on each other. `near` has a gap left also where two such parts do not touch but are nearer than the gap.
+    `fore` are the limbs seen in the mirror at the shoulders, and the others are seen in the one at the hips. `turned` says that the pieces do not lie as they did in the scan. The next three are in millimetres: the grid, how far the body is let out to close a cut, and the gap left between two parts that only lean on each other. `near` has a gap left also where two such parts do not touch but are nearer than the gap. `across` are limbs of the other side than `side`.
     """
 
     sha256: str
@@ -85,11 +84,21 @@ class Scanned:
     closed: float = 0.75
     gap: float = 3.0
     near: bool = False
+    across: tuple[str, ...] = ()
+
+    def side_of(self, limb: str) -> tuple[str, str]:
+        """The side a limb's piece is of, and the other, where its mirror goes."""
+        own = (self.side == "right") != (limb in self.across)
+        return ("right", "left") if own else ("left", "right")
 
 
 TOES = ("HDI", "HDII", "HDIII", "HDIV")
 BIRD, WING, LEG = ("Skull", "Neck1", "Neck2", "Neck3", "Neck4", "Torso", "Tail"), ("RHumerus", "RForearm", "RHand"), ("RFemur", "RTibiotarsus", "RTarsometatarsus")
 CLAWS = ("RHDIb", "RHDIIa", "RHDIIb", "RHDIIIa", "RHDIIIb", "RHDIIIc", "RHDIVa", "RHDIVb")
+# The tinamou's pieces, by the letter that ends their files' names.
+LEFT = ("LFemur", "LTibiotarsus", "LTarsometatarsus", "LHDII", "LHDIII", "LHDIV")
+TRUNKED = ("Skull", *(f"Neck{n}" for n in range(1, 8)), "Torso", "Tail")
+TINAMOU = {"A": ("Skull",), "C": ("Neck1", "Neck3", "Neck4", "Neck5", "Neck6", "Neck7", *LEFT[1:]), "W": ("Neck2", "Torso", "Tail", "LFemur", *WING)}
 ANIMALS = {
     "alligator": Scanned(SHA256, {name: f"Alligator/BodyVolumes/{name}_Skin_C.obj" for name in (*MIDDLE, *LIMBS)}, MIDDLE, LIMBS, "right", JOINED),
     "caiman": Scanned(
@@ -104,6 +113,12 @@ ANIMALS = {
         (*pairwise(BIRD), ("Torso", "RHumerus"), *pairwise(WING), ("Torso", "RFemur"), *pairwise(LEG), *((LEG[-1], toe) for toe in ("RHDIb", "RHDIIa", "RHDIIIa", "RHDIVa")),
          ("RHDIIa", "RHDIIIa"), ("RHDIIIa", "RHDIVa"), ("RHDIIa", "RHDIVa"), ("RHDIIa", "RHDIIb"), ("RHDIIIa", "RHDIIIb"), ("RHDIIIb", "RHDIIIc"), ("RHDIVa", "RHDIVb")),
         WING, True, 1.0, 0.6, 1.5,
+    ),
+    # Its left leg and its right wing were cut free, and its pieces lie as they did.
+    "tinamou": Scanned(
+        "729abd0b078682133a19aa0210e0b25df535cc93ea960467bf194f1ae9be6677", {name: f"Tinamou/BodyVolumes/{name}_Skin_{kind}.obj" for kind, names in TINAMOU.items() for name in names}, TRUNKED, (*WING, *LEFT), "left",
+        (*pairwise(TRUNKED), ("Torso", "RHumerus"), *pairwise(WING), ("Torso", "LFemur"), ("Tail", "LFemur"), *pairwise(LEFT[:3]), *((LEFT[2], toe) for toe in LEFT[3:])),
+        WING, cell=1.0, closed=0.6, gap=1.5, across=WING,
     ),
 }  # fmt: skip
 # The same chicken with its toes joined to the foot and not to each other.
@@ -120,11 +135,11 @@ Array = Any
 
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    parser.add_argument("--scan", type=Path, help="Alligator.zip, Caiman.zip or Chicken.zip of Macaulay and others (2023)")
+    parser.add_argument("--scan", type=Path, help="Alligator.zip, Caiman.zip, Chicken.zip or Tinamou.zip of Macaulay and others (2023)")
     parser.add_argument("--animal", choices=sorted(ANIMALS), default="alligator")
     parser.add_argument("--mirrors", type=Path, help="what tools/bones_tailor.py --fit wrote, for an animal that lies bent, or tools/bones_mend.py --fit, for one that was set straight")
     parser.add_argument("--out", type=Path, default=OUT)
-    parser.add_argument("--self-test", action="store_true", help="join made-up boxes and read three made-up scans, with no real one")
+    parser.add_argument("--self-test", action="store_true", help="join made-up boxes and read a made-up scan of every animal, with no real one")
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
 
@@ -145,8 +160,9 @@ def opened(path: Path, animal: Scanned, mirrors: Mapping[str, Array], at: Mappin
             if name in animal.middle:
                 out[name] = points, faces
             else:
-                out[f"{animal.side}.{name}"] = points, faces
-                out[f"{'left' if animal.side == 'right' else 'right'}.{name}"] = points @ mirrors[name][:3, :3].T + mirrors[name][:3, 3], faces[:, ::-1]
+                own, other = animal.side_of(name)
+                out[f"{own}.{name}"] = points, faces
+                out[f"{other}.{name}"] = points @ mirrors[name][:3, :3].T + mirrors[name][:3, 3], faces[:, ::-1]
     return out
 
 
@@ -184,6 +200,9 @@ def meeting(names: Sequence[str], joined: Sequence[tuple[str, str]]) -> Array:
 
 def joined(pieces: Mapping[str, tuple[Array, Array]], pairs: Sequence[tuple[str, str]], cell: float = CELL, closed: float = CLOSED, gap: float = GAP, near: bool = False) -> dict[str, Any]:
     """One closed skin of all the pieces, in four-cornered faces that face outwards, and the grid it came from."""
+    # Only Blender's own Python has it, and the animals above are read without it too.
+    import openvdb  # type: ignore[import-not-found]
+
     names = list(pieces)
     low = np.min([points.min(axis=0) for points, _ in pieces.values()], axis=0) - AROUND
     shape = np.ceil((np.max([points.max(axis=0) for points, _ in pieces.values()], axis=0) + AROUND - low) / cell).astype(int) + 1
@@ -338,7 +357,8 @@ def misread() -> list[str]:
         # The chicken's pieces were all put ten too high.
         lower = np.eye(4)
         lower[1, 3] = -10.0
-        np.savez(told, fore=fore, hind=hind, **{f"at.{piece}": lower for piece in ANIMALS["chicken"].files})
+        places: dict[str, Any] = {f"at.{piece}": lower for piece in ANIMALS["chicken"].files}
+        np.savez(told, fore=fore, hind=hind, **places)
         for name, animal in ANIMALS.items():
             with zipfile.ZipFile(scan, "w") as archive:
                 for piece, file in animal.files.items():
@@ -347,15 +367,15 @@ def misread() -> list[str]:
             animal = replace(animal, sha256=hashlib.sha256(scan.read_bytes()).hexdigest())
             pieces = opened(scan, animal, mirrors_of(name, told), lay_of(name, told))
             down = np.array([0.0, -10.0 if animal.turned else 0.0, 0.0])
-            other = {"right": "left", "left": "right"}[animal.side]
             if sorted(pieces) != sorted([*animal.middle, *(f"{side}.{one}" for side in ("left", "right") for one in animal.limbs)]):
                 faults.append(f"the {name}'s pieces are {sorted(pieces)}")
                 continue
             if any(size(points, faces[:, [0, 1, 2, 2]]) <= 0 for points, faces in pieces.values()):
                 faults.append(f"a piece of the {name} faces inwards")
             for one in animal.limbs:
+                side, other = animal.side_of(one)
                 across = 0.0 if name == "alligator" else 100.0 if one in animal.fore else 200.0
-                if np.abs(pieces[f"{animal.side}.{one}"][0] - limb[0] - down).max() > 1e-9 or np.abs(pieces[f"{other}.{one}"][0] - (limb[0] * [-1.0, 1.0, 1.0] + [2.0 * across, 0.0, 0.0]) - down).max() > 1e-9:
+                if np.abs(pieces[f"{side}.{one}"][0] - limb[0] - down).max() > 1e-9 or np.abs(pieces[f"{other}.{one}"][0] - (limb[0] * [-1.0, 1.0, 1.0] + [2.0 * across, 0.0, 0.0]) - down).max() > 1e-9:
                     faults.append(f"the {name}'s {one} is not in its place")
             unknown = {one for pair in animal.joined for one in pair} - {*animal.middle, *animal.limbs}
             if unknown:
@@ -392,7 +412,7 @@ def main() -> None:
     args = arguments()
     if args.self_test:
         found = tested()
-        print(f"bones coat join self-test: four made-up boxes became a skin of {found['ml']:.1f} ml in two pieces, with a gap where one only leans, and three made-up scans were read")
+        print(f"bones coat join self-test: four made-up boxes became a skin of {found['ml']:.1f} ml in two pieces, with a gap where one only leans, and a made-up scan of every animal was read")
         return
     if args.scan is None:
         raise SystemExit("bones coat join: --scan is needed")
