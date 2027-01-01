@@ -2,7 +2,7 @@
 
 1 January 2027 · A step of the bird base · How the wings are folded is read from one photograph of a living chicken · Specialist review pending
 
-[The table](wing.json) · [Bones V47: the walk this one starts from](../v47/README.md) · [Bones V42: how the bird lay in the scanner](../v42/README.md)
+[The table](wing.json) · [Bones V47: the walk this one starts from](../v47/README.md) · [Bones V42: how the bird lay in the scanner](../v42/README.md) · [Bones V49: this bird's skin on another bird's bones](../v49/README.md)
 
 **Question** — The scanned chicken lay in the scanner with its wings half open, and it has walked that way ever since. Can it fold them against its body as a standing chicken does, and does its skin hold at the shoulder, the elbow and the wrist?
 

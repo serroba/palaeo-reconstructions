@@ -48,7 +48,7 @@ Room is how much the carried skin holds against the caiman's own. Off is how far
 
 ## What this does not show
 
-- **It is one pair.** That the trunk comes out right was seen once. The seven crocodilians differ by more than 1% there, so another pair would not come out as near.
+- **It is one pair.** That the trunk comes out right was seen once. The seven crocodilians differ by more than 1% there, so another pair would not come out as near. *Note, 2 January 2027: [Bones V49](../v49/README.md) asks the same of the bird base, with a chicken's skin on a tinamou's bones.*
 - **Why the caiman is lean is not known.** It may be its kind, its age, its last months or how it was kept. Each of the seven is one animal.
 - **The head is left out.** The scan's skin over the caiman's head is a smooth wrap and not its own. The toes lie another way in the two animals. The caiman's hand has no bones in the scan.
 - **The caiman lay on its back** and the alligator on its belly. That may have flattened the caiman's ribs, and a flat rib cage is part of what the bones told.

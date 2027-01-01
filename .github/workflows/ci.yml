@@ -310,6 +310,9 @@ jobs:
       - name: Stage a made-up wing that folds and a made-up chart of it and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" bones-wing-check
 
+      - name: Stage three made-up birds and a made-up chart of their skins and hold them to their numbers
+        run: just BLENDER="$HOME/blender/blender" bones-tinamou-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
