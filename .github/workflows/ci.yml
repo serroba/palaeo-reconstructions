@@ -304,6 +304,9 @@ jobs:
       - name: Stage a made-up tail let down and a made-up chart of tails and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" bones-droop-check
 
+      - name: Stage a made-up walk with its head held still and a made-up chart of its eye and hold them to their numbers
+        run: just BLENDER="$HOME/blender/blender" bones-steady-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,0 +1,64 @@
+{
+ "about": {"units": "millimetres, degrees, or shares; [least, most] over the moments", "film": "period: pictures to a step; steps: how far the head goes in each of the three thrusts, in the film's dots, the middle one alone seen whole; share: how much of a step the eye rests wholly when a smooth course is laid on it, and seen: how much of it the eye goes on by less than a hundredth of a step between two pictures; sharp: how much more sharply a thrust starts than it ends, one where it does not; begins: how long after a foot comes down a thrust begins, as a share of a step; off: how far the eye is from that course; swing: how far the head goes back over the body about each hold, from where it is foremost to where it is hindmost, in steps", "bone": "how far apart the waves of two lumps of the neck's bones are, in height and in width, and how strongly they come again", "neck": "long: how long it is from its first joint to the skull; lengths: how many that makes; bare: those the scan has no bones of; wrung: how far it lay wrung in the scanner", "walk": "as tools/bones_chicken.py has it: a stride, and how fast it goes, in metres a second", "trunk": "how far the back rises ahead: in the scan, as tools/bones_chicken.py walks it, and here", "place": "where the head is held. effort: how far the joints are from their middles, in shares of their reach; ahead and up: where the skull's joint is from the neck's first; eye: how high it is, in heights of the back, and how far ahead of the standing foot, and of the breast as a hold begins and as it ends, in the same; swing: how far the head goes back over the body, in steps", "tipped": "the same with the trunk as it was", "beside": "the film's and the photographs' own, in heights of the back with its feathers; seen: how much of a step a tinamou would be seen to hold its head at this speed", "used": "how much of its reach each joint uses at most, from the body to the head", "skull": "how far the skull is bent on the neck, more than nothing upwards", "still": "how far the eye goes ahead or up while it is held, here and with the neck stiff; aside: how far it goes to its side with the body, in both", "otherwise": "where the head would be held were the neck cut in so many lengths, and the most any joint would use of its reach", "skin": "as in docs/bones/v39/coat.json; neck: the least and the most girth at each of its joints", "ground": "as in docs/bones/v43/chicken.json", "supposed": "that the chicken's neck bends where and as far as a turkey's; that what bends its joints least is where the head is held; that the bones the scan lacks are as long as the others; that the head goes from side to side with the body, turns to no side and keeps its tilt; that the wings and the tail stay as they lay"},
+ "version": "bones-v47",
+ "source": {
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "stride": {"record": "https://doi.org/10.1371/journal.pcbi.1008843.s006", "file": "pcbi.1008843.s006.zip", "bytes": 9195435, "sha256": "063a8c3872a0dea43db9da58a08fb5c456e1317dbd7d7c8172bb6c7e34a94c2d"},
+  "film": {"doi": "10.1371/journal.pone.0088458", "file": "Video S1, the control bird", "licence": "CC BY", "read": "in a browser, from the copy on Wikimedia Commons"},
+  "neck": {"doi": "10.1186/s12983-017-0223-z", "figures": [6, 10], "licence": "CC BY 4.0", "read": "by eye, off the figures"},
+  "beside": {"doi": "10.1111/ibi.12115", "what": "how long a tinamou holds its head still at each speed"},
+  "photographs": {"from": "https://commons.wikimedia.org/wiki/Category:Walking_chickens", "read": "by eye, against a grid", "named": ["Australorps henne", "Busteni - chicken", "Cory's chickens 03", "Cory's chickens 08", "Cory's chickens 09", "Mirîşk", "Poule 02, Sayada", "Schwedisches Blumenhuhn, Henne", "Weißes Haushuhn"]}
+ },
+ "film": {"period": 12.94, "steps": [124.8, 142.1, 131.8], "share": 0.2804, "sharp": 0.7142, "seen": 0.3477, "begins": -0.1138, "off": 0.00504, "swing": [0.2385, 0.3581], "holds": 2},
+ "bone": {"Neck4": [[14.0, 0.3038], [14.0, 0.3549]], "Neck3": [[14.0, 0.4157], [14.0, 0.452]], "long": 14.0},
+ "neck": {"long": 145.1, "lengths": 10, "bare": [8], "wrung": 48.6},
+ "walk": {"stride": 364.6, "speed": 0.5758},
+ "trunk": {"scan": -0.9132, "before": 18.81, "here": 0.005682},
+ "place": {
+  "effort": 0.1358,
+  "ahead": [-41.6, 38.94],
+  "up": 106.9,
+  "back": 236.1,
+  "eye": {"high": 1.395, "foot": 0.773, "breast": [0.1653, -0.02974]},
+  "swing": 0.4418
+ },
+ "tipped": {
+  "effort": 0.1938,
+  "ahead": [-50.71, 27.57],
+  "up": 111.2,
+  "back": 262.1,
+  "eye": {"high": 1.435, "foot": 0.6337, "breast": [0.09615, -0.07407]},
+  "swing": 0.4294
+ },
+ "otherwise": {
+  "9": {"high": 1.423, "foot": 0.7994, "used": 0.3634},
+  "11": {"high": 1.376, "foot": 0.7258, "used": 0.5275},
+  "12": {"high": 1.326, "foot": 0.6604, "used": 0.5926}
+ },
+ "beside": {
+  "film": {"high": [1.041, 1.083], "foot": [0.9424, 1.017]},
+  "photographs": {"high": [1.051, 1.105, 1.117, 1.141, 1.265, 1.295, 1.31, 1.413, 1.7], "middle": 1.265},
+  "seen": 0.4306,
+  "here": 0.3333
+ },
+ "used": [0.4472, 0.302, 0.208, 0.149, 0.1937, 0.1933, 0.1051, 0.09274, 0.09089, 0.06719],
+ "skull": [-119.1, -70.6],
+ "still": {"here": 1.137e-13, "stiff": 40.32, "aside": [8.738, 9.632]},
+ "skin": {
+  "scan": {"twice": 0.0, "out": 0.01598},
+  "walk": {
+   "room": [0.9866, 0.9938],
+   "twice": [0.3363, 1.165],
+   "out": [0.01348, 0.01898],
+   "long": [0.0257, 0.03233],
+   "short": [0.02817, 0.03736],
+   "hundredth": [1.904, 2.18],
+   "worst": {"left.RHDIIa": 0.1423, "right.RHDIIa": 0.1257, "left.RHDIIIa": 0.08698, "right.RHDIIIa": 0.08497}
+  },
+  "girth": {"hip": [0.9701, 0.9953], "knee": [0.9875, 1.047], "ankle": [0.9844, 0.9993], "toes": [0.9591, 0.9946]},
+  "neck": [[0.9513, 0.972], [1.018, 1.042], [1.022, 1.035], [0.9831, 0.9935], [1.008, 1.019], [1.019, 1.033], [0.9686, 0.9732], [1.026, 1.028], [1.1, 1.106], [0.8896, 0.9445], [0.8954, 0.9565]],
+  "drawn_out": 12.5
+ },
+ "ground": {"sole": [-0.2854, -0.102], "clear": [45.88, 0.1577]},
+ "chosen": {"cube": 1.0, "keep": 4, "moments": 96, "measured": 12, "tilt": -13.59}
+}

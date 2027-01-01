@@ -847,6 +847,18 @@ bones-droop-view *FLAGS:
 bones-droop-check:
     {{ HEADLESS }} tools/bones_droop_view.py -- --self-test
 
+# Bend the scanned chicken's neck at its joints and hold its head still over the ground as a filmed chicken does, on a level back, and say how well the skin follows. Needs what bones-mend and bones-chicken-join wrote. No Blender, a minute and a half: just bones-steady pcbi.1008843.s006.zip --verify
+bones-steady BIRD *FLAGS:
+    {{ PYTHON }} -I tools/bones_steady.py --bird "{{ BIRD }}" {{ FLAGS }}
+
+# Draw the chicken walking with its neck stiff and with its head held still, chart its eye against a filmed chicken's and, with --film, film the two walks past a camera that stands still. Needs what bones-steady and bones-chicken wrote: just bones-steady-view --publish docs/bones/v47 --film
+bones-steady-view *FLAGS:
+    {{ HEADLESS }} tools/bones_steady_view.py -- {{ FLAGS }}
+
+# Stage a made-up walk and a made-up chart of an eye, open the saved scenes again, hold them to their numbers, and see twenty-eight spoiled ones noticed, with no scan
+bones-steady-check:
+    {{ HEADLESS }} tools/bones_steady_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}
