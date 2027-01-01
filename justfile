@@ -835,6 +835,18 @@ bones-wave-view *FLAGS:
 bones-wave-check:
     {{ HEADLESS }} tools/bones_wave_view.py -- --self-test
 
+# Let the scanned alligator's tail down to the ground by its own weight, as stiff as a photographed alligator's, and trail it behind the walk. Needs what bones-tail-back and bones-wave wrote. No Blender, half a minute: just bones-droop --verify
+bones-droop *FLAGS:
+    {{ PYTHON }} -I tools/bones_droop.py {{ FLAGS }}
+
+# Draw the walk with its tail level and let down, chart the tail against the photographed one and, with --film, film the two walks. Needs what bones-droop and bones-wave wrote: just bones-droop-view --publish docs/bones/v46 --film
+bones-droop-view *FLAGS:
+    {{ HEADLESS }} tools/bones_droop_view.py -- {{ FLAGS }}
+
+# Stage a made-up walk and a made-up chart of tails, open the saved scenes again, hold them to their numbers, and see twenty-seven spoiled ones noticed, with no scan
+bones-droop-check:
+    {{ HEADLESS }} tools/bones_droop_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

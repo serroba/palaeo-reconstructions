@@ -58,7 +58,7 @@ The scanned animal lay with its neck bent. Its skull is its own mirror image in 
 - **That the hips' middle goes straight.** It is held on the line. A real one sways, and rises and falls.
 - **Tipping and rolling.** The trunk only turns about an upright line. The authors' fit of the recorded steps held the roll still, so it cannot be asked there.
 - **Where the hips point on the whole.** In the middle recorded step they point 2.2° off the way it goes, and in one in ten by more than 6.8°. That was taken out.
-- **A tail that touches the ground.** It is still held level. Most of the crocodile trackways of Farlow and others have the mark of a tail that drags.
+- **A tail that touches the ground.** It is still held level. Most of the crocodile trackways of Farlow and others have the mark of a tail that drags. *Note, 1 January 2027: [Bones V46](../v46/README.md) lets it down. It touches the ground 54% of the way from the hip to its tip, and its middle sways 16 mm each way and not 19.*
 - **How a large animal swings.** Seven of the eight weigh 5.6 kg or less. The eighth weighs 140 kg and gives one step. Its hips swing 15.7° each way, nearly twice as far, and one step cannot say whether size does that.
 - **The skin in front of the shoulder** crumples a little where the neck was turned back. In the last length of the tail up to 17.5% of the bones' corners are outside the skin.
 - No specialist has reviewed this.
