@@ -44,7 +44,7 @@
 - **What is under the skin of the throat.** A living bird's windpipe and skin do not follow the bones' bend so closely.
 - **Bones that are not there.** The scan has none for 27 mm of the neck. The skin there follows a straight length with supposed joints at its ends.
 - **How the belly gives way to the legs.** On a level body it lies lower between the knees, and the skin there runs through itself by up to 1.2 ml of 960, where it did by 0.2. In the neck only a small crease under the head does.
-- **The wings and the tail.** They stay as they lay. A walking chicken folds its wings.
+- **The wings and the tail.** They stay as they lay. A walking chicken folds its wings. *Note, 1 January 2027: in [Bones V48](../v48/README.md) this one does too.*
 - **How fast the film plays.** It seems to have been slowed. Only shares of a step were taken from it, which that does not change.
 - No specialist has reviewed this.
 

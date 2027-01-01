@@ -68,7 +68,7 @@ The chickens' angles alone would let a standing foot slide by 3.6 mm, and by 8.3
 
 - **How this chicken walked**, or any one chicken. The angles are the middle of four birds, read in a film from the side from marks on the plucked skin over the joints. Skin slides over bones.
 - **What a chicken's leg does to the side**, and between the two moments. That is the tinamou's.
-- **The neck, the wings, the tail and the back do not move.** They stay as they lay in the scanner. The wings are half open, the neck reaches ahead, and the head does not bob as a walking chicken's does. *Note, 1 January 2027: [Bones V47](../v47/README.md) bends the neck and holds the head still between its thrusts. It also found the body here tipped up too far: its tilt is the tinamou's, and the back slopes up by 19° where a filmed chicken's is level.*
+- **The neck, the wings, the tail and the back do not move.** They stay as they lay in the scanner. The wings are half open, the neck reaches ahead, and the head does not bob as a walking chicken's does. *Note, 1 January 2027: [Bones V47](../v47/README.md) bends the neck and holds the head still between its thrusts. It also found the body here tipped up too far: its tilt is the tinamou's, and the back slopes up by 19° where a filmed chicken's is level.* *[Bones V48](../v48/README.md) folds the wings.*
 - **How steep the back is.** It follows the tinamou's hips, laid in the chicken's to 1.3 mm. No angle of a chicken's back was found and used.
 - **The left leg is the right one in a mirror**, half a stride later.
 - **Muscles do not swell, and skin does not slide.** It is held by the bones alone. How a living chicken's skin folds was not looked for.

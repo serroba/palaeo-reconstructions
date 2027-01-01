@@ -1,0 +1,69 @@
+{
+ "about": {"units": "millimetres, degrees, millilitres, or shares; [least, most] over the moments", "lay": "how the right wing lay in the scanner. long: its three lengths, from the shoulder to the elbow, the wrist and the tip of the skin; open: how far the elbow and the wrist are open; aside: how far the hand is turned out of the plane of the other two about the forearm's line, which closing them does not change", "found": "open: how far the elbow and the wrist are open when it is folded; rises: how far the upper arm rises behind, over level, and out: how far it goes out from the body; turned: by how much the shoulder is turned from how it lay; looks: by how much the photographed chicken is turned towards the camera, and dots: how many of the picture's make a millimetre; off: how far the picture's dots are from where this wing would show them, by the root of their mean square, and each; lies: how far the forearm's skin and the hand's are off the body, less than nothing if they are pressed in", "picture": "where the photograph has the wrist, the tip, the far elbow and the top of the back, and where this wing would show them, in millimetres from the near elbow, towards the head and up", "shaken": "the middle and the spread of the same when every dot of the picture is moved about by so much, in the picture's dots", "otherwise": "fossils: the same with the hinges as far open as the middle one of the fossils; free: with the wing asked nothing of the body, the hinges as found", "beside": "fossils: how far open birds' elbows and wrists lie in the rock; mounts: how far the upper arm rises behind over the top of the notarium, and how far the forearm and the hand go down, in two mounted skeletons, seen from the side; here: the same of this wing", "left": "how far the left forearm's skin and hand's are off the body, where the mirror puts them", "unlike": "how far the skin is, at the most, from that of docs/bones/v47 in the same walk while the wings lie as they lay", "bones": "how near the bones of each length come to those of the body, leaving out the shoulder's own", "ends": "how deep the bones that meet at the elbow and at the wrist go into each other, as they lay and folded. The scan's bones have gaps, so it is told roughly", "pressed": "how much of each length, as it was cut in the scan and as stiff as a board, would be in the body: before, as it lay, and folded. What is within so far of the shoulder is not counted", "skin": "as in docs/bones/v39/coat.json, in the walk with the wings as they lay and folded, and while they are folded; girth: at the joints of the right wing", "wide": "how wide the chicken is over its wings, as they lay and folded", "body": "how wide apart the lay comes out when the thigh is taken at other moments of the stride: the least and the most of each", "supposed": "that the scanned chicken folds its wings as the photographed one does, though it is of another breed; that the elbow and the wrist are hinges that stand as they lay in the scanner; that the left wing is the right one in a mirror; that the wings are still while it walks; that flesh gives way where the upper arm goes into the side"},
+ "version": "bones-v48",
+ "source": {
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "photograph": {"doi": "10.1186/1471-2164-13-257", "figure": 1, "what": "a living chicken that grows no feathers, standing", "licence": "CC BY 2.0", "read": "in a browser, by eye, against a grid"},
+  "fossils": {"doi": "10.1186/s40851-023-00204-x", "what": "how open the elbows and wrists of fossil birds lie in the rock", "licence": "CC BY 4.0"},
+  "mounts": {"from": ["https://commons.wikimedia.org/wiki/File:Chicken_skeleton.jpg", "https://commons.wikimedia.org/wiki/File:Rooster_skeleton.jpg"], "what": "two mounted skeletons of chickens, photographed from the side", "licence": "CC BY-SA 4.0", "read": "in a browser, by eye"}
+ },
+ "lay": {"long": [68.68, 63.26, 54.37], "open": [89.36, 127.9], "aside": 52.9},
+ "found": {"open": [38.51, 58.69], "rises": 13.44, "out": 2.4, "turned": 73.67, "looks": 19.14, "dots": 3.004, "off": 0.2511, "each": [-0.132, -0.5027, 0.2737, 0.1698, 0.05936, 0.02908], "lies": [-0.7563, 0.3838]},
+ "picture": {
+  "photograph": {"wrist": [32.22, -27.56], "tip": [-9.387, -53.36], "far elbow": 22.97, "back": 5.892},
+  "here": {"shoulder": [63.97, -15.96], "wrist": [32.09, -28.06], "tip": [-9.113, -53.19], "far elbow": 23.03, "back": 5.863}
+ },
+ "shaken": {"by": 5.0, "times": 12, "elbow": [37.37, 3.359], "wrist": [59.25, 3.649], "rises": [14.18, 1.492], "out": [2.544, 1.083], "looks": [19.55, 1.823]},
+ "body": {"at": 27, "elbow": [37.25, 40.11], "wrist": [57.1, 60.61], "rises": [13.33, 13.55]},
+ "otherwise": {
+  "fossils": {"open": [31.3, 52.2], "rises": 15.26, "out": -1.261, "turned": 73.91, "looks": 23.16, "dots": 3.27, "off": 1.785, "each": [2.413, 0.1592, -1.296, 2.258, 1.929, 1.664], "lies": [-2.586, -1.81]},
+  "free": {"open": [38.51, 58.69], "rises": 13.38, "out": 2.097, "turned": 73.34, "looks": 19.12, "dots": 3.034, "off": 0.06658, "each": [0.03221, -0.07709, -0.06722, 0.08127, -3.35e-09, -0.09216], "lies": [-0.9482, 0.8822]}
+ },
+ "beside": {
+  "fossils": {"elbow": 31.3, "wrist": 52.2, "mean": 40.2, "within": 8.4},
+  "mounts": {
+   "Chicken skeleton": {"upper arm": 8.076, "forearm": 11.64, "hand": 35.58},
+   "Rooster skeleton": {"upper arm": 11.14, "forearm": 16.76, "hand": 53.93}
+  },
+  "here": {"back": 5.323, "upper arm": 8.126, "forearm": 36.91, "hand": 22.74}
+ },
+ "left": [3.033, 3.089],
+ "bones": {"RHumerus": 2.746, "RForearm": 7.813, "RHand": 21.8},
+ "ends": {"elbow": [3.018, 4.532], "wrist": [3.723, 8.863]},
+ "pressed": {"RHumerus": [0.007, 15.05], "RForearm": [0.0, 2.484], "RHand": [0.0, 1.65]},
+ "skin": {
+  "before": {
+   "room": [0.9866, 0.9939],
+   "twice": [0.3363, 1.166],
+   "out": [0.01355, 0.01662],
+   "long": [0.02576, 0.03218],
+   "short": [0.02821, 0.03738],
+   "hundredth": [1.921, 2.206],
+   "girth": {"shoulder": [1.011, 1.016], "elbow": [1.0, 1.0], "wrist": [1.0, 1.0]},
+   "worst": {"left.RHDIIa": 0.1423, "right.RHDIIa": 0.1257, "left.RHDIIIa": 0.08698, "right.RHDIIIa": 0.08497}
+  },
+  "now": {
+   "room": [0.9681, 0.9753],
+   "twice": [3.226, 4.049],
+   "out": [0.01628, 0.01899],
+   "long": [0.03496, 0.04169],
+   "short": [0.04707, 0.05621],
+   "hundredth": [2.091, 2.35],
+   "girth": {"shoulder": [0.9408, 0.9455], "elbow": [0.9784, 0.9784], "wrist": [0.9791, 0.9791]},
+   "worst": {"left.RHDIIa": 0.1439, "right.RHDIIa": 0.132, "right.RHDIIIa": 0.08346, "left.RHDIIIa": 0.08346}
+  },
+  "folding": {
+   "room": [0.978, 0.9937],
+   "twice": [0.77, 2.088],
+   "out": [0.01355, 0.01578],
+   "long": [0.02592, 0.03394],
+   "short": [0.03129, 0.04911],
+   "hundredth": [1.922, 2.06],
+   "girth": {"shoulder": [0.9546, 1.011], "elbow": [0.9824, 1.0], "wrist": [0.9831, 1.0]},
+   "worst": {"left.RHDIIIa": 0.07994, "left.RHDIIa": 0.07826, "left.RHDIVa": 0.07004, "right.RHDIIIa": 0.06988}
+  }
+ },
+ "wide": [308.7, 129.9],
+ "unlike": 1.407,
+ "chosen": {"off": 3.0, "lies": 3.0, "deepest": 2.0, "keep": 4, "helpers": 4, "back": 22.27}
+}

@@ -859,6 +859,18 @@ bones-steady-view *FLAGS:
 bones-steady-check:
     {{ HEADLESS }} tools/bones_steady_view.py -- --self-test
 
+# Fold the walking chicken's wings on the hinges the scan has, as a photographed living chicken's lie, and say how well the skin follows. Needs what bones-mend, bones-chicken-join and bones-steady wrote. No Blender, half a minute: just bones-wing --verify
+bones-wing *FLAGS:
+    {{ PYTHON }} -I tools/bones_wing.py {{ FLAGS }}
+
+# Draw the chicken walking with its wings half open and folded, chart the folded wing against the photograph, fossil birds and two skeletons and, with --film, film the folding and the two walks. Needs what bones-wing wrote: just bones-wing-view --publish docs/bones/v48 --film
+bones-wing-view *FLAGS:
+    {{ HEADLESS }} tools/bones_wing_view.py -- {{ FLAGS }}
+
+# Stage a made-up wing half open, folded and folding and a made-up chart, open the saved scenes again, hold them to their numbers, and see forty spoiled ones noticed, with no scan
+bones-wing-check:
+    {{ HEADLESS }} tools/bones_wing_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

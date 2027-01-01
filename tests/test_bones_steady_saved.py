@@ -106,7 +106,7 @@ class Saved(unittest.TestCase):
     def test_the_page_it_corrects(self) -> None:
         line = next(one for one in flat(ROOT / "docs" / "bones" / "v43" / "README.md").splitlines() if "v47/README.md" in one)
         self.assertIn(f"*Note, 1 January 2027: [Bones V47](../v47/README.md) bends the neck and holds the head still between its thrusts. It also found the body here tipped up too far: its tilt is the tinamou's, and the back slopes up by {self.table['trunk']['before']:.0f}° where a filmed chicken's is level.*", line)
-        self.assertIn("[Bones V47](../bones/v47/README.md) levels its back, bends its neck and holds its head still as a filmed chicken does, and is the bird's rig to build on.", flat(ROOT / "docs" / "handoffs" / "alligator-v7.md"))
+        self.assertIn("[Bones V47](../bones/v47/README.md) levels its back, bends its neck and holds its head still as a filmed chicken does.", flat(ROOT / "docs" / "handoffs" / "alligator-v7.md"))
 
     def test_the_pictures_words(self) -> None:
         found = {name: words for words, name in re.findall(r"!\[([^\]]+)\]\((\w+\.webp)\)", self.page)}
