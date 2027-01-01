@@ -1,0 +1,77 @@
+{
+ "about": {"units": "degrees, millimetres of the scan, or shares of a stride that begins as the right back foot comes down. A turn is to the right", "hips": "which way the hips point, against the way the animal goes, in the recorded steps. steps: how many were asked, of how many: the others were not timed or were seen for less than half a stride. animals: for each, how many steps, the middle one of the waves fitted to them, [how far each way, the share of the stride at which the hips point furthest right], and how far they are from the wave told by the other animals and from none, [the middle one of its steps], and in how many the wave is the nearer. wave: the middle one of the animals. left: what one wave does not tell of a step it is fitted to, the middle one of all steps. about: which way the hips point on the whole, the middle one of all steps and the furthest nine in ten. markers: the same wave by two markers on the animal's back alone. opposite: at the moments seen twice, half a stride apart, how far the hips point one way and then the other, and how far the two are from being opposite. whole: the one stride recorded with the foot in the air as well, against the wave of the other animals and against none, for the part of it when the foot is in the air, each about its middle while the foot was down", "shoulders": "how far the shoulders swing each way if the backbone's turning makes the share of the stride that X-ray films gave it, [with the least of it they gave, with the middle one, with the most]; on line: how far they would swing for the middle between them to stay on the line the hips go along, asked of the scan alone", "neck": "how the neck and the head lay in the scan, against the straight trunk: how far the head pointed to its right and how far its right side was tipped down, both by the plane it is its own mirror image in; joint and skull: the most that any joint of the neck was turned to lay it straight, and that of the skull; back: how far any vertebra behind the neck points to one side, which was left", "bend": "how far the trunk bends to one side and the other together, from the hips to the shoulders, with each of those; halves: the same between the middles of its front and its back half; joint: the most any one joint of the back bends to one side, of how many joints; published: what others gave for the whole trunk", "walk": "straight is the walk of Bones V37 and V44, bent is this one. slide: how far the shoulder blade goes in the trunk, as before and with each swing of the shoulders. aside: how far to each side the middle of the shoulders goes, and the snout. thigh: how far the thigh's far end goes ahead and back while the foot is down, told as the thigh's angle from a wall across the hips: recorded, by the middle one of each animal's steps [the least animal, the middle one, the most], and in the two walks. longest: the most of each limb's length that is used. turns: the most any bone of a limb turns from one moment to the next. firm: how far a planted hand or foot strays", "tail": "tip and most: how far to each side the tip of the tail goes, and that joint of it that goes furthest; joint: the most that two lengths of it are bent, the first against the hips. used: turning by the same at every joint, so that the tip stays on the line the animal goes along; limp: were it only to trail behind the hips; stiff: were it fixed to them. apart: how far the back feet's toes are apart across the way the animal goes. long: how long the tail's bones are", "skin": "the walk of docs/bones/v44 and this one, by the same measures, which docs/bones/v39 explains", "supposed": "that the middle of the hips goes straight ahead at an even pace; that the shoulders swing by the same kind of wave as the hips, timed by the front feet as the hips' is by the back ones; that the back bends as much at every joint; that the neck is held straight but for that, that the head points ahead and that the neck brings it there evenly; that the tail's tip stays on the line the animal goes along and the tail bends evenly to it; that nothing tips or rolls; and all that docs/bones/v37 supposes of the feet"},
+ "version": "bones-v45",
+ "source": {
+  "steps": {"record": "https://doi.org/10.6084/m9.figshare.28485011.v1", "file": "osim_analysis.zip", "bytes": 42861305, "sha256": "efbb65dbb67edad8dd1d739def9b1f37aa50180b55a4982de148b89be583a83f"},
+  "scan": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e"},
+  "xray": {"doi": "10.1242/jeb.186791", "backbone": 0.062, "give": 0.037},
+  "bends": {"doi": "10.1098/rsos.150439", "degrees": [20.0, 30.0]},
+  "joints": {"doi": "10.1098/rsos.150439", "degrees": [22.3, 20.2, 13.4]}
+ },
+ "hips": {
+  "steps": [48, 51],
+  "animals": {
+   "Flounder": {"steps": 1, "wave": [15.71, 0.5174], "by the others": 7.837, "by none": 12.58, "nearer": 1},
+   "al05": {"steps": 13, "wave": [7.279, 0.5842], "by the others": 3.294, "by none": 5.579, "nearer": 9},
+   "al07": {"steps": 8, "wave": [7.978, 0.5938], "by the others": 2.938, "by none": 6.493, "nearer": 8},
+   "al08": {"steps": 2, "wave": [5.57, 0.4873], "by the others": 3.546, "by none": 4.573, "nearer": 1},
+   "al09": {"steps": 7, "wave": [8.151, 0.5688], "by the others": 1.771, "by none": 6.381, "nearer": 6},
+   "al10": {"steps": 8, "wave": [10.15, 0.4641], "by the others": 3.987, "by none": 7.201, "nearer": 8},
+   "al11": {"steps": 7, "wave": [8.777, 0.5167], "by the others": 3.491, "by none": 6.994, "nearer": 7},
+   "al12": {"steps": 2, "wave": [10.14, 0.5215], "by the others": 2.871, "by none": 8.011, "nearer": 2}
+  },
+  "wave": [8.211, 0.53],
+  "left": 1.426,
+  "about": [2.193, 6.784],
+  "markers": [7.826, 0.5302],
+  "opposite": {"steps": 48, "apart": 6.925, "off": 0.8463},
+  "whole": {"from": -0.1441, "by the others": 5.193, "by none": 3.954}
+ },
+ "shoulders": {"by": [3.244, 8.067, 12.95], "peak": 0.03005, "on line": 9.04},
+ "neck": {"head": 14.37, "tipped": 5.373, "joint": 2.664, "skull": 9.124, "back": 2.548},
+ "bend": {"least": 22.91, "middle": 32.55, "most": 42.32, "halves": 16.28, "joint": 1.085, "joints": 15, "published": [20.0, 30.0]},
+ "walk": {
+  "slide": {"straight": 41.03, "least": 39.31, "middle": 36.34, "most": 33.44},
+  "aside": {"shoulders": 1.737, "snout": 4.933},
+  "thigh": {"recorded": [38.39, 81.64, 103.6], "straight": 91.36, "bent": 82.76},
+  "longest": {
+   "straight": {"front": 0.9407, "back": 0.9173},
+   "bent": {"front": 0.9434, "back": 0.9192}
+  },
+  "turns": {"straight": 21.11, "bent": 20.87},
+  "firm": 5.684e-14
+ },
+ "tail": {
+  "used": {"tip": 0.002789, "most": 19.16, "joint": 1.293},
+  "limp": {"tip": 0.03881, "most": 3.067, "joint": 10.43},
+  "stiff": {"tip": 80.81, "joint": 0.0},
+  "apart": 141.3,
+  "long": 544.3
+ },
+ "skin": {
+  "straight": {
+   "still": 0.002526,
+   "worst still": {"tail.12": 0.1475, "right.hand.I": 0.06375, "left.hand.I": 0.06175},
+   "room": [0.989, 0.9938],
+   "twice": [8.079, 25.03],
+   "out": [0.002581, 0.004051],
+   "long": [0.04391, 0.05656],
+   "short": [0.02676, 0.03896],
+   "hundredth": [2.307, 2.83],
+   "girth": {"shoulder": [0.8055, 0.9106], "elbow": [0.9195, 0.9877], "wrist": [0.8116, 0.9964], "hip": [0.8032, 0.9054], "knee": [0.9443, 1.035], "ankle": [0.9234, 1.017]},
+   "worst": {"tail.12": 0.1588, "right.hand.I": 0.08964, "left.hand.I": 0.06773, "left.hand.III": 0.06457}
+  },
+  "bent": {
+   "still": 0.001328,
+   "worst still": {"tail.12": 0.1475, "right.hand.I": 0.06375, "left.hand.I": 0.06175},
+   "room": [0.9931, 1.002],
+   "twice": [9.645, 24.6],
+   "out": [0.001356, 0.002048],
+   "long": [0.0494, 0.0628],
+   "short": [0.03089, 0.03935],
+   "hundredth": [2.56, 3.102],
+   "girth": {"shoulder": [0.8017, 0.9107], "elbow": [0.9196, 0.9889], "wrist": [0.8084, 0.9964], "hip": [0.8331, 0.9165], "knee": [0.957, 1.028], "ankle": [0.9213, 1.015]},
+   "worst": {"tail.12": 0.175, "right.hand.I": 0.08964, "left.hand.I": 0.07371, "left.hand.III": 0.06457}
+  }
+ }
+}

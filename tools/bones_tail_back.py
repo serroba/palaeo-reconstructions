@@ -337,13 +337,13 @@ def free(points: Array, faces: Whole) -> tuple[Array, Whole]:
     return hang.cut(*behind, within)
 
 
-def walked(bones: Mapping[str, Bone], made: Mapping[str, Any], held: Mapping[str, Any], ends: Mapping[str, tuple[Array, Array]]) -> tuple[Hung, dict[str, Any]]:
+def walked(bones: Mapping[str, Bone], made: Mapping[str, Any], held: Mapping[str, Any], ends: Mapping[str, tuple[Array, Array]], wrung_by: Mapping[str, str] = hang.WRUNG) -> tuple[Hung, dict[str, Any]]:
     """The skin hung on these bones and carried through the walk, with the twists strung along the limbs, and what Bones V39 measured of it."""
     names, faces = hang.sided(bones), coat.halved(made["faces"])
     some = {name: hang.corners(bones, name)[:: max(1, len(hang.corners(bones, name)) // hang.CORNERS)] for name in names}
     hung = Hung(made["points"], faces, hang.shared(hang.fleshed(bones, made), made), np.concatenate(list(some.values())), np.repeat(np.arange(len(names)), [len(one) for one in some.values()]), names, hang.moves(bones, held))
     joints = hang.rings(hung)
-    strung, _ = hang.helped(hung, ends)
+    strung, _ = hang.helped(hung, ends, wrung_by)
     strung = replace(strung, shares=coat.fewest(strung.shares, hang.KEEP))
     still = coat.lines(hung.points, faces, hang.APART)
     missed = hang.outside(hung, still.within(hung.marks))

@@ -62,7 +62,7 @@ The pages of Bones V39, V40 and V41 and of the first alligator study keep their 
 - **The last length was not only turned.** It was slid by 0.042 mm as well, which the others were not. Why is not known.
 - **The first length's turn cannot be asked the same way**, as the file puts the whole tail in another place. It rests on its 154 corners.
 - **Near the tip the two animals part.** In the last eighth of the tail the alligator's bones lie 40% to 49% of the way up and the caiman's 29% to 37%. The tail is thin there, and a millimetre is much of its height.
-- **This is how a dead animal lay in a scanner.** It does not say how a living one holds its tail. In the walk the tail is still straight, upright and stiff.
+- **This is how a dead animal lay in a scanner.** It does not say how a living one holds its tail. In the walk the tail is still straight, upright and stiff. *Note, 1 January 2027: [Bones V45](../v45/README.md) lets it swing with the back. It also found that the neck lay bent, so that the head points 14.4° to the right all through the walk here.*
 - **Each length was put back as one lump**, as its authors cut it. If they moved single vertebrae within one, that was not found.
 - **That a scan's grid was used so before was not found.** The search, made for Bones V42, was short.
 - No specialist has reviewed this.
