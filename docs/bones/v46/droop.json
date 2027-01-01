@@ -1,0 +1,65 @@
+{
+ "about": {"units": "degrees, millimetres of the scan, or shares. A place along the tail is told as a share of the way from the hip joint to the tip, seen from the side. A weight is a share of the whole animal's", "tail": "share: how much of the body's room the tail behind its first joint takes, by the hull round each slice of it; published: what others weighed. clear: how far the underside is off the ground while the tail is held level, [least, most]. long: the length of its bones", "level": "how far the underside of the tail held level is from the photographed one, as the root of the mean square, in hundredths of the way from the hip to the tip; rigid: the same for a tail let down at the hips alone until its tip touches. read: how far one dot of reading the photograph either way comes to, times the dots that it may be wrong by", "laws": "three ways for the joints to share the stiffness: bar, as the width times the cube of the depth of the tail at each, which is how a solid bar resists; sheet, as the width times the square; same, all alike. off: how far the best of each is from the photographed tail, as in level; high: how much higher the hips of that best one are than the scan's. stiff: how stiff the first length is, as the whole animal's weight times a square millimetre. touch: where the underside comes within a hundredth of the ground. load: what the tail puts on the ground; centre: where that acts as one", "used": "the bar, at the scan's own height. off: as above. bends: how far each joint bends, down being more; slope: the steepest any length is. touch, load and centre: as above. unheld: the most the load could be, were nothing at the hips to hold the tail up, if it rests where the load acts and if it rests where it first touches. seen: where the tails in the three photographs touch, and in the first by how much the reading may be out", "stiffness": "the same with half and twice the stiffness, and with the ground pulling back half as hard as the tail presses on it and just as hard", "above": "held: how many lengths are held up, the trail beginning at the joint nearest to where the load acts. sway: how far to each side each joint and the tip go. joint: the most any joint bends to one side. mark: how far to each side the first place that trails goes, and the tip. before: the most of the sway in Bones V45. sooner: mark, were the trail to begin where the tail is first seen to touch.", "skin": "the walk of docs/bones/v45 and this one, by the measures docs/bones/v39 explains, both by the same corners of the bones. round: how thick the tail's skin is round its joints beside the scan, [least, most] of all joints and moments, and joints is of how many. sunk: how far below the ground the lowest corner of the tail is at any moment", "supposed": "that the tail's flesh weighs the same everywhere and the body's as much, lungs and all; that the tail is straight when nothing bends it, as the scan's bones are laid; that what holds it up is springs at its joints and a living animal does no more with its muscles than that; that it leaves the hips level and the hips neither rise nor tip; that the scanned alligator carries its tail as the photographed one does for its size; that a length on the ground never slips sideways, where a real one would cut its corners and leave a straighter mark; and all that docs/bones/v45 supposes of the walk"},
+ "version": "bones-v46",
+ "source": {
+  "photo": {"page": "https://commons.wikimedia.org/wiki/File:Alligator_Walking,_NPSPhoto,_R._Cammauf_(9099204053).jpg", "by": "R. Cammauf, Everglades National Park, National Park Service, 13 March 2006", "rights": "public domain", "animal": "American alligator, on a level road", "read_on": "2027-01-01", "hip": 585.0, "tip": 133.0, "road": 497.0, "give": 2.0, "under": [[150, 495], [170, 495], [190, 496], [210, 496], [230, 496], [250, 497], [270, 497], [290, 497], [310, 497], [320, 497], [350, 489], [360, 487], [370, 485], [380, 482], [390, 478], [400, 475], [410, 472], [420, 468], [430, 465], [440, 461], [450, 458], [460, 455], [470, 452], [480, 448], [490, 447], [500, 445], [510, 443], [520, 441], [530, 439], [540, 436]]},
+  "others": {
+   "alligator": {"page": "https://commons.wikimedia.org/wiki/File:Creole_Nature_Trail_-_Gator_Walking_Across_Path_-_NARA_-_7717858.jpg", "by": "Federal Highway Administration, in the US National Archives, 7717858", "rights": "public domain", "animal": "American alligator, on uneven grass", "hip": 690.0, "tip": 1195.0, "touch": 923.0},
+   "crocodile": {"page": "https://commons.wikimedia.org/wiki/File:Walking_crocodile_(106032333).jpg", "by": "Wildmishra, from 500px", "rights": "CC BY 3.0", "animal": "crocodile whose species is not given, on sand", "hip": 612.0, "tip": 172.0, "touch": 398.0}
+  },
+  "share": {"doi": ["10.1111/joa.14011", "10.1242/jeb.00774"], "share": [0.2, 0.28]},
+  "load": {"doi": "10.1242/jeb.00774", "share": 0.118, "read": "at second hand"},
+  "marks": {"doi": ["10.1080/10420940.2017.1350856"]}
+ },
+ "tail": {"share": 0.243, "published": [0.2, 0.28], "clear": [70.69, 113.0], "long": 545.1},
+ "level": {"off": 12.09, "rigid": 2.282, "read": 0.4425},
+ "laws": {
+  "bar": {"off": 0.2047, "high": 0.7641, "stiff": 4535.0, "touch": 0.5474, "load": 0.03478, "centre": 0.7428},
+  "sheet": {"off": 0.1911, "high": 2.342, "stiff": 4000.0, "touch": 0.5475, "load": 0.03594, "centre": 0.7416},
+  "same": {"off": 0.3073, "high": 5.98, "stiff": 2722.0, "touch": 0.5764, "load": 0.03718, "centre": 0.8144}
+ },
+ "used": {
+  "off": 0.2249,
+  "bends": [5.061, 7.029, 5.137, 3.167, 1.399, -3.797, -5.527, -4.469, -4.129, 0.6195, 1.333, 0.8337],
+  "slope": 21.79,
+  "touch": 0.5447,
+  "load": 0.03494,
+  "centre": 0.7425,
+  "unheld": [0.09076, 0.1262],
+  "published load": 0.118,
+  "seen": {"first": [0.5199, 0.5863], "alligator": 0.4614, "crocodile": 0.4864}
+ },
+ "stiffness": {
+  "half": {"touch": 0.4833, "load": 0.05473, "centre": 0.6363, "bend": 9.862},
+  "twice": {"touch": 0.6917, "load": 0.01981, "centre": 0.843, "bend": 4.811},
+  "rubbed 0.5": {"touch": 0.5471, "load": 0.0305, "centre": 0.741, "bend": 7.018},
+  "rubbed 1": {"touch": 0.5519, "load": 0.02753, "centre": 0.7345, "bend": 6.986}
+ },
+ "above": {"held": 9, "sway": [3.065, 7.597, 11.01, 13.51, 14.89, 15.59, 14.73, 13.3, 10.97, 7.676, 5.476, 3.699, 2.508], "joint": 5.189, "mark": [7.676, 2.508], "before": 19.16, "sooner": [6.305, 0.8487]},
+ "skin": {
+  "level": {
+   "room": [0.9931, 1.002],
+   "twice": [9.645, 24.6],
+   "out": [0.001366, 0.002051],
+   "long": [0.0494, 0.0628],
+   "short": [0.03089, 0.03935],
+   "hundredth": [2.56, 3.102],
+   "worst": {"tail.12": 0.175, "right.hand.I": 0.08964, "left.hand.I": 0.07371, "left.hand.III": 0.06457},
+   "round": [0.9965, 1.043],
+   "joints": 12,
+   "sunk": -72.03
+  },
+  "dragged": {
+   "room": [0.9907, 1.0],
+   "twice": [9.677, 24.63],
+   "out": [0.001366, 0.002093],
+   "long": [0.04941, 0.06274],
+   "short": [0.03128, 0.03986],
+   "hundredth": [2.559, 3.104],
+   "worst": {"tail.12": 0.1669, "right.hand.I": 0.08367, "left.hand.I": 0.0757, "right.hand.III": 0.06291},
+   "round": [0.9935, 1.038],
+   "joints": 12,
+   "sunk": 0.04004
+  }
+ }
+}
