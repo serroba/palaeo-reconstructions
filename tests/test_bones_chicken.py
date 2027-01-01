@@ -505,8 +505,8 @@ def far_from(cells: Any, ends: Any, wide: float) -> Any:
 
 
 @cache
-def coated(touch: bool) -> dict[str, Any]:
-    """A skin of flat sides round the made-up chicken as it lay, told as tools/bones_coat_join.py tells one. Each front toe is joined to the foot, and where they `touch` they have grown together."""
+def coated(touch: bool, more: tuple[tuple[str, tuple[tuple[float, ...], ...], float, str], ...] = ()) -> dict[str, Any]:
+    """A skin of flat sides round the made-up chicken as it lay, told as tools/bones_coat_join.py tells one. Each front toe is joined to the foot, and where they `touch` they have grown together. `more` is rods beside these: what each is called, its two ends, how wide it is and what it is joined to."""
     scan, places = large()
     rods = {"trunk": (np.stack([scan.trunk.mean(axis=0) - [0.0, 0.0, 25.0], scan.trunk.mean(axis=0) + [0.0, 0.0, 25.0]]), 30.0)}
     line = [places[joint] for joint in tool.JOINTS]
@@ -517,6 +517,7 @@ def coated(touch: bool) -> dict[str, Any]:
         reach = (there - middle) @ ways[:, 0]
         rods[name] = np.stack([middle + reach.min() * ways[:, 0], middle + reach.max() * ways[:, 0]]), 4.5
     every = {("trunk" if name == "trunk" else f"{side}.{name}"): (ends if side == "right" or name == "trunk" else mended.moved(ends, scan.hind), wide) for side in tool.SIDES for name, (ends, wide) in rods.items()}
+    every |= {name: (np.array(ends), wide) for name, ends, wide, _ in more}
     corners = np.concatenate([ends for ends, _ in every.values()])
     low = corners.min(axis=0) - 36.0
     many = np.ceil((corners.max(axis=0) + 36.0 - low) / CELL).astype(int)
@@ -528,7 +529,7 @@ def coated(touch: bool) -> dict[str, Any]:
         pairs = [("trunk", f"{side}.{FEMUR}"), (f"{side}.{FEMUR}", f"{side}.{SHIN}"), (f"{side}.{SHIN}", f"{side}.{FOOT}"), (f"{side}.{FOOT}", f"{side}.{tool.FIRST}")]
         pairs += [(f"{side}.{before}", f"{side}.{name}") for ones in tool.DIGITS.values() for before, name in zip((FOOT, *ones), ones, strict=False)]
         pairs += [(f"{side}.{one}", f"{side}.{other}") for one, other in itertools.combinations(tool.DIGITS, 2)] if touch else []
-        for one, other in pairs:
+        for one, other in [*pairs, *((name, onto) for name, _, _, onto in more)]:
             joined[names.index(one), names.index(other)] = joined[names.index(other), names.index(one)] = True
     # A gap is left between two pieces that are not joined, but not where the toes are to have grown together.
     for one, other in itertools.combinations(range(len(names)), 2):
