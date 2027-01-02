@@ -121,7 +121,6 @@ class Words(unittest.TestCase):
         np.testing.assert_allclose(tool.turned(np.array([[3.0, 0.0, 0.0]]), tool.about(2, 90.0), np.array([1.0, 0.0, 0.0])), [[1.0, 2.0, 0.0]], atol=1e-12)
 
     def test_what_is_written_of_every_number(self) -> None:
-        self.assertEqual(tuple(tool.TURNED), tuple(tool.RAISED))
         self.assertEqual(set(tool.STOOD), set(tool.LIES))
 
 
@@ -201,7 +200,7 @@ class Laying(unittest.TestCase):
             np.testing.assert_allclose(other, one * [1.0, 1.0, -1.0], atol=1e-9)
 
     def test_the_arm_hangs_as_it_was_told_to(self) -> None:
-        down, out = np.radians(tool.DOWN), tool.OUTWARDS
+        down, out = np.radians(tool.VELOCIRAPTOR.arm[0]), tool.VELOCIRAPTOR.arm[1]
         upper, lower = (self.joints[b] - self.joints[a] for a, b in (("shoulder", "elbow"), ("elbow", "wrist")))
         want = np.array([-np.cos(down), -np.sin(down), out])
         np.testing.assert_allclose(upper / np.linalg.norm(upper), want / np.linalg.norm(want), atol=1e-9)
@@ -218,7 +217,7 @@ class Laying(unittest.TestCase):
         np.testing.assert_array_equal(self.places["trunk"], np.eye(4))
         # The leg stands straight here, turned in by what was chosen.
         foot = self.joints["toe_base"] - self.joints["hip"]
-        np.testing.assert_allclose(foot, 430.0 * np.array([0.0, -np.cos(np.radians(tool.INWARDS)), -np.sin(np.radians(tool.INWARDS))]), atol=1e-6)
+        np.testing.assert_allclose(foot, 430.0 * np.array([0.0, -np.cos(np.radians(tool.VELOCIRAPTOR.inwards)), -np.sin(np.radians(tool.VELOCIRAPTOR.inwards))]), atol=1e-6)
 
     def test_what_is_on_a_bones_hull_comes_to_the_others(self) -> None:
         jobs = {"right.RFemur": ("thigh", "Thigh"), "right.RTibiotarsus": ("shank", "Shank"), "right.RTarsometatarsus": ("foot", "MT"), "right.RHumerus": ("upper arm", "UpperArm"), "right.RForearm": ("forearm", "Forearn"), "right.RHand": ("hand", "Wrist")}
@@ -280,7 +279,7 @@ class Laying(unittest.TestCase):
             self.assertLess(np.linalg.norm(other.at - skin[62], axis=1).min(), 1.5)
 
     def test_how_much_longer_and_wider(self) -> None:
-        self.assertEqual(list(self.told), [*tool.OUTLINES, "neck"])
+        self.assertEqual(list(self.told), [*tool.VELOCIRAPTOR.outlines, "neck"])
         np.testing.assert_allclose(self.told["thigh"], [3.5, 30.0 / 8.0], rtol=1e-6)
         np.testing.assert_allclose(self.told["trunk"][0], 3.0)
 
@@ -330,10 +329,10 @@ class Parts(unittest.TestCase):
             self.assertGreater(toe[:, 0].max(), self.joints["toe_base"][0] + 90.0)
         # The second is held up, and the fourth is turned out from the third.
         up = self.bare["toeII"]
-        self.assertGreater(up[:, 1].max() - self.joints["toe_base"][1], 75.0 * np.sin(np.radians(tool.RAISED["II"])) - 10.0)
+        self.assertGreater(up[:, 1].max() - self.joints["toe_base"][1], 75.0 * np.sin(np.radians(tool.VELOCIRAPTOR.toes["II"][1])) - 10.0)
         fourth = self.bare["toeIV"]
         ahead, behind = (fourth[some, 2].mean() for some in (fourth[:, 0] > np.median(fourth[:, 0]), fourth[:, 0] < np.median(fourth[:, 0])))
-        self.assertAlmostEqual(float(ahead - behind), 115.0 * np.sin(np.radians(tool.TURNED["IV"])), delta=1.5)
+        self.assertAlmostEqual(float(ahead - behind), 115.0 * np.sin(np.radians(tool.VELOCIRAPTOR.toes["IV"][0])), delta=1.5)
 
     def test_the_fingers_are_spread_and_bent(self) -> None:
         straight = [tailor.moved(self.bare[f"finger{n}"], np.linalg.inv(self.places["hand"])) for n in (1, 2, 3)]
@@ -350,21 +349,21 @@ class Parts(unittest.TestCase):
         self.assertAlmostEqual(float(np.ptp(head[:, 2])), 50.0)
         self.assertLess(np.linalg.norm(head - self.neck.at[-1], axis=1).min(), 45.0)
         snout, back = (head[some, 1].mean() for some in (head[:, 0] > head[:, 0].mean(), head[:, 0] < head[:, 0].mean()))
-        self.assertAlmostEqual(float(snout - back), -140.0 * np.sin(np.radians(tool.NOSE)), places=6)
+        self.assertAlmostEqual(float(snout - back), -140.0 * np.sin(np.radians(tool.VELOCIRAPTOR.nose)), places=6)
 
     def test_the_tail_and_what_fills_the_corner(self) -> None:
         tail = self.made["tail1"][0]
-        self.assertAlmostEqual(float(np.ptp(tail[:, 1])), 1.5 * 40.0 + 2.0 * tool.OVER, delta=0.1)
+        self.assertAlmostEqual(float(np.ptp(tail[:, 1])), 1.5 * 40.0 + 2.0 * tool.VELOCIRAPTOR.over, delta=0.1)
         root = self.made["root"][0]
-        self.assertAlmostEqual(root[:, 0].max(), max(tool.HIPS), places=6)
-        self.assertAlmostEqual(root[:, 0].min(), min(tool.ROOTS), places=6)
+        self.assertAlmostEqual(root[:, 0].max(), max(tool.VELOCIRAPTOR.hips), places=6)
+        self.assertAlmostEqual(root[:, 0].min(), min(tool.VELOCIRAPTOR.roots), places=6)
         hips = self.made["hips"][0]
-        self.assertAlmostEqual(hips[:, 0].max(), tool.REAR[1] + tool.OVER, delta=0.1)
-        self.assertAlmostEqual(hips[:, 0].min(), -100.0 - tool.OVER, delta=0.1)
+        self.assertAlmostEqual(hips[:, 0].max(), tool.VELOCIRAPTOR.rear[1] + tool.VELOCIRAPTOR.over, delta=0.1)
+        self.assertAlmostEqual(hips[:, 0].min(), -100.0 - tool.VELOCIRAPTOR.over, delta=0.1)
 
     def test_how_much_flesh(self) -> None:
         factor = {name: [1.0, 1.5, 2.0] for name in estimate.REGIONS}
-        found = tool.fleshed(self.made, self.bare, factor)
+        found = tool.fleshed(tool.VELOCIRAPTOR, self.made, self.bare, factor)
         self.assertEqual(list(found), ["Head", "Tail", "Hand", "Pes"])
         self.assertEqual({one[1] for one in found.values()}, {1.5})
         want = coat.volume(*self.made["head"][:2]) / (140.0 * 60.0 * 50.0)

@@ -911,6 +911,26 @@ bones-velociraptor-view *FLAGS:
 bones-velociraptor-check:
     {{ HEADLESS }} tools/bones_velociraptor_view.py -- --self-test
 
+# Lay the chicken's skin over the published outlines of a Microraptor's bones and make the parts a chicken does not have. Needs what bones-mend and bones-wing wrote. No Blender, ten seconds on ten cores: just bones-microraptor-lay Chicken.zip Theropods.zip scripts.zip
+bones-microraptor-lay CHICKEN THEROPODS VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_microraptor.py --chicken "{{ CHICKEN }}" --theropods "{{ THEROPODS }}" --volumes "{{ VOLUMES }}" --lay {{ FLAGS }}
+
+# Join those parts into one closed skin, take the edges off and let it out over the bones. Needs what bones-microraptor-lay wrote
+bones-microraptor-join *FLAGS:
+    {{ HEADLESS }} tools/bones_microraptor_view.py -- --join {{ FLAGS }}
+
+# Measure the joined skin and hold its shin and its tail to two fossils. Needs what bones-microraptor-join wrote. No Blender, ten seconds on ten cores: just bones-microraptor Chicken.zip Theropods.zip scripts.zip --verify
+bones-microraptor CHICKEN THEROPODS VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_microraptor.py --chicken "{{ CHICKEN }}" --theropods "{{ THEROPODS }}" --volumes "{{ VOLUMES }}" {{ FLAGS }}
+
+# Draw the Microraptor beside the chicken, what of its skin is known and guessed, and the fossils' chart and, with --film, film it growing. Needs what bones-microraptor wrote: just bones-microraptor-view --publish docs/bones/v51 --film
+bones-microraptor-view *FLAGS:
+    {{ HEADLESS }} tools/bones_microraptor_view.py -- {{ FLAGS }}
+
+# Stage made-up boxes at this animal's size and a made-up chart of fossils, hold them to their numbers, and see twelve spoiled ones noticed, with no scan
+bones-microraptor-check:
+    {{ HEADLESS }} tools/bones_microraptor_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}

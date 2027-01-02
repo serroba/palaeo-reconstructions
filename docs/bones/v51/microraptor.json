@@ -1,0 +1,46 @@
+{
+ "about": {"units": "millimetres, litres, degrees, or times as much", "stood": "how far each of the chicken's bones, turned from the pose it was published in to how it lay, is from the bone that lay there, by the middle corner", "joints": "where the joints are in the pose chosen: ahead of the hip's middle, up, and to the right", "skin": "the joined skin. litres: how much it holds; centre: the middle of that; base, tip: how far ahead the longest toe begins and ends; under: how far along that toe the centre is over; ground: how high the soles are; kinds: how much of its surface is the chicken's skin carried over, the outlines themselves, and guessed; moved: how far taking the edges off moved it, by the middle corner and the furthest; let: how much of the skin was then let out over the corners of the outlines, and by how much at most", "rule": "how much each part would hold if it took as many times the room of its hull as in the birds the authors list, by the one a quarter of the way up, the middle one and the one three quarters up, in litres, with both sides counted. The tail's are by their crocodilians. all: together", "out": "how many in a hundred of the corners of the outlines are outside the skin, and how far the furthest is", "chosen": "what nothing measured gave", "laid": "how many times as long and as wide as the chicken's each of the Microraptor's bones is, by its hull", "flesh": "how many times as much as its hull each part that is not the chicken's holds, before it is joined, and the middle one of the birds the authors list, or of their crocodilians for the tail", "tails": "how far along the longest toe the middle would be over if the tail had half of a crocodilian's flesh, as the Velociraptor of Bones V50 was given, and if it had all of it", "fossils": "how wide the flesh is from front to back so far down the shin, and how deep the tail is so many shins behind the hip, each as so much of the length of the shin. First the place, then the fossil, then this draft at the same place. Read off the figures of the papers under source. Then how deep the outline of the tail's bones is by itself at the same places", "neck": "how many times the room of its bones' hull the chicken's neck holds, with the hull taken of the neck as it is bent and of the same neck straightened, then the lower quarter, the middle and the upper quarter of the authors' birds, and how many times as wide the Microraptor's neck is for the straightening"},
+ "version": "bones-v51",
+ "source": {
+  "base": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "outlines": {"doi": "10.6084/m9.figshare.27283401", "file": "Theropods.zip", "sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a", "animal": "Microraptor"},
+  "volumes": {"doi": "10.1038/s41467-023-37317-y", "file": "scripts.zip", "sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26"},
+  "anchiornis": {"doi": "10.1038/ncomms14576", "figure": 1, "specimens": "the shin of STM-0-118 and STM-0-114, and the tail of STM-0-114 and STM-0-144"},
+  "microraptor": {"doi": "10.1186/s12862-025-02372-0", "figure": 4, "specimens": "both shins of STM 6-86"}
+ },
+ "stood": {"trunk": 0.4252, "head": 0.428, "thigh": 0.4273, "shank": 0.4273, "foot": 0.444, "upper arm": 0.4501, "forearm": 0.4181, "hand": 0.07354},
+ "laid": {"trunk": [0.8946, 0.9587], "thigh": [1.255, 0.7871], "shank": [1.096, 0.7898], "foot": [0.9087, 0.9387], "upper arm": [1.121, 0.8976], "forearm": [1.017, 0.8786], "hand": [0.8387, 0.8515], "neck": [0.3751, 0.7653]},
+ "joints": {"hip": [1.424, 4.383, 17.98], "knee": [71.69, -61.53, 32.64], "ankle": [-3.33, -160.5, 26.65], "toe_base": [13.23, -227.5, 22.23], "shoulder": [129.3, -23.1, 18.43], "elbow": [79.2, -82.23, 36.03], "wrist": [134.8, -114.6, 62.34], "finger_tip": [151.4, -188.4, 41.83]},
+ "flesh": {"Head": [1.21, 1.008], "Tail": [1.301, 3.134], "Hand": [1.724, 1.107], "Pes": [1.829, 1.568]},
+ "skin": {
+  "litres": 0.8587,
+  "centre": [31.97, -35.78, 0.2647],
+  "base": 12.36,
+  "tip": 57.68,
+  "under": 0.4327,
+  "ground": -233.5,
+  "long": 708.0,
+  "high": 272.4,
+  "hip": 237.9,
+  "kinds": {"carried": 0.5947, "outline": 0.3851, "guessed": 0.02019},
+  "moved": [0.1674, 2.142],
+  "let": [0.1139, 5.342],
+  "corners": 161826
+ },
+ "tails": {"half": 0.3018, "whole": -0.3522},
+ "rule": {"Head": [0.02482, 0.02723, 0.02933], "Neck": [0.01089, 0.01359, 0.02014], "Torso": [0.5338, 0.6132, 0.7176], "Tail": [0.1829, 0.201, 0.3237], "Humeral": [0.02994, 0.03778, 0.0496], "Forearm": [0.01736, 0.0213, 0.02929], "Hand": [0.008171, 0.01183, 0.01739], "Thigh": [0.0712, 0.09274, 0.1257], "Shank": [0.05249, 0.06289, 0.07965], "MT": [0.01123, 0.01343, 0.01483], "Pes": [0.008227, 0.01054, 0.01403], "all": [0.951, 1.106, 1.421]},
+ "out": [0.0, -0.387],
+ "fossils": {"long": 124.4, "shin.anchiornis": [[0.25, 0.256, 0.2141], [0.4, 0.207, 0.1697], [0.5, 0.173, 0.1517], [0.6, 0.135, 0.1304], [0.7, 0.1, 0.1029], [0.8, 0.082, 0.08606], [0.9, 0.076, 0.1085]], "shin.microraptor": [[0.35, 0.184, 0.18], [0.45, 0.174, 0.1587], [0.5, 0.177, 0.1517], [0.55, 0.172, 0.1405], [0.65, 0.175, 0.1163], [0.75, 0.174, 0.09036], [0.85, 0.16, 0.09211]], "tail.anchiornis": [[0.49, 0.14, 0.2119], [0.73, 0.11, 0.1707], [0.97, 0.104, 0.1503], [1.21, 0.098, 0.1294], [1.45, 0.092, 0.1136], [1.68, 0.092, 0.1183], [1.92, 0.08, 0.1235], [2.16, 0.074, 0.1279], [2.64, 0.062, 0.1322], [2.87, 0.051, 0.1259], [3.11, 0.039, 0.1176]], "outline": [[0.49, 0.1866], [0.73, 0.1572], [0.97, 0.1364], [1.21, 0.1156], [1.45, 0.09913], [1.68, 0.1039], [1.92, 0.1089], [2.16, 0.1139], [2.64, 0.1175], [2.87, 0.1108], [3.11, 0.1037]]},
+ "neck": {"bent": 1.753, "straight": 3.332, "birds": [2.657, 3.314, 4.912], "wider": 1.378},
+ "chosen": {
+  "over": 1.0,
+  "tail": null,
+  "arm": [50.0, 0.2, 0.45],
+  "leg": -3.0,
+  "nose": 8.0,
+  "fingers": [15.0, 0.0, -10.0, 15.0],
+  "toes": {"IV": [7.0, 0.0], "III": [0.0, 0.0], "II": [-4.0, 55.0]},
+  "filling": [-12.0, -21.0, -55.0, -62.0],
+  "breast": "left as the chicken's"
+ }
+}
