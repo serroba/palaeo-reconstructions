@@ -37,6 +37,7 @@ import zipfile
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -106,6 +107,8 @@ BACK = 1.3
 FINGERS, TOES, SPREAD = 50.0, 58.0, (-14.0, -4.0, 5.0, 15.0)
 # How far the alligator's flesh is evened out, in steps of `tools/triceratops_flesh.py`, over the middle of the body and over a limb. On the caiman it is as near as with less, to a fifth of a millimetre.
 EVEN = {"middle": (1.5, 1.5), "limbs": (3.0, 3.0)}
+# In how many slices a bent neck is laid straight.
+SLICES = 8
 # No flesh is thinner than this hide.
 HIDE = 1.5
 # The even skin over the scanned skull, over a finger or a toe, and over the palm and the sole's long bones.
@@ -138,7 +141,7 @@ PAIRED = (*FORE, *HIND)
 ABOUT = {
     "units": "centimetres, litres, degrees, tonnes, or times as much",
     "flesh": "for each part: how many times as much as its outline the alligator's holds under its flesh; the least, the middle one and the most of the crocodilians listed; how many times as thick the alligator's flesh is made so that the Triceratops' part holds the middle one's amount; how far its outline is from its middle on the whole; and how thick it is then, by the one place in ten with the least, the middle one and the one in ten with the most",
-    "trial": "the caiman told by its outlines, the alligator's flesh and the middle amount of the crocodilians other than the two. holds: how much it is told to hold against what its own skin does; off: how far the told skin is from its own, by the middle place and by nine in ten; wide: how far its bones' outline is from the middle on the whole. plain: the same holds and the middle place with as much flesh as the alligator has; level: the middle place with the middle amount laid on equally thick all over",
+    "trial": "the caiman told by its outlines, the alligator's flesh and the middle amount of the crocodilians other than the two. holds: how much it is told to hold against what its own skin does; off: how far the told skin is from its own, by the middle place and by nine in ten; wide: how far its bones' outline is from the middle on the whole. plain: the same holds and the middle place with as much flesh as the alligator has; level: the middle place with the middle amount laid on equally thick all over. bent: how many times as large the outline of the caiman's neck is, bent as it lay, as it would be with its middle laid straight in eight slices",
     "skull": "how far the corners of the outlines of the head are from the scanned skull laid on them, by the middle one and by nine in ten, and how many times as large the scan is",
     "pose": "what follows from what was chosen. lean: how far ahead the forearm's lower end leans; thigh: the same of the thigh; knee: how wide it is open; short: how far the hands would hang above the ground if the hind legs were straight; joints: where they are, ahead of the hip's, up from the ground and to the right",
     "skin": "the joined skin. kinds: how much of its surface is the alligator's flesh carried over, the scanned skull, the outlines themselves, and guessed; moved: how far taking the edges off moved it, by the middle corner and the furthest; let: how much of it was then let out over the outlines, and by how much at most",
@@ -344,9 +347,25 @@ def roomed(part: str, points: Array) -> Room:
 
 
 def worn(part: str, bones: Array, skin: Array) -> tuple[Room, Flesh]:
-    """A part's outline and its flesh, evened out enough to be handed on."""
+    """A part's outline and its flesh, evened out enough to be handed on. A part of the middle gets the same on both sides, as the alligator lay with its neck bent to one."""
     room = roomed(part, bones)
-    return room, flesh.told(room, skin, EVEN["limbs" if part in LIMBS else "middle"])
+    one = flesh.told(room, skin, EVEN["limbs" if part in LIMBS else "middle"])
+    return room, one if part in LIMBS else flesh.mirrored(one)
+
+
+def bend(bones: Array) -> float:
+    """How many times as large the hull of some bones that lie ahead is as it would be if their middle were laid straight."""
+    ahead = bones[:, 0]
+    cuts = np.linspace(ahead.min(), ahead.max(), SLICES + 1)
+    told = [(0.5 * (a + b), one) for a, b in pairwise(cuts) if len(one := bones[(ahead >= a) & (ahead <= b)][:, 1:])]
+    at, middles = np.array([here for here, _ in told]), np.array([0.5 * (one.min(axis=0) + one.max(axis=0)) for _, one in told])
+    # The line goes on beyond the first and the last middle as it came.
+    ends = [middles[n] + (cuts[n] - at[n]) * (middles[n] - middles[beside]) / (at[n] - at[beside]) for n, beside in ((0, 1), (-1, -2))]
+    at, middles = np.concatenate([cuts[:1], at, cuts[-1:]]), np.concatenate([ends[:1], middles, ends[1:]])
+    straight = bones.copy()
+    for n in (0, 1):
+        straight[:, n + 1] -= np.interp(ahead, at, middles[:, n])
+    return float(ConvexHull(bones).volume / ConvexHull(straight).volume)
 
 
 def round_(one: Flesh) -> Flesh:
@@ -397,6 +416,7 @@ def tried(base: Mapping[str, tuple[Array, Array]], caiman: Mapping[str, tuple[Ar
         off, plain, same = (0.1 * np.abs(flesh.reaches(room, one) - flesh.reaches(room, own))[own.known] for one in (put, alligator, level))
         out[part] = {"holds": flesh.holds(room, put) / true, "off": [float(np.median(off)), float(np.quantile(off, 0.9))], "wide": 0.1 * room.wide, "plain": [flesh.holds(room, alligator) / true, float(np.median(plain))], "level": float(np.median(same))}
         rooms += (2.0 if part in LIMBS else 1.0) * np.array([true, flesh.holds(room, put), flesh.holds(room, alligator)])
+    out[NECK]["bent"] = bend(caiman[NECK][0])
     return {**out, "all": {"holds": float(rooms[1] / rooms[0]), "plain": float(rooms[2] / rooms[0])}}
 
 

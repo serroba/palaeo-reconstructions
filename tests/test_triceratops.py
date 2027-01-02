@@ -127,6 +127,17 @@ class Told(unittest.TestCase):
         with self.assertRaises(ValueError):
             flesh.filled(self.room, one, 0.5)
 
+    def test_flesh_is_made_the_same_on_both_sides(self) -> None:
+        skin = walls(self.ends[0], self.ends[1], 1.0)
+        skin[skin[:, 2] > 5.5, 2] += 4.0
+        skin[skin[:, 1] > 4.5, 1] += 2.0
+        one = flesh.told(self.room, skin)
+        points, _ = flesh.tube(self.room, flesh.mirrored(one))
+        self.assertGreater(float(np.ptp(one.over[16, [8, 27]])) * self.room.wide, 2.0)
+        self.assertAlmostEqual(float(points[:, 2].max()), -float(points[:, 2].min()), places=6)
+        # What is above and below is left as it was.
+        self.assertGreater(float(points[:, 1].max() + points[:, 1].min()), 1.0)
+
     def test_the_skin_is_never_inside_the_outline(self) -> None:
         bare = flesh.reaches(self.room, flesh.even_(0.0))
         np.testing.assert_array_equal(flesh.reaches(self.room, flesh.even_(-1.0)), bare)
@@ -345,6 +356,22 @@ class Dressed(unittest.TestCase):
             self.assertLess(out[part]["off"][0], 0.1)
         self.assertAlmostEqual(out["all"]["holds"], 1.0, delta=0.03)
 
+    def test_a_neck_fuller_on_one_side_is_handed_on_the_same_on_both_and_a_limb_as_it_was(self) -> None:
+        for part, same in (("neck", True), ("trunk", True), ("thigh", False)):
+            bones, skin = alligator()[part]
+            lopsided = skin.copy()
+            across = lopsided[:, 2] - 0.5 * (bones[:, 2].min() + bones[:, 2].max())
+            lopsided[across > 0.4 * across.max(), 2] += 4.0
+            _, one = tool.worn(part, bones, lopsided)
+            self.assertEqual(bool(np.allclose(one.over, one.over[:, ::-1], atol=1e-9)), same, part)
+
+    def test_how_much_a_bend_adds_to_an_outline(self) -> None:
+        bar = flesh.sown(*outlined.grown(box((0.0, -2.0, -2.0), (80.0, 2.0, 2.0)), 0.0), 0.5)
+        self.assertAlmostEqual(tool.bend(bar), 1.0, delta=0.01)
+        bar[:, 2] += 6.0 * np.sin(np.pi * bar[:, 0] / 80.0)
+        # The hull of the arch holds what is between it and its chord too: 2/pi of 6 more on 4.
+        self.assertAlmostEqual(tool.bend(bar), 1.0 + 12.0 / np.pi / 4.0, delta=0.15)
+
     def test_too_little_told_is_seen_in_the_trial(self) -> None:
         base = {part: one for part, one in alligator().items() if part != "tail"}
         thicker = alligator(4.0)
@@ -433,6 +460,9 @@ class Stands(unittest.TestCase):
         self.assertGreaterEqual(min(points[:, 1].min() for points, _, _ in self.made.values()), self.pose.ground - 1e-6)
 
     def test_what_is_known_of_it_is_inside_its_flesh(self) -> None:
+        for name in ("trunk", "neck", "tail", "tail root", "neck root"):
+            across = self.made[name][0][:, 2]
+            self.assertAlmostEqual(float(across.max()), -float(across.min()), places=6, msg=name)
         points, _, _ = self.made["trunk"]
         self.assertTrue((self.bare["Torso"].min(axis=0)[1:] > points.min(axis=0)[1:]).all())
         self.assertEqual(set(self.bare), {*BODY, *(f"finger{n}" for n in range(1, 6)), *(f"toe{n}" for n in range(1, 5))} - {"Head"})
