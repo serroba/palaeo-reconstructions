@@ -1,0 +1,79 @@
+{
+ "about": {"units": "centimetres, litres, degrees, tonnes, or times as much", "flesh": "for each part: how many times as much as its outline the alligator's holds under its flesh; the least, the middle one and the most of the crocodilians listed; how many times as thick the alligator's flesh is made so that the Triceratops' part holds the middle one's amount; how far its outline is from its middle on the whole; and how thick it is then, by the one place in ten with the least, the middle one and the one in ten with the most. For the shank and the forearm the three are instead: their bones under nothing but the hide, what is taken here, and the middle crocodilian. For the upper arm they are: its bones under nothing but the hide, what is taken here, and the middle crocodilian", "skull": "how far the corners of the outlines of the head are from the scanned skull laid on them, by the middle one and by nine in ten, and how many times as large the scan is", "pose": "what follows from what was chosen. lean: how far ahead the forearm's lower end leans; thigh: the same of the thigh; knee: how wide it is open; short: how far the hands would hang above the ground if the hind legs were straight; joints: where they are, ahead of the hip's, up from the ground and to the right", "skin": "the joined skin. kinds: how much of its surface is the alligator's flesh carried over, the scanned skull, the outlines themselves, and guessed; moved: how far taking the edges off moved it, by the middle corner and the furthest; let: how much of it was then let out over the outlines, and by how much at most", "parts": "how many litres of the joined skin are each part's, with both sides counted and what fills a corner or a joint counted to the part it runs into", "balance": "feet: how far ahead the middle of the hind foot and of the hand on the ground are; even: how far ahead the middle of the animal is if all of it weighs the same, and how much of its weight is then on its hands; told: the same with what the outlines' authors took each part to weigh; tonnes: what it then weighs; range: the litres, and the share on its hands, with every part as full as the least and as the most of the crocodilians, and the lower legs with nothing but the hide and as full as the middle crocodilian's, and the same for the upper arms", "out": "how many in a hundred of the corners of the outlines are outside the skin, and how far the furthest is", "chosen": "what nothing measured here gave", "arm": "bone: how wide the upper arm bone is on the scan at its thinnest, seen with its crest to the side and seen the thinnest way, and how far the outline's corners are from the scan, by the middle one and by nine in ten. others: how many times as much as its outline the upper arm would hold if it were as far round as the fossil's for that bone, seen each way, by the mammals' rule at this size, under nothing but the hide, and as the least and the middle crocodilian's. opened: how wide the alligator's elbow was as it was published, how wide it is at the moment its flesh is told, and how wide the Triceratops' is. alligator: how many times as much as its bones' outline the alligator's upper arm holds in each eighth of its length from the shoulder down, cut as it was published and whole with the elbow open. every: how deep the upper arm is from front to back in the middle of each tenth of its length, from the elbow up, in V2, in V3 and of the outline alone, before the parts are joined. round: how far round it is in the middle, in V2 and in V3. filled: how many litres of both joined upper arms are what fills the hollow between the shoulder and the elbow", "feet": "digits: how steeply each toe and finger slopes down from level, and how high above the ground its bones end, in V3 and in V2. hind and fore: how long and how wide the joined right foot is near the ground, in V2 and in V3. behind: how far the hind foot goes on behind the joint of its ankle, in V2 and in V3", "v2": "what V2's table has, to compare: litres, tonnes, the share of its weight on its hands, and the litres of both upper arms, both forearms, both hands and both feet"},
+ "version": "triceratops-v3",
+ "source": {
+  "outlines": {"doi": "10.6084/m9.figshare.27283401.v2", "file": "Ornithischians.zip", "sha256": "5a85dce97799f01ba28658e4baa5bd5dc9d5ee4b5adef0a40558085e404576db", "animal": "Triceratops", "licence": "CC BY 4.0"},
+  "skull": {"doi": "10.5281/zenodo.10350221", "file": "e9c507f179ed4455aac3b208c9e6c973.glb", "sha256": "1d22e44afe03a92e8a6e47dc62666ddc33fc612765cc9cb58aa1e687612aeb1b", "by": "Smithsonian Institution", "licence": "CC0 1.0"},
+  "base": {"doi": "10.1038/s41467-023-37317-y", "file": "Alligator.zip", "sha256": "7539a51e2bbba2cb118098af0a67307429292ac846a8a617438b80e0f298fe5e", "licence": "CC BY 4.0"},
+  "volumes": {"doi": "10.1038/s41467-023-37317-y", "file": "scripts.zip", "sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26", "licence": "CC BY 4.0"},
+  "mammals": {"doi": "10.1098/rsos.210836", "table": 1, "licence": "CC BY 4.0"},
+  "fossil": {"doi": "10.1038/s42003-022-03749-3", "figures": ["3a", "3e", "5a"], "animal": "Psittacosaurus sp., SMF R 4970", "how": "the upper arm from the text, the rest read off the screen by eye", "licence": "CC BY 4.0"},
+  "tracks": {"doi": "10.1371/journal.pone.0324913", "table": 1, "animal": "footprints of horned dinosaurs, TMP L2467", "licence": "CC BY 4.0"},
+  "foot": {"doi": "10.1371/journal.pone.0353362", "table": 5, "animal": "a horned dinosaur, UALVP 42", "licence": "CC BY 4.0"},
+  "hand": {"url": "https://palaeo-electronica.org/2007_1/step/discus.htm", "by": "Thompson and Holmes 2007", "animal": "Chasmosaurus irvinensis", "how": "its words only"}
+ },
+ "flesh": {"trunk": [1.454, 1.135, 1.358, 1.492, 0.8509, 63.53, 5.5, 9.546, 19.19], "neck": [9.193, 5.716, 7.257, 10.85, 0.857, 18.88, 20.51, 32.47, 41.47], "tail": [3.186, 2.383, 3.134, 5.83, 0.5523, 8.826, 1.5, 2.517, 7.036], "upper arm": [5.229, 1.212, 2.1, 3.597, 0.3677, 14.79, 1.5, 5.196, 13.15], "forearm": [2.919, 1.312, 1.337, 2.816, 0.1992, 10.35, 1.5, 1.5, 1.878], "thigh": [7.685, 3.976, 4.794, 6.991, 0.6762, 16.35, 9.426, 17.28, 29.68], "shank": [4.39, 1.219, 1.631, 3.07, 0.2645, 14.39, 1.5, 3.066, 8.438]},
+ "skull": [1.492, 5.499, 0.9863],
+ "pose": {
+  "lean": 25.98,
+  "thigh": 21.42,
+  "knee": 130.7,
+  "short": 16.97,
+  "joints": {"shoulder": [156.5, 114.4, 43.14], "elbow": [100.6, 89.3, 70.98], "wrist": [126.5, 40.09, 69.6], "hip": [0.9385, 216.2, 59.84], "knee": [43.32, 109.4, 60.99], "ankle": [7.725, 42.39, 55.86], "toe_base": [16.2, 16.0, 53.95]}
+ },
+ "skin": {
+  "litres": 6987.0,
+  "centre": [89.71, -46.05, -0.001892],
+  "long": 694.5,
+  "high": 260.3,
+  "wide": 215.5,
+  "hip": 216.2,
+  "kinds": {"carried": 0.5303, "scan": 0.1984, "outline": 0.04344, "guessed": 0.2278},
+  "moved": [0.506, 4.819],
+  "let": [0.02328, 7.558],
+  "corners": 217654
+ },
+ "out": [1.161, 1.531],
+ "parts": {"trunk": 3758.0, "neck": 1068.0, "tail": 388.0, "upper arm": 217.6, "forearm": 32.24, "thigh": 709.4, "shank": 168.5, "hand": 78.4, "foot": 162.2, "head": 549.8},
+ "balance": {
+  "feet": [23.75, 136.8],
+  "even": [88.39, 0.5716],
+  "told": [87.1, 0.5602],
+  "tonnes": 6.355,
+  "range": {"least": [5940.0, 0.598], "most": [9032.0, 0.5332]}
+ },
+ "arm": {
+  "bone": {"crest": 15.63, "least": 10.73, "off": 0.8689, "ninth": 1.289},
+  "others": {"fossil": 2.1, "edge on": 1.222, "mammals": 1.261, "hide": 1.212, "least crocodilian": 2.961, "crocodilians": 3.597},
+  "opened": [118.1, 99.82, 100.0],
+  "alligator": {"cut": [5.244, 3.613, 3.406, 3.937, 4.402, 4.446, 4.086, 3.397], "whole": [9.696, 7.545, 6.116, 4.839, 4.085, 3.918, 3.794, 3.321]},
+  "every": [[40.82, 49.09, 54.86, 58.37, 59.79, 58.99, 53.46, 49.04, 49.94, 53.87], [27.51, 31.8, 35.54, 38.81, 42.09, 44.9, 44.96, 44.0, 42.13, 39.14], [18.44, 20.54, 22.98, 25.39, 27.78, 29.26, 27.5, 25.25, 23.37, 20.49]],
+  "round": [188.4, 140.7],
+  "filled": 77.61
+ },
+ "feet": {
+  "digits": {"finger1": [65.0, 5.758, 8.872], "finger2": [56.23, 2.0, 3.728], "finger3": [40.93, 2.0, 2.0], "finger4": [40.0, 11.18, 12.01], "finger5": [40.0, 14.6, 15.83], "toe1": [65.0, 11.07, 19.2], "toe2": [48.89, 2.0, 8.882], "toe3": [27.41, 2.0, 2.0], "toe4": [42.64, 2.0, 5.224]},
+  "hind": [[42.64, 46.37], [53.78, 49.78]],
+  "behind": [11.7, 21.6],
+  "fore": [[45.62, 38.67], [42.69, 36.01]]
+ },
+ "v2": {"litres": 7079.0, "tonnes": 6.443, "hands": 0.555, "upper arm": 315.9, "forearm": 58.79, "hand": 76.03, "foot": 135.7},
+ "chosen": {
+  "arm": [33.5, 28.0, 100.0],
+  "leans": {"foot": 15.0, "hand": 8.0, "shank": 1.3},
+  "mouth": 14.5,
+  "hollows": 2.0,
+  "neck and head": "as the outlines stand",
+  "horns": "the bone under an even skin: the horn that covered it would have made it longer",
+  "skull": "its right half on both sides, as the left horn is broken",
+  "lower legs": "as full as the middle bird's, and as the rule for mammals has it",
+  "skin": [1.5, 1.0, 1.5, 3.0],
+  "toes": [-30.0, -17.0, 0.0, 18.0],
+  "fingers": [-15.0, 5.0, 35.0, 70.0, 105.0],
+  "slopes": [15.0, 65.0, 40.0],
+  "hooves": [0.42, 2.0, 0.35],
+  "pad": [1.1, 0.68, 0.0, 0.9, 6.0, 1.0, 13.0, 0.88],
+  "upper arms": "as far round for their bone as the fossil's",
+  "behind the elbow": [-12.0, 30.0, 0.22, 3.0]
+ }
+}

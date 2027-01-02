@@ -455,18 +455,24 @@ def knuckle(digit: Array) -> Array:
     return out
 
 
-def bent(there: Fossil, places: Mapping[str, Array]) -> dict[str, Array]:
-    """The fingers and the toes as they stand: each bent up from straight down, a finger away from the middle of the hand and a toe ahead."""
-    out = {}
+def outwards(there: Fossil) -> Array:
+    """The way from the middle of the hand to the top of each finger."""
     tops = np.array([knuckle(one) for one in there.fingers])
     # The fingers stand round an arc. Its middle is as far behind the third as the first and the last are apart.
     span = tops[0] - tops[-1]
     inwards = np.cross(span / np.linalg.norm(span), [0.0, 1.0, 0.0])
     inwards = inwards if inwards @ (tops[2] - 0.5 * (tops[0] + tops[-1])) < 0.0 else -inwards
     middle = 0.5 * (tops[0] + tops[-1]) + 0.25 * np.linalg.norm(span) * inwards
-    jobs = [("finger", "hand", FINGERS, there.fingers, tops - middle), ("toe", "foot", TOES, there.toes, np.array([[np.cos(np.radians(one)), 0.0, np.sin(np.radians(one))] for one in SPREAD]))]
-    for name, part, up, digits, outwards in jobs:
-        for n, (digit, way) in enumerate(zip(digits, outwards, strict=True), 1):
+    out: Array = tops - middle
+    return out
+
+
+def bent(there: Fossil, places: Mapping[str, Array]) -> dict[str, Array]:
+    """The fingers and the toes as they stand: each bent up from straight down, a finger away from the middle of the hand and a toe ahead."""
+    out = {}
+    jobs = [("finger", "hand", FINGERS, there.fingers, outwards(there)), ("toe", "foot", TOES, there.toes, np.array([[np.cos(np.radians(one)), 0.0, np.sin(np.radians(one))] for one in SPREAD]))]
+    for name, part, up, digits, ways in jobs:
+        for n, (digit, way) in enumerate(zip(digits, ways, strict=True), 1):
             flat = np.array([way[0], 0.0, way[2]]) / np.hypot(way[0], way[2])
             turn = flesh.swung(np.sin(np.radians(up)) * flat + np.cos(np.radians(up)) * flesh.DOWN)
             top = knuckle(digit)
@@ -493,13 +499,31 @@ def stood(there: Fossil) -> Stood:
 
 
 Part = tuple[Array, Whole, str]
+# What makes the fingers, the toes and the pads under them, from the outlines, the pose, and the hand's and the foot's long bones as they stand: the outlines of the digits, and the parts of the right side.
+Feet = Callable[[Fossil, Stood, Mapping[str, Array]], tuple[dict[str, Array], dict[str, Part]]]
 
 
-def pieces_of(there: Fossil, put: Mapping[str, Dressed], pose: Stood, head: Head) -> tuple[dict[str, Part], dict[str, Array]]:
+def padded(there: Fossil, pose: Stood, bones: Mapping[str, Array]) -> tuple[dict[str, Array], dict[str, Part]]:
+    """Every finger and toe bent alike under an even skin, and a pad under the hand and the foot."""
+    digits = bent(there, pose.places)
+    made: dict[str, Part] = {name: (*outlined.grown(one, DIGIT), "outline") for name, one in digits.items()}
+    for part, (share, back) in PAD.items():
+        bone, own = bones["Wrist" if part == "hand" else "MT"], [one for name, one in digits.items() if name.startswith("finger" if part == "hand" else "toe")]
+        low, high = bone[:, 1].min(), bone[:, 1].max()
+        under = bone[bone[:, 1] < low + share * (high - low)]
+        flat = np.column_stack([under[:, 0] - back, np.full(len(under), pose.ground + DIGIT), under[:, 2]])
+        near = [one[one[:, 0] < np.quantile(one[:, 0], 0.4)] for one in own[: 3 if part == "hand" else None]]
+        made[f"{part} pad"] = (*outlined.grown(np.concatenate([under, flat, *near]), DIGIT), "guessed")
+    return digits, made
+
+
+def pieces_of(there: Fossil, put: Mapping[str, Dressed], pose: Stood, head: Head, feet: Feet = padded) -> tuple[dict[str, Part], dict[str, Array]]:
     """Every part but the head's wrapped skull as a closed surface and which kind of skin it is, and the outlines themselves as they stand."""
     made: dict[str, Part] = {}
     bare = {name: tailor.moved(there.parts[name], pose.places[part]) if part in pose.places else there.parts[name] for part, (names, _, _) in PARTS.items() for name in names}
-    bare |= {"Wrist": tailor.moved(there.parts["Wrist"], pose.places["hand"]), "MT": tailor.moved(there.parts["MT"], pose.places["foot"]), **bent(there, pose.places)}
+    bare |= {"Wrist": tailor.moved(there.parts["Wrist"], pose.places["hand"]), "MT": tailor.moved(there.parts["MT"], pose.places["foot"])}
+    digits, shod = feet(there, pose, bare)
+    bare |= digits
 
     def add(name: str, points: Array, faces: Whole, kind: str, sides: bool) -> None:
         if sides:
@@ -513,15 +537,8 @@ def pieces_of(there: Fossil, put: Mapping[str, Dressed], pose: Stood, head: Head
         add(part, tailor.moved(points, pose.places[part]) if part in LIMBS else points, faces, "carried", part in LIMBS)
     add("hand", *outlined.grown(bare["Wrist"], PALM), "outline", True)
     add("foot", *outlined.grown(bare["MT"], PALM), "outline", True)
-    for name in (one for one in bare if one.startswith(("finger", "toe"))):
-        add(name, *outlined.grown(bare[name], DIGIT), "outline", True)
-    for part, (share, back) in PAD.items():
-        bone, digits = bare["Wrist" if part == "hand" else "MT"], [one for name, one in bare.items() if name.startswith("finger" if part == "hand" else "toe")]
-        low, high = bone[:, 1].min(), bone[:, 1].max()
-        under = bone[bone[:, 1] < low + share * (high - low)]
-        flat = np.column_stack([under[:, 0] - back, np.full(len(under), pose.ground + DIGIT), under[:, 2]])
-        near = [one[one[:, 0] < np.quantile(one[:, 0], 0.4)] for one in digits[: 3 if part == "hand" else None]]
-        add(f"{part} pad", *outlined.grown(np.concatenate([under, flat, *near]), DIGIT), "guessed", True)
+    for name, part_ in shod.items():
+        add(name, *part_, True)
     trunk = tubes[TRUNK][0]
     for part, (share, (behind, ahead), (least, most)) in CORNERS.items():
         limb, one = tailor.moved(tubes[part][0], pose.places[part]), put[part].room
@@ -617,7 +634,7 @@ def parts_of(joined: Mapping[str, Any]) -> dict[str, tuple[float, Array]]:
     return out
 
 
-def arguments(argv: Sequence[str] | None, about: str | None = __doc__, pieces: Path = PIECES, skin: Path = SKIN, out: Path = OUT) -> argparse.Namespace:
+def arguments(argv: Sequence[str] | None, about: str | None = __doc__, pieces: Path = PIECES, skin: Path = SKIN, out: Path = OUT, before: Path = SKIN) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=(about or "").split("\n\n")[0])
     parser.add_argument("--outlines", type=Path, required=True, help="Ornithischians.zip of Dempsey and others")
     parser.add_argument("--skull", type=Path, required=True, help="the Smithsonian's scan, as deposited at Zenodo")
@@ -628,7 +645,7 @@ def arguments(argv: Sequence[str] | None, about: str | None = __doc__, pieces: P
     parser.add_argument("--pieces", type=Path, default=pieces, help="where the parts are written before they are joined")
     parser.add_argument("--skin", type=Path, default=skin, help="the joined skin tools/triceratops_view.py made")
     parser.add_argument("--out", type=Path, default=out)
-    parser.add_argument("--before", type=Path, default=SKIN, help="for V2: the joined skin of V1, to compare")
+    parser.add_argument("--before", type=Path, default=before, help="for V2 and V3: the joined skin of the version before, to compare")
     parser.add_argument("--lay", action="store_true", help="pose the outlines, write the parts, and stop")
     parser.add_argument("--verify", action="store_true", help="write nothing, and fail unless the saved table is what is found")
     return parser.parse_args(argv)
@@ -642,11 +659,11 @@ def read(args: argparse.Namespace) -> tuple[Fossil, Head, dict[str, tuple[Array,
         return there, head.result(), {**base.result(), TAIL: tailed(args.rig)}
 
 
-def parted(there: Fossil, head: Head, base: Mapping[str, tuple[Array, Array]], factor: Mapping[str, Sequence[float]], shaped: Mapping[str, Callable[[Flesh], Flesh]] = NOTHING) -> dict[str, Any]:
+def parted(there: Fossil, head: Head, base: Mapping[str, tuple[Array, Array]], factor: Mapping[str, Sequence[float]], shaped: Mapping[str, Callable[[Flesh], Flesh]] = NOTHING, feet: Feet = padded) -> dict[str, Any]:
     """Every part of the Triceratops, ready to be joined, with what is told of it."""
     put, said = dressed(there, base, factor, shaped)
     pose = stood(there)
-    made, bare = pieces_of(there, put, pose, head)
+    made, bare = pieces_of(there, put, pose, head, feet)
     under = np.array([0.0, pose.ground, 0.0])
     told = {"flesh": said, "skull": head.lies, "pose": {"lean": pose.lean, "thigh": pose.thigh, "knee": pose.knee, "short": pose.short, "joints": {name: (at - under).tolist() for name, at in pose.joints.items()}}}
     kept: dict[str, Any] = {"pieces": np.array([*made, "skull"]), "kinds": np.array([*(kind for _, _, kind in made.values()), "scan"]), "told": np.array(json.dumps(told)), "skull.field": head.field, "skull.low": head.low, "skull.cell": np.array(CELL)}
