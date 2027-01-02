@@ -106,6 +106,7 @@ class Saved(unittest.TestCase):
         self.assertIn(f"- The trunk is {self.full('trunk')} too full. Half of its skin is within {10 * one['trunk']['off'][0]:.1f} mm of its own, where its outline is {10 * one['trunk']['wide']:.0f} mm from its middle.", self.page)
         self.assertIn(f"The forearm is {self.full('forearm')} too full, the shank {self.full('shank')} and the upper arm {self.full('upper arm')}, and the thigh is {self.full('thigh')} too thin.", self.page)
         self.assertLess(one["thigh"]["holds"], 1.0)
+        self.assertIn(f"- The neck is {self.full('neck')} too full. The caiman lay with its neck bent, and the outline round a bent neck is larger than the bones in it: here {one['neck']['bent']:.2f} times what it would be with the neck straight. So a good part of the {self.full('neck')} may be the bend.", self.page)
         self.assertEqual(max(tool.TRIED, key=lambda name: one[name]["holds"]), "forearm")
         better = [name for name in tool.TRIED if one[name]["off"][0] < 0.95 * one[name]["level"]]
         self.assertEqual(better, ["trunk", "forearm", "thigh", "shank"])

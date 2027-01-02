@@ -98,6 +98,11 @@ def told(room: Room, skin: Array, even: tuple[float, float] = EVEN) -> Flesh:
     return Flesh(evened(out.reshape(ALONG, ROUND), there, even), there)
 
 
+def mirrored(one: Flesh) -> Flesh:
+    """The flesh of a part of the middle, the same on both sides, where the first way round is up or down."""
+    return Flesh(0.5 * (one.over + one.over[:, ::-1]), one.known | one.known[:, ::-1])
+
+
 def reaches(room: Room, flesh: Flesh) -> Array:
     """How far the skin is from the middle, at every place along and every way round. It is never inside the outline."""
     bones = np.stack([room.read(np.full(ROUND, at), ways())[1] for at in places()])
@@ -251,4 +256,4 @@ def wrapped(clouds: Sequence[Array], cell: float, close: float, over: float) -> 
     return np.where(near, close - over - inside, close - over + 0.5 * cell).astype(np.float32), low
 
 
-__all__ = ["ALONG", "DOWN", "ROUND", "Flesh", "even_", "evened", "facing", "filled", "folded", "holds", "leaning", "level", "longways", "places", "reaches", "sown", "swung", "told", "tube", "upright", "ways", "wrapped"]
+__all__ = ["ALONG", "DOWN", "ROUND", "Flesh", "even_", "evened", "facing", "filled", "folded", "holds", "leaning", "level", "longways", "mirrored", "places", "reaches", "sown", "swung", "told", "tube", "upright", "ways", "wrapped"]
