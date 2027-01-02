@@ -931,6 +931,26 @@ bones-microraptor-view *FLAGS:
 bones-microraptor-check:
     {{ HEADLESS }} tools/bones_microraptor_view.py -- --self-test
 
+# Pose the published outlines of a Triceratops, lay the alligator's flesh over them and make the parts an alligator does not have. Needs the coat.npz bones-droop wrote. No Blender, ten seconds: just triceratops-lay Ornithischians.zip skull.glb Alligator.zip build/bones/v46/coat.npz scripts.zip
+triceratops-lay OUTLINES SKULL ALLIGATOR RIG VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/triceratops.py --outlines "{{ OUTLINES }}" --skull "{{ SKULL }}" --alligator "{{ ALLIGATOR }}" --rig "{{ RIG }}" --volumes "{{ VOLUMES }}" --lay {{ FLAGS }}
+
+# Join those parts into one closed skin, take the edges off and let it out over the outlines. Needs what triceratops-lay wrote. Half a minute
+triceratops-join *FLAGS:
+    {{ HEADLESS }} tools/triceratops_view.py -- --join {{ FLAGS }}
+
+# Measure the joined skin, and try the flesh on a caiman. Needs what triceratops-join wrote. No Blender, ten seconds: just triceratops Ornithischians.zip skull.glb Alligator.zip build/bones/v46/coat.npz scripts.zip Caiman.zip --verify
+triceratops OUTLINES SKULL ALLIGATOR RIG VOLUMES CAIMAN *FLAGS:
+    {{ PYTHON }} -I tools/triceratops.py --outlines "{{ OUTLINES }}" --skull "{{ SKULL }}" --alligator "{{ ALLIGATOR }}" --rig "{{ RIG }}" --volumes "{{ VOLUMES }}" --caiman "{{ CAIMAN }}" {{ FLAGS }}
+
+# Draw the Triceratops beside a person, what each part of its skin comes from, and the trial and, with --film, film it. Needs what triceratops wrote: just triceratops-view --publish docs/triceratops/v1 --film
+triceratops-view *FLAGS:
+    {{ HEADLESS }} tools/triceratops_view.py -- {{ FLAGS }}
+
+# Join a made-up animal from boxes, stage it and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-seven spoiled ones noticed, with no scan
+triceratops-check:
+    {{ HEADLESS }} tools/triceratops_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}
