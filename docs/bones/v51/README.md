@@ -26,7 +26,7 @@ Some fossils keep the edge of the flesh round the bones. One of *Anchiornis*, a 
 
 - **The chicken's skin** lies over the neck, the trunk, the arms down to the wrists and the legs down to the toes.
 - **The outlines themselves** are the head, the hands, the toes and the tail, under an even skin of 1.0 mm. So the head has no eye, no nostril and no line for the mouth, and the claws are not marked off.
-- **The tail was given no flesh beyond that.** The line of the skin in *Anchiornis* lies close to the bones of its tail. The Velociraptor of Bones V50 was given half of a crocodilian's tail muscle as a guess. This fossil makes that guess look too thick.
+- **The tail was given no flesh beyond that.** The line of the skin in *Anchiornis* lies close to the bones of its tail. The Velociraptor of Bones V50 was given half of a crocodilian's tail muscle as a guess. This fossil makes that guess look too thick. (Correction, same day: [Bones V52](../v52/README.md#the-tail) held both to the depth of their own bones, and by that only the root of the Velociraptor's tail is too thick, and this tail is too thin.)
 - **The corner between the tail and the hips is guessed.** It was filled from the one to the other in a straight line.
 - **The pose is chosen,** as the Velociraptor's was. The legs stand at the chicken's angles in the middle of its step, and the second toe is held up.
 
@@ -53,7 +53,7 @@ It comes out lean. By the middle one of the authors' birds, with the tail as in 
 
 The neck first came out as a stalk, thinner than the outline of its own bones is deep. The chicken's neck is bent and the outline is of a straight one. A bent neck's hull also takes in the room inside the bend, so the chicken's neck looked larger than it is, and the other was made too thin.
 
-Now the chicken's neck is straightened before the two are compared. Its flesh is then 3.3 times its bones' hull, and the middle one of the authors' birds has 3.3. With the neck bent it was 1.8. That makes this neck 1.38 times as wide. The Velociraptor's neck in Bones V50 has the same fault and should be wider by as much. That study is kept as it was.
+Now the chicken's neck is straightened before the two are compared. Its flesh is then 3.3 times its bones' hull, and the middle one of the authors' birds has 3.3. With the neck bent it was 1.8. That makes this neck 1.38 times as wide. The Velociraptor's neck in Bones V50 has the same fault and should be wider by as much. That study is kept as it was, and [Bones V52](../v52/README.md) puts it right.
 
 ## How it was made
 

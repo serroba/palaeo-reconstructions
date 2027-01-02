@@ -902,6 +902,13 @@ path = ["docs/bones/v51/*.json", "docs/bones/v51/*.webp"]
 SPDX-FileCopyrightText = ["2017 Wang et al.", "2023 Macaulay et al.", "2025 Chotard et al.", "2025 Dempsey et al.", "2027 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Bones V52. The same over the convex hulls of a Velociraptor, and depths
+# measured on figures of Wang et al. 2017.
+[[annotations]]
+path = ["docs/bones/v52/*.json", "docs/bones/v52/*.webp"]
+SPDX-FileCopyrightText = ["2017 Wang et al.", "2023 Macaulay et al.", "2025 Dempsey et al.", "2027 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Triceratops V1 and V2. The alligator's flesh of Macaulay et al. 2023 over the convex
 # hulls of a Triceratops in Dempsey 2025, Figshare 27283401, with the skull of
 # the Smithsonian's scan, which is CC0.
