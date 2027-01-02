@@ -137,6 +137,7 @@ KINDS = ("carried", "scan", "outline", "guessed")
 # What the outlines' authors took a cubic centimetre to weigh, in grams.
 WEIGHS = {TRUNK: 0.85, NECK: 0.8, "else": 1.0}
 PAIRED = (*FORE, *HIND)
+NOTHING: Mapping[str, Callable[[Flesh], Flesh]] = {}
 
 ABOUT = {
     "units": "centimetres, litres, degrees, tonnes, or times as much",
@@ -389,12 +390,12 @@ class Dressed:
     times: float
 
 
-def dressed(there: Fossil, base: Mapping[str, tuple[Array, Array]], factor: Mapping[str, Sequence[float]]) -> tuple[dict[str, Dressed], dict[str, list[float]]]:
-    """The alligator's flesh over each outline, as much as the middle crocodilian's, and what is told of it."""
+def dressed(there: Fossil, base: Mapping[str, tuple[Array, Array]], factor: Mapping[str, Sequence[float]], shaped: Mapping[str, Callable[[Flesh], Flesh]] = NOTHING) -> tuple[dict[str, Dressed], dict[str, list[float]]]:
+    """The alligator's flesh over each outline, as much as the middle crocodilian's, and what is told of it. A part that is `shaped` has its flesh laid otherwise first."""
     out, said = {}, {}
     for part, (names, _, region) in PARTS.items():
         (mine, own), room = worn(part, *base[part]), roomed(part, np.concatenate([there.parts[name] for name in names]))
-        own = round_(own) if part == TAIL else own
+        own = round_(own) if part == TAIL else shaped[part](own) if part in shaped else own
         # The tail's pieces hold less than one hull round all of them.
         want = factor[region][1] * (1000.0 * there.hulls[region] / flesh.holds(room) if part == TAIL else 1.0)
         put, times = flesh.filled(room, own, want, HIDE)
@@ -616,29 +617,34 @@ def parts_of(joined: Mapping[str, Any]) -> dict[str, tuple[float, Array]]:
     return out
 
 
-def arguments(argv: Sequence[str] | None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+def arguments(argv: Sequence[str] | None, about: str | None = __doc__, pieces: Path = PIECES, skin: Path = SKIN, out: Path = OUT) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=(about or "").split("\n\n")[0])
     parser.add_argument("--outlines", type=Path, required=True, help="Ornithischians.zip of Dempsey and others")
     parser.add_argument("--skull", type=Path, required=True, help="the Smithsonian's scan, as deposited at Zenodo")
     parser.add_argument("--alligator", type=Path, required=True, help="Alligator.zip of Macaulay and others (2023)")
     parser.add_argument("--rig", type=Path, required=True, help="the coat.npz tools/bones_droop.py made, for the alligator's tail laid straight")
     parser.add_argument("--volumes", type=Path, required=True, help="scripts.zip of Macaulay and others, which lists how much skin and hulls hold")
     parser.add_argument("--caiman", type=Path, help="Caiman.zip of Macaulay and others, for the trial")
-    parser.add_argument("--pieces", type=Path, default=PIECES, help="where the parts are written before they are joined")
-    parser.add_argument("--skin", type=Path, default=SKIN, help="the joined skin tools/triceratops_view.py made")
-    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--pieces", type=Path, default=pieces, help="where the parts are written before they are joined")
+    parser.add_argument("--skin", type=Path, default=skin, help="the joined skin tools/triceratops_view.py made")
+    parser.add_argument("--out", type=Path, default=out)
+    parser.add_argument("--before", type=Path, default=SKIN, help="for V2: the joined skin of V1, to compare")
     parser.add_argument("--lay", action="store_true", help="pose the outlines, write the parts, and stop")
     parser.add_argument("--verify", action="store_true", help="write nothing, and fail unless the saved table is what is found")
     return parser.parse_args(argv)
 
 
-def lay(args: argparse.Namespace) -> None:
-    """Write every part of the Triceratops, ready to be joined."""
+def read(args: argparse.Namespace) -> tuple[Fossil, Head, dict[str, tuple[Array, Array]]]:
+    """The outlines, the head, and the alligator's bones and skin part by part."""
     there = fossil(args.outlines)
     with ThreadPoolExecutor(2) as pool:
-        head_, base_ = pool.submit(headed, args.skull, there), pool.submit(own_parts, args.alligator, "Alligator", "base")
-        head, base = head_.result(), {**base_.result(), TAIL: tailed(args.rig)}
-    put, said = dressed(there, base, factors(args.volumes))
+        head, base = pool.submit(headed, args.skull, there), pool.submit(own_parts, args.alligator, "Alligator", "base")
+        return there, head.result(), {**base.result(), TAIL: tailed(args.rig)}
+
+
+def parted(there: Fossil, head: Head, base: Mapping[str, tuple[Array, Array]], factor: Mapping[str, Sequence[float]], shaped: Mapping[str, Callable[[Flesh], Flesh]] = NOTHING) -> dict[str, Any]:
+    """Every part of the Triceratops, ready to be joined, with what is told of it."""
+    put, said = dressed(there, base, factor, shaped)
     pose = stood(there)
     made, bare = pieces_of(there, put, pose, head)
     under = np.array([0.0, pose.ground, 0.0])
@@ -651,36 +657,36 @@ def lay(args: argparse.Namespace) -> None:
         kept |= {f"right.{part}.bare": points, f"left.{part}.bare": points * [1.0, 1.0, -1.0]} if part in LIMBS else {f"{part}.bare": points}
     kept |= {"scan.points": head.bare[0], "scan.faces": head.bare[1]}
     kept |= {"bones.points": np.concatenate([corners(one) for one in bare.values()]), "bones.whose": np.repeat(np.array(list(bare)), [len(corners(one)) for one in bare.values()])}
-    kept |= {f"joints.{name}": at for name, at in pose.joints.items()} | {"ground": np.array(pose.ground)}
+    return kept | {f"joints.{name}": at for name, at in pose.joints.items()} | {"ground": np.array(pose.ground)}
+
+
+def lay(args: argparse.Namespace, kept: Mapping[str, Any]) -> None:
+    """Write the parts."""
     args.pieces.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.pieces, **kept)
-    print(f"triceratops: {len(made) + 1} parts · the knee is open {pose.knee:.0f} degrees · wrote {named(args.pieces, ROOT)}")
+    knee = json.loads(str(kept["told"]))["pose"]["knee"]
+    print(f"triceratops: {len(kept['pieces'])} parts · the knee is open {knee:.0f} degrees · wrote {named(args.pieces, ROOT)}")
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    args = arguments(argv)
-    if args.lay:
-        lay(args)
-        return
+def loaded(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The parts as they were laid and the skin as it was joined."""
     for path, how in ((args.pieces, "--lay"), (args.skin, "tools/triceratops_view.py --join")):
         if not path.is_file():
             fail(f"{named(path, ROOT)} is missing. Make it with {how}")
-    if args.caiman is None:
-        fail("--caiman is needed")
     with np.load(args.pieces, allow_pickle=False) as one, np.load(args.skin, allow_pickle=False) as other:
-        kept, joined = ({name: some[name] for name in some.files} for some in (one, other))
-    there, factor = fossil(args.outlines), factors(args.volumes)
-    with ThreadPoolExecutor(2) as pool:
-        base, caiman = pool.map(lambda job: own_parts(*job), ((args.alligator, "Alligator", "base"), (args.caiman, "Caiman", "trial")))
-    pose, parts = stood(there), parts_of(joined)
+        kept, skin = ({name: some[name] for name in some.files} for some in (one, other))
+    return kept, skin
+
+
+def found(there: Fossil, kept: Mapping[str, Any], skin: Mapping[str, Any], factor: Mapping[str, Sequence[float]]) -> dict[str, Any]:
+    """What is measured of the joined animal."""
+    parts = parts_of(skin)
     bare = {str(name): kept["bones.points"][kept["bones.whose"] == name] for name in dict.fromkeys(kept["bones.whose"].tolist())}
-    chosen = {
-        "arm": [LOW, OUTWARDS, ELBOW], "leans": {**LEANS, "shank": BACK}, "digits": [FINGERS, TOES, *SPREAD], "skin": [HIDE, THIN, DIGIT, PALM], "mouth": SHUT, "hollows": CLOSE,
-        "neck and head": "as the outlines stand", "horns": "the bone under an even skin: the horn that covered it would have made it longer", "skull": "its right half on both sides, as the left horn is broken",
-    }  # fmt: skip
-    result = {**json.loads(str(kept["told"])), "trial": tried(base, caiman, factors(args.volumes, ("Alligator", "Caiman"))), **measured(joined, kept), "parts": {name: litres for name, (litres, _) in parts.items()}, "balance": balanced(parts, pose, bare, factor), "chosen": chosen}
-    table = {"about": ABOUT, "version": VERSION, "source": SOURCES, **tidy(result, WRITTEN)}
-    line = f"triceratops: {result['skin']['long'] / 100:.1f} m long, {result['skin']['litres']:.0f} litres, {100 * result['balance']['told'][1]:.0f}% of its weight on its hands · the caiman is told to hold {result['trial']['all']['holds']:.2f} times what it does"
+    return {**json.loads(str(kept["told"])), **measured(skin, kept), "parts": {name: litres for name, (litres, _) in parts.items()}, "balance": balanced(parts, stood(there), bare, factor)}
+
+
+def written(args: argparse.Namespace, table: Mapping[str, Any], line: str) -> None:
+    """Save the table, or with `--verify` fail unless the saved one is the same."""
     if args.verify:
         gap = differing(json.loads(args.out.read_text(encoding="utf-8")), json.loads(dump(table)), within=AGREES)
         if gap:
@@ -690,6 +696,27 @@ def main(argv: Sequence[str] | None = None) -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(dump(table) + "\n", encoding="utf-8")
     print(line)
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    args = arguments(argv)
+    if args.lay:
+        lay(args, parted(*read(args), factors(args.volumes)))
+        return
+    kept, skin = loaded(args)
+    if args.caiman is None:
+        fail("--caiman is needed")
+    there, factor = fossil(args.outlines), factors(args.volumes)
+    with ThreadPoolExecutor(2) as pool:
+        base, caiman = pool.map(lambda job: own_parts(*job), ((args.alligator, "Alligator", "base"), (args.caiman, "Caiman", "trial")))
+    chosen = {
+        "arm": [LOW, OUTWARDS, ELBOW], "leans": {**LEANS, "shank": BACK}, "digits": [FINGERS, TOES, *SPREAD], "skin": [HIDE, THIN, DIGIT, PALM], "mouth": SHUT, "hollows": CLOSE,
+        "neck and head": "as the outlines stand", "horns": "the bone under an even skin: the horn that covered it would have made it longer", "skull": "its right half on both sides, as the left horn is broken",
+    }  # fmt: skip
+    result = {**found(there, kept, skin, factor), "trial": tried(base, caiman, factors(args.volumes, ("Alligator", "Caiman"))), "chosen": chosen}
+    table = {"about": ABOUT, "version": VERSION, "source": SOURCES, **tidy(result, WRITTEN)}
+    line = f"triceratops: {result['skin']['long'] / 100:.1f} m long, {result['skin']['litres']:.0f} litres, {100 * result['balance']['told'][1]:.0f}% of its weight on its hands · the caiman is told to hold {result['trial']['all']['holds']:.2f} times what it does"
+    written(args, table, line)
 
 
 if __name__ == "__main__":

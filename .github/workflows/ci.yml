@@ -322,6 +322,9 @@ jobs:
       - name: Join a made-up horned animal from boxes, stage it and a made-up chart and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" triceratops-check
 
+      - name: Stage two made-up animals beside each other and a made-up chart of their legs and hold them to their numbers
+        run: just BLENDER="$HOME/blender/blender" triceratops-legs-check
+
       - name: Keep the generated files for review
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

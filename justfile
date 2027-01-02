@@ -951,6 +951,22 @@ triceratops-view *FLAGS:
 triceratops-check:
     {{ HEADLESS }} tools/triceratops_view.py -- --self-test
 
+# Give the Triceratops new lower legs: with --lay make its parts, and once they are joined measure them beside V1. Needs what triceratops-join wrote. No Blender, ten seconds: just triceratops-legs Ornithischians.zip skull.glb Alligator.zip build/bones/v46/coat.npz scripts.zip --lay
+triceratops-legs OUTLINES SKULL ALLIGATOR RIG VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/triceratops_legs.py --outlines "{{ OUTLINES }}" --skull "{{ SKULL }}" --alligator "{{ ALLIGATOR }}" --rig "{{ RIG }}" --volumes "{{ VOLUMES }}" {{ FLAGS }}
+
+# Join the parts of the Triceratops with new lower legs. Needs what triceratops-legs --lay wrote. Half a minute
+triceratops-legs-join:
+    {{ HEADLESS }} tools/triceratops_view.py -- --join --pieces build/triceratops/v2/pieces.npz --skin build/triceratops/v2/skin.npz
+
+# Draw the two Triceratops at the same angles, their legs close to and why V1's calf bulged and, with --film, film them. Needs both versions joined: just triceratops-legs-view --publish docs/triceratops/v2 --film
+triceratops-legs-view *FLAGS:
+    {{ HEADLESS }} tools/triceratops_legs_view.py -- {{ FLAGS }}
+
+# Stage two made-up animals of boxes and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-five spoiled ones noticed, with no scan
+triceratops-legs-check:
+    {{ HEADLESS }} tools/triceratops_legs_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}
