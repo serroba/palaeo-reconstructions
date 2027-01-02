@@ -80,7 +80,7 @@ LEGS = {"hind": ("thigh", "knee", "shank", "ankle", "foot", "toe"), "fore": ("up
 # A round leg that is squashed flat is half its girth wide.
 SQUASHED = 0.5 * np.pi
 # What was published for mammals, from their bones' hull to their skin: the two numbers of a line through the logarithms of kilograms, where a litre weighs one.
-MAMMALS = {SHANK: (0.174, 0.92), FOREARM: (0.244, 0.91)}
+MAMMALS = {SHANK: (0.174, 0.92), FOREARM: (0.244, 0.91), "upper arm": (0.305, 0.88)}
 
 ABOUT = {
     **{name: words for name, words in first.ABOUT.items() if name != "trial"},
@@ -105,8 +105,8 @@ def openness(heads: Array, tails: Array, moves: Array, upper: int, lower: int) -
     return out
 
 
-def opened(rig: Mapping[str, Any], wanted: Mapping[str, float]) -> tuple[dict[str, tuple[Array, Array]], dict[str, list[float]]]:
-    """The alligator's lower legs at the moments of its step when its knee and its elbow are open most nearly as wide as wanted: the bones and the whole skin round each, laid as the outlines stand, and how wide each joint was, is and was wanted."""
+def opened(rig: Mapping[str, Any], wanted: Mapping[str, float], parts: Sequence[str] = LOWER) -> tuple[dict[str, tuple[Array, Array]], dict[str, list[float]]]:
+    """Parts of the alligator's legs, the lower ones if nothing else is asked, at the moments of its step when its knee and its elbow are open most nearly as wide as wanted: the bones and the whole skin round each, laid as the outlines stand, and how wide each joint was, is and was wanted."""
     names = [str(name) for name in rig["names"]]
     at = {part: names.index(f"right.{bone}") for part, bone in BONES.items()}
     heads, tails, moves, shares = rig["heads"], rig["tails"], rig["moves"], rig["shares"].astype(float)
@@ -118,11 +118,14 @@ def opened(rig: Mapping[str, Any], wanted: Mapping[str, float]) -> tuple[dict[st
         wide[joint] = [float(openness(heads, tails, np.broadcast_to(still, (len(names), 1, 4, 4)), at[upper], at[lower])[0]), float(over[moment]), wanted[joint]]
         skin = coat.dual(rig["points"], shares, moves[:, moment])
         way = {part: moves[at[part], moment, :3, :3] @ (tails[at[part]] - heads[at[part]]) for part in (upper, lower)}
-        move = moves[at[lower], moment]
-        bones = rig["bones.points"][rig["bones.whose"] == at[lower]] @ move[:3, :3].T + move[:3, 3]
-        own = [n for n, name in enumerate(names) if name.startswith(f"right.{BONES[lower]}")]
-        turn = flesh.upright(way[lower], way[upper], first.FOLDS[lower][1], True)
-        out[lower] = bones @ turn.T, skin[shares[:, own].sum(axis=1) > MOSTLY] @ turn.T
+        for part, other in ((upper, lower), (lower, upper)):
+            if part not in parts:
+                continue
+            move = moves[at[part], moment]
+            bones = rig["bones.points"][rig["bones.whose"] == at[part]] @ move[:3, :3].T + move[:3, 3]
+            own = [n for n, name in enumerate(names) if name.startswith(f"right.{BONES[part]}")]
+            turn = flesh.upright(way[part], way[other], first.FOLDS[part][1], True)
+            out[part] = bones @ turn.T, skin[shares[:, own].sum(axis=1) > MOSTLY] @ turn.T
     return out, wide
 
 
@@ -202,10 +205,10 @@ Parts = dict[str, tuple[Array, Array]]
 SHAPED = {SHANK: lambda one: tapered(one, SHANK)}
 
 
-def prepared(args: argparse.Namespace, there: first.Fossil, base: Parts) -> tuple[Parts, dict[str, list[float]], dict[str, Any]]:
+def prepared(args: argparse.Namespace, there: first.Fossil, base: Parts, parts: Sequence[str] = LOWER) -> tuple[Parts, dict[str, list[float]], dict[str, Any]]:
     """What the flesh of every part is told from, how much each is to hold, and what is said of it."""
     with np.load(args.rig, allow_pickle=False) as rig:
-        whole, wide = opened({name: rig[name] for name in NEEDED}, {"knee": first.stood(there).knee, "elbow": first.ELBOW})
+        whole, wide = opened({name: rig[name] for name in NEEDED}, {"knee": first.stood(there).knee, "elbow": first.ELBOW}, parts)
     rooms = {part: first.roomed(part, there.parts[PARTS[part][0][0]]) for part in LOWER}
     factor, others = amounts(args.volumes, rooms)
     told = {"cut": steps(*first.worn(SHANK, *base[SHANK])), "whole": steps(*first.worn(SHANK, *whole[SHANK]))}
