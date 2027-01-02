@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "docs" / "bones" / "v49" / "tinamou.json"
 OUT = ROOT / "build" / "bones" / "v49"
 BIRDS = OUT / "tinamou.npz"
-SKIN, CARRIED, OTHER, PLAIN, INSIDE = paint("#c9a58a"), paint("#257de0"), paint("#e8662a"), paint("#8a8578"), paint("#b9ad97")
+SKIN, CARRIED, LEAN, OTHER, PLAIN, INSIDE = paint("#c9a58a"), paint("#257de0"), paint("#8fbdf0"), paint("#e8662a"), paint("#8a8578"), paint("#b9ad97")
 # From each scan's axes to Blender's, seen from the bird's right: ahead, away and up. The chicken's head is at the least of the third axis and its back at the most of the second. The tinamou lay the other way round in both.
 UPRIGHT = np.array([[0.0, 0.0, -1.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
 OVER = UPRIGHT @ np.diag([1.0, -1.0, -1.0])
@@ -79,16 +79,16 @@ def arguments() -> argparse.Namespace:
 # The scene.
 
 
-def worn(held: Mapping[str, Any], maps: Any) -> Any:
-    """The chicken's skin where its bones are taken."""
-    points = np.c_[held["points"], np.ones(len(held["points"]))]
+def worn(held: Mapping[str, Any], maps: Any, full: float) -> Any:
+    """The chicken's skin where its bones are taken, with its breast so much of the way filled."""
+    points = np.c_[held["points"] + full * held["fill"], np.ones(len(held["points"]))]
     return np.einsum("nk,kij,nj->ni", held["shares"], maps[:, :3], points, optimize=True)
 
 
 def stood(held: Mapping[str, Any]) -> dict[str, tuple[Any, Any]]:
     """Every surface in Blender's axes with its hip at nought: the shapes it takes one after another, and its faces.
 
-    On its way the skin is turned over with the trunk it is on, so the hip and the turn between the two are taken out of it.
+    On its way the skin is turned over with the trunk it is on, so the hip and the turn between the two are taken out of it. Its breast is filled as it goes.
     """
     steps, trunk = held["steps"], [str(name) for name in held["names"]].index("trunk")
     hips = np.array([by[trunk][:3, :3] @ held["hip"] + by[trunk][:3, 3] for by in steps])
@@ -96,7 +96,7 @@ def stood(held: Mapping[str, Any]) -> dict[str, tuple[Any, Any]]:
     shapes = []
     for n, by in enumerate(steps):
         over = UPRIGHT if n == 0 else OVER if n == last else tipped(steps[:, trunk], n)
-        shapes.append((worn(held, by) - hips[n]) @ over.T)
+        shapes.append((worn(held, by, n / last) - hips[n]) @ over.T)
     return {
         "chicken": (np.array([(held["points"] - held["hip"]) @ UPRIGHT.T]), held["faces"]),
         "carried": (np.array(shapes), held["faces"]),
@@ -229,13 +229,13 @@ def as_told(table: Mapping[str, Any], held: Mapping[str, Any]) -> None:
 
 def lettered(table: Mapping[str, Any], into: Any) -> None:
     """The words, which stay through the film."""
-    own = table["ways"]["own"]
+    lean, full = (table["ways"][way] for way in ("own", "full"))
     view.words("A chicken's skin, cut to a tinamou's bones", LEFT, 11.75, 0.47, into)
-    view.words("Each of its bones was laid on the tinamou's same bone, and the skin followed. The tinamou's skin was not used.", LEFT, 11.4, 0.205, into, SOFT)
+    view.words("Each of its bones was laid on the tinamou's same bone, and its breast filled as far as is usual in other birds.", LEFT, 11.4, 0.205, into, SOFT)
     for name, said, more in (
         ("chicken", "The chicken, as scanned", ("Drawn smaller, so that its trunk", "is as long as the tinamou's.")),
-        ("carried", "On the tinamou's bones", (f"Half of the tinamou's skin is within {own['all']['off'][0]:.1f} mm", f"of it, and nine tenths within {own['all']['off'][1]:.1f} mm.")),
-        ("tinamou", "The tinamou's own skin", ("Its breast and belly are fuller, by", f"{own['underside']['off'][0]:.1f} mm at the middle place.")),
+        ("carried", "On the tinamou's bones", (f"Half of the tinamou's skin is within {full['all']['off'][0]:.1f} mm", f"of it, and nine tenths within {full['all']['off'][1]:.1f} mm.")),
+        ("tinamou", "The tinamou's own skin", (f"Its breast and belly are {full['underside']['off'][0]:.1f} mm off, not", f"{lean['underside']['off'][0]:.1f} as before. The front is still {full['front']['off'][0]:.1f}.")),
     ):
         z = ROWS[name][0][1] + (0.9 if name == "chicken" else 0.25)
         view.words(said, LEFT, z, 0.26, into)
@@ -305,7 +305,7 @@ def painted(held: Mapping[str, Any], into: Any) -> None:
 def explained(into: Any) -> None:
     left = PAINT_BOX[0] + 0.25
     view.words("Where the tinamou is not a chicken", left, 8.3, 0.42, into)
-    view.words("The tinamou's own skin, painted by how far it is from the chicken's skin laid on its bones", left, 7.95, 0.2, into, SOFT)
+    view.words("The tinamou's own skin, painted by how far it is from the chicken's skin laid on its bones, breast filled", left, 7.95, 0.2, into, SOFT)
     for turn, (_, z), said in SEEN.values():
         del turn
         view.words(said, left, z + (0.45 if said.startswith("From its") else 1.35), 0.2, into)
@@ -318,10 +318,10 @@ def explained(into: Any) -> None:
 
 # The third page: slices, and a row for each part of the body with a bar for each way.
 PARTS = ("head", "neck", "back", "sides", "underside", "tail", "upper arm", "forearm", "hand", "thigh", "shank", "foot")
-WAYS = {"size": (PLAIN, "One size for the whole bird"), "own": (CARRIED, "Each bone's own length and width")}
+WAYS = {"size": (PLAIN, "One size"), "own": (LEAN, "Each bone's own size"), "full": (CARRIED, "That, breast filled")}
 CUTS = {"hips": "through the hips", "ribs": "through the ribs", "shoulders": "through the shoulders"}
 WIDE, MOST = 8.6, 6.0
-ROW, THICK, SLICE = 0.5, 0.16, 0.0285
+ROW, THICK, SLICE = 0.62, 0.14, 0.0285
 
 
 def across(value: float) -> float:
@@ -331,7 +331,7 @@ def across(value: float) -> float:
 def bars(table: Mapping[str, Any]) -> dict[str, tuple[float, float, float, Any]]:
     """Every bar of the chart: where it begins and ends, how high it is, and its colour."""
     return {
-        f"bar.{way}.{part}": (0.0, across(table["ways"][way][part]["off"][0]), ROW * (len(PARTS) - n - 0.5) + 0.19 * (0.5 - m), colour)
+        f"bar.{way}.{part}": (0.0, across(table["ways"][way][part]["off"][0]), ROW * (len(PARTS) - n - 0.5) + 0.17 * (1 - m), colour)
         for n, part in enumerate(PARTS)
         for m, (way, (colour, _)) in enumerate(WAYS.items())
     }
@@ -346,7 +346,7 @@ def sliced(held: Mapping[str, Any], cut: str, name: str, at: tuple[float, float]
 
 
 # What is drawn of a slice, the last in front: its colour, how thick its line is, and how near it is.
-LINES = {"bones": (INSIDE, 0.016, 5.0), "size": (PLAIN, 0.02, 4.0), "own": (CARRIED, 0.03, 3.0), "other": (OTHER, 0.03, 2.0)}
+LINES = {"bones": (INSIDE, 0.016, 5.0), "own": (LEAN, 0.025, 4.0), "full": (CARRIED, 0.03, 3.0), "other": (OTHER, 0.03, 2.0)}
 
 
 def middle(n: int) -> tuple[float, float]:
@@ -357,14 +357,14 @@ def middle(n: int) -> tuple[float, float]:
 def charted(table: Mapping[str, Any], held: Mapping[str, Any], into: Any) -> tuple[float, float, float, float]:
     """The third picture."""
     left, top = -1.5, ROW * len(PARTS)
-    view.words("Right along the back and the limbs, thin underneath", left, top + 4.85, 0.36, into)
-    view.words("Slices through the tinamou's trunk, seen from behind: its own skin, and the chicken's skin carried to its bones", left, top + 4.52, 0.172, into, QUIET)
+    view.words("Filled, the breast comes nearer, and the back stays right", left, top + 4.85, 0.36, into)
+    view.words("Slices through the tinamou's trunk, seen from behind: its own skin, and the chicken's skin carried to its bones, before and after its breast is filled", left, top + 4.52, 0.172, into, QUIET)
     for n, (cut, said) in enumerate(CUTS.items()):
         for name, (colour, thick, y) in LINES.items():
             drawn(f"slice.{cut}.{name}", sliced(held, cut, name, middle(n)), thick, y, colour, into)
         view.words(said, middle(n)[0], top + 1.22, 0.165, into, INK, "CENTER")
     for n, (colour, said) in enumerate([*WAYS.values(), (OTHER, "The tinamou's own skin"), (INSIDE, "Its bones")]):
-        x = left + [0.0, 3.1, 6.55, 9.35][n]
+        x = left + [0.0, 1.75, 4.45, 6.85, 9.4][n]
         view.bar("Key", x, x + 0.35, top + 0.83, top + 0.89, 2.0, colour, into)
         view.words(said, x + 0.45, top + 0.8, 0.165, into)
     view.words("How far the tinamou's skin is from the carried one, by the middle place, in millimetres", left, top + 0.32, 0.22, into)
@@ -377,7 +377,7 @@ def charted(table: Mapping[str, Any], held: Mapping[str, Any], into: Any) -> tup
         view.bar(name, x0, x1, z - 0.5 * THICK, z + 0.5 * THICK, 2.0, colour, into)
         _, way, part = name.split(".")
         view.words(f"{table['ways'][way][part]['off'][0]:.1f}", x1 + 0.06, z - 0.055, 0.15, into, QUIET)
-    view.words("The toes are left out. The neck is far off mostly at its foot, where it runs into the breast.", left, -0.65, 0.16, into, QUIET)
+    view.words(f"The front third of the underside is still {table['ways']['full']['front']['off'][0]:.1f} mm too thin, from {table['ways']['own']['front']['off'][0]:.1f}. The foot of the neck beside it is too thin as well. The toes are left out.", left, -0.65, 0.16, into, QUIET)
     view.words("Skin and bones: Macaulay and others 2023, doi:10.1038/s41467-023-37317-y, CC BY 4.0 · one chicken and one tinamou · not reviewed by a specialist", left, -0.95, 0.115, into, QUIET)
     return (left - 0.2, 9.4, -1.15, top + 5.35)
 
@@ -465,16 +465,16 @@ def made() -> dict[str, Any]:
     hip = np.array([0.0, 10.0, 20.0])
     last = np.array(steps[-1][0])
     held = {
-        "points": box(40.0, 50.0, 120.0), "faces": faces, "names": np.array(["trunk", "head"]), "shares": np.full((8, 2), 0.5), "steps": np.array(steps), "hip": hip, "size.one": np.array(0.7),
+        "points": box(40.0, 50.0, 120.0), "faces": faces, "names": np.array(["trunk", "head"]), "shares": np.full((8, 2), 0.5), "fill": np.array([[0.0, -6.0 * (n // 2 % 2 == 0), 0.0] for n in range(8)]), "steps": np.array(steps), "hip": hip, "size.one": np.array(0.7),
         "other.points": box(30.0, 36.0, 80.0) + [5.0, 7.0, -900.0], "other.faces": faces, "other.hip": last[:3, :3] @ hip + last[:3, 3], "other.off": np.array([-4.0, -4.0, -2.0, 0.0, 2.0, 2.0, 5.0, 9.0]),
     }  # fmt: skip
-    return held | {f"slice.{cut}.{name}": ring * wide for cut in CUTS for name, wide in (("bones", 20.0), ("size", 40.0), ("own", 35.0), ("other", 30.0))}
+    return held | {f"slice.{cut}.{name}": ring * wide for cut in CUTS for name, wide in (("bones", 20.0), ("own", 40.0), ("full", 35.0), ("other", 30.0))}
 
 
 def tested() -> dict[str, int]:
     """Spoil the saved scene, the painted bird and the chart one thing at a time, and fail if any of it is not noticed."""
     held = made()
-    table = {"ways": {way: {part: {"off": [0.4 + 0.3 * n + 0.3 * m, 9.0]} for n, part in enumerate(PARTS)} for m, way in enumerate(WAYS)}, "drawn": {"corners": [8, 8]}}
+    table = {"ways": {way: {part: {"off": [0.4 + 0.3 * n + 0.2 * m, 9.0]} for n, part in enumerate((*PARTS, "front"))} for m, way in enumerate(WAYS)}, "drawn": {"corners": [8, 8]}}
     noticed = 0
 
     def nudged(name: str) -> None:
@@ -507,9 +507,9 @@ def tested() -> dict[str, int]:
         shape = birds[name][0][-1]
         if shape[back][2] <= shape[:, 2].mean() or shape[head][0] <= shape[:, 0].mean():
             raise SystemExit(f"bones tinamou view self-test: the {name} does not stand upright with its head ahead")
-    # The made-up chicken is turned over evenly and made smaller evenly. With the turn and the hip's way taken out, only the size is left.
+    # The made-up chicken is turned over evenly, made smaller evenly and filled evenly. With the turn and the hip's way taken out, only the size and the filling are left.
     first, *rest = birds["carried"][0]
-    if np.abs(first - birds["chicken"][0][0]).max() > 1e-9 or any(np.abs(shape - 0.7 ** ((n + 1) / 4) * first).max() > 1e-6 for n, shape in enumerate(rest)):
+    if np.abs(first - birds["chicken"][0][0]).max() > 1e-9 or any(np.abs(shape - 0.7 ** ((n + 1) / 4) * (first + (n + 1) / 4 * held["fill"] @ UPRIGHT.T)).max() > 1e-6 for n, shape in enumerate(rest)):
         raise SystemExit("bones tinamou view self-test: the skin does not stand as it should on its way")
     sizes = [float(np.linalg.norm(holder(held, name, moment)[:3, 0])) / SIZE for name, moment in (("chicken", 0), ("carried", 0), ("carried", -1), ("tinamou", 0))]
     if np.abs(np.array(sizes) - [0.7, 0.7, 1.0, 1.0]).max() > 1e-9:
@@ -527,7 +527,7 @@ def tested() -> dict[str, int]:
             if not held_up(held, MOMENTS)[0]:
                 raise SystemExit(f"bones tinamou view self-test: spoil {n} of the scene was not noticed")
             noticed += 1
-    if across(0.0) != 0.0 or abs(across(MOST) - WIDE) > 1e-9 or len({OTHER, *(colour for colour, _ in WAYS.values())}) != 3:
+    if across(0.0) != 0.0 or abs(across(MOST) - WIDE) > 1e-9 or len({OTHER, *(colour for colour, _ in WAYS.values())}) != 4:
         raise SystemExit("bones tinamou view self-test: the chart's rule or its colours are wrong")
     if banded(np.array([-9.0, -2.0, 0.0, 2.0, 5.0, 50.0])).tolist() != [0, 1, 2, 3, 4, 5]:
         raise SystemExit("bones tinamou view self-test: a place is painted in another band's colour")
@@ -537,7 +537,7 @@ def tested() -> dict[str, int]:
     fresh(lambda into: charted(table, held, into))
     if misdrawn(table, held):
         raise SystemExit(f"bones tinamou view self-test: a good chart was refused: {misdrawn(table, held)[0]}")
-    for name in ("bar.own.underside", "bar.size.foot", "slice.hips.own", "slice.shoulders.other"):
+    for name in ("bar.full.underside", "bar.size.foot", "slice.hips.own", "slice.ribs.full", "slice.shoulders.other"):
         for spoil_ in (slid, repainted, removed):
             fresh(lambda into: charted(table, held, into))
             spoil_(name)
@@ -555,7 +555,7 @@ def tested() -> dict[str, int]:
             raise SystemExit(f"bones tinamou view self-test: {spoil_.__name__} a band was not noticed")
         noticed += 1
     far = json.loads(json.dumps(table))
-    far["ways"]["own"]["foot"]["off"][0] = MOST + 0.1
+    far["ways"]["full"]["foot"]["off"][0] = MOST + 0.1
     fresh(lambda into: charted(far, held, into))
     if not any("off the chart" in one for one in misdrawn(far, held)):
         raise SystemExit("bones tinamou view self-test: a bar past the edge was not noticed")
