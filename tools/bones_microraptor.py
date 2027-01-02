@@ -182,10 +182,10 @@ def held(points: Array, triangles: Corners, joints: Mapping[str, Array], outline
 # The chicken's neck.
 
 
-def fleshed(points: Array, triangles: Corners, along: cuts.Line, slices: int = 8) -> float:
+def fleshed(points: Array, triangles: Corners, along: cuts.Line, slices: int = 8, ends: tuple[float, float] = (0.2, 0.9)) -> float:
     """How much the skin round a neck holds, by slices square to its line that leave out its ends, each taken as its own hull."""
     areas = []
-    for n in np.linspace(0.2, 0.9, slices) * (len(along.at) - 1):
+    for n in np.linspace(*ends, slices) * (len(along.at) - 1):
         at, ways = along.at[round(n)], along.ways[round(n)]
         ring = min(rings(points, triangles, at, ways[:, 2]), key=lambda one: float(np.linalg.norm(one.mean(axis=0) - at)))
         areas.append(float(ConvexHull((ring - at) @ ways[:, :2]).volume))

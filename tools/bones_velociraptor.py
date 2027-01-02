@@ -141,6 +141,8 @@ class Plan:
     straight: bool = False
     # How far round it the skin is drawn flat where the scan has a scrap of skin sticking up from the left shoulder. Bones V50 left it on.
     flat: float = 0.0
+    # How deep the tail is behind the hips: so far along the outlines, so deep. The filling then follows that, and not a straight line from the hips to the roots. Its width still goes in one.
+    sweep: tuple[tuple[float, float], ...] = ()
 
 
 VELOCIRAPTOR = Plan(
@@ -533,6 +535,25 @@ def flattened(points: Array, faces: NDArray[np.int64], tip: int, reach: float) -
     return out
 
 
+def deepened(ring: Array, deep: float, wide: float) -> Array:
+    """A slice of the tail whose lower half is drawn down until the whole is so deep, and which is drawn out from its middle until it is so wide."""
+    (low, left), (high, right) = ring[:, 1:].min(axis=0), ring[:, 1:].max(axis=0)
+    level, middle = 0.5 * (low + high), 0.5 * (left + right)
+    under = np.minimum(ring[:, 1] - level, 0.0) * (deep - high + level) / (level - low)
+    return np.column_stack([ring[:, 0], level + np.maximum(ring[:, 1] - level, 0.0) + under, middle + (ring[:, 2] - middle) * wide / (right - left)])
+
+
+def swept(rings: Sequence[Array]) -> tuple[Array, Whole]:
+    """One closed surface through slices that follow each other backwards, as corners and triangles that face outwards."""
+    many, last = len(rings[0]), len(rings) - 1
+    here = np.arange(many)
+    after = np.roll(here, -1)
+    sides = [np.concatenate([np.column_stack([a + here, a + after, a + many + after]), np.column_stack([a + here, a + many + after, a + many + here])]) for a in many * np.arange(last)]
+    ends = [np.column_stack([np.zeros(many - 2, dtype=int), here[2:], here[1:-1]]), many * last + np.column_stack([np.zeros(many - 2, dtype=int), here[1:-1], here[2:]])]
+    points, faces = np.concatenate(rings), np.concatenate([*ends, *sides]).astype(np.int64)
+    return points, faces if coat.volume(points, faces) > 0.0 else faces[:, ::-1]
+
+
 def pieces_of(there: Fossil, places: Mapping[str, Array], joints: Mapping[str, Array], neck: cuts.Line, tail: float | None) -> tuple[dict[str, tuple[Array, Whole, str]], dict[str, Array]]:
     """The parts that are not the chicken's, each a closed surface and which kind of skin it is, and the outlines themselves as they are posed. The tail is given so many times the room of its outline, or is only under the even skin."""
     plan = there.plan
@@ -557,7 +578,14 @@ def pieces_of(there: Fossil, places: Mapping[str, Array], joints: Mapping[str, A
     wide = {name: there.parts[name] if tail is None else outlined.widened(there.parts[name], outlined.roomed(corners(there.parts[name]), 0, (1, 2), 1.0, 0.03), tail) for name in plan.tail}
     for name, points in wide.items():
         add(name.lower(), points, "outline" if tail is None else "guessed", plan.over)
-    add("root", np.concatenate([round_(room, *plan.hips), round_(outlined.roomed(corners(wide[plan.tail[0]]), 0, (1, 2), 1.0, 0.01), *plan.roots)]), "guessed", 0.0)
+    behind = outlined.roomed(corners(wide[plan.tail[0]]), 0, (1, 2), 1.0, 0.01)
+    if plan.sweep:
+        # The depths are of the skin, whose top is the even skin's thickness over the slice's. How wide it is goes in a straight line from the trunk's to the tail's.
+        front, back = round_(room, plan.hips[1]), round_(behind, plan.sweep[-1][0])
+        wides = np.interp([-x for x, _ in plan.sweep], [-front[0, 0], -back[0, 0]], [np.ptp(front[:, 2]), np.ptp(back[:, 2])])
+        made["root"] = (*swept([*(round_(room, x) for x in plan.hips), *(deepened(round_(behind, x), deep - plan.over, wide) for (x, deep), wide in zip(plan.sweep, wides, strict=True))]), "guessed")
+    else:
+        add("root", np.concatenate([round_(room, *plan.hips), round_(behind, *plan.roots)]), "guessed", 0.0)
     head = there.parts["Head"]
     held = np.array([head[:, 0].min() + plan.nape, 0.5 * (head[:, 1].min() + head[:, 1].max()) + plan.nape, 0.0])
     bare["Head"] = (head - held) @ about(2, -plan.nose).T + neck.at[-1]
@@ -642,7 +670,7 @@ def chose(plan: Plan) -> dict[str, Any]:
     """What nothing measured gave."""
     return {
         "over": plan.over, "tail": plan.flesh, "arm": [*plan.arm], "leg": plan.inwards, "nose": plan.nose, "fingers": [*plan.spread, plan.bent], "toes": {name: [*one] for name, one in plan.toes.items()},
-        "filling": [*plan.hips, *plan.roots],
+        "filling": [*plan.hips, *(() if plan.sweep else plan.roots)], **({"sweep": [[*one] for one in plan.sweep]} if plan.sweep else {}),
     }  # fmt: skip
 
 

@@ -319,6 +319,9 @@ jobs:
       - name: Stage a made-up animal at the Microraptor's size and a made-up chart of fossils and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" bones-microraptor-check
 
+      - name: Stage two made-up animals beside each other and a made-up chart of their tails and hold them to their numbers
+        run: just BLENDER="$HOME/blender/blender" bones-velociraptor-neck-check
+
       - name: Join a made-up horned animal from boxes, stage it and a made-up chart and hold them to their numbers
         run: just BLENDER="$HOME/blender/blender" triceratops-check
 

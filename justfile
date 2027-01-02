@@ -931,6 +931,26 @@ bones-microraptor-view *FLAGS:
 bones-microraptor-check:
     {{ HEADLESS }} tools/bones_microraptor_view.py -- --self-test
 
+# Lay the Velociraptor again with the chicken's neck straightened first and the root of its tail in the curve of a fossil. Needs what bones-mend and bones-wing wrote. No Blender, ten seconds on ten cores: just bones-velociraptor-neck-lay Chicken.zip Theropods.zip scripts.zip
+bones-velociraptor-neck-lay CHICKEN THEROPODS VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_velociraptor_neck.py --chicken "{{ CHICKEN }}" --theropods "{{ THEROPODS }}" --volumes "{{ VOLUMES }}" --lay {{ FLAGS }}
+
+# Join those parts as Bones V50's were joined. Needs what bones-velociraptor-neck-lay wrote
+bones-velociraptor-neck-join *FLAGS:
+    {{ HEADLESS }} tools/bones_velociraptor_view.py -- --join --pieces build/bones/v52/pieces.npz --skin build/bones/v52/skin.npz {{ FLAGS }}
+
+# Measure the joined skin beside Bones V50's, its neck beside the chicken's and its tail beside a fossil's. Needs what the two above, bones-velociraptor-join and bones-microraptor-join wrote: just bones-velociraptor-neck Chicken.zip Theropods.zip scripts.zip --verify
+bones-velociraptor-neck CHICKEN THEROPODS VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_velociraptor_neck.py --chicken "{{ CHICKEN }}" --theropods "{{ THEROPODS }}" --volumes "{{ VOLUMES }}" {{ FLAGS }}
+
+# Draw both drafts side by side and the tail's chart and, with --film, film them turning together. Needs what bones-velociraptor-neck wrote: just bones-velociraptor-neck-view --publish docs/bones/v52 --film
+bones-velociraptor-neck-view *FLAGS:
+    {{ HEADLESS }} tools/bones_velociraptor_neck_view.py -- {{ FLAGS }}
+
+# Stage two made-up animals and a made-up chart of their tails, hold them to their numbers, and see eighteen spoiled ones noticed, with no scan
+bones-velociraptor-neck-check:
+    {{ HEADLESS }} tools/bones_velociraptor_neck_view.py -- --self-test
+
 # Pose the published outlines of a Triceratops, lay the alligator's flesh over them and make the parts an alligator does not have. Needs the coat.npz bones-droop wrote. No Blender, ten seconds: just triceratops-lay Ornithischians.zip skull.glb Alligator.zip build/bones/v46/coat.npz scripts.zip
 triceratops-lay OUTLINES SKULL ALLIGATOR RIG VOLUMES *FLAGS:
     {{ PYTHON }} -I tools/triceratops.py --outlines "{{ OUTLINES }}" --skull "{{ SKULL }}" --alligator "{{ ALLIGATOR }}" --rig "{{ RIG }}" --volumes "{{ VOLUMES }}" --lay {{ FLAGS }}

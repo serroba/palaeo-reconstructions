@@ -1,0 +1,67 @@
+{
+ "about": {"units": "millimetres, litres, degrees, or times as much", "stood": "how far each of the chicken's bones, turned from the pose it was published in to how it lay, is from the bone that lay there, by the middle corner", "joints": "where the joints are in the pose chosen: ahead of the hip's middle, up, and to the right", "skin": "the joined skin. litres: how much it holds; centre: the middle of that; base, tip: how far ahead the longest toe begins and ends; under: how far along that toe the centre is over; ground: how high the soles are; kinds: how much of its surface is the chicken's skin carried over, the outlines themselves, and guessed; moved: how far taking the edges off moved it, by the middle corner and the furthest; let: how much of the skin was then let out over the corners of the outlines, and by how much at most", "rule": "how much each part would hold if it took as many times the room of its hull as in the birds the authors list, by the one a quarter of the way up, the middle one and the one three quarters up, in litres, with both sides counted. The tail's are by their crocodilians. all: together", "out": "how many in a hundred of the corners of the outlines are outside the skin, and how far the furthest is", "chosen": "what nothing measured gave", "laid": "how many times as long and as wide as the chicken's each of the Velociraptor's bones is, by its hull", "flesh": "how many times as much as its hull each part that is not the chicken's holds, before it is joined, and the middle one of the birds the authors list, or of their crocodilians for the tail", "tails": "how far along the longest toe the middle would be over if the tail had no flesh beyond its outline, and if it had all of a crocodilian's, where it is given half", "before": "the same of Bones V50, measured again from its files", "neck": "how many times the room of its bones' hulls the skin of the neck holds, from a fifth to three fifths of the way up, as the head is in the cut further on: of the chicken with its bones' hull straightened, of Bones V50 and of this draft, then the lower quarter, the middle and the upper quarter of the authors' birds for the whole neck", "root": "how deep the tail is so much of the way along its bones, as so many times as deep as it is a fifth of the way along: first the place, then Anchiornis as its authors drew it, which this draft's root is shaped after, then Bones V50 and this draft", "tail": "how many times as deep as its bones the tail is so much of the way along them: first the place, then Anchiornis, then Bones V50, this draft, and the Microraptor of Bones V51. The outlines of the Velociraptor's first tail bones are not as deep as the fossil's, so this is not the measure for the root", "slab": "the same of Anchiornis at three places of the fossil itself", "apart": "how many parts were made beside the chicken's skin and which of them are not as in Bones V50, how much of the chicken's skin lies more than a tenth of a millimetre from where it lay, how far back the hindmost such place is, and how far the furthest went"},
+ "version": "bones-v52",
+ "source": {
+  "base": {"doi": "10.1038/s41467-023-37317-y", "file": "Chicken.zip", "sha256": "7dcfdb51a6688463a7e2cba1319639b253dee5b3fdf4040373580905e3c48a1a"},
+  "outlines": {"doi": "10.6084/m9.figshare.27283401", "file": "Theropods.zip", "sha256": "6f9b606b7fa0a29cf510748528067bafe5aef5e8ddce9e7b832651502e46302a", "animal": "Velociraptor"},
+  "volumes": {"doi": "10.1038/s41467-023-37317-y", "file": "scripts.zip", "sha256": "1dbeddb75c0af886e9a319e186148f6a67f06886e0e164d025d76af73e4b4a26"},
+  "anchiornis": {"doi": "10.1038/ncomms14576", "figures": "1, the skeleton drawn in the line of its skin, and 4a, the middle of the tail of STM-0-114"}
+ },
+ "stood": {"trunk": 0.4252, "head": 0.428, "thigh": 0.4273, "shank": 0.4273, "foot": 0.444, "upper arm": 0.4501, "forearm": 0.4181, "hand": 0.07354},
+ "laid": {"trunk": [2.251, 2.067], "thigh": [2.43, 2.366], "shank": [1.855, 2.031], "foot": [1.329, 2.035], "upper arm": [2.119, 1.466], "forearm": [1.293, 1.526], "hand": [1.09, 1.69], "neck": [1.809, 2.633]},
+ "joints": {"hip": [3.296, 13.54, 71.44], "knee": [136.3, -121.6, 96.64], "ankle": [2.518, -287.0, 65.47], "toe_base": [28.83, -383.5, 67.76], "shoulder": [295.0, -31.78, 39.28], "elbow": [202.4, -150.6, 70.41], "wrist": [274.7, -197.1, 109.6], "finger_tip": [317.1, -385.5, 57.22]},
+ "flesh": {"Head": [1.182, 1.008], "Tail": [1.976, 3.134], "Hand": [1.945, 1.107], "Pes": [2.032, 1.568]},
+ "skin": {
+  "litres": 11.62,
+  "centre": [74.52, -41.41, 1.003],
+  "base": 28.71,
+  "tip": 151.1,
+  "under": 0.3743,
+  "ground": -396.9,
+  "long": 1568.0,
+  "high": 614.7,
+  "hip": 410.4,
+  "kinds": {"carried": 0.5604, "outline": 0.2427, "guessed": 0.1969},
+  "moved": [0.4552, 4.809],
+  "let": [0.109, 11.03],
+  "corners": 148594
+ },
+ "tails": {"none": 0.5176, "whole": 0.03066},
+ "rule": {"Head": [0.61, 0.6694, 0.7209], "Neck": [0.6433, 0.8023, 1.189], "Torso": [6.289, 7.225, 8.455], "Tail": [1.807, 1.986, 3.198], "Humeral": [0.1518, 0.1915, 0.2514], "Forearm": [0.06704, 0.08226, 0.1131], "Hand": [0.09281, 0.1344, 0.1975], "Thigh": [1.251, 1.63, 2.208], "Shank": [0.5821, 0.6975, 0.8833], "MT": [0.07778, 0.09301, 0.1027], "Pes": [0.1098, 0.1407, 0.1873], "all": [11.68, 13.65, 17.51]},
+ "out": [0.0, -0.9311],
+ "before": {
+  "skin": {
+   "litres": 11.58,
+   "centre": [62.62, -44.57, 0.7896],
+   "base": 28.71,
+   "tip": 151.1,
+   "under": 0.277,
+   "ground": -396.9,
+   "long": 1568.0,
+   "high": 614.7,
+   "hip": 410.4,
+   "kinds": {"carried": 0.5413, "outline": 0.2454, "guessed": 0.2133},
+   "moved": [0.4482, 4.429],
+   "let": [0.1123, 11.03],
+   "corners": 146902
+  },
+  "tails": {"none": 0.4169, "whole": -0.0581},
+  "neck": [1.809, 1.91]
+ },
+ "neck": {"chicken": 3.462, "before": 1.664, "now": 3.31, "birds": [2.657, 3.314, 4.912]},
+ "root": [[0.04, 2.042, 2.516, 2.03], [0.055, 1.768, 2.392, 1.772], [0.07, 1.537, 2.21, 1.542], [0.09, 1.337, 1.97, 1.35], [0.11, 1.211, 1.719, 1.218], [0.13, 1.116, 1.468, 1.129], [0.15, 1.084, 1.225, 1.092], [0.2, 1.0, 1.0, 1.0]],
+ "tail": [[0.04, 1.687, 3.992, 3.22, 1.714], [0.055, 1.527, 3.397, 2.516, 1.502], [0.07, 1.39, 3.069, 2.141, 1.284], [0.09, 1.337, 2.657, 1.82, 1.085], [0.11, 1.271, 2.254, 1.596, 1.081], [0.13, 1.317, 1.872, 1.439, 1.083], [0.15, 1.304, 1.521, 1.356, 1.087], [0.2, 1.583, 1.265, 1.264, 1.098], [0.25, 1.673, 1.29, 1.29, 1.111], [0.3, 1.589, 1.34, 1.34, 1.127], [0.35, 1.612, 1.345, 1.345, 1.145], [0.4, 1.459, 1.359, 1.359, 1.138], [0.45, 1.6, 1.364, 1.364, 1.136], [0.5, 1.616, 1.38, 1.38, 1.127], [0.55, 1.515, 1.376, 1.376, 1.118], [0.6, 1.538, 1.401, 1.401, 1.119], [0.65, 1.422, 1.417, 1.417, 1.125], [0.7, 1.395, 1.447, 1.447, 1.134], [0.75, 1.526, 1.452, 1.452, 1.131], [0.8, 1.543, 1.513, 1.513, 1.14], [0.85, 1.515, 1.552, 1.552, 1.152], [0.9, 1.559, 1.636, 1.636, 1.165]],
+ "slab": [1.684, 1.8, 1.661],
+ "apart": {"parts": 21, "other": ["root"], "went": 0.1769, "back": 251.3, "most": 27.58},
+ "chosen": {
+  "over": 2.5,
+  "tail": 0.5,
+  "arm": [50.0, 0.2, 0.45],
+  "leg": 5.0,
+  "nose": 8.0,
+  "fingers": [15.0, 0.0, -10.0, 15.0],
+  "toes": {"IV": [7.0, 0.0], "III": [0.0, 0.0], "II": [-4.0, 55.0], "I": [0.0, -45.0]},
+  "filling": [-50.0, -60.0],
+  "sweep": [[-120.2, 142.8], [-134.1, 123.6], [-148.1, 107.5], [-166.7, 93.47], [-185.3, 84.64], [-203.9, 78.01], [-222.5, 75.81], [-269.0, 69.92]]
+ }
+}
