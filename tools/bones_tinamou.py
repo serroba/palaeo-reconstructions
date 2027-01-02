@@ -23,8 +23,12 @@ ends at the skull, which was put back by itself, is the test of it.
 Every bone of the chicken is then laid on the same bone of the tinamou and
 stretched so that the room in its hull lies as the other's does, as Bones V40
 did for a crocodile's limbs. A bird's trunk is stiff, so here it is one bone
-too. The neck goes along the other neck. The skin follows its bones. The
-tinamou's own skin is not looked at until all is done.
+too. The neck goes along the other neck. The skin follows its bones.
+
+Bones do not tell how full the breast is, and this chicken is lean. So its
+breast is filled first, by `tools/bones/breast.py`, until its trunk is as full
+for its bones as the middle one of the other birds the authors list. The
+tinamou is not among those. Its own skin is not looked at until all is done.
 """
 
 from __future__ import annotations
@@ -48,7 +52,7 @@ import bones_mend as mended
 import bones_wing as folded
 import numpy as np
 from bodyvolume import source
-from bones import coat, cuts, laid, lattice, mend, osim, skin, tailor
+from bones import breast, coat, cuts, laid, lattice, mend, osim, skin, tailor
 from bones.lattice import Lattice
 from bones.mend import Whole
 from bones.simm import Array
@@ -91,13 +95,14 @@ SKINS = {
 # What the authors' own table of volumes calls each part that it has a hull for.
 LISTED = {"neck": "Neck", "trunk": "Torso", "head": "Head", "upper arm": "Humeral", "forearm": "Forearm", "hand": "Hand", "thigh": "Thigh", "shank": "Shank", "foot": "MT"}
 BIRDS = ("Gallus_gallus_domesticus", "Crypturellus_tataupa")
-WAYS = ("size", "own")
+# The chicken's skin by one size, by each bone's own stretch, and by that with its breast filled.
+WAYS = ("size", "own", "full")
 # In millimetres: the grid that evens out how finely a bone is drawn, and every place of the tinamou's skin that falls in a new cube of this side is asked after.
 GRAIN, ASKED = 1.0, 2.0
 # A bone that has come to rest is slid by so much along its length and let go again.
 SLID = (-2.0, -1.0, 1.0, 2.0)
-# The trunk is asked in three: its back, its sides and its underside, which is the breast and the belly, by how steep the way out from its middle line is, in degrees.
-STEEP = 45.0
+# The front of the breast is asked after by itself: the underside from so much of the way along the trunk's bones on.
+FRONT = 2.0 / 3.0
 # Where the trunk is cut for the picture: so much of the way from the tail's end of its bones to the front.
 SLICES = {"hips": 0.38, "ribs": 0.62, "shoulders": 0.84}
 # How many steps the film takes the chicken to the tinamou in.
@@ -110,13 +115,14 @@ ABOUT = {
     "put": "where the tinamou's bones lay. hull: how far the corners of a bone's hull, which was left with the skin, are from the bone's own once it is back, by the middle one; cut: how many corners a piece then shares with the one before it, how many at the best place next to that, how far that place stands out, and how far the best at another turn does; gap: how near the neck's last piece, put back from the skull, comes to the one before it, put back from the trunk, which was not asked for",
     "fit": "the chicken's bones laid on the tinamou's. off: how far they are from them and the other way about, by the middle corner; long, wide: how many times as long and as wide each was made. The neck's: how long the line through it is in each, and by how much the skull is rolled about its end beyond what the two lines carry to it",
     "copy": "how far each of the chicken's bones ends from where it should when it is laid on a smaller copy of itself in the tinamou's place, by the middle corner and by the furthest",
-    "rooms": "how much the authors' pieces of skin hold: the chicken's, the tinamou's, and how much the chicken's holds on the tinamou's bones against the tinamou's own, by one size and by each bone's own stretch. all: both legs, both wings and the body",
+    "rooms": "how much the authors' pieces of skin hold: the chicken's, the tinamou's, and how much the chicken's holds on the tinamou's bones against the tinamou's own, by one size, by each bone's own stretch, and with its breast filled. all: both legs, both wings and the body",
     "over": "how many times as much room skin takes as the hull of its bones, by the authors' own table: the chicken, the tinamou, the least, the middle one and the most of all the birds in it, which places the two have from the least on, and of how many",
-    "ways": "size: every bone's flesh made smaller by the one size that lays the trunk's bones on the tinamou's. own: by each bone's own stretch. off: how far the tinamou's skin is from the carried one, by the middle one of the places asked after and by nine in ten; side: the middle one again, more than nothing where the carried skin is outside the tinamou's own. back, sides and underside are the trunk's",
-    "out": "how many in a hundred of the corners of the tinamou's bones are outside the skin: the carried one, by size and by own, and its own joined skin. The toes' bones are not among them",
-    "tried": "the same for all places with one thing that was chosen changed",
+    "ways": "size: every bone's flesh made smaller by the one size that lays the trunk's bones on the tinamou's. own: by each bone's own stretch. full: the same, with the chicken's breast filled first. off: how far the tinamou's skin is from the carried one, by the middle one of the places asked after and by nine in ten; side: the middle one again, more than nothing where the carried skin is outside the tinamou's own. back, sides and underside are the trunk's, by how steep the way out from its middle line is: more than 45 degrees up, less than that, and more than 45 degrees down. front: the underside of the front third of the trunk",
+    "out": "how many in a hundred of the corners of the tinamou's bones are outside the skin: the carried one, by size, by own and by full, and its own joined skin. The toes' bones are not among them",
+    "fill": "how full the trunk is for its bones, as in over: the chicken, the middle one of all the birds but the tinamou, which is what the chicken's breast is filled to, a quarter and three quarters of the way through those, and the tinamou; times: how many times as much room the chicken's trunk was given; thick: how many times as thick its flesh is made where most is added",
+    "tried": "the same for some of the places with one thing that was chosen changed. The neck's two are of own, and the breast's of full",
     "asked": "how many places of the tinamou's skin were asked after. Its toes were not",
-    "supposed": "that flesh over a bone is as many times as thick as the bone is; that a place so far along one neck is the same place so far along the other; that the neck's roll is let in evenly; that the tinamou's trunk is alike on both sides, for the leg and the wing the scan does not have, which are drawn and not measured",
+    "supposed": "that flesh over a bone is as many times as thick as the bone is; that a place so far along one neck is the same place so far along the other; that the neck's roll is let in evenly; that a fuller bird has more flesh below and none on its back, which was settled on after it was seen where this tinamou is fuller; that the tinamou's trunk is alike on both sides, for the leg and the wing the scan does not have, which are drawn and not measured",
 }
 
 
@@ -399,6 +405,15 @@ def carried(base: Base, maps: Array) -> Array:
     return out
 
 
+def fuller(base: Base, times: float, first: float | None = breast.BACK, last: float = breast.UNDER) -> tuple[Base, float]:
+    """The chicken with so many times as much room in its trunk, all of it below or, with no `first`, all round, and how many times as thick its flesh is where most is added."""
+    bones, shares = base.bones[TRUNK], base.shares[:, base.names.index(TRUNK)]
+    if first is not None:
+        shares = shares * breast.below(breast.steep(base.points, bones), first, last)
+    points, thick = breast.filled(base.points, coat.halved(base.faces), bones, shares, (times - 1.0) * base.rooms[TRUNK])
+    return replace(base, points=points), thick
+
+
 # The tinamou's own skin.
 
 
@@ -424,11 +439,11 @@ def owned(path: Path, scan: Path, here: Lain) -> Own:
     of = np.array([str(name) for name in made["names"]])[made["part"][tuple(at.T)]]
     sides = {name: f"{join.ANIMALS['tinamou'].side_of(name)[0]}.{name}" for name in join.ANIMALS["tinamou"].limbs}
     asked = {part: np.isin(of, [sides.get(name, name) for name in names]) for part, (_, names) in SKINS.items()}
-    # Out from the trunk's middle line: the scan's second axis runs down.
+    # The scan's second axis runs down. The underside is the breast and the belly.
     trunk = here.bones[TRUNK][0]
-    off = some - np.array([0.5 * (trunk[:, 0].min() + trunk[:, 0].max()), 0.5 * (trunk[:, 1].min() + trunk[:, 1].max()), 0.0])
-    steep = np.degrees(np.arctan2(-off[:, 1], np.abs(off[:, 0])))
-    asked |= {name: asked[TRUNK] & which for name, which in (("back", steep > STEEP), ("sides", np.abs(steep) <= STEEP), ("underside", steep < -STEEP))}
+    steep = breast.steep(some, trunk, -1.0)
+    asked |= {name: asked[TRUNK] & which for name, which in (("back", steep > breast.BACK), ("sides", (steep <= breast.BACK) & (steep >= breast.UNDER)), ("underside", steep < breast.UNDER))}
+    asked["front"] = asked["underside"] & (some[:, 2] > trunk[:, 2].min() + FRONT * np.ptp(trunk[:, 2]))
     files = {name: f"BodyVolumes/{name}_Skin_{kind}" for kind, names in join.TINAMOU.items() for name in names}
     with zipfile.ZipFile(scan) as archive:
         rooms = {part: sum(coat.volume(*surface(archive, files[name])) for name in names) for part, (_, names) in SKINS.items()}
@@ -450,14 +465,16 @@ def held(own: Own, points: Array, faces: Whole) -> dict[str, dict[str, Any]]:
     return {part: {"off": [float(np.median(near[some])), float(np.quantile(near[some], 0.9))], "side": float(np.median(signed[some]))} for part, some in {"all": every, **own.asked}.items()}
 
 
-def rooms(base: Base, own: Own, fit: Fit) -> dict[str, list[float]]:
-    """How much each part's skin holds in each, and how much the chicken's would on the tinamou's bones against the tinamou's own."""
+def rooms(base: Base, own: Own, fit: Fit, full: float) -> dict[str, list[float]]:
+    """How much each part's skin holds in each, and how much the chicken's would on the tinamou's bones against the tinamou's own, by one size, by each bone's own stretch, and with so many times as much in its trunk."""
     times = {part: float(np.linalg.det(by[:3, :3])) for part, by in fit.parts.items()} | {NECK: fit.across**2 * fit.other.long / fit.own.long}
     times["tail"] = times[TRUNK]
     out = {part: [base.rooms[part] / 1000.0, own.rooms[part] / 1000.0, base.rooms[part] * fit.size**3 / own.rooms[part], base.rooms[part] * times[part] / own.rooms[part]] for part in SKINS}
+    for part, one in out.items():
+        one.append(one[3] * (full if part == TRUNK else 1.0))
     twice = {part: 2.0 if part in LIMBS else 1.0 for part in SKINS}
     mine, yours = (sum(twice[part] * one.rooms[part] for part in SKINS) for one in (base, own))
-    out["all"] = [mine / 1000.0, yours / 1000.0, mine * fit.size**3 / yours, sum(twice[part] * base.rooms[part] * times[part] for part in SKINS) / yours]
+    out["all"] = [mine / 1000.0, yours / 1000.0, mine * fit.size**3 / yours, *(sum(twice[part] * own.rooms[part] * out[part][n] for part in SKINS) / yours for n in (3, 4))]
     return out
 
 
@@ -470,6 +487,15 @@ def fullness(path: Path) -> dict[str, list[float]]:
         every = sorted(ratio.values())
         out[part] = [*(ratio[name] for name in BIRDS), every[0], float(np.median(every)), every[-1], *(every.index(ratio[name]) + 1 for name in BIRDS), len(every)]
     return out
+
+
+def filling(path: Path) -> dict[str, Any]:
+    """How full the trunk is for its bones in the chicken, in the other birds but the tinamou, and in the tinamou."""
+    region = LISTED[TRUNK]
+    ratio = {one.name: one.skin[region] / one.hull[region] for one in source.animals(source.members(path)[source.BIRDS], source.BIRD) if one.has(region)}
+    mine, yours = (ratio[name] for name in BIRDS)
+    low, middle, high = (float(one) for one in np.quantile([one for name, one in ratio.items() if name != BIRDS[1]], (0.25, 0.5, 0.75)))
+    return {"chicken": mine, "others": middle, "quarters": [low, high], "tinamou": yours, "times": middle / mine}
 
 
 def lies(base: Base, here: Lain, fit: Fit) -> dict[str, Any]:
@@ -529,9 +555,15 @@ def main(argv: Sequence[str] | None = None) -> None:
         fail("--volumes is needed")
     base = based(args.walk, args.pieces)
     own, fit, faces = owned(args.joined, args.scan, here), fitted(base, here), coat.halved(base.faces)
-    maps = {way: told(base, fit, way, across) for way in WAYS}
-    others = {"the neck's roll left out": told(base, fit, "own", across, rolled=False), "the neck as wide as it is long": told(base, replace(fit, across=fit.other.long / fit.own.long), "own", across)}
-    worn = {way: carried(base, by) for way, by in {**maps, **others}.items()}
+    maps = {way: told(base, fit, way, across) for way in WAYS[:2]}
+    fill = filling(args.volumes)
+    full, fill["thick"] = fuller(base, fill["times"])
+    necks = {"the neck's roll left out": told(base, fit, "own", across, rolled=False), "the neck as wide as it is long": told(base, replace(fit, across=fit.other.long / fit.own.long), "own", across)}
+    breasts = {
+        "filled as the tinamou is": fuller(base, fill["tinamou"] / fill["chicken"]), "filled all round": fuller(base, fill["times"], None),
+        "all of it from the side line down": fuller(base, fill["times"], last=0.0), "none of it above the side line": fuller(base, fill["times"], 0.0),
+    }  # fmt: skip
+    worn = {way: carried(base, by) for way, by in {**maps, **necks}.items()} | {way: carried(one, maps["own"]) for way, one in {"full": full, **{name: one for name, (one, _) in breasts.items()}}.items()}
     bones, theirs = skeleton(here, across), (own.points, coat.halved(own.faces))
     corners = np.concatenate([one for one, _ in here.bones.values()])
     skins: dict[str, tuple[Array, Whole]] = {**{way: (worn[way], faces) for way in WAYS}, "other": theirs}
@@ -539,12 +571,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         found = dict(zip(worn, pool.map(lambda points: held(own, points, faces), worn.values()), strict=True))
         out = dict(zip(skins, pool.map(lambda one: 100.0 * float((coat.lines(one[0], one[1], hang.APART).within(corners) <= 0).mean()), skins.values()), strict=True))
     result: dict[str, Any] = {
-        "put": here.told, "fit": {"size": fit.size, **lies(base, here, fit)}, "copy": copied(base, fit), "rooms": rooms(base, own, fit), "over": fullness(args.volumes), "ways": {way: found[way] for way in WAYS}, "out": out,
-        "tried": {name: {part: found[name][part] for part in ("all", NECK)} for name in others}, "asked": int(np.any([own.asked[part] for part in SKINS], axis=0).sum()), "drawn": {"corners": [len(base.points), len(own.points)]},
+        "put": here.told, "fit": {"size": fit.size, **lies(base, here, fit)}, "copy": copied(base, fit), "rooms": rooms(base, own, fit, fill["times"]), "over": fullness(args.volumes), "fill": fill, "ways": {way: found[way] for way in WAYS}, "out": out,
+        "tried": {name: {part: found[name][part] for part in parts} for some, parts in ((necks, ("all", NECK)), (breasts, ("all", "back", "sides", "underside", "front"))) for name in some}, "asked": int(np.any([own.asked[part] for part in SKINS], axis=0).sum()), "drawn": {"corners": [len(base.points), len(own.points)]},
     }  # fmt: skip
     table = {"about": ABOUT, "version": VERSION, "source": SOURCES, **tidy(result, WRITTEN)}
-    best, plain = (found[way]["all"]["off"][0] for way in ("own", "size"))
-    line = f"bones tinamou: the chicken's skin on the tinamou's bones is {best:.1f} mm from the tinamou's own, by the middle place, and holds {100 * result['rooms']['all'][3]:.0f}% of it; by one size it is {plain:.1f} mm off and holds {100 * result['rooms']['all'][2]:.0f}%"
+    plain, lean, best = (found[way]["all"]["off"][0] for way in WAYS)
+    line = f"bones tinamou: the chicken's skin on the tinamou's bones is {lean:.1f} mm from the tinamou's own, by the middle place, and {best:.1f} mm with its breast filled, when it holds {100 * result['rooms']['all'][4]:.0f}% of it; by one size it is {plain:.1f} mm off"
     if args.verify:
         gap = differing(json.loads(args.out.read_text(encoding="utf-8")), json.loads(dump(table)), within=AGREES)
         if gap:
@@ -555,8 +587,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     args.out.write_text(dump(table) + "\n", encoding="utf-8")
     trunk = here.bones[TRUNK][0][:, 2]
     hip = 0.5 * (base.ends["left.RFemur"][0] + base.ends["right.RFemur"][0])
-    kept: dict[str, Any] = {"points": base.points, "faces": base.faces, "other.points": own.points, "other.faces": own.faces, "names": np.array(base.names), "shares": base.shares, **{f"maps.{way}": maps[way] for way in WAYS}, **{way: worn[way] for way in WAYS}}
-    kept |= {"steps": np.array([between(base, maps["own"], float(share)) for share in np.linspace(0.0, 1.0, STEPS + 1)]), "hip": hip, "size.one": np.array(fit.size), "other.hip": tailor.moved(hip[None], fit.parts[TRUNK])[0], "other.off": -off(own.points, worn["own"], faces)}
+    kept: dict[str, Any] = {"points": base.points, "faces": base.faces, "other.points": own.points, "other.faces": own.faces, "names": np.array(base.names), "shares": base.shares, "fill": full.points - base.points, **{f"maps.{way}": by for way, by in maps.items()}, **{way: worn[way] for way in WAYS}}
+    kept |= {"steps": np.array([between(base, maps["own"], float(share)) for share in np.linspace(0.0, 1.0, STEPS + 1)]), "hip": hip, "size.one": np.array(fit.size), "other.hip": tailor.moved(hip[None], fit.parts[TRUNK])[0], "other.off": -off(own.points, worn["full"], faces)}
     kept |= dict(zip(("bones.points", "bones.faces"), bones, strict=True))
     for name, share in SLICES.items():
         at = float(trunk.min() + share * np.ptp(trunk))

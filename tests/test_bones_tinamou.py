@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import bones_coat_join as join
 import bones_tinamou as tool
 from bodyvolume import source
-from bones import coat, cuts, tailor
+from bones import breast, coat, cuts, tailor
 from bones_tinamou import Base, Fit, Lain, Own
 from test_bones_cuts import lump, moved_by
 from test_bones_lattice import ON, traced, turned
@@ -117,7 +117,7 @@ class Together(unittest.TestCase):
         cls.base = chicken()
         cls.here, cls.known, cls.across = tinamou(cls.base)
         cls.fit = tool.fitted(cls.base, cls.here)
-        cls.maps = {way: dict(zip(cls.base.names, tool.told(cls.base, cls.fit, way, cls.across), strict=True)) for way in tool.WAYS}
+        cls.maps = {way: dict(zip(cls.base.names, tool.told(cls.base, cls.fit, way, cls.across), strict=True)) for way in tool.WAYS[:2]}
 
     def test_every_bone_is_laid_where_it_is_known_to_lie(self) -> None:
         self.assertEqual(sorted(self.fit.parts), sorted(self.known))
@@ -199,7 +199,7 @@ class Together(unittest.TestCase):
 
     def test_how_much_it_holds(self) -> None:
         own = Own(np.zeros((1, 3)), QUADS, np.zeros((1, 3)), {}, {part: 500.0 for part in tool.SKINS})
-        found = tool.rooms(self.base, own, self.fit)
+        found = tool.rooms(self.base, own, self.fit, 1.2)
         self.assertEqual(found["neck"][:2], [1.0, 0.5])
         self.assertAlmostEqual(found["neck"][2], 1000.0 * self.fit.size**3 / 500.0)
         self.assertAlmostEqual(found["neck"][3], 1000.0 * self.fit.across**2 * self.fit.other.long / self.fit.own.long / 500.0)
@@ -210,6 +210,28 @@ class Together(unittest.TestCase):
         self.assertAlmostEqual(found["all"][1], (4 + 2 * 6) * 0.5)
         self.assertAlmostEqual(found["all"][0], sum(one * (2 if part in tool.LIMBS else 1) for part, one in self.base.rooms.items()) / 1000.0)
         self.assertAlmostEqual(found["all"][3], sum(found[part][3] * (2 if part in tool.LIMBS else 1) for part in tool.SKINS) / 16.0)
+        # Only the trunk is filled.
+        self.assertEqual({part for part in tool.SKINS if found[part][4] != found[part][3]}, {"trunk"})
+        self.assertAlmostEqual(found["trunk"][4], 1.2 * found["trunk"][3])
+        self.assertAlmostEqual(found["all"][4] - found["all"][3], 0.2 * found["trunk"][3] / 16.0)
+
+    def test_a_fuller_chicken(self) -> None:
+        faces, trunk = coat.halved(self.base.faces), self.base.bones["trunk"]
+        below = breast.steep(self.base.points, trunk) < 0.0
+        for first, last in ((breast.BACK, breast.UNDER), (None, breast.UNDER), (-60.0, -80.0)):
+            if first == -60.0:
+                with self.assertRaisesRegex(ValueError, "so far"):
+                    # No corner of the box is so steeply below.
+                    tool.fuller(self.base, 1.5, first, last)
+                continue
+            full, thick = tool.fuller(self.base, 1.5, first, last)
+            self.assertAlmostEqual(coat.volume(full.points, faces) - coat.volume(self.base.points, faces), 0.5 * self.base.rooms["trunk"], delta=2.0)
+            self.assertGreater(thick, 1.0)
+            far = np.linalg.norm(full.points - self.base.points, axis=1)
+            self.assertEqual(float(far[8:].max()), 0.0)
+            self.assertGreater(float(far[:8][below[:8]].min()), 0.0)
+            # All round, the back gets its share too.
+            self.assertEqual(bool(far[:8][~below[:8]].max() > 0.5 * far[:8].max()), first is None)
 
     def test_on_the_way(self) -> None:
         maps = np.array(list(self.maps["own"].values()))
@@ -257,21 +279,28 @@ class Together(unittest.TestCase):
         whose = np.repeat(np.arange(len(self.base.names)), 8)
         of = {part: np.isin(whose, [n for n, name in enumerate(self.base.names) if name in names]) for part, names in (("neck", ("neck.1", "neck.2")), ("trunk", ("trunk",)), ("thigh", ("left.RFemur",)))}
         own = Own(points, self.base.faces, points, {**dict.fromkeys(tool.SKINS, np.zeros(len(points), dtype=bool)), **of}, {part: 500.0 for part in tool.SKINS})
-        own = replace(own, asked={part: which if which.any() else of["trunk"] for part, which in own.asked.items()} | {"underside": of["trunk"]})
+        own = replace(own, asked={part: which if which.any() else of["trunk"] for part, which in own.asked.items()} | dict.fromkeys(("back", "sides", "front"), of["trunk"]) | {"underside": of["trunk"] & (breast.steep(self.base.points, self.base.bones["trunk"]) < -30.0)})
+        # Its trunk holds what its box does.
+        base = replace(self.base, rooms={**self.base.rooms, "trunk": float(np.prod(np.ptp(self.base.points[:8], axis=0)))})
         full = {part: [1.0, 1.0, 1.0, 1.0, 1.0, 1, 1, 2] for part in tool.LISTED}
         with tempfile.TemporaryDirectory() as folder:
             out, film, fitted = Path(folder) / "table.json", Path(folder) / "birds.npz", Path(folder) / "fit.npz"
             fitted.touch()
             asked = ["--scan", "a.zip", "--volumes", "b.zip", "--out", str(out), "--film", str(film), "--fitted", str(fitted)]
-            patched = {"lain": self.here, "mirror": self.across, "based": self.base, "owned": own, "fullness": full, "fitted": self.fit, "copied": {"trunk": [0.0, 0.0]}}
+            patched = {"lain": self.here, "mirror": self.across, "based": base, "owned": own, "fullness": full, "fitted": self.fit, "copied": {"trunk": [0.0, 0.0]}}
+            fill = {"chicken": 1.0, "others": 1.5, "quarters": [1.2, 1.8], "tinamou": 1.25, "times": 1.5}
 
             def ran(more: list[str]) -> str:
                 said = io.StringIO()
                 with contextlib.ExitStack() as stack:
                     for name, value in patched.items():
                         stack.enter_context(mock.patch.object(tool, name, return_value=value))
+                    stack.enter_context(mock.patch.object(tool, "filling", side_effect=lambda _: dict(fill)))
+                    fuller = stack.enter_context(mock.patch.object(tool, "fuller", wraps=tool.fuller))
                     stack.enter_context(contextlib.redirect_stdout(said))
                     tool.main([*asked, *more])
+                # As is usual, as the tinamou is, all round, and with the filling ending and beginning at the side line.
+                self.assertEqual([(one.args[1:], one.kwargs) for one in fuller.call_args_list], [((1.5,), {}), ((1.25,), {}), ((1.5, None), {}), ((1.5,), {"last": 0.0}), ((1.5, 0.0), {})])
                 return said.getvalue()
 
             self.assertIn("is 0.0 mm from the tinamou's own", ran([]))
@@ -279,9 +308,16 @@ class Together(unittest.TestCase):
             self.assertEqual(table["ways"]["own"]["all"]["off"], [0.0, 0.0])
             self.assertGreater(table["ways"]["size"]["thigh"]["off"][0], 0.5)
             self.assertEqual((table["asked"], table["drawn"]), (int(np.any(list(of.values()), axis=0).sum()), {"corners": [len(points), len(points)]}))
-            self.assertEqual(sorted(table["tried"]), ["the neck as wide as it is long", "the neck's roll left out"])
+            self.assertEqual(sorted(table["tried"]), ["all of it from the side line down", "filled all round", "filled as the tinamou is", "none of it above the side line", "the neck as wide as it is long", "the neck's roll left out"])
             self.assertGreater(table["tried"]["the neck as wide as it is long"]["neck"]["off"][0], 0.5)
             self.assertGreater(table["tried"]["the neck's roll left out"]["neck"]["off"][0], 0.0)
+            # The trunk's box is filled, and is then outside the one it was told from. Filled half as far it is half as far off.
+            full, half = (one["underside"]["side"] for one in (table["ways"]["full"], table["tried"]["filled as the tinamou is"]))
+            self.assertGreater(full, 1.0)
+            self.assertAlmostEqual(half / full, 0.5, delta=0.15)
+            self.assertEqual((table["ways"]["full"]["thigh"], table["ways"]["full"]["neck"]), (table["ways"]["own"]["thigh"], table["ways"]["own"]["neck"]))
+            self.assertEqual({name: one for name, one in table["fill"].items() if name != "thick"}, fill)
+            self.assertGreater(table["fill"]["thick"], 1.0)
             # Every bone is in its own box of skin but the last few corners of a cut, which were put there by hand.
             self.assertLess(table["out"]["own"], 2.0)
             self.assertEqual(table["out"]["own"], table["out"]["other"])
@@ -289,10 +325,14 @@ class Together(unittest.TestCase):
                 self.assertEqual(one["steps"].shape, (tool.STEPS + 1, len(maps), 4, 4))
                 np.testing.assert_allclose(one["steps"][-1], maps, atol=1e-4)
                 np.testing.assert_allclose(one["own"], points, atol=1e-3)
-                np.testing.assert_allclose(one["other.off"], 0.0, atol=1e-3)
+                np.testing.assert_allclose(tool.carried(replace(self.base, points=self.base.points + one["fill"]), maps), one["full"], atol=1e-3)
+                self.assertGreater(float(np.abs(one["fill"]).max()), 1.0)
+                # The tinamou's skin is inside the filled one, which is less than nothing, and off it nowhere else.
+                self.assertLess(float(one["other.off"][:8].min()), -1.0)
+                np.testing.assert_allclose(one["other.off"][8:], 0.0, atol=1e-3)
                 hip = 0.5 * (self.base.ends["left.RFemur"][0] + self.base.ends["right.RFemur"][0])
                 np.testing.assert_allclose(one["other.hip"], tailor.moved(hip[None], self.fit.parts["trunk"])[0], atol=1e-3)
-                self.assertEqual({name.split(".")[2] for name in one.files if name.startswith("slice.hips")}, {"size", "own", "other", "bones"})
+                self.assertEqual({name.split(".")[2] for name in one.files if name.startswith("slice.hips")}, {"size", "own", "full", "other", "bones"})
             self.assertIn("agrees with", ran(["--verify"]))
             table["ways"]["own"]["trunk"]["off"][0] = 1.0
             out.write_text(json.dumps(table), encoding="utf-8")
@@ -462,14 +502,14 @@ class Read(unittest.TestCase):
     def test_the_other_birds_skin(self) -> None:
         animal = join.ANIMALS["tinamou"]
         names = ["Torso", "Neck3", "left.LFemur", "right.LFemur", "right.RHand", "left.RHand", "left.LHDII"]
-        # A row of places a cell apart, each in a part of its own, and four round the trunk.
-        points = np.array([[10.0 * n, 0.0, 0.0] for n in range(7)] + [[0.0, -9.0, 0.0], [0.0, 9.0, 0.0], [8.0, 1.0, 0.0]])
+        # A row of places a cell apart, each in a part of its own, and four round the trunk, one of them nearer the head.
+        points = np.array([[10.0 * n, 0.0, 0.0] for n in range(7)] + [[0.0, -9.0, 0.0], [0.0, 9.0, 0.0], [8.0, 1.0, 0.0], [0.0, 9.0, 6.0]])
         part = np.zeros((70, 20, 1), dtype=int)
         for n in range(7):
             part[max(0, 10 * n - 3) : 10 * n + 4, 8:11] = n
         part[:10] = 0
         corners = box((0.0, 0.0, 0.0), (10.0, 10.0, 10.0))
-        here = Lain({"trunk": (np.array([[-1.0, -1.0, 0.0], [1.0, 1.0, 0.0]]), strip(3))}, np.zeros(0), {}, {})
+        here = Lain({"trunk": (np.array([[-1.0, -1.0, -10.0], [1.0, 1.0, 8.0]]), strip(3))}, np.zeros(0), {}, {})
         with tempfile.TemporaryDirectory() as folder:
             path, scan = Path(folder) / "own.npz", Path(folder) / "scan.zip"
             with self.assertRaisesRegex(SystemExit, "is missing. Make it with tools/bones_coat_join.py --animal tinamou"):
@@ -492,6 +532,9 @@ class Read(unittest.TestCase):
         self.assertEqual([bool(found.asked[name][at[0.0, -9.0, 0.0]]) for name in ("back", "sides", "underside")], [True, False, False])
         self.assertEqual([bool(found.asked[name][at[0.0, 9.0, 0.0]]) for name in ("back", "sides", "underside")], [False, False, True])
         self.assertEqual([bool(found.asked[name][at[8.0, 1.0, 0.0]]) for name in ("back", "sides", "underside")], [False, True, False])
+        # The head is at the most of the third axis, and the front is the last third.
+        self.assertEqual([bool(found.asked["front"][at[one]]) for one in ((0.0, 9.0, 6.0), (0.0, 9.0, 0.0), (0.0, -9.0, 0.0))], [True, False, False])
+        self.assertTrue(found.asked["underside"][at[0.0, 9.0, 6.0]])
         self.assertAlmostEqual(abs(found.rooms["neck"]), 7000.0)
         self.assertAlmostEqual(abs(found.rooms["hand"]), 1000.0)
 
@@ -500,9 +543,14 @@ class Read(unittest.TestCase):
         for one, name in zip(birds, (*tool.BIRDS, "Third", "Fourth"), strict=True):
             one.name = name
         with mock.patch.object(source, "members", return_value={source.BIRDS: ""}), mock.patch.object(source, "animals", return_value=birds):
-            found = tool.fullness(Path("scripts.zip"))
+            found, fill = tool.fullness(Path("scripts.zip")), tool.filling(Path("scripts.zip"))
         self.assertEqual(found["neck"], [1.5, 4.0, 1.0, 2.25, 4.0, 2, 4, 4])
         self.assertEqual(found["thigh"], [1.5, 4.0, 1.0, 1.5, 4.0, 2, 3, 3])
+        # The tinamou, which is the fullest, has no say in what is usual.
+        others = sorted(one.skin["Torso"] / one.hull["Torso"] for one in birds if one.name != tool.BIRDS[1])
+        self.assertEqual((fill["chicken"], fill["tinamou"], fill["others"]), (1.5, 4.0, others[1]))
+        self.assertEqual(fill["quarters"], [0.5 * (others[0] + others[1]), 0.5 * (others[1] + others[2])])
+        self.assertEqual(fill["times"], fill["others"] / 1.5)
 
 
 class Runs(unittest.TestCase):
