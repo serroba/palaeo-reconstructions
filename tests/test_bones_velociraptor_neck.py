@@ -223,8 +223,8 @@ class Neck(unittest.TestCase):
         self.assertLess(ConvexHull(thick).volume / ConvexHull(bent).volume, 0.7)
 
     def test_between_which_places_a_neck_is_measured(self) -> None:
-        # A hundred long, twice as deep past its middle.
-        skin = solid(box((-20.0, -5.0, -3.0), (50.0, 5.0, 3.0)), box((50.0, -10.0, -3.0), (120.0, 10.0, 3.0)))
+        # A hundred long, twice as deep a little past its middle, where no slice is cut: on the step itself rounding would choose.
+        skin = solid(box((-20.0, -5.0, -3.0), (55.0, 5.0, 3.0)), box((55.0, -10.0, -3.0), (120.0, 10.0, 3.0)))
         self.assertAlmostEqual(small.fleshed(*skin, self.own, ends=(0.1, 0.4)), 6000.0, places=6)
         self.assertAlmostEqual(small.fleshed(*skin, self.own, ends=(0.6, 0.9)), 12000.0, places=6)
         # From a fifth of the way to nine tenths where nothing is asked, in eight slices, four to either side.
