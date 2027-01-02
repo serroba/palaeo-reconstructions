@@ -24,7 +24,8 @@ import json
 import subprocess
 import sys
 import tempfile
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -50,12 +51,27 @@ TABLE = ROOT / "docs" / "bones" / "v50" / "velociraptor.json"
 OUT = ROOT / "build" / "bones" / "v50"
 PIECES, SKIN = OUT / "pieces.npz", OUT / "skin.npz"
 
-# The joining, in millimetres: the grid, and how wide a gap between two parts is closed.
-CELL, CLOSED = 2.5, 6.0
-# How often every corner is drawn towards its neighbours, by how much each kind of part gives, how much of that a limb does without, and how often that is evened out first.
-TIMES, GIVES, LIMB, EVENED = 50, {"digits": 0.05, "carried": 0.8, "head": 0.6, "tail1": 0.6, "tail2": 0.2, "else": 1.0}, 0.8, 6
-# Where a corner of an outline still comes through, the skin is let out until it is this far over it, along with what lies so near and so many times further for every millimetre it is let out. That is done so many times over and evened out so often each time.
-LEAST, NEAR, WIDER, ROUNDS, SETTLED = 1.0, 12.0, 3.5, 8, 3
+
+@dataclass(frozen=True)
+class Grid:
+    """How an animal's parts are joined, in millimetres."""
+
+    # The grid, and how far out from either side a gap between two parts is closed, so that one up to twice as wide is.
+    cell: float = 2.5
+    closed: float = 6.0
+    # How often every corner is drawn towards its neighbours, and by how much each kind of part gives.
+    times: int = 50
+    gives: Mapping[str, float] = field(default_factory=lambda: {"digits": 0.05, "carried": 0.8, "head": 0.6, "tail1": 0.6, "tail2": 0.2, "else": 1.0})
+    # Where a corner of an outline still comes through, the skin is let out until it is so far over it, along with what lies so near.
+    least: float = 1.0
+    near: float = 12.0
+
+
+GRID = Grid()
+# How much of that giving a limb does without, and how often it is evened out first.
+LIMB, EVENED = 0.8, 6
+# The skin is let out so many times further off for every millimetre it is let out. That is done so many times over and evened out so often each time.
+WIDER, ROUNDS, SETTLED = 3.5, 8, 3
 DIGITS = ("palm", "finger", "toe")
 
 TONE, CHICKEN, BONE = paint("#b08d6e"), paint("#c9a58a"), paint("#b9ad97")
@@ -107,12 +123,12 @@ def meeting(names: list[str]) -> list[tuple[str, str]]:
     return [(one, other) for n, one in enumerate(parts) for other in parts[n + 1 :] if "carried" in (one, other) or digit(one) == digit(other)]
 
 
-def joined(kept: Mapping[str, Any], cell: float = CELL, closed: float = CLOSED, times: int = TIMES) -> dict[str, Any]:
+def joined(kept: Mapping[str, Any], grid: Grid = GRID) -> dict[str, Any]:
     """One closed skin with its edges taken off, and the part each of its corners is of."""
     names = [str(name) for name in kept["pieces"]]
-    made = join.joined({name: (kept[f"{name}.points"], kept[f"{name}.faces"].astype(np.int64)) for name in names}, meeting(names), cell=cell, closed=closed, gap=cell)
+    made = join.joined({name: (kept[f"{name}.points"], kept[f"{name}.faces"].astype(np.int64)) for name in names}, meeting(names), cell=grid.cell, closed=grid.closed, gap=grid.cell)
     points, faces = made["points"], made["faces"]
-    at = np.clip(np.rint((points - made["low"]) / cell).astype(int), 0, np.array(made["part"].shape) - 1)
+    at = np.clip(np.rint((points - made["low"]) / grid.cell).astype(int), 0, np.array(made["part"].shape) - 1)
     of = made["part"][tuple(at.T)]
     of = np.where(of < 0, names.index("carried"), of)
     tree = KDTree(len(kept["carried.points"]))
@@ -120,16 +136,16 @@ def joined(kept: Mapping[str, Any], cell: float = CELL, closed: float = CLOSED, 
         tree.insert(place, n)
     tree.balance()
     limb = np.array([kept["limb"][tree.find(place)[1]] for place in points])
-    gives = np.array([GIVES["digits"] if digit(name) else GIVES.get(name, GIVES["else"]) for name in names])[of]
+    gives = np.array([grid.gives["digits"] if digit(name) else grid.gives.get(name, grid.gives["else"]) for name in names])[of]
     gives = soft.spread(np.where(of == names.index("carried"), gives * (1.0 - LIMB * limb), gives), soft.edges(faces), EVENED)
-    smooth = soft.smoothed(points, faces, gives, times)
+    smooth = soft.smoothed(points, faces, gives, grid.times)
     moved = np.linalg.norm(smooth - points, axis=1)
-    over = let_out(smooth, faces, kept["bones.points"])
+    over = let_out(smooth, faces, kept["bones.points"], grid)
     out = np.linalg.norm(over - smooth, axis=1)
     return {"points": over, "let": np.array([(out > 0.1).mean(), out.max()]), "faces": faces, "of": of, "names": np.array(names), "moved": np.array([np.median(moved), moved.max()]), "specks": made["specks"], "parted": made["parted"]}
 
 
-def let_out(points: Any, faces: Any, bones: Any) -> Any:
+def let_out(points: Any, faces: Any, bones: Any, grid: Grid = GRID) -> Any:
     """The skin moved outwards wherever a corner of a bone is not under it."""
     sides, flat = soft.edges(faces), faces.tolist()
     for _ in range(ROUNDS):
@@ -140,15 +156,15 @@ def let_out(points: Any, faces: Any, bones: Any) -> Any:
         most, way = np.zeros(len(points)), np.zeros_like(points)
         for bone in bones:
             at, normal, _, _ = surface.find_nearest(bone.tolist())
-            short = float(np.dot(bone - np.array(at), normal)) + LEAST
+            short = float(np.dot(bone - np.array(at), normal)) + grid.least
             if short <= 0.0:
                 continue
-            reach = NEAR + WIDER * short
+            reach = grid.near + WIDER * short
             for _, n, far in near.find_range(at, reach):
                 by = short * (1.0 - (far / reach) ** 2) ** 2
                 if by > most[n]:
                     most[n], way[n] = by, normal
-        if most.max() < 0.05 * LEAST:
+        if most.max() < 0.05 * grid.least:
             break
         points = points + soft.spread(most[:, None] * way, sides, SETTLED)
     return points
@@ -218,10 +234,10 @@ def turned(moment: float) -> float:
 
 def page(held: Mapping[str, Any], moment: float) -> Any:
     """The map from the animal's own millimetres to the page at a moment."""
-    turn = SIZE * coat.seen_from(turned(moment), ABOVE)
+    turn = held["size"] * coat.seen_from(turned(moment), ABOVE)
     out = np.eye(4)
     out[:3, :3] = turn @ UPRIGHT
-    hub = np.array([HUB, soles(held), 0.0]) + hip(held) * [1.0, 0.0, 0.0]
+    hub = np.array([held["hub"], soles(held), 0.0]) + hip(held) * [1.0, 0.0, 0.0]
     out[:3, 3] = np.array([0.0, 0.0, SOLES]) - out[:3, :3] @ hub
     return out
 
@@ -340,11 +356,11 @@ def saved(held: Mapping[str, Any], path: Path) -> int:
     return count
 
 
-def read(pieces: Path, skin: Path) -> dict[str, Any]:
-    """The parts, the joined skin, and how much larger the chicken is drawn."""
+def read(pieces: Path, skin: Path, size: float = SIZE, hub: float = HUB) -> dict[str, Any]:
+    """The parts, the joined skin, how much larger the chicken is drawn, how large a millimetre is on the page, and how far ahead of its hip the animal turns about."""
     with np.load(pieces, allow_pickle=False) as one, np.load(skin, allow_pickle=False) as other:
         held = {name: one[name] for name in one.files} | {f"skin.{name}": other[name] for name in other.files}
-    return held | {"longer": json.loads(str(held["told"]))["laid"]["trunk"][0]}
+    return held | {"longer": json.loads(str(held["told"]))["laid"]["trunk"][0], "size": size, "hub": hub}
 
 
 def as_told(table: Mapping[str, Any], held: Mapping[str, Any]) -> None:
@@ -356,23 +372,27 @@ def as_told(table: Mapping[str, Any], held: Mapping[str, Any]) -> None:
 # The film.
 
 
-def captions(into: Any) -> None:
+SAYS = (
+    "A Velociraptor, drafted from a chicken",
+    "A scanned chicken, without feathers, drawn twice as large",
+    "Its skin goes over the published outlines of a Velociraptor's bones",
+    "What a chicken does not have is made of the outlines themselves",
+    "The draft, joined into one skin",
+)
+
+
+def captions(into: Any, says: Sequence[str] = SAYS, kinds: Mapping[str, tuple[str, str]] = KINDS, own: str = OWN, credit: str = CREDIT) -> None:
     """The words of the film, each while it is so."""
     left, top = BOX[0] + 0.3, BOX[3]
-    view.words("A Velociraptor, drafted from a chicken", left, top - 0.62, 0.46, into)
-    for first, last, said in (
-        (1, SHAPED[0] + 10, "A scanned chicken, without feathers, drawn twice as large"),
-        (SHAPED[0] + 11, SHAPED[1] + 3, "Its skin goes over the published outlines of a Velociraptor's bones"),
-        (SHAPED[1] + 4, PAINTED - 1, "What a chicken does not have is made of the outlines themselves"),
-        (PLAIN, LAST, "The draft, joined into one skin"),
-    ):
+    view.words(says[0], left, top - 0.62, 0.46, into)
+    for said, first, last in zip(says[1:], (1, SHAPED[0] + 11, SHAPED[1] + 4, PLAIN), (SHAPED[0] + 10, SHAPED[1] + 3, PAINTED - 1, LAST), strict=True):
         lasting(view.words(said, left, top - 1.05, 0.25, into, SOFT), first, last)
-    for n, (colour, said) in enumerate(KINDS.values()):
+    for n, (colour, said) in enumerate(kinds.values()):
         z = top - 1.05 - 0.33 * n
         lasting(view.bar("Key", left, left + 0.4, z - 0.01, z + 0.15, 2.0, paint(colour), into), PAINTED, PLAIN - 1)
         lasting(view.words(said, left + 0.55, z, 0.22, into, SOFT), PAINTED, PLAIN - 1)
-    view.words(OWN, left, BOX[2] + 0.45, 0.155, into, SOFT)
-    view.words(CREDIT, left, BOX[2] + 0.18, 0.125, into, SOFT)
+    view.words(own, left, BOX[2] + 0.45, 0.155, into, SOFT)
+    view.words(credit, left, BOX[2] + 0.18, 0.125, into, SOFT)
 
 
 def lasting(thing: Any, first: int, last: int) -> None:
@@ -551,7 +571,7 @@ def made() -> dict[str, Any]:
 
     body, triangles, quads = box((-60.0, -40.0, -30.0), (60.0, 40.0, 30.0))
     parts = {"head": (box((50.0, 0.0, -15.0), (100.0, 30.0, 15.0)), "outline"), "tail1": (box((-140.0, -10.0, -10.0), (-50.0, 10.0, 10.0)), "guessed"), "right.toeIII": (box((0.0, -60.0, 12.0), (40.0, -35.0, 24.0)), "outline"), "left.toeIII": (box((0.0, -60.0, -24.0), (40.0, -35.0, -12.0)), "outline")}
-    held: dict[str, Any] = {"pieces": np.array(["carried", *parts]), "kinds": np.array(["carried", *(kind for _, kind in parts.values())]), "carried.points": body, "carried.faces": triangles, "quads": quads, "chicken": body * [0.5, 0.3, 0.4] + [200.0, 7.0, 9.0], "chicken.hip": np.array([200.0, 7.0, 9.0]), "limb": np.zeros(8), "longer": 2.0, "bones.points": np.array([[0.0, 0.0, 0.0]])}
+    held: dict[str, Any] = {"pieces": np.array(["carried", *parts]), "kinds": np.array(["carried", *(kind for _, kind in parts.values())]), "carried.points": body, "carried.faces": triangles, "quads": quads, "chicken": body * [0.5, 0.3, 0.4] + [200.0, 7.0, 9.0], "chicken.hip": np.array([200.0, 7.0, 9.0]), "limb": np.zeros(8), "longer": 2.0, "size": SIZE, "hub": HUB, "bones.points": np.array([[0.0, 0.0, 0.0]])}
     held |= {f"{name}.points": one[0] for name, (one, _) in parts.items()} | {f"{name}.faces": one[1] for name, (one, _) in parts.items()}
     return held | {"joints.hip": np.array([0.0, 0.0, 20.0]), "joints.wrist": np.array([50.0, -30.0, 20.0]), "joints.toe_base": np.array([0.0, -40.0, 18.0])}
 
@@ -585,7 +605,8 @@ def nudged(thing: Any, by: float) -> None:
 def tested() -> dict[str, int]:
     """Join the boxes, and spoil the saved scene and the chart one thing at a time, and fail if any of it is not noticed."""
     held = made()
-    rough = joined(held, 2.0, 2.0, 0)
+    small = Grid(2.0, 2.0, 30)
+    rough = joined(held, replace(small, times=0))
     boxes = {"carried": 120 * 80 * 60, "head": 40 * 30 * 30, "tail1": 80 * 20 * 20, "toe": 2 * 40 * 20 * 12}
     room, _ = soft.held(rough["points"], rough["faces"])
     if abs(room / sum(boxes.values()) - 1.0) > 0.02:
@@ -593,7 +614,7 @@ def tested() -> dict[str, int]:
     far = rough["points"][rough["of"] == 1]
     if far[:, 0].min() < 55.0 or abs(far[:, 0].max() - 100.0) > 1.0:
         raise SystemExit("bones velociraptor view: the head's corners are not told as the head's")
-    skin = joined(held, 2.0, 2.0, 30)
+    skin = joined(held, small)
     if not 0.9 * room < soft.held(skin["points"], skin["faces"])[0] < room or skin["moved"][1] < 2.0:
         raise SystemExit("bones velociraptor view: the edges were not taken off")
     shifted = np.linalg.norm(skin["points"] - rough["points"], axis=1)
@@ -602,12 +623,12 @@ def tested() -> dict[str, int]:
     if skin["let"][1] > 0.0:
         raise SystemExit("bones velociraptor view: the skin was let out over a bone that is well inside it")
     spur = np.array([[0.0, 44.0, 0.0]])
-    if joined(held | {"bones.points": spur}, 2.0, 2.0, 30)["let"][1] < 4.0:
+    if joined(held | {"bones.points": spur}, small)["let"][1] < 4.0:
         raise SystemExit("bones velociraptor view: the skin was not let out over a bone that came through")
     over = let_out(skin["points"], skin["faces"], spur)
     grew = np.linalg.norm(over - skin["points"], axis=1)
     top = over[np.hypot(over[:, 0], over[:, 2]) < 2.0][:, 1].max()
-    if not 44.0 + 0.9 * LEAST < top < 44.0 + 1.5 * LEAST or grew[np.linalg.norm(over - spur, axis=1) > NEAR + 8.0 * WIDER].max() > 0.0:
+    if not 44.0 + 0.9 * small.least < top < 44.0 + 1.5 * small.least or grew[np.linalg.norm(over - spur, axis=1) > small.near + 8.0 * WIDER].max() > 0.0:
         raise SystemExit(f"bones velociraptor view: over a spur 44 high the skin is {top:.2f} high")
     held |= {f"skin.{name}": one for name, one in skin.items()}
     timed(held)

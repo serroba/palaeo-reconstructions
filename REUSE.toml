@@ -894,6 +894,14 @@ path = ["docs/bones/v50/*.json", "docs/bones/v50/*.webp"]
 SPDX-FileCopyrightText = ["2023 Macaulay et al.", "2025 Dempsey et al.", "2027 Sebastian Machuca"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The chicken of Macaulay et al. 2023 laid over the outlines of the bones
+# of a Microraptor in Dempsey 2025, Figshare 27283401, and widths measured
+# on figures of Wang et al. 2017 and Chotard et al. 2025.
+[[annotations]]
+path = ["docs/bones/v51/*.json", "docs/bones/v51/*.webp"]
+SPDX-FileCopyrightText = ["2017 Wang et al.", "2023 Macaulay et al.", "2025 Chotard et al.", "2025 Dempsey et al.", "2027 Sebastian Machuca"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Alligator V7. The Macaulay et al. bones posed with hip angles from
 # Iijima et al. 2021, Figshare 16669747. Overrides the entry above.
 [[annotations]]
