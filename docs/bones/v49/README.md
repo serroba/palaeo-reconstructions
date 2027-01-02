@@ -2,7 +2,7 @@
 
 2 January 2027 · The bird base given another bird's bones · The answer known from a scan · Specialist review pending
 
-[The table](tinamou.json) · [Bones V48: the bird base this starts from](../v48/README.md) · [Bones V40: the same asked of the crocodile base](../v40/README.md)
+[The table](tinamou.json) · [Bones V48: the bird base this starts from](../v48/README.md) · [Bones V40: the same asked of the crocodile base](../v40/README.md) · [Bones V50: the same skin over a Velociraptor's outlines](../v50/README.md)
 
 **Question** — The bird base is a scanned chicken, and it is meant to become other animals. A new animal gives its bones, and the base gives the skin. Does that work for a bird? The scans' authors also scanned a tinamou with its skin, so the answer can be checked.
 

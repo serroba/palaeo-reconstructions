@@ -891,6 +891,26 @@ bones-tinamou-view *FLAGS:
 bones-tinamou-check:
     {{ HEADLESS }} tools/bones_tinamou_view.py -- --self-test
 
+# Lay the chicken's skin over the published outlines of a Velociraptor's bones and make the parts a chicken does not have. Needs what bones-mend and bones-wing wrote. No Blender, ten seconds on ten cores: just bones-velociraptor-lay Chicken.zip Theropods.zip scripts.zip
+bones-velociraptor-lay CHICKEN THEROPODS VOLUMES *FLAGS:
+    {{ PYTHON }} -I tools/bones_velociraptor.py --chicken "{{ CHICKEN }}" --theropods "{{ THEROPODS }}" --volumes "{{ VOLUMES }}" --lay {{ FLAGS }}
+
+# Join those parts into one closed skin, take the edges off and let it out over the bones. Needs what bones-velociraptor-lay wrote
+bones-velociraptor-join *FLAGS:
+    {{ HEADLESS }} tools/bones_velociraptor_view.py -- --join {{ FLAGS }}
+
+# Measure the joined skin, and try the way it was laid on the tinamou. Needs what bones-velociraptor-join, bones-tinamou-fit and bones-tinamou-join wrote. No Blender, half a minute on ten cores: just bones-velociraptor Chicken.zip Theropods.zip scripts.zip Tinamou.zip --verify
+bones-velociraptor CHICKEN THEROPODS VOLUMES TINAMOU *FLAGS:
+    {{ PYTHON }} -I tools/bones_velociraptor.py --chicken "{{ CHICKEN }}" --theropods "{{ THEROPODS }}" --volumes "{{ VOLUMES }}" --tinamou "{{ TINAMOU }}" {{ FLAGS }}
+
+# Draw the Velociraptor beside the chicken, what of its skin is known and guessed, and the trial and, with --film, film it growing. Needs what bones-velociraptor wrote: just bones-velociraptor-view --publish docs/bones/v50 --film
+bones-velociraptor-view *FLAGS:
+    {{ HEADLESS }} tools/bones_velociraptor_view.py -- {{ FLAGS }}
+
+# Join made-up boxes, stage them and a made-up chart, open the saved scene again, hold them to their numbers, and see twenty-two spoiled ones noticed, with no scan
+bones-velociraptor-check:
+    {{ HEADLESS }} tools/bones_velociraptor_view.py -- --self-test
+
 # Play a living alligator's recorded stride on the scanned alligator's hip, and ask which of Alligator V7's figures stand. Needs the deposit, and the builds of Alligator V4 and V7. No Blender, half a minute on eight cores: just bones-thigh osim_analysis.zip --verify
 bones-thigh GATOR *FLAGS:
     {{ PYTHON }} -I tools/bones_thigh.py --steps "{{ GATOR }}" --built build {{ FLAGS }}
